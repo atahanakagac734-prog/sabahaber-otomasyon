@@ -1,0 +1,40 @@
+{
+  "haberler": [
+    {
+      "baslik": "Fenerbahçe, Trabzonspor'u 3-1 yendi",
+      "kategori": "SPOR",
+      "kaynaklar": [
+        {"ad": "AA", "url": "https://www.aa.com.tr/tr/spor/fenerbahce-sahasindan-3-puanla-ayrildi/4157590", "koken": "AA", "dogrulanan": "13 Aralık 2026, Süper Lig 15. hafta, final 3-1. Goller: 10' Salah, 44' Skriniar, 46' Muriqi, 51' Greenwood"},
+        {"ad": "NTV", "url": "https://ntv.com.tr/sporskor/galeri-super-ligde-dev-mac-fenerbahce-trabzonspor-1755269", "koken": "AA", "dogrulanan": "Kadıköy, 15. hafta, final 3-1, aynı golcüler ve dakikalar (AA imzalı)"},
+        {"ad": "Hürriyet", "url": "https://hurriyet.com.tr/sporarena/live-fenerbahce-trabzonspor-super-lig-maci-43412424", "koken": "Hürriyet", "dogrulanan": "Haber Merkezi imzalı canlı anlatım ve özet başlığı 'Fenerbahçe 3-1 Trabzonspor'. 13 Aralık, 15. hafta, goller 10' Salah, 44' Skriniar, 46' Vedat Muriqi, 51' Greenwood"}
+      ],
+      "hassas_konu": false,
+      "siyasi": false,
+      "celiski": false
+    },
+    {
+      "baslik": "Çaykur Rizespor, Başakşehir'i 2-0 yendi",
+      "kategori": "SPOR",
+      "kaynaklar": [
+        {"ad": "AA", "url": "https://www.aa.com.tr/tr/spor/caykur-rizespor-basaksehiri-2-0-yendi/4157476", "koken": "AA", "dogrulanan": "13 Aralık 2026, Rize, Süper Lig 15. hafta, Çaykur Rizespor 2-0 Başakşehir"},
+        {"ad": "Habertürk", "url": "https://www.haberturk.com/spor/basaksehir-de-nuri-sahin-hak-ettigimiz-bir-maglubiyet-aldik-3934680", "koken": "İHA", "dogrulanan": "15. hafta, Çaykur Rizespor 2-0 Başakşehir (İHA kaynaklı)"}
+      ],
+      "hassas_konu": false,
+      "siyasi": false,
+      "celiski": false
+    },
+    {
+      "baslik": "Yeni haftada soğuk ve yağışlı hava sürüyor",
+      "kategori": "HAVA DURUMU",
+      "kaynaklar": [
+        {"ad": "TRT Haber", "url": "https://www.trthaber.com/haber/turkiye/soguk-ve-yagisli-hava-etkisini-surdurecek-966414.html", "koken": "AA", "dogrulanan": "MGM uzmanı: sıcaklıklar hafta boyunca mevsim normallerinin altında; İstanbul pazartesi parçalı, salı yağmur"},
+        {"ad": "Habertürk", "url": "https://www.haberturk.com/gundem/son-dakika-yeni-haftada-da-soguk-ve-yagis-var-3934624", "koken": "AA", "dogrulanan": "Aynı AA haberi"},
+        {"ad": "Hürriyet", "url": "https://www.hurriyet.com.tr/gundem/meteorolojiden-kuvvetli-yagis-ve-kar-uyarisi-24-ilde-sari-alarm-43412367", "koken": "Hürriyet", "dogrulanan": "Haber Merkezi: sıcaklıklar birçok bölgede mevsim normallerinin altında; İstanbul 14 Aralık parçalı bulutlu, 15 Aralık yağmurlu"}
+      ],
+      "hassas_konu": false,
+      "siyasi": false,
+      "celiski": false
+    }
+  ],
+  "notlar": "Maç sonu puan durumu tek kökende net olduğu için yazılmadı. Rizespor maçının golcüleri sadece AA'da görüldüğü için yazılmadı. Hava durumunda il sayıları ve sıcaklık aralıkları kaynaklar arasında farklı olduğu için verilmedi; iki kaynak da veriyi Meteoroloji Genel Müdürlüğü'nden alıyor. Pixabay anahtarı bu ortamda olmadığı için arka plan görüntüsü yok (düz zemin). Marina haberi bakan açıklaması olduğu için, Mısır keşfi kaynaklar farklı olaylardan bahsettiği için çıkarıldı."
+}
