@@ -38,6 +38,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+# Bulutta saat dilimi UTC olur; tarih ve paylaşım saatleri Türkiye saatine göre hesaplanmalı.
+os.environ.setdefault("TZ", "Europe/Istanbul")
+if hasattr(time, "tzset"):
+    time.tzset()
+
 API_SURUM = "v26.0"
 # Meta panelindeki "Instagram API (Unified Login)" yapılandırması süresi dolmayan
 # sistem kullanıcısı anahtarı verir; bu anahtar graph.facebook.com üzerinden çalışır.

@@ -35,6 +35,12 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import time
+
+# Bulutta saat dilimi UTC olur; tarih ve paylaşım saatleri Türkiye saatine göre hesaplanmalı.
+os.environ.setdefault("TZ", "Europe/Istanbul")
+if hasattr(time, "tzset"):
+    time.tzset()
 
 GEN, YUK = 1080, 1920
 ZEMIN = "0x15171C"

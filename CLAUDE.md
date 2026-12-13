@@ -59,7 +59,7 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden yapılır (Atahan'ın isteği, 13 Aralık 2026). Kurallar:
 - Windows Görev Zamanlayıcı 08:00 ve 19:00'da `araclar\otomatik-calistir.cmd` dosyasını çalıştırır; o da Claude'u `araclar\otomatik-haber.md` talimatıyla başlatır. Kurulum ve kaldırma: `araclar\zamanlama-kur.ps1`.
 - Açma/kapama anahtarı: `instagram\otomatik.txt`. İlk satırında `ACIK` yazıyorsa çalışır, başka bir şey yazıyorsa ya da dosya yoksa hiçbir şey paylaşılmaz. Bu dosyayı sadece Atahan'ın isteğiyle değiştir.
-- Her haber en az 3 farklı güvenilir kaynakta doğrulanır (`ig_yukle.py` içindeki `GUVENILIR_ALANLAR`). Kaynaklar çelişirse ya da konu hassassa paylaşım yapılmaz.
+- Her haber en az 2 güvenilir sitede ve en az 2 bağımsız kökende doğrulanır (`ig_yukle.py` içindeki `GUVENILIR_ALANLAR`; aynı ajansı aktaran siteler tek köken sayılır). Kaynaklar çelişirse ya da konu hassassa paylaşım yapılmaz.
 - Siyasi haber yapılmaz (Atahan'ın kuralı): siyasetçi ziyaretleri, görüşmeleri, açıklamaları, zirveler, seçimler, partiler.
 - Seçilmeyecek diğer konular: son dakika ve sonucu belli olmayan olaylar, iddialar, soruşturma/dava/gözaltı, ölüm ve şiddet, çocuklar, sağlık iddiaları, yatırım yorumu.
 - Günde en fazla 2 otomatik paylaşım, aralarında en az 4 saat; sadece 08:00-09:30 ve 19:00-20:30 arasında.
