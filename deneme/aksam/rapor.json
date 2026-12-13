@@ -1,0 +1,40 @@
+{
+  "haberler": [
+    {
+      "baslik": "Fenerbahçe, Trabzonspor'u 3-1 yendi",
+      "kategori": "SPOR",
+      "kaynaklar": [
+        {"ad": "AA", "url": "https://www.aa.com.tr/tr/spor/trabzonspor-thomas-reis-yonetiminde-super-ligde-ilk-yenilgisini-aldi/4157634", "koken": "AA", "dogrulanan": "13 Aralık 2026, Süper Lig 15. hafta, Fenerbahçe 3-1 Trabzonspor; Trabzonspor'un golü Salah"},
+        {"ad": "NTV", "url": "https://ntv.com.tr/sporskor/galeri-super-ligde-dev-mac-fenerbahce-trabzonspor-1755269", "koken": "AA", "dogrulanan": "Kadıköy, 15. hafta, 3-1; goller 10' Salah, 44' Skriniar, 46' Vedat Muriqi, 51' Greenwood (AA kaynaklı)"},
+        {"ad": "Hürriyet", "url": "https://www.hurriyet.com.tr/sporarena/live-fenerbahce-3-1-trabzonspor-super-lig-maci-ozeti-43412424", "koken": "Hürriyet", "dogrulanan": "Haber Merkezi imzalı maç özeti: maç sona erdi, 3-1; 10' Salah, 44' Skriniar, 46' Muriqi, 51' Greenwood; 15. hafta, Kadıköy"},
+        {"ad": "Habertürk", "url": "https://www.haberturk.com/spor/fenerbahce-trabzonspor-mac-sonucu-iste-fb-ts-maci-ozeti-ve-golleri-trendyol-super-lig-3934568", "koken": "Habertürk", "dogrulanan": "Maç sonucu 3-1, aynı golcüler ve dakikalar, 15. hafta, 13 Aralık 2026"}
+      ],
+      "hassas_konu": false,
+      "siyasi": false,
+      "celiski": false
+    },
+    {
+      "baslik": "Çaykur Rizespor, Başakşehir'i 2-0 yendi",
+      "kategori": "SPOR",
+      "kaynaklar": [
+        {"ad": "AA", "url": "https://www.aa.com.tr/tr/spor/caykur-rizespor-basaksehiri-2-0-yendi/4157476", "koken": "AA", "dogrulanan": "13 Aralık 2026, Rize, Süper Lig 15. hafta, Çaykur Rizespor 2-0 Başakşehir"},
+        {"ad": "Habertürk", "url": "https://www.haberturk.com/spor/basaksehir-de-nuri-sahin-hak-ettigimiz-bir-maglubiyet-aldik-3934680", "koken": "İHA", "dogrulanan": "15. hafta, Başakşehir deplasmanda Çaykur Rizespor'a 2-0 yenildi (İHA kaynaklı)"}
+      ],
+      "hassas_konu": false,
+      "siyasi": false,
+      "celiski": false
+    },
+    {
+      "baslik": "Yeni haftada soğuk ve yağışlı hava sürüyor",
+      "kategori": "HAVA DURUMU",
+      "kaynaklar": [
+        {"ad": "TRT Haber", "url": "https://www.trthaber.com/haber/turkiye/soguk-ve-yagisli-hava-etkisini-surdurecek-966414.html", "koken": "AA", "dogrulanan": "Meteoroloji uzmanı: sıcaklıklar mevsim normallerinin altında; İstanbul pazartesi parçalı az bulutlu, salı yağmurlu"},
+        {"ad": "Hürriyet", "url": "https://www.hurriyet.com.tr/gundem/meteorolojiden-kuvvetli-yagis-ve-kar-uyarisi-24-ilde-sari-alarm-43412367", "koken": "Hürriyet", "dogrulanan": "Haber Merkezi: sıcaklıklar birçok bölgede mevsim normallerinin altında; İstanbul 14 Aralık parçalı bulutlu, 15 Aralık yağmurlu"}
+      ],
+      "hassas_konu": false,
+      "siyasi": false,
+      "celiski": false
+    }
+  ],
+  "notlar": "Maç sonu puan durumu ve Rizespor maçının golcüleri tek kökende görüldüğü için yazılmadı. Hava durumunda il sayıları ve sıcaklık aralıkları verilmedi. Gündemdeki diğer çok kaynaklı haberler siyasi, ölüm/şiddet, soruşturma veya çocuk içerdiği için seçilmedi."
+}

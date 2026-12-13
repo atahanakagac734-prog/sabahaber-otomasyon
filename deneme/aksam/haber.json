@@ -1,0 +1,44 @@
+{
+  "tur": "aksam",
+  "tarih": "2026-12-13",
+  "haberler": [
+    {
+      "kategori": "SPOR",
+      "baslik": "Fenerbahçe, Trabzonspor'u 3-1 yendi",
+      "detaylar": [
+        "Süper Lig'in 15. haftasında Kadıköy'de Trabzonspor 10. dakikada Salah'ın golüyle öne geçti.",
+        "Fenerbahçe'nin gollerini 44'te Skriniar, 46'da Vedat Muriqi ve 51'de Greenwood attı."
+      ],
+      "kaynaklar": [
+        "AA",
+        "NTV",
+        "Hürriyet"
+      ],
+      "arka_plan": "arka-1.mp4"
+    },
+    {
+      "kategori": "SPOR",
+      "baslik": "Çaykur Rizespor, Başakşehir'i 2-0 yendi",
+      "detaylar": [
+        "Süper Lig'in 15. haftasında Rize'de oynanan maçı ev sahibi Çaykur Rizespor 2-0 kazandı."
+      ],
+      "kaynaklar": [
+        "AA",
+        "Habertürk"
+      ]
+    },
+    {
+      "kategori": "HAVA DURUMU",
+      "baslik": "Yeni haftada soğuk ve yağışlı hava sürüyor",
+      "detaylar": [
+        "Meteoroloji'ye göre sıcaklıklar birçok bölgede mevsim normallerinin altında seyredecek.",
+        "İstanbul'da pazartesi parçalı bulutlu, salı yağmurlu hava bekleniyor."
+      ],
+      "kaynaklar": [
+        "AA",
+        "TRT Haber",
+        "Hürriyet"
+      ]
+    }
+  ]
+}
