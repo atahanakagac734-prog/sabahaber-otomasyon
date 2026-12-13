@@ -223,7 +223,7 @@ def main():
         for h in haberler:
             yol = os.path.join(cikti, h["arka_plan"]) if h.get("arka_plan") else None
             if yol and os.path.isfile(yol):
-                no = 2 + len(girdiler)
+                no = 2 + len(girdiler) // 4  # her görüntü 4 argüman ekler
                 girdiler += ["-stream_loop", "-1", "-i", yol]
                 parcalar.append(f"[{no}:v]trim=0:{HABER_SURE},setpts=PTS-STARTPTS,fps=30,"
                                 f"scale={GEN}:{YUK}:force_original_aspect_ratio=increase,crop={GEN}:{YUK},"
