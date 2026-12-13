@@ -1,0 +1,7 @@
+.env.local
+.env
+*.bak*
+__pycache__/
+videolar/**
+!videolar/.gitkeep
+instagram/*.log

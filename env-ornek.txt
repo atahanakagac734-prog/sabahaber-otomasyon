@@ -1,0 +1,7 @@
+# Bu dosyanın adını ".env.local" yap ve değerleri doldur.
+# Bu dosyayı KİMSEYLE paylaşma, sohbete yapıştırma.
+IG_SABAHABERTR_TOKEN=
+IG_SABAHABERTR_USER_ID=
+SUPABASE_URL=
+SUPABASE_SECRET_KEY=
+PIXABAY_API_KEY=

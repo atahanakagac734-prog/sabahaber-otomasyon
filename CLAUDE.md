@@ -1,0 +1,75 @@
+# Reel stüdyosu kuralları
+
+Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun başında bu dosyayı okur.
+
+## Onay kuralları
+- Benim bu sohbetteki açık "evet"im olmadan Instagram'da hiçbir şey paylaşma, zamanlama, onaylama, silme veya yanıtlama.
+  - Tek istisna: Atahan'ın isteğiyle kurulan otomatik haber paylaşımı (aşağıda "Otomatik haber paylaşımı"). O akışta onay sorulmaz, ama oradaki kontrollerin hepsi geçmeden paylaşım yapılmaz.
+- ElevenLabs gibi ücretli servislerde kredi harcamadan önce karakter sayısını ve harcanacak krediyi göster, onay bekle.
+- Vercel'e veya başka bir yere deploy etmeden önce sor.
+- Yeni bir paket veya program kurmadan önce sor.
+
+## Gizli bilgiler
+- Token ve şifreler sadece `.env.local` dosyasında (ve `.gitignore`'da) ve Vercel ortam değişkenlerinde durur.
+- Onları asla ekrana yazdırma, koda veya başka bir dosyaya kopyalama, sohbete yapıştırma.
+
+## Dosya yolları (önemli)
+- ig-* skill'leri ya plugin olarak (`/plugin install instagram-agent`) ya da `.claude/skills/ig-*` klasörlerinde kurulu.
+- Skill'ler `~/.claude/instagram/` yolundan bahsediyor. Bu projede o yolun yerine her zaman `./instagram/` klasörünü kullan:
+  - ses profili: `./instagram/voice.md`
+  - viral örnekler: `./instagram/swipe.md`
+  - paylaşım kaydı: `./instagram/log.md`
+  - haftalık plan: `./instagram/plan.md`
+- Laptop Windows'ta `py ...`, bulutta `python3 ...` kullan.
+
+## İçerik kuralları
+- İçerik dili Türkçe. Senaryo, açıklama ve yorumları Türkçe yaz, `voice.md`'deki tona uy.
+- Yazmadan önce `./instagram/voice.md` dosyasını oku. Boşsa önce onu benimle birlikte doldur.
+- Em dash (—) ve abartılı kelimeler kullanma: "inanılmaz", "çığır açan", "hayatını değiştirecek", "kimse sana söylemiyor ama", "kaydır geç" gibi klişelerden kaçın.
+- Uydurma rakam, müşteri veya sonuç yazma. Bilmediğin bir sayı gerekiyorsa `{{senin rakamın}}` bırak.
+- Senaryoda bir bilgi iddia ediyorsan kaynağını altına yaz.
+- Hashtag en fazla 5.
+- 1080 x 1920 karede yazıları x 60-1020 ve y 250-1500 arasında tut.
+- Her reel kendi görünümü ve kendi açılışıyla olsun. Eski bir videoyu yeniden kodlayıp yeni diye sunma.
+
+## Hesap güvenliği
+- Sadece Meta'nın resmi Instagram API'sini kullan. Tarayıcı otomasyonu, otomatik takip/beğeni/yorum botu veya şifre isteyen üçüncü taraf araç önerme ve kullanma.
+- Günde 1-3 paylaşım, aralarında en az birkaç saat.
+- DM yalnızca önce yorum yapan veya yazan kişiye, yorum başına tek mesaj. "DUR" yazana bir daha otomatik mesaj yok.
+
+## Hesaplar (önemli)
+- Paylaşım yapılacak tek hesap: **@sabahabertr** (haber kanalı).
+- Kişisel hesaplar (@atombombasi07 Instagram ve Threads dahil) bu projede KULLANILMAZ: onlara bağlanma, paylaşım yapma, okuma yapma, anahtarlarını isteme.
+- Yeni bir hesap eklenecekse önce benden onay al; `araclar/ig_yukle.py` içindeki `IZINLI_HESAPLAR` listesine sadece ben söyleyince ekle.
+
+## Yükleme aracı
+- Reel paylaşımı `py araclar\ig_yukle.py yukle --hesap sabahabertr --video <videolar\dosya.mp4> --aciklama-dosyasi <dosya>` ile yapılır. Araç paylaşmadan önce özeti gösterir ve benim klavyeden `EVET` yazmamı bekler. Bu onay adımını atlatacak bir değişiklik yapma; onaysız paylaşım sadece aşağıdaki `--otomatik` modla olur.
+- Video, EVET onayından sonra Supabase'deki `reels` klasörüne geçici olarak yüklenir, Instagram aldıktan sonra otomatik silinir.
+- Anahtar durumu: `py araclar\ig_yukle.py kontrol --hesap sabahabertr`. Anahtarın süresi dolmaz (sistem kullanıcısı anahtarı); çalışmazsa Meta panelinden yenisi üretilir.
+- Anahtarlar `.env.local` dosyasında durur. Şablon: `env-ornek.txt` (adını `.env.local` yaparak kullan).
+
+## Haber kanalı kuralları (@sabahabertr)
+- Başka kanalların, TV'lerin, gazetelerin videolarını, fotoğraflarını veya seslerini olduğu gibi kullanma. Haberi kendi cümlelerimizle anlat; kendi seslendirmemiz, metin ekranı ya da lisanslı/ücretsiz görsellerle video yap.
+- Her haberi en az iki güvenilir kaynakta doğrulamadan senaryoya koyma. Kaynakları senaryonun altına ve açıklamaya yaz ("Kaynak: ...").
+- Doğrulanmamış iddia, söylenti veya "son dakika" abartısı yazma. Emin değilsen "iddia edildi", "açıklandı" gibi kime ait olduğunu belirten ifadeler kullan.
+- Kişileri suçlu gibi gösteren, hakaret veya nefret içeren ifade yazma. Mahkeme kararı olmayan konularda "şüpheli" de.
+- Kazalar, şiddet ve çocuklar içeren görüntüleri kullanma.
+
+## Otomatik haber paylaşımı (@sabahabertr)
+Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden yapılır (Atahan'ın isteği, 13 Aralık 2026). Kurallar:
+- Windows Görev Zamanlayıcı 08:00 ve 19:00'da `araclar\otomatik-calistir.cmd` dosyasını çalıştırır; o da Claude'u `araclar\otomatik-haber.md` talimatıyla başlatır. Kurulum ve kaldırma: `araclar\zamanlama-kur.ps1`.
+- Açma/kapama anahtarı: `instagram\otomatik.txt`. İlk satırında `ACIK` yazıyorsa çalışır, başka bir şey yazıyorsa ya da dosya yoksa hiçbir şey paylaşılmaz. Bu dosyayı sadece Atahan'ın isteğiyle değiştir.
+- Her haber en az 3 farklı güvenilir kaynakta doğrulanır (`ig_yukle.py` içindeki `GUVENILIR_ALANLAR`). Kaynaklar çelişirse ya da konu hassassa paylaşım yapılmaz.
+- Siyasi haber yapılmaz (Atahan'ın kuralı): siyasetçi ziyaretleri, görüşmeleri, açıklamaları, zirveler, seçimler, partiler.
+- Seçilmeyecek diğer konular: son dakika ve sonucu belli olmayan olaylar, iddialar, soruşturma/dava/gözaltı, ölüm ve şiddet, çocuklar, sağlık iddiaları, yatırım yorumu.
+- Günde en fazla 2 otomatik paylaşım, aralarında en az 4 saat; sadece 08:00-09:30 ve 19:00-20:30 arasında.
+- Videolar `araclar\haber_video.py` ile kredi harcamadan, kendi cümlelerimizle ve başkasının görüntüsü kullanılmadan yapılır.
+- Her çalışma `instagram\otomatik-gunluk.md` ve `instagram\otomatik-calisma.log` dosyalarına yazılır; paylaşımlar `instagram\log.md`'ye "Reel otomatik" olarak kaydedilir.
+- Otomatik akış `.env.local`, `instagram\otomatik.txt` ve `araclar\` dosyalarını değiştirmez, bir kontrolde durursa tekrar denemez.
+
+## Bulutta çalışma (13 Aralık 2026'dan itibaren)
+- Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (08:30 sabah özeti, 19:30 akşam bülteni, Türkiye saati). Talimat: `araclar/otomatik-haber.md`.
+- Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY). Bunları asla yazdırma veya dosyaya koyma.
+- Açma/kapama anahtarı `instagram/otomatik.txt` (depoda). Sadece Atahan'ın isteğiyle değiştir.
+- Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den, temsili görüntü olarak işaretlenir.
+- Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.
