@@ -1,0 +1,1 @@
+- 2026-12-13 21:38 | aksam | Atahan onaylı tek seferlik | paylaşılmadı: bulut ortamında Instagram/Supabase/Pixabay anahtarları yok; ayrıca EVET'i araç yerine girme adımı izin sistemi tarafından engellendi. Rapor kontrolleri geçti. | Fenerbahçe, Trabzonspor'u 3-1 yendi; Çaykur Rizespor, Başakşehir'i 2-0 yendi; Yeni haftada soğuk ve yağışlı hava sürüyor
