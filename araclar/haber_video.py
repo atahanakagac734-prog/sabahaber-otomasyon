@@ -116,6 +116,45 @@ def dogrula(b, tarih_kontrol=True):
         hata("Em dash (—) kullanma.")
 
 
+PIYASA_ADRES = "https://finans.truncgil.com/v4/today.json"
+SERIT_Y, SERIT_H, SERIT_ETIKET_W = 1432, 60, 180
+KAYNAK_Y = 1380
+
+
+def tl(sayi, basamak=2):
+    """51210.5 -> '51.210,50' (Türkçe sayı biçimi)."""
+    metin = f"{sayi:,.{basamak}f}"
+    return metin.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def piyasa_getir():
+    """Dolar, euro ve gram altın satış fiyatlarını bülten anında çeker.
+    Alınamazsa ya da değerler mantıksızsa None döner (şerit gösterilmez, uydurma fiyat yazılmaz)."""
+    import urllib.request
+    try:
+        istek = urllib.request.Request(PIYASA_ADRES, headers={"User-Agent": "sabahaber-bulten/1.0"})
+        with urllib.request.urlopen(istek, timeout=15) as yanit:
+            veri = json.loads(yanit.read().decode("utf-8"))
+        kalemler = [("DOLAR", veri["USD"], 2, (5, 500)),
+                    ("EURO", veri["EUR"], 2, (5, 500)),
+                    ("GRAM ALTIN", veri["GRA"], 0, (500, 100000))]
+        parcalar = []
+        for ad, k, basamak, (alt, ust) in kalemler:
+            fiyat = float(k["Selling"])
+            if not alt <= fiyat <= ust:
+                raise ValueError(f"{ad} fiyatı mantıksız: {fiyat}")
+            degisim = float(k.get("Change") or 0)
+            isaret = "▲" if degisim > 0 else ("▼" if degisim < 0 else "■")
+            parcalar.append(f"{ad}  {tl(fiyat, basamak)} TL  {isaret} %{tl(abs(degisim))}")
+        saat = str(veri.get("Update_Date", ""))[11:16]
+        if saat:
+            parcalar.append(f"Satış fiyatları, saat {saat}")
+        return "     •     ".join(parcalar) + "     •     "
+    except Exception as e:
+        print(f"UYARI: Piyasa fiyatları alınamadı, şerit gösterilmeyecek ({type(e).__name__}: {e})")
+        return None
+
+
 def muzik_ifadesi():
     """Am-F-C-G akorlarıyla sakin, telifsiz bir haber müziği (ffmpeg aevalsrc ifadesi)."""
     akorlar = [(110, 130.81, 164.81), (87.31, 110, 130.81), (130.81, 164.81, 196), (98, 123.47, 146.83)]
@@ -155,6 +194,11 @@ def main():
         shutil.copy(font_bul("kalin"), os.path.join(is_klasoru, "kalin.ttf"))
         shutil.copy(font_bul("normal"), os.path.join(is_klasoru, "normal.ttf"))
         sayac = [0]
+        piyasa = None if "--piyasa-yok" in sys.argv else piyasa_getir()
+        if piyasa:
+            # Kesintisiz kayması için metin iki kez yazılır, yarı uzunlukta başa döner.
+            with open(os.path.join(is_klasoru, "piyasa.txt"), "w", encoding="utf-8") as pf:
+                pf.write(piyasa + piyasa)
 
         def yazi(metin, font, boyut, renk, x, y, bas, bit, satir_arasi=0, kayarak=True):
             sayac[0] += 1
@@ -174,6 +218,9 @@ def main():
         f.append(yazi("SabaHaber", "kalin", 52, MUREKKEP, 112, 252, 0, sure, kayarak=False))
         f.append(yazi(etiket, "kalin", 34, KIRMIZI, 60, 350, 0, sure, kayarak=False))
         f.append(f"drawbox=x=60:y=410:w=960:h=4:color={MUREKKEP}:t=fill")
+        if piyasa:
+            f.append(f"drawbox=x=60:y={SERIT_Y}:w={SERIT_ETIKET_W}:h={SERIT_H}:color={KIRMIZI}:t=fill")
+            f.append(yazi("PİYASA", "kalin", 32, MUREKKEP, 82, SERIT_Y + 13, 0, sure, kayarak=False))
 
         # Giriş: bugünün başlıkları
         kareler = [("kare-giris.png", GIRIS_SURE - 1.0)]
@@ -197,11 +244,20 @@ def main():
             y = 580 + len(bas_satir) * (BASLIK_PUNTO + BASLIK_ARA + 12) + 30
             f.append(f"drawbox=x=60:y={y}:w=120:h=6:color={KIRMIZI}:t=fill:enable='between(t,{bas},{bit})'")
             y += 46
-            for d in h["detaylar"]:
-                d_satir = satirla(d, DETAY_GEN)
-                f.append(yazi("\n".join(d_satir), "normal", DETAY_PUNTO, MUREKKEP, 60, y, bas + 0.5, bit, DETAY_ARA))
-                y += len(d_satir) * (DETAY_PUNTO + DETAY_ARA + 10) + 30
-            f.append(yazi("Kaynak: " + ", ".join(h["kaynaklar"]), "normal", 36, GRI, 60, 1420, bas + 0.5, bit))
+            # Detaylar kaynak satırının üstünde bitmeli (altta piyasa şeridi var); sığmazsa yazı küçülür.
+            for punto in (DETAY_PUNTO, 46, 42, 38):
+                gen = int(DETAY_GEN * DETAY_PUNTO / punto)
+                bloklar = [satirla(d, gen) for d in h["detaylar"]]
+                son = y + sum(len(b) * (punto + DETAY_ARA + 10) + 30 for b in bloklar) - 30
+                if son <= KAYNAK_Y - 12:
+                    break
+            else:
+                hata(f"{i + 1}. haberin başlığı ve detayları ekrana sığmıyor (kaynak satırına taşıyor). "
+                     "Başlığı ya da detayları kısaltıp tekrar dene.")
+            for d_satir in bloklar:
+                f.append(yazi("\n".join(d_satir), "normal", punto, MUREKKEP, 60, y, bas + 0.5, bit, DETAY_ARA))
+                y += len(d_satir) * (punto + DETAY_ARA + 10) + 30
+            f.append(yazi("Kaynak: " + ", ".join(h["kaynaklar"]), "normal", 36, GRI, 60, KAYNAK_Y, bas + 0.5, bit))
             if h.get("arka_plan") and os.path.isfile(os.path.join(cikti, h["arka_plan"])):
                 f.append(yazi("Temsili görüntü", "normal", 30, GRI, 60, 1530, bas + 0.5, bit, kayarak=False))
             kareler.append((f"kare-{i + 1}.png", bit - 1.0))
@@ -211,7 +267,7 @@ def main():
         f.append(yazi("Günün önemli haberleri için", "normal", 52, GRI, 60, 600, bas + 0.1, sure))
         f.append(yazi("takip et", "kalin", 110, MUREKKEP, 60, 680, bas + 0.1, sure))
         f.append(yazi("@sabahabertr", "kalin", 72, KIRMIZI, 60, 820, bas + 0.2, sure))
-        f.append(yazi("Her haber bağımsız kaynaklardan kontrol edilir.", "normal", 36, GRI, 60, 1420, bas + 0.3, sure))
+        f.append(yazi("Her haber bağımsız kaynaklardan kontrol edilir.", "normal", 36, GRI, 60, KAYNAK_Y, bas + 0.3, sure))
         kareler.append(("kare-son.png", sure - 1.0))
         zincir = ",".join(f)
 
@@ -239,11 +295,19 @@ def main():
         arka_filtre = (";".join(arka) + f";{birlestir}concat=n={len(parcalar)}:v=1:a=0,"
                        f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill[a0]")
 
-        filtre = (f"{arka_filtre};[a0]{zincir}[z];"
+        serit_w = 960 - SERIT_ETIKET_W
+        if piyasa:
+            serit = (f"color=c=0x0B0C10:s={serit_w}x{SERIT_H}:r=30:d={sure},"
+                     f"drawtext=fontfile=kalin.ttf:textfile=piyasa.txt:expansion=none:fontsize=32:fontcolor={MUREKKEP}"
+                     f":x='-mod(t*110,tw/2)':y=(h-th)/2[serit];"
+                     f"[z0][serit]overlay=x={60 + SERIT_ETIKET_W}:y={SERIT_Y}[z];")
+        else:
+            serit = "[z0]null[z];"
+        filtre = (f"{arka_filtre};[a0]{zincir}[z0];{serit}"
                   f"color=c=0x5A5D66:s=960x6:r=30:d={sure}[iz];"
                   f"color=c={KIRMIZI}:s=960x6:r=30:d={sure}[bar];"
                   f"[iz][bar]overlay=x='-960+960*t/{sure}':y=0[cubuk];"
-                  f"[z][cubuk]overlay=x=60:y=1500:shortest=1[v];"
+                  f"[z][cubuk]overlay=x=60:y=1494:shortest=1[v];"
                   f"[1:a]lowpass=f=2500,volume=0.9,afade=t=in:d=1.5,afade=t=out:st={sure - 2}:d=2,"
                   f"aformat=channel_layouts=stereo[m]")
         video = os.path.join(cikti, "video.mp4")

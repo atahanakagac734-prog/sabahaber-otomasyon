@@ -71,5 +71,6 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
 - Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (08:30 sabah özeti, 19:30 akşam bülteni, Türkiye saati). Talimat: `araclar/otomatik-haber.md`.
 - Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY). Bunları asla yazdırma veya dosyaya koyma.
 - Açma/kapama anahtarı `instagram/otomatik.txt` (depoda). Sadece Atahan'ın isteğiyle değiştir.
+- Her bülten videosunun en altında kayan bir piyasa şeridi olur: dolar, euro ve gram altın satış fiyatları, video üretildiği anda çekilir (Atahan'ın kuralı, 13 Aralık 2026). Fiyat alınamazsa şerit gösterilmez; uydurma fiyat yazılmaz.
 - Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den, temsili görüntü olarak işaretlenir.
 - Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.

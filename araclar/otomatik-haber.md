@@ -86,6 +86,7 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
 ## 5b. Video
 - `python3 araclar/haber_video.py videolar/otomatik/<klasör>/haber.json` çalıştır.
 - Oluşan `kare-*.png` dosyalarının hepsini Read ile aç ve kontrol et: arka plan konuya uygun ve yazılar okunaklı olmalı, yazılar taşmamış ve üst üste binmemiş olmalı, Türkçe karakterler doğru görünmeli, tarih bugün olmalı, yazım hatası olmamalı. Sorun varsa `haber.json`'u kısaltıp videoyu yeniden üret.
+- **Piyasa şeridi (Atahan'ın kuralı, 13 Aralık 2026):** Her bülten videosunun en altında kayan bir şeritte dolar, euro ve gram altın satış fiyatları olur. `haber_video.py` fiyatları video üretildiği anda kendisi çeker; elle fiyat yazma, `--piyasa-yok` kullanma. Karelerde altta kırmızı "PİYASA" etiketi ve yanında fiyatlar görünmeli. Çıktıda "Piyasa fiyatları alınamadı" uyarısı varsa 1 dakika bekleyip videoyu bir kez daha üret; yine alınamazsa şeritsiz paylaş ve günlüğe "piyasa şeridi yok: fiyat alınamadı" yaz. Uydurma ya da eski fiyat asla yazma.
 
 ## 6. Paylaşım
 - `MOD=deneme` ise paylaşma; 7. adıma geç.
