@@ -1,3 +1,6 @@
 - 2026-12-13 18:13 | @sabahabertr | Reel | medya id 18113769764192040 | SabaHaber'e hoş geldin.
 - 2026-12-13 22:16 | @sabahabertr | Reel | medya id 18124810229068708 | Akşam bülteni, 13 Aralık
 - 2026-12-14 15:28 | @sabahabertr | Reel | medya id 18222034468361606 | Sabah bülteni, 14 Aralık
+- 2026-12-14 22:17 | @sabahabertr | Reel | medya id 17893131552478704 | Haberleri okumaya vaktin yok mu? SabaHaber günün haberlerini kısa videolarla anl
+- 2026-12-14 22:18 | @sabahabertr | Story | medya id 18124550020766820 | Haberleri okumaya vaktin yok mu? SabaHaber günün haberlerini kısa videolarla anl
+- 2026-12-14 22:18 | YouTube SabaHaber | YouTube Short | video id rwSQkHtakDo | Haberleri okumaya vaktin yok mu? SabaHaber günün haberlerini kısa videolarla anl
