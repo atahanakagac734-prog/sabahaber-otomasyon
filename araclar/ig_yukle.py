@@ -25,8 +25,8 @@ Güvenlik kuralları:
   - Her paylaşımdan önce özeti gösterir ve klavyeden "EVET" yazılmasını bekler.
   - --otomatik modda EVET sorulmaz; onun yerine otomatik_kontrol() geçilmezse hiçbir şey paylaşılmaz:
     instagram/otomatik.txt "ACIK" olmalı, saat paylaşım aralığında olmalı, günde en fazla 2 otomatik
-    paylaşım ve aralarında en az 4 saat, rapor.json'daki her haber en az 3 güvenilir sitede ve
-    en az 3 bağımsız kökende (ör. AA, MGM ve BBC Türkçe; aynı ajansı aktaran siteler tek köken) doğrulanmış olmalı.
+    paylaşım ve aralarında en az 4 saat, rapor.json'daki her haber en az 2 güvenilir sitede ve
+    en az 2 bağımsız kökende (ör. AA ve BBC Türkçe; aynı ajansı aktaran siteler tek köken) doğrulanmış olmalı.
 """
 import argparse
 import datetime
@@ -273,10 +273,10 @@ def otomatik_kontrol(args, aciklama):
             if not koken:
                 hata(f"{i}. haberde bir kaynağın 'koken' alanı boş.")
             kokenler.add(koken)
-        if len(alanlar) < 3:
-            hata(f"{i}. haber için en az 3 farklı güvenilir site gerekli, {len(alanlar)} var.")
-        if len(kokenler) < 3:
-            hata(f"{i}. haber yeterli kökene ({', '.join(kokenler)}) dayanmıyor; en az 3 bağımsız köken gerekli.")
+        if len(alanlar) < 2:
+            hata(f"{i}. haber için en az 2 farklı güvenilir site gerekli, {len(alanlar)} var.")
+        if len(kokenler) < 2:
+            hata(f"{i}. haber yeterli kökene ({', '.join(kokenler)}) dayanmıyor; en az 2 bağımsız köken gerekli.")
         if h.get("hassas_konu") is not False:
             hata(f"{i}. haberde hassas_konu false değil. Paylaşım yapılmadı.")
         if h.get("siyasi") is not False:
@@ -302,7 +302,7 @@ def otomatik_kontrol(args, aciklama):
         hata("Bugünkü otomatik paylaşım sınırı doldu.")
     if gecmis and simdi - max(gecmis) < datetime.timedelta(hours=OTOMATIK_EN_AZ_ARA_SAAT):
         hata(f"Son otomatik paylaşımdan bu yana {OTOMATIK_EN_AZ_ARA_SAAT} saat geçmedi.")
-    print(f"Otomatik kontroller geçti: {len(haberler)} haber, her biri en az 3 bağımsız kökenle; "
+    print(f"Otomatik kontroller geçti: {len(haberler)} haber, her biri en az 2 bağımsız kökenle; "
           f"bugün {len(bugun)} otomatik paylaşım yapılmış.")
 
 

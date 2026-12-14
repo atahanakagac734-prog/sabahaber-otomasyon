@@ -15,7 +15,7 @@ Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan 
 - **Sabah bülteni (TUR=sabah):** Dünkü önemli maçların sonuçları (varsa), bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar), ekonomi ve dünyadan bir haber.
 - Haber bulmak için `python3 araclar/haber_topla.py --saat 14 --en-az 2` çalıştır. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
 
-Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saat, stat ve yayın kanalıyla ilk sıralara koy. Maç bittiyse ve sonucu 3 bağımsız kökende gördüysen skoru ver. Sonucu doğrulayamıyorsan sadece kaynakta yazanı yaz; saat geçti diye "başladı" ya da "bitti" deme. Sabah bülteninde dünkü maçı sonucu olmadan verme.
+Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saat, stat ve yayın kanalıyla ilk sıralara koy. Maç bittiyse ve sonucu 2 bağımsız kökende gördüysen skoru ver. Sonucu doğrulayamıyorsan sadece kaynakta yazanı yaz; saat geçti diye "başladı" ya da "bitti" deme. Sabah bülteninde dünkü maçı sonucu olmadan verme.
 
 Şu konuları **seçme**:
 - Son dakika gelişmeleri, sonucu henüz belli olmayan olaylar, iddia ve söylentiler.
@@ -28,9 +28,9 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
 3 uygun haber bulamazsan paylaşma: günlüğe "Yeterli doğrulanmış haber yok" yaz ve dur.
 
 ## 3. Doğrulama (her haber için ayrı)
-- Haberi **en az 3 farklı güvenilir sitede** WebFetch ile aç ve oku. Sadece başlığa güvenme. Kabul edilen siteler `araclar/ig_yukle.py` içindeki `GUVENILIR_ALANLAR` listesindedir (resmi kurum siteleri `.gov.tr` dahil).
+- Haberi **en az 2 farklı güvenilir sitede** WebFetch ile aç ve oku. Sadece başlığa güvenme. Kabul edilen siteler `araclar/ig_yukle.py` içindeki `GUVENILIR_ALANLAR` listesindedir (resmi kurum siteleri `.gov.tr` dahil).
 - Her kaynak için haberin **kökenini** yaz: haberi ilk kim verdi? Metinde "AA", "Anadolu Ajansı", "DHA", "İHA" yazıyorsa köken o ajanstır. Aynı ajansın haberini aktaran siteler aynı köken sayılır. Resmi kurumun kendi açıklaması (ör. MGM, TFF, bakanlık sitesi) ayrı bir köken sayılır. Haberi kendi muhabiriyle veren kuruluşun kökeni kendisidir (ör. "BBC Türkçe").
-- Her haber **en az 3 farklı kökene** dayanmalı (Atahan'ın kuralı, 13 Aralık 2026: "KONTROLLERİNİ VE HABERLERİNİ EN AZ 3 KAYNAKTAN TOPLA"). Aynı ajansı aktaran siteler tek köken sayılır. 3 bağımsız köken bulamadığın haberi bültene koyma.
+- Her haber **en az 2 farklı kökene** dayanmalı (Atahan'ın kuralı, 14 Aralık 2026: "bundan sonra iki kaynaktan doğrulaman yeterli olur"; 13 Aralık'taki 3 köken kuralının yerine geçer). Aynı ajansı aktaran siteler tek köken sayılır. 2 bağımsız köken bulamadığın haberi bültene koyma.
 - İsimler, yerler, saatler ve tüm rakamlar kaynaklarda aynı olmalı. Bir bilgi kaynaklar arasında farklıysa o bilgiyi yazma. Olayın özü farklıysa haberi çıkar.
 - Somut ol: kim, ne, nerede, ne zaman, kaç. "Bir istasyon açıldı" değil, "Gebze-Darıca metrosunun 3 istasyonu açıldı" gibi. Ama sadece kaynaklarda açıkça yazan bilgiyi kullan; tahmin, yorum ve kendi çıkarımını ekleme. Açıklamaları kime ait olduğunu belirterek yaz ("Bakanlık açıkladı").
 
