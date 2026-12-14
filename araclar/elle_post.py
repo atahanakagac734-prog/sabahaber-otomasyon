@@ -17,16 +17,23 @@ post.json:
   "ust_bilgi": "1943 · 2026",               (isteğe bağlı, turuncu kısa satır)
   "ozet": "Kiğılı Yönetim Kurulu Başkanı ... hayatını kaybetti.",   (en fazla 160 karakter)
   "alt_not": "Ailesine ve yakınlarına başsağlığı diliyoruz.",        (isteğe bağlı, en fazla 70 karakter)
+  "sessiz": true,                           (isteğe bağlı: vefat gibi üzücü haberlerde Reel'de hareketli müzik
+                                             yerine sessizlik olur)
   "foto": "foto.jpg"                        (isteğe bağlı: post.json ile aynı klasörde, foto_bul.py çıktısı;
                                              yanındaki foto.json'dan atıf satırı otomatik okunur)
 }
 
-Çıktı: aynı klasöre gorsel.jpg ve Story için 1080x1920 story.jpg (post görseli bulanık zemin üstünde). Fotoğraf kullanıldıysa atıf satırı ekrana da yazılır; açıklamaya
+Çıktı: aynı klasöre gorsel.jpg, Story için 1080x1920 story.jpg ve kısa Reel için reel.mp4 (~9 sn, post görseli
+bulanık zemin üstünde yavaşça yakınlaşır, muzik_uret.py ile kodla üretilmiş müzik) + kapak.jpg (Reel kapağı).
+Takipçi azken tekli haberler Reel olarak paylaşılır (Atahan'ın kararı, 14 Aralık 2026). Fotoğraf kullanıldıysa atıf satırı ekrana da yazılır; açıklamaya
 (aciklama.txt) "Kaynak" satırının altına aynen eklenmelidir.
 """
 import json
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -85,20 +92,68 @@ def kapla(resim, w, h, odak_y=0.35):
     return r.crop((x, y, x + w, y + h))
 
 
-def story_yap(img, klasor):
-    """Story (1080x1920): post görseli ortada, aynı görselin bulanık ve koyu hali zeminde, üstte kısa etiket.
-    Yazılar x 60-1020 ve y 250-1500 içinde kalır."""
+def dikey_kare(img):
+    """1080x1920: post görseli ortada (turuncu çerçeveli), zeminde aynı görselin bulanık ve koyu hali."""
     zemin = kapla(img, 1080, 1920, 0.5).resize((270, 480)).filter(ImageFilter.GaussianBlur(12)).resize((1080, 1920))
     zemin = Image.blend(zemin, Image.new("RGB", zemin.size, ZEMIN), 0.55)
     kart = img.resize((920, 1150), Image.LANCZOS)
     zemin.paste(kart, (80, 340))
+    ImageDraw.Draw(zemin).rectangle((76, 336, 1003, 1493), outline=TURUNCU, width=4)
+    return zemin
+
+
+def story_yap(img, klasor):
+    """Story (1080x1920): dikey kare + üstte kısa etiket. Yazılar x 60-1020 ve y 250-1500 içinde kalır."""
+    zemin = dikey_kare(img)
     ciz = ImageDraw.Draw(zemin)
-    ciz.rectangle((76, 336, 1003, 1493), outline=TURUNCU, width=4)
     ciz.rectangle((80, 262, 92, 302), fill=TURUNCU)
     ciz.text((110, 260), "Yeni gönderi  ·  @sabahabertr", font=font("yari", 36), fill=BEYAZ)
     cikti = os.path.join(klasor, "story.jpg")
     zemin.save(cikti, "JPEG", quality=92)
     print(f"Story görseli: {cikti}")
+
+
+REEL_SURE = 9
+
+
+def reel_yap(img, klasor, tohum, sessiz=False):
+    """Kısa Reel (~9 sn): dikey kare yavaşça yakınlaşır (en fazla %4, yazılar güvenli alanda kalır),
+    kodla üretilmiş müzik. kapak.jpg Reel kapağı olur (ig_yukle.py videonun yanındaki kapak.jpg'yi gönderir)."""
+    if not shutil.which("ffmpeg"):
+        print("UYARI: ffmpeg yok, Reel üretilmedi.")
+        return
+    kare = dikey_kare(img)
+    kare.save(os.path.join(klasor, "kapak.jpg"), "JPEG", quality=92)
+    gecici = tempfile.mkdtemp(prefix="elle-reel-")
+    try:
+        kare_yol = os.path.join(gecici, "kare.png")
+        kare.resize((2160, 3840), Image.LANCZOS).save(kare_yol)
+        muzik = os.path.join(gecici, "muzik.wav")
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            if sessiz:
+                raise ImportError
+            import muzik_uret
+            st, _ = muzik_uret.uret(REEL_SURE, tohum)
+            muzik_uret.yaz(muzik, st)
+        except ImportError:
+            if sessiz:
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                                f"anullsrc=r=44100:cl=stereo:d={REEL_SURE}", muzik], check=True)
+        if not os.path.exists(muzik):
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                            f"sine=f=220:d={REEL_SURE},volume=0.05", muzik], check=True)
+        kareler = REEL_SURE * 30
+        vf = (f"zoompan=z='1+0.04*on/{kareler}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+              f":d={kareler}:s=1080x1920:fps=30,fade=t=in:d=0.4,fade=t=out:st={REEL_SURE - 0.5}:d=0.5,format=yuv420p")
+        cikti = os.path.join(klasor, "reel.mp4")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", kare_yol, "-i", muzik, "-vf", vf,
+                        "-af", f"volume=0.8,afade=t=out:st={REEL_SURE - 1}:d=1", "-t", str(REEL_SURE),
+                        "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
+                        cikti], check=True)
+        print(f"Reel: {cikti} ({REEL_SURE} sn), kapak: {os.path.join(klasor, 'kapak.jpg')}")
+    finally:
+        shutil.rmtree(gecici, ignore_errors=True)
 
 
 def main():
@@ -203,6 +258,7 @@ def main():
     img.save(cikti, "JPEG", quality=92)
     print(f"Hazır: {cikti} ({'fotoğraflı' if foto else 'tasarım kart'})")
     story_yap(img, klasor)
+    reel_yap(img, klasor, os.path.basename(klasor) + p["baslik"], sessiz=bool(p.get("sessiz")))
     if atif:
         print(f"ATIF (açıklamaya ekle): {atif}")
 
