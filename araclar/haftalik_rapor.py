@@ -94,6 +94,8 @@ def tur_bul(caption):
     ilk = (caption or "").strip().split("\n")[0].lower()
     if ilk.startswith("sabah bülteni"):
         return "Sabah bülteni"
+    if ilk.startswith("öğle bülteni"):
+        return "Öğle bülteni"
     if ilk.startswith("akşam bülteni"):
         return "Akşam bülteni"
     return "Elle haber / diğer"

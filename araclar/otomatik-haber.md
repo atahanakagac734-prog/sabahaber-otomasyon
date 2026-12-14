@@ -13,6 +13,7 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan (ör. spor) en fazla 2 haber**. `rapor.json`'da her haberin `kategori` alanı da olsun.
 - **Akşam bülteni (TUR=aksam):** günün ilgi çekici gündem, spor, ekonomi, hava durumu, dünya, bilim ve kültür haberleri. Spor haberi zorunlu değil.
 - **Sabah bülteni (TUR=sabah):** bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar), ekonomi ve dünyadan bir haber.
+- **Öğle bülteni (TUR=ogle, 13:30; Atahan'ın isteği, 14 Aralık 2026):** sabahtan bu yana çıkan ilgi çekici haberler: spor (transfer, teknik direktör, rekor; maç haberi sadece büyük maçlarda), dünya, bilim, teknoloji, kültür-sanat ve günün hayatı etkileyen duyuruları. Sabah bülteninde verilen haberleri yeni bir gelişme yoksa tekrar verme. Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa bu bülteni atla (aşağıdaki "3 uygun haber" kuralı); doldurmak için sıkıcı haber seçme, uydurma yok.
 - Haber bulmak için `python3 araclar/haber_topla.py --saat 14` çalıştır. Çıktının iki bölümü var: birden çok kaynakta geçen olaylar ve **tek güvenilir kaynaktan haberler** (AA, TRT Haber, BBC Türkçe, DW Türkçe; ikinci kaynak gerekmez). İkisinden de seçebilirsin; çok kaynakta geçmesi bir haberi daha iyi yapmaz. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
 
 **İlgi çekicilik (Atahan'ın kuralı, 14 Aralık 2026):** yasak olmayan adaylar arasından insanların konuşacağı, paylaşacağı, "bunu duydun mu?" diyeceği haberleri seç. Önce ilgi çekici olanı seç, sonra doğrula; sıkıcı ama kolay doğrulanan bir haberi, ilginç bir haberin yerine koyma. Öncelik sırası:
@@ -64,7 +65,7 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
 
 `kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). İlk ya da en ilginç haber hakkında bir soru ya da yarım bilgi olur ama **cevabı ve başlığı vermez** (ör. "Kadıköy'deki maçta kazanan kim?", "Karadeniz'de hangi illerde okullar tatil?"). Doğru olmalı, abartı, "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
 
-`aciklama.txt`: İlk satır bültenin adı ve tarihi ("Akşam bülteni, 13 Aralık"). Sonra her haber için 1-2 cümlelik özet (videoda yer almayan detaylar burada). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag, en altta tek satırda. "Son dakika", "şok", "flaş", em dash (—), link ve abartılı kelimeler yok.
+`aciklama.txt`: İlk satır bültenin adı ve tarihi ("Sabah bülteni, 14 Aralık", "Öğle bülteni, 14 Aralık" ya da "Akşam bülteni, 13 Aralık"). Sonra her haber için 1-2 cümlelik özet (videoda yer almayan detaylar burada). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag, en altta tek satırda. "Son dakika", "şok", "flaş", em dash (—), link ve abartılı kelimeler yok.
 
 **Metin kontrolü (ig-human + ig-caption skill'lerinin Türkçe kuralları):** `haber.json` ve `aciklama.txt` yazıldıktan sonra çalıştır:
 `python3 araclar/metin_kontrol.py videolar/otomatik/<klasör>/aciklama.txt --haber videolar/otomatik/<klasör>/haber.json --duzelt`

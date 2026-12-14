@@ -335,7 +335,7 @@ def main():
     son_bas = GIRIS + n * HABER
 
     yil, ay, gun = (int(x) for x in b["tarih"].split("-"))
-    etiket = f"{gun} {hv.AYLAR[ay - 1]} · {'SABAH' if b['tur'] == 'sabah' else 'AKŞAM'}"
+    etiket = f"{gun} {hv.AYLAR[ay - 1]} · {hv.TUR_ADLARI[b['tur']]}"
     kanca = b.get("kanca") or f"{n} haber, {int(sure)} saniye"
 
     # --- sabit katmanlar
@@ -539,7 +539,7 @@ def main():
             yapistir(kare, kutu, 60 - 400 * (1 - yumusak(p2)), 810)
         p3 = (lt - 2.5 * vur) / 0.4
         if p3 > 0:
-            yapistir(kare, metin_resmi("Sabah 08:30 · Akşam 19:30", font("kalin", 48), I2), 60, 960,
+            yapistir(kare, metin_resmi("08:30 · 13:30 · 19:30", font("kalin", 48), I2), 60, 960,
                      alfa=yumusak(p3))
         alt_parcalar(kare, t)
         return kare

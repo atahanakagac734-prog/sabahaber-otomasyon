@@ -29,7 +29,7 @@ Güvenlik kuralları:
   - Sadece IZINLI_HESAPLAR listesindeki hesaplara paylaşım yapar.
   - Her paylaşımdan önce özeti gösterir ve klavyeden "EVET" yazılmasını bekler.
   - --otomatik modda EVET sorulmaz; onun yerine otomatik_kontrol() geçilmezse hiçbir şey paylaşılmaz:
-    instagram/otomatik.txt "ACIK" olmalı, saat paylaşım aralığında olmalı, günde en fazla 2 otomatik
+    instagram/otomatik.txt "ACIK" olmalı, saat paylaşım aralığında olmalı, günde en fazla 3 otomatik
     paylaşım ve aralarında en az 4 saat. rapor.json'daki her haber ya TEK_KAYNAK_YETERLI listesindeki
     bir kaynakta (AA, TRT Haber, BBC Türkçe, Reuters gibi) yayımlanmış olmalı ya da en az 2 güvenilir
     sitede ve en az 2 bağımsız kökende (aynı ajansı aktaran siteler tek köken) doğrulanmış olmalı.
@@ -80,8 +80,9 @@ TEK_KAYNAK_YETERLI = {
     "apnews.com", "dw.com", "gov.tr", "tff.org",
 }
 # Otomatik paylaşımın yapılabileceği saat aralıkları (bilgisayarın yerel saati).
-OTOMATIK_ARALIKLAR = [("08:00", "09:30"), ("19:00", "20:30")]
-OTOMATIK_GUNLUK_EN_FAZLA = 2
+# 13:00-14:30 öğle bülteni için eklendi (Atahan'ın isteği, 14 Aralık 2026).
+OTOMATIK_ARALIKLAR = [("08:00", "09:30"), ("13:00", "14:30"), ("19:00", "20:30")]
+OTOMATIK_GUNLUK_EN_FAZLA = 3
 OTOMATIK_EN_AZ_ARA_SAAT = 4
 YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
 
