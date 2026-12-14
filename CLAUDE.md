@@ -86,7 +86,7 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
 
 ## Bulutta çalışma (13 Aralık 2026'dan itibaren)
 - Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (08:30 sabah özeti, 19:30 akşam bülteni, Türkiye saati). Talimat: `araclar/otomatik-haber.md`.
-- Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY). Bunları asla yazdırma veya dosyaya koyma.
+- Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN). Bunları asla yazdırma veya dosyaya koyma.
 - Açma/kapama anahtarı `instagram/otomatik.txt` (depoda). Sadece Atahan'ın isteğiyle değiştir.
 - Her bülten videosunun en altında kayan bir piyasa şeridi olur: dolar, euro ve gram altın satış fiyatları, video üretildiği anda çekilir (Atahan'ın kuralı, 13 Aralık 2026). Fiyat alınamazsa şerit gösterilmez; uydurma fiyat yazılmaz.
 - Video tarzı (Atahan'ın kuralları, 14 Aralık 2026; `araclar/haber_video.py` bunları uygular):
@@ -99,6 +99,13 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
 - Sade ekran (Atahan'ın kuralı, 14 Aralık 2026): bir karede en fazla 6 parça olur. Haber karesi: arka plan görseli, tek üst şerit (logo + numara + kategori), kısa başlık, tek kısa cümle, tek alt satır (kaynak + "Temsili görüntü" ya da fotoğraf atfı), piyasa şeridi. Detaylar videoya değil açıklamaya yazılır. Kapak: görsel, üst şerit, büyük başlık.
 - Story (Atahan'ın isteği, 14 Aralık 2026): her bülten Reel'i paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`ig_yukle.py yukle ... --story`). Story paylaşılamazsa Reel geri alınmaz, tekrar denenmez. Story'ler günlük paylaşım sınırına sayılmaz.
 - Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den (video ya da fotoğraf), temsili görüntü olarak işaretlenir. Kişi haberinde Commons'tan serbest lisanslı kişi fotoğrafı kullanılabilir; o zaman videoda "Temsili görüntü" yerine atıf satırı yazar (`foto_atif`).
+
+## YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026)
+- Rutin bülten Reel'i Instagram'a paylaşıldıktan hemen sonra aynı video SabaHaber YouTube kanalına Shorts olarak yüklenir: `python3 araclar/yt_yukle.py yukle ... --otomatik` (talimat: `araclar/otomatik-haber.md` 6b). Onay sorulmaz; araç sadece Instagram'a o bülten gittiyse, aynı bülten daha önce yüklenmediyse ve günde en fazla 2 kez yükler.
+- Sadece Google'ın resmi YouTube Data API'si kullanılır (ücretsiz). Paylaşım yapılacak tek YouTube kanalı SabaHaber'dir; kişisel kanallar kullanılmaz.
+- Anahtarlar: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (laptopta `.env.local`, bulutta ortam değişkenleri). `YT_REFRESH_TOKEN` laptopta bir kez `py araclar\yt_yukle.py yetki` ile alınır. Durum: `python3 araclar/yt_yukle.py kontrol`. Anahtarlar yoksa araç "YOUTUBE AYARLI DEĞİL" yazar ve Instagram akışı aynen devam eder.
+- Yüklemeler `instagram/log.md`'ye "YouTube Short otomatik" olarak yazılır.
+- Elle haberler şimdilik YouTube'a gitmez (Atahan isterse ayrıca eklenir).
 
 ## Haftalık performans raporu (rutin bültenden ve elle haberden ayrı)
 - ig-audit skill'inin Türkçe uyarlaması: `araclar/haftalik_rapor.py` (sadece okur, hiçbir şey paylaşmaz) ve talimatı `araclar/haftalik-rapor.md`. Buluttaki haftalık zamanlanmış görev her pazar çalıştırır.
