@@ -13,9 +13,15 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan (ör. spor) en fazla 2 haber**. `rapor.json`'da her haberin `kategori` alanı da olsun.
 - **Akşam bülteni (TUR=aksam):** Mutlaka 1 spor haberi: bu akşam oynanacak önemli bir maç varsa maçın saati, stadı, yayın kanalı ve takımların puan durumu; biten maç varsa skoru ve golleri atanlar. Gerisi günün gündem, ekonomi, hava durumu, dünya haberleri.
 - **Sabah bülteni (TUR=sabah):** Dünkü önemli maçların sonuçları (varsa), bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar), ekonomi ve dünyadan bir haber.
-- Haber bulmak için `python3 araclar/haber_topla.py --saat 14 --en-az 2` çalıştır. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
+- Haber bulmak için `python3 araclar/haber_topla.py --saat 14` çalıştır. Çıktının iki bölümü var: birden çok kaynakta geçen olaylar ve **tek güvenilir kaynaktan haberler** (AA, TRT Haber, BBC Türkçe, DW Türkçe; ikinci kaynak gerekmez). İkisinden de seçebilirsin; çok kaynakta geçmesi bir haberi daha iyi yapmaz. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
 
-Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saat, stat ve yayın kanalıyla ilk sıralara koy. Maç bittiyse ve sonucu 2 bağımsız kökende gördüysen skoru ver. Sonucu doğrulayamıyorsan sadece kaynakta yazanı yaz; saat geçti diye "başladı" ya da "bitti" deme. Sabah bülteninde dünkü maçı sonucu olmadan verme.
+**İlgi çekicilik (Atahan'ın kuralı, 14 Aralık 2026):** yasak olmayan adaylar arasından insanların konuşacağı, paylaşacağı, "bunu duydun mu?" diyeceği haberleri seç. Önce ilgi çekici olanı seç, sonra doğrula; sıkıcı ama kolay doğrulanan bir haberi, ilginç bir haberin yerine koyma. Öncelik sırası:
+  1. Tanınan isimler ve markalar: büyük kulüp, takım ve sporcu haberleri (transfer, teknik direktör ya da takım patronu değişikliği, istifa, rekor), F1, NBA, Avrupa futbolu; ünlü sanatçılar, film ve diziler; büyük teknoloji şirketleri.
+  2. Şaşırtıcı ya da merak uyandıran bilgi: rekorlar, ilkler, beklenmedik sonuçlar, bilim ve uzay keşifleri.
+  3. Herkesin hayatına dokunan: maaş, fiyat, vergi, tatil, ulaşım, hava durumu uyarısı.
+  Kurum içi toplantılar, protokol ziyaretleri, ödül törenleri, "çalışma başlatıldı" türü duyurular ve rakam yığını ekonomi haberleri son tercih olsun. Her haber için kendine sor: "Bunu gören biri videoyu durdurur mu?" Cevap hayırsa daha ilginç bir aday ara. Bu kural aşağıdaki "seçme" listesini gevşetmez.
+
+Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saat, stat ve yayın kanalıyla ilk sıralara koy. Maç bittiyse ve sonucu güvenilir bir kaynakta (3. adımdaki kurala göre) gördüysen skoru ver. Sonucu doğrulayamıyorsan sadece kaynakta yazanı yaz; saat geçti diye "başladı" ya da "bitti" deme. Sabah bülteninde dünkü maçı sonucu olmadan verme.
 
 Şu konuları **seçme**:
 - Son dakika gelişmeleri, sonucu henüz belli olmayan olaylar, iddia ve söylentiler.
@@ -28,10 +34,11 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
 3 uygun haber bulamazsan paylaşma: günlüğe "Yeterli doğrulanmış haber yok" yaz ve dur.
 
 ## 3. Doğrulama (her haber için ayrı)
-- Haberi **en az 2 farklı güvenilir sitede** WebFetch ile aç ve oku. Sadece başlığa güvenme. Kabul edilen siteler `araclar/ig_yukle.py` içindeki `GUVENILIR_ALANLAR` listesindedir (resmi kurum siteleri `.gov.tr` dahil).
+- **Tek kaynak yeterli olanlar (Atahan'ın kuralı, 14 Aralık 2026: "haber eğer güvenilir bir kaynaktansa iki tarafa başvurma"):** haber şu sitelerden birinde yayımlandıysa ikinci kaynak arama; o sayfayı WebFetch ile açıp okuman yeterli: AA (aa.com.tr), TRT Haber (trthaber.com), TRT Spor (trtspor.com.tr), BBC (bbc.com, BBC Türkçe dahil), Reuters (reuters.com), AP (apnews.com), DW (dw.com), resmi kurum siteleri (`.gov.tr`) ve TFF (tff.org). Liste `araclar/ig_yukle.py` içindeki `TEK_KAYNAK_YETERLI`'dir. Sayfada yazmayan hiçbir bilgiyi ekleme; haber "iddia", "kulis", "iddiaya göre" diye veriliyorsa seçme.
+- Diğer güvenilir sitelerde (NTV, Habertürk, Hürriyet, CNN Türk, Euronews, İHA, DHA, Milliyet) eski kural devam eder: haberi **en az 2 farklı güvenilir sitede** WebFetch ile aç ve oku. Sadece başlığa güvenme. Kabul edilen siteler `araclar/ig_yukle.py` içindeki `GUVENILIR_ALANLAR` listesindedir.
 - Her kaynak için haberin **kökenini** yaz: haberi ilk kim verdi? Metinde "AA", "Anadolu Ajansı", "DHA", "İHA" yazıyorsa köken o ajanstır. Aynı ajansın haberini aktaran siteler aynı köken sayılır. Resmi kurumun kendi açıklaması (ör. MGM, TFF, bakanlık sitesi) ayrı bir köken sayılır. Haberi kendi muhabiriyle veren kuruluşun kökeni kendisidir (ör. "BBC Türkçe").
-- Her haber **en az 2 farklı kökene** dayanmalı (Atahan'ın kuralı, 14 Aralık 2026: "bundan sonra iki kaynaktan doğrulaman yeterli olur"; 13 Aralık'taki 3 köken kuralının yerine geçer). Aynı ajansı aktaran siteler tek köken sayılır. 2 bağımsız köken bulamadığın haberi bültene koyma.
-- İsimler, yerler, saatler ve tüm rakamlar kaynaklarda aynı olmalı. Bir bilgi kaynaklar arasında farklıysa o bilgiyi yazma. Olayın özü farklıysa haberi çıkar.
+- Tek kaynak yeterli listesinde olmayan haberler **en az 2 farklı kökene** dayanmalı. Aynı ajansı aktaran siteler tek köken sayılır. Böyle bir haber için 2 bağımsız köken bulamazsan, aynı haberi tek kaynak yeterli listesindeki bir sitede ara; orada da yoksa bültene koyma.
+- Birden fazla kaynak okuduysan isimler, yerler, saatler ve tüm rakamlar kaynaklarda aynı olmalı. Bir bilgi kaynaklar arasında farklıysa o bilgiyi yazma. Olayın özü farklıysa haberi çıkar.
 - Somut ol: kim, ne, nerede, ne zaman, kaç. "Bir istasyon açıldı" değil, "Gebze-Darıca metrosunun 3 istasyonu açıldı" gibi. Ama sadece kaynaklarda açıkça yazan bilgiyi kullan; tahmin, yorum ve kendi çıkarımını ekleme. Açıklamaları kime ait olduğunu belirterek yaz ("Bakanlık açıkladı").
 
 ## 4. Dosyalar
@@ -83,7 +90,7 @@ Araç görünmez karakterleri ve em dash/kıvrık tırnakları kendisi düzeltir
   "notlar": "Çıkarılan veya emin olunmayan bilgiler"
 }
 ```
-`koken`, `hassas_konu`, `siyasi` ve `celiski` alanlarını dürüst doldur. Emin değilsen o haberi çıkar. Yükleme aracı bu raporu kontrol eder ve kurala uymayan bir haber varsa hiç paylaşmaz.
+Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesinde tek kaynak olabilir. `koken`, `hassas_konu`, `siyasi` ve `celiski` alanlarını dürüst doldur. Emin değilsen o haberi çıkar. Yükleme aracı bu raporu kontrol eder ve kurala uymayan bir haber varsa hiç paylaşmaz.
 
 ## 5. Arka plan görüntüsü (Pixabay video ya da telifsiz fotoğraf)
 - Haber kanallarının, TV'lerin, ajansların veya sitelerin kendi görüntülerini ve fotoğraflarını **asla** indirme veya kullanma. Görsel sadece aşağıdaki iki araçla alınır; Higgsfield gibi kredi harcayan üretim araçları **asla** kullanılmaz.
