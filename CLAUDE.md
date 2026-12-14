@@ -22,6 +22,14 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
   - haftalık plan: `./instagram/plan.md`
 - Laptop Windows'ta `py ...`, bulutta `python3 ...` kullan.
 
+## Görsel üretimi (Atahan'ın kuralı, 14 Aralık 2026)
+- Görsel ve videolar her zaman kodla (Python, Pillow, numpy, ffmpeg) üretilir. Higgsfield gibi kredi harcayan görsel/video/ses üretim araçları ASLA kullanılmaz; bağlı olsalar bile çağrılmaz.
+- Gerçek fotoğraf sadece `araclar/foto_bul.py` ile, telif riski olmayan ücretsiz kaynaklardan alınır:
+  - Kişi fotoğrafı: Wikimedia Commons (sadece CC0, kamu malı, CC BY, CC BY-SA; NC/ND yok). İsim dosya adında geçmeli; TV, ajans ve ekran görüntüleri elenir.
+  - Konu fotoğrafı: Pixabay, Pexels (PEXELS_API_KEY varsa), Openverse.
+  - Atıf isteyen fotoğrafta araç bir `ATIF:` satırı verir; bu satır açıklamaya (ve görselin üstüne) aynen yazılır.
+  - Fotoğraf bulunamazsa kodla çizilen tasarım kart kullanılır; haber sitelerinden, Google Görseller'den veya sosyal medyadan fotoğraf alınmaz.
+
 ## İçerik kuralları
 - İçerik dili Türkçe. Senaryo, açıklama ve yorumları Türkçe yaz, `voice.md`'deki tona uy.
 - Yazmadan önce `./instagram/voice.md` dosyasını oku. Boşsa önce onu benimle birlikte doldur.
@@ -79,5 +87,10 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
   - Videolar eskisinden biraz kısa (3 haber ~25 sn).
   - Renkli, turuncu vurgulu temalar; kapanış kartı simsiyah olmaz.
   - Her videonun görselli ve açıklamalı bir kapağı olur (`kapak.jpg`), Instagram'a kapak olarak gönderilir.
-- Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den, temsili görüntü olarak işaretlenir.
+- Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den (video ya da fotoğraf), temsili görüntü olarak işaretlenir. Kişi haberinde Commons'tan serbest lisanslı kişi fotoğrafı kullanılabilir; o zaman videoda "Temsili görüntü" yerine atıf satırı yazar (`foto_atif`).
+
+## Elle verilen haberler (rutin bültenden ayrı)
+- Atahan'ın elle verdiği tek haber, Reel değil tek fotoğraflı post olur. Rutin bülten sistemine (zamanlama, `haber.json`, Reel şablonu, `log.md`) dahil edilmez; kaydı `elle-haber/kayit.md`'de tutulur.
+- Görsel: önce `python3 araclar/foto_bul.py --kisi "Ad Soyad" <klasör>/foto.jpg` (kişi haberi) ya da konu araması, sonra `python3 araclar/elle_post.py <klasör>/post.json` ile 1080x1350 `gorsel.jpg`. Fotoğraf yoksa aynı araç tasarım kart çizer.
+- Fotoğrafın `ATIF:` satırı açıklamada `Kaynak:` satırının altına eklenir.
 - Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.
