@@ -79,11 +79,16 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
 ```
 `koken`, `hassas_konu`, `siyasi` ve `celiski` alanlarını dürüst doldur. Emin değilsen o haberi çıkar. Yükleme aracı bu raporu kontrol eder ve kurala uymayan bir haber varsa hiç paylaşmaz.
 
-## 5. Arka plan görüntüsü (Pixabay)
-- Haber kanallarının, TV'lerin veya sitelerin kendi görüntülerini ve fotoğraflarını **asla** indirme veya kullanma.
-- Her haber için konuyu genel olarak anlatan, İngilizce kısa bir arama yaz (ör. maç için "football stadium night", sel için "heavy rain street", kar için "snowfall city") ve çalıştır:
+## 5. Arka plan görüntüsü (Pixabay video ya da telifsiz fotoğraf)
+- Haber kanallarının, TV'lerin, ajansların veya sitelerin kendi görüntülerini ve fotoğraflarını **asla** indirme veya kullanma. Görsel sadece aşağıdaki iki araçla alınır; Higgsfield gibi kredi harcayan üretim araçları **asla** kullanılmaz.
+- Her haber için konuyu genel olarak anlatan, İngilizce kısa bir arama yaz (ör. maç için "football stadium night", sel için "heavy rain street", kar için "snowfall city") ve önce video dene:
   `python3 araclar/gorsel_bul.py "<arama>" videolar/otomatik/<klasör>/arka-<sıra>a.mp4  (ikinci görüntü için arka-<sıra>b.mp4)`
-- **Daha fazla görsel (Atahan'ın kuralı, 14 Aralık 2026):** Her haber için mümkünse **2 farklı** görüntü indir (iki ayrı arama, ör. "football stadium night" ve "football fans cheering"): `arka-<sıra>a.mp4` ve `arka-<sıra>b.mp4`. `haber.json`'da o haberin `"arka_plan"` alanına liste olarak yaz: `["arka-1a.mp4", "arka-1b.mp4"]`. Biri bulunamazsa tek dosya yaz; hiç yoksa alanı boş bırak, renkli hareketli zemin kullanılır.
+- Video bulunamazsa ya da ikinci görüntü için fotoğraf da kullanılabilir (Pixabay/Pexels/Openverse, kodla hareketlendirilir):
+  `python3 araclar/foto_bul.py "<arama>" videolar/otomatik/<klasör>/arka-<sıra>b.jpg`
+- **Kişi haberi** (ör. adı geçen bir sporcu, sanatçı): kişinin gerçek fotoğrafı sadece Wikimedia Commons'tan, serbest lisansla alınır:
+  `python3 araclar/foto_bul.py --kisi "Ad Soyad" videolar/otomatik/<klasör>/arka-<sıra>a.jpg`
+  Çıkan `ATIF:` satırını o haberin `"foto_atif"` alanına yaz ve `aciklama.txt`'de `Kaynak:` satırının altına aynen ekle (CC BY / CC BY-SA lisansı bunu şart koşar). İndirilen fotoğrafı Read ile aç: doğru kişi olmalı, TV/ekran görüntüsü olmamalı; emin değilsen kullanma. Araç "BULUNAMADI" derse konu görüntüsü ya da renkli zemin kullan, başka yerden fotoğraf arama.
+- **Daha fazla görsel (Atahan'ın kuralı, 14 Aralık 2026):** Her haber için mümkünse **2 farklı** görüntü (video ya da fotoğraf) indir: `arka-<sıra>a` ve `arka-<sıra>b`. `haber.json`'da o haberin `"arka_plan"` alanına liste olarak yaz: `["arka-1a.mp4", "arka-1b.jpg"]`. Biri bulunamazsa tek dosya yaz; hiç yoksa alanı boş bırak, renkli hareketli zemin kullanılır.
 - Görüntü haberi yanlış anlatmamalı: gerçek olayın görüntüsüymüş gibi durmamalı, kişileri suçlu ya da mağdur gibi göstermemeli, kaza, yaralı, kan, silah veya çocuk içermemeli.
 
 ## 5b. Video

@@ -22,9 +22,13 @@ Bülten dosyası şöyle olmalı:
       "baslik": "Kısa, somut başlık",     (en fazla 60 karakter)
       "detaylar": ["Somut bilgi 1", "Somut bilgi 2"],   (1-2 cümle, her biri en fazla 120 karakter)
       "kaynaklar": ["AA", "TRT Spor", "NTV"],           (videoda yazacak kaynak adları)
-      "arka_plan": ["arka-1a.mp4", "arka-1b.mp4"]   (isteğe bağlı, 1-2 dosya ya da tek dosya adı:
-                                           haber.json ile aynı klasörde, gorsel_bul.py ile indirilmiş telifsiz
-                                           video; yoksa renkli hareketli zemin kullanılır)
+      "arka_plan": ["arka-1a.mp4", "arka-1b.jpg"]   (isteğe bağlı, 1-2 dosya ya da tek dosya adı:
+                                           haber.json ile aynı klasörde; gorsel_bul.py ile indirilmiş telifsiz
+                                           video (.mp4) ya da foto_bul.py ile indirilmiş serbest lisanslı fotoğraf
+                                           (.jpg); yoksa renkli hareketli zemin kullanılır)
+      "foto_atif": "Fotoğraf: ... CC BY-SA 4.0"  (isteğe bağlı: atıf isteyen bir fotoğraf kullanıldıysa
+                                           foto_bul.py'nin verdiği ATIF satırı; videoda "Temsili görüntü"
+                                           yerine küçük yazılır)
     }
   ]
 }
@@ -134,6 +138,8 @@ def dogrula(b, tarih_kontrol=True):
             hata(f"{i}. haberde arka_plan bir dosya adı ya da en fazla 2 dosya adı listesi olmalı.")
         if isinstance(ap, list) and len(ap) > 2:
             hata(f"{i}. haberde en fazla 2 arka plan görüntüsü olur.")
+        if h.get("foto_atif") and (not isinstance(h["foto_atif"], str) or len(h["foto_atif"].split(" (")[0]) > 80):
+            hata(f"{i}. haberde foto_atif (parantez öncesi) en fazla 80 karakterlik bir metin olmalı.")
     kanca = b.get("kanca", "")
     if kanca:
         if len(kanca) > 50:
@@ -199,6 +205,10 @@ def arka_planlar(h, cikti):
     if isinstance(ap, str):
         ap = [ap]
     return [os.path.join(cikti, a) for a in ap if a and os.path.isfile(os.path.join(cikti, a))]
+
+
+def foto_mu(yol):
+    return yol.lower().endswith((".jpg", ".jpeg", ".png"))
 
 
 def muzik_yap(yol, sure, tohum):
@@ -317,7 +327,12 @@ def main():
             f.append(yazi(f"{i + 1}", "kalin", 70, MUREKKEP, 90 if i + 1 < 10 else 72, 476, bas + 0.1, bit, golge=False))
             f.append(yazi(buyuk(h["kategori"]), "kalin", 38, I2, 190, 480, bas + 0.15, bit))
             f.append(yazi(f"{i + 1}/{n}", "kalin", 30, GRI, 190, 526, bas + 0.15, bit, kayarak=False))
-            if arka_planlar(h, cikti):
+            if h.get("foto_atif"):  # atıf isteyen serbest lisanslı fotoğraf (CC BY / CC BY-SA)
+                # Videoda kısa hali (parantez içi değişiklik notu açıklamada tam yazılır), tek satır, üst çizginin altında
+                kisa = h["foto_atif"].split(" (")[0]
+                f.append(yazi(kisa, "normal", 24 if len(kisa) <= 68 else 20, GRI, 60, 426, bas + 0.3, bit,
+                              kayarak=False))
+            elif arka_planlar(h, cikti):
                 f.append(yazi("Temsili görüntü", "normal", 28, GRI, 800, 530, bas + 0.3, bit, kayarak=False))
             bas_satir = satirla(h["baslik"], BASLIK_GEN)
             f.append(yazi("\n".join(bas_satir), "kalin", BASLIK_PUNTO, MUREKKEP, 60, 600, bas + 0.1, bit, BASLIK_ARA))
@@ -372,7 +387,10 @@ def main():
             alt = []
             for k, yol in enumerate(klipler):
                 no = 1 + len(girdiler) // 4  # 0. girdi müzik; her görüntü 4 argüman ekler
-                girdiler += ["-stream_loop", "-1", "-i", yol]
+                if foto_mu(yol):  # telifsiz fotoğraf (foto_bul.py): durağan kare, kaydırma efektiyle hareketlenir
+                    girdiler += ["-loop", "1", "-i", yol]
+                else:
+                    girdiler += ["-stream_loop", "-1", "-i", yol]
                 yon = r.choice(["sol", "sag", "yukari"])
                 if yon == "yukari":
                     hareket = (f"scale=w='{GEN}*1.12':h='{YUK}*1.12':eval=init,"
@@ -468,7 +486,8 @@ def kapak_yap(cikti, is_klasoru, video, b, tema, etiket, baslar):
     # İlk haberin ortasından bir kare (yazısız olsun diye ham görüntüden ya da degradeden)
     klipler = arka_planlar(ilk, cikti)
     if klipler:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", klipler[0], "-frames:v", "1",
+        bas = [] if foto_mu(klipler[0]) else ["-ss", "1.5"]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *bas, "-i", klipler[0], "-frames:v", "1",
                         "-vf", f"scale={GEN}:{YUK}:force_original_aspect_ratio=increase,crop={GEN}:{YUK},"
                                f"eq=saturation=1.2:contrast=1.05", zemin], check=True)
     else:
@@ -500,7 +519,10 @@ def kapak_yap(cikti, is_klasoru, video, b, tema, etiket, baslar):
     s.append(f"drawbox=x=60:y={y_alt - 30}:w=200:h=10:color={V}:t=fill")
     s.append(f"drawtext=fontfile=kalin.ttf:textfile={dosya('k4.txt', alt_yazi)}:fontsize=42:fontcolor={I2}"
              f":x=60:y={y_alt}:shadowcolor=black@0.7:shadowy=3")
-    if klipler:
+    if klipler and ilk.get("foto_atif"):
+        s.append(f"drawtext=fontfile=normal.ttf:textfile={dosya('k5.txt', ilk['foto_atif'].split(' (')[0])}"
+                 f":fontsize=24:fontcolor=0xE4E6EB:x=60:y=1440")
+    elif klipler:
         s.append(f"drawtext=fontfile=normal.ttf:textfile={dosya('k5.txt', 'Temsili görüntü')}:fontsize=28"
                  f":fontcolor=0xE4E6EB:x=60:y=1440")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", zemin, "-vf", ",".join(s),
