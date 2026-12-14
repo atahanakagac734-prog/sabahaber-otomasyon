@@ -7,6 +7,11 @@ kendi hareketli müziği ve kendi geçiş efektleriyle çıkar (tohum: tarih + t
 verilmez; merak uyandıran bir "kanca" cümlesi ve konu etiketleri gösterilir. Haberlerin arkasında konuyla
 ilgili telifsiz görüntüler (her haber için 1-2 klip) olur. Kapak (kapak.jpg) görselli ve açıklamalıdır.
 
+Sade ekran (Atahan'ın kuralı, 14 Aralık 2026): bir karede en fazla 6 parça olur. Haber karesi:
+  1 arka plan görseli, 2 tek üst şerit (logo + numara + kategori), 3 başlık, 4 tek kısa cümle,
+  5 tek alt satır (kaynak + "Temsili görüntü" ya da fotoğraf atfı), 6 piyasa şeridi.
+Detaylar videoya değil açıklamaya (aciklama.txt) yazılır.
+
 Kullanım (reel-studio klasöründe):
   python3 araclar/haber_video.py videolar/otomatik/2026-12-14-sabah/haber.json
 
@@ -20,7 +25,8 @@ Bülten dosyası şöyle olmalı:
     {
       "kategori": "SPOR",                 (GÜNDEM, EKONOMİ, SPOR, HAVA DURUMU, DÜNYA, BİLİM, EĞİTİM...)
       "baslik": "Kısa, somut başlık",     (en fazla 60 karakter)
-      "detaylar": ["Somut bilgi 1", "Somut bilgi 2"],   (1-2 cümle, her biri en fazla 120 karakter)
+      "detaylar": ["Tek kısa cümle"],    (1 cümle, en fazla 120 karakter; videoda sadece ilk cümle
+                                           görünür, ek detay açıklamaya yazılır)
       "kaynaklar": ["AA", "TRT Spor", "NTV"],           (videoda yazacak kaynak adları)
       "arka_plan": ["arka-1a.mp4", "arka-1b.jpg"]   (isteğe bağlı, 1-2 dosya ya da tek dosya adı:
                                            haber.json ile aynı klasörde; gorsel_bul.py ile indirilmiş telifsiz
@@ -82,8 +88,12 @@ SON_SURE = 2.6
 GECIS = 0.4
 
 # Yazı boyutları, satır genişlikleri (karakter) ve satır araları
-BASLIK_PUNTO, BASLIK_GEN, BASLIK_ARA = 74, 21, 6
-DETAY_PUNTO, DETAY_GEN, DETAY_ARA = 50, 33, 4
+BASLIK_PUNTO, BASLIK_GEN, BASLIK_ARA = 80, 19, 8
+DETAY_PUNTO, DETAY_GEN, DETAY_ARA = 50, 33, 6
+ALT_PUNTO, ALT_GEN = 30, 54
+
+# Üst şerit: logo solda, bölüm bilgisi (tarih ya da numara + kategori) sağda, tek parça
+SERIT_UST_Y, SERIT_UST_H = 240, 96
 
 
 def hata(mesaj):
@@ -129,8 +139,10 @@ def dogrula(b, tarih_kontrol=True):
                 hata(f"{i}. haberin detayı 10-120 karakter olmalı: {d}")
         if len(satirla(h["baslik"], BASLIK_GEN)) > 3:
             hata(f"{i}. haberin başlığı 3 satırı geçiyor, kısalt.")
-        if sum(len(satirla(d, DETAY_GEN)) for d in h["detaylar"]) > 7:
-            hata(f"{i}. haberin detayları 7 satırı geçiyor, kısalt.")
+        if len(satirla(h["detaylar"][0], DETAY_GEN)) > 4:
+            hata(f"{i}. haberin cümlesi 4 satırı geçiyor, kısalt.")
+        if len(h["detaylar"]) > 1:
+            print(f"UYARI: {i}. haberde 2. cümle videoda gösterilmez (sade ekran kuralı); açıklamaya yaz.")
         if not h["kaynaklar"]:
             hata(f"{i}. haberde kaynak yok.")
         ap = h.get("arka_plan")
@@ -243,8 +255,8 @@ def main():
     V, I2, K = tema["vurgu"], tema["ikinci"], tema["koyu"]
 
     yil, ay, gun = (int(x) for x in b["tarih"].split("-"))
-    tur_adi = "SABAH ÖZETİ" if b["tur"] == "sabah" else "AKŞAM BÜLTENİ"
-    etiket = f"{tur_adi}  ·  {gun} {AYLAR[ay - 1]} {yil}"
+    # Üst şeritte logonun yanına sığsın diye kısa: "14 ARALIK  ·  AKŞAM"
+    etiket = f"{gun} {AYLAR[ay - 1]}  ·  {'SABAH' if b['tur'] == 'sabah' else 'AKŞAM'}"
     haberler = b["haberler"]
     n = len(haberler)
 
@@ -294,15 +306,21 @@ def main():
             hareketli.append((f"color=c={renk}:s={w}x{h}:r=30:d={sure}", ifade, y, bas, bit))
 
         f = []
-        # Sabit üst kısım (her bölümde)
-        f.append(f"drawbox=x=60:y=262:w=34:h=34:color={V}:t=fill")
-        f.append(yazi("SabaHaber", "kalin", 52, MUREKKEP, 112, 252, 0, sure, kayarak=False))
-        f.append(yazi(etiket, "kalin", 34, I2, 60, 350, 0, sure, kayarak=False))
-        f.append(f"drawbox=x=60:y=410:w=960:h=4:color={MUREKKEP}@0.8:t=fill")
+        # Tek üst şerit (her bölümde): yarı saydam koyu bant, solda logo, sağda bölüm bilgisi.
+        sy, sh = SERIT_UST_Y, SERIT_UST_H
+        f.append(f"drawbox=x=60:y={sy}:w=960:h={sh}:color={K}@0.75:t=fill")
+        f.append(f"drawbox=x=60:y={sy}:w=10:h={sh}:color={V}:t=fill")
+        f.append(yazi("SabaHaber", "kalin", 46, MUREKKEP, 94, sy + 24, 0, sure, kayarak=False, golge=False))
+
+        def serit_bilgi(metin, renk, bas, bit):
+            # sağa yaslı, şeridin içinde
+            return yazi(metin, "kalin", 32, renk, "(1000-tw)", sy + 31, bas, bit, kayarak=False, golge=False)
+
         kareler = []
 
         # Giriş: başlık verilmez; sayı, merak cümlesi ve konu etiketleri
         bas, bit = 0.0, GIRIS_SURE - GECIS
+        f.append(serit_bilgi(etiket, I2, 0, bit))
         kayan_kutu(60, 480, len(f"BUGÜN {n} HABER") * 27 + 50, 72, V, 0.05, bit)
         f.append(yazi(f"BUGÜN {n} HABER", "kalin", 40, MUREKKEP, 84, 494, 0.15, bit, golge=False))
         k_satir = satirla(kanca, 17)
@@ -319,52 +337,43 @@ def main():
             x += w + 20
         kareler.append(("kare-giris.png", bit - 0.3))
 
-        # Haberler
+        # Haberler: en fazla 6 parça (görsel, üst şerit, başlık, tek cümle, alt satır, piyasa şeridi)
         for i, h in enumerate(haberler):
             bas = baslar[i + 1] + GECIS
             bit = baslar[i + 1] + HABER_SURE - GECIS
-            kayan_kutu(60, 466, 100, 100, V, bas, bit)
-            f.append(yazi(f"{i + 1}", "kalin", 70, MUREKKEP, 90 if i + 1 < 10 else 72, 476, bas + 0.1, bit, golge=False))
-            f.append(yazi(buyuk(h["kategori"]), "kalin", 38, I2, 190, 480, bas + 0.15, bit))
-            f.append(yazi(f"{i + 1}/{n}", "kalin", 30, GRI, 190, 526, bas + 0.15, bit, kayarak=False))
-            if h.get("foto_atif"):  # atıf isteyen serbest lisanslı fotoğraf (CC BY / CC BY-SA)
-                # Videoda kısa hali (parantez içi değişiklik notu açıklamada tam yazılır), tek satır, üst çizginin altında
-                kisa = h["foto_atif"].split(" (")[0]
-                f.append(yazi(kisa, "normal", 24 if len(kisa) <= 68 else 20, GRI, 60, 426, bas + 0.3, bit,
-                              kayarak=False))
-            elif arka_planlar(h, cikti):
-                f.append(yazi("Temsili görüntü", "normal", 28, GRI, 800, 530, bas + 0.3, bit, kayarak=False))
+            f.append(serit_bilgi(f"{i + 1}/{n}  ·  {buyuk(h['kategori'])}", I2, bas, bit))
             bas_satir = satirla(h["baslik"], BASLIK_GEN)
-            f.append(yazi("\n".join(bas_satir), "kalin", BASLIK_PUNTO, MUREKKEP, 60, 600, bas + 0.1, bit, BASLIK_ARA))
-            y = 600 + len(bas_satir) * (BASLIK_PUNTO + BASLIK_ARA + 12) + 26
-            kayan_kutu(60, y, 180, 8, V, bas + 0.35, bit)
-            y += 44
-            # Detaylar kaynak satırının üstünde bitmeli (altta piyasa şeridi var); sığmazsa yazı küçülür.
-            for punto in (DETAY_PUNTO, 46, 42, 38):
-                gen = int(DETAY_GEN * DETAY_PUNTO / punto)
-                bloklar = [satirla(d, gen) for d in h["detaylar"]]
-                son = y + sum(len(bl) * (punto + DETAY_ARA + 10) + 30 for bl in bloklar) - 30
-                if son <= KAYNAK_Y - 12:
+            y = 560
+            f.append(yazi("\n".join(bas_satir), "kalin", BASLIK_PUNTO, MUREKKEP, 60, y, bas + 0.1, bit, BASLIK_ARA))
+            y += len(bas_satir) * (BASLIK_PUNTO + BASLIK_ARA + 14) + 40
+            # Tek cümle; kaynak satırına taşarsa yazı küçülür.
+            alt = "Kaynak: " + ", ".join(h["kaynaklar"])
+            if h.get("foto_atif"):  # atıf isteyen serbest lisanslı fotoğraf (CC BY / CC BY-SA); tam hali açıklamada
+                alt += "  ·  " + h["foto_atif"].split(" (")[0]
+            elif arka_planlar(h, cikti):
+                alt += "  ·  Temsili görüntü"
+            alt_satir = satirla(alt, ALT_GEN)[:2]
+            alt_y = KAYNAK_Y + 30 - len(alt_satir) * (ALT_PUNTO + 8)
+            for punto in (DETAY_PUNTO, 46, 42):
+                d_satir = satirla(h["detaylar"][0], int(DETAY_GEN * DETAY_PUNTO / punto))
+                if y + len(d_satir) * (punto + DETAY_ARA + 10) <= alt_y - 20:
                     break
             else:
-                hata(f"{i + 1}. haberin başlığı ve detayları ekrana sığmıyor (kaynak satırına taşıyor). "
-                     "Başlığı ya da detayları kısaltıp tekrar dene.")
-            for j, d_satir in enumerate(bloklar):
-                db = bas + 0.5 + j * 0.6
-                f.append(yazi("\n".join(d_satir), "normal", punto, MUREKKEP, 60, y, db, bit, DETAY_ARA))
-                y += len(d_satir) * (punto + DETAY_ARA + 10) + 30
-            f.append(yazi("Kaynak: " + ", ".join(h["kaynaklar"]), "normal", 36, GRI, 60, KAYNAK_Y, bas + 0.5, bit))
+                hata(f"{i + 1}. haberin başlığı ve cümlesi ekrana sığmıyor (kaynak satırına taşıyor). "
+                     "Başlığı ya da cümleyi kısaltıp tekrar dene.")
+            f.append(yazi("\n".join(d_satir), "normal", punto, MUREKKEP, 60, y, bas + 0.5, bit, DETAY_ARA))
+            f.append(yazi("\n".join(alt_satir), "normal", ALT_PUNTO, GRI, 60, alt_y, bas + 0.6, bit, 8,
+                          kayarak=False))
             kareler.append((f"kare-{i + 1}.png", bit - 0.3))
 
-        # Son kart: renkli hareketli zemin
+        # Son kart: renkli hareketli zemin (şerit, takip et, hesap adı, saatler, piyasa şeridi)
         bas = baslar[-1] + GECIS
         bit = sure
-        f.append(yazi("Günün haberleri her gün", "normal", 52, MUREKKEP, 60, 590, bas, bit))
-        f.append(yazi("takip et", "kalin", 120, MUREKKEP, 60, 670, bas + 0.1, bit))
-        kayan_kutu(60, 830, 640, 96, V, bas + 0.2, bit)
-        f.append(yazi("@sabahabertr", "kalin", 72, MUREKKEP, 84, 840, bas + 0.3, bit, golge=False))
-        f.append(yazi("Sabah 08:30  ·  Akşam 19:30", "kalin", 44, I2, 60, 980, bas + 0.4, bit))
-        f.append(yazi("Her haber bağımsız kaynaklardan kontrol edilir.", "normal", 36, GRI, 60, KAYNAK_Y, bas + 0.4, bit))
+        f.append(serit_bilgi(etiket, I2, bas, bit))
+        f.append(yazi("Takip et", "kalin", 120, MUREKKEP, 60, 640, bas + 0.1, bit))
+        kayan_kutu(60, 810, 640, 96, V, bas + 0.2, bit)
+        f.append(yazi("@sabahabertr", "kalin", 72, MUREKKEP, 84, 820, bas + 0.3, bit, golge=False))
+        f.append(yazi("Sabah 08:30  ·  Akşam 19:30", "kalin", 44, I2, 60, 960, bas + 0.4, bit))
         kareler.append(("kare-son.png", sure - 0.3))
 
         # Arka planlar: giriş ve son hareketli degrade, haberlerde konuyla ilgili görüntüler
@@ -500,25 +509,22 @@ def kapak_yap(cikti, is_klasoru, video, b, tema, etiket, baslar):
             fh.write(metin)
         return ad
 
-    V, I2 = tema["vurgu"], tema["ikinci"]
+    # Sade kapak (Atahan'ın kuralı): görsel, tek üst şerit (logo + bülten adı/tarih), büyük başlık,
+    # görsel varsa küçük "Temsili görüntü" ya da fotoğraf atfı.
+    V, I2, K = tema["vurgu"], tema["ikinci"], tema["koyu"]
     satirlar = satirla(ilk["baslik"], 16)
-    digerleri = list(dict.fromkeys(buyuk(h["kategori"]) for h in haberler[1:]))
-    alt_yazi = f"+ {len(haberler) - 1} haber daha: " + ", ".join(digerleri).title()
-    y_baslik = 760
-    y_alt = y_baslik + len(satirlar) * 133 + 40
+    y_baslik = 900 - len(satirlar) * 66
     s = []
     s.append("drawbox=x=0:y=0:w=iw:h=ih:color=black@0.35:t=fill")
-    s.append(f"drawbox=x=0:y=640:w=iw:h={y_alt - 640 + 140}:color=black@0.45:t=fill")
-    s.append(f"drawbox=x=60:y=262:w=34:h=34:color={V}:t=fill")
-    s.append(f"drawtext=fontfile=kalin.ttf:textfile={dosya('k1.txt', 'SabaHaber')}:fontsize=56:fontcolor=white:x=112:y=250"
-             f":shadowcolor=black@0.7:shadowy=4")
-    s.append(f"drawbox=x=60:y=500:w={len(etiket) * 24 + 60}:h=86:color={V}:t=fill")
-    s.append(f"drawtext=fontfile=kalin.ttf:textfile={dosya('k2.txt', etiket)}:fontsize=38:fontcolor=white:x=84:y=522")
-    s.append(f"drawtext=fontfile=kalin.ttf:textfile={dosya('k3.txt', chr(10).join(satirlar))}:fontsize=100"
+    s.append(f"drawbox=x=0:y={y_baslik - 70}:w=iw:h={len(satirlar) * 133 + 120}:color=black@0.45:t=fill")
+    s.append(f"drawbox=x=60:y={SERIT_UST_Y}:w=960:h={SERIT_UST_H}:color={K}@0.8:t=fill")
+    s.append(f"drawbox=x=60:y={SERIT_UST_Y}:w=10:h={SERIT_UST_H}:color={V}:t=fill")
+    s.append(f"drawtext=fontfile=kalin.ttf:textfile={dosya('k1.txt', 'SabaHaber')}:fontsize=46:fontcolor=white"
+             f":x=94:y={SERIT_UST_Y + 24}")
+    s.append(f"drawtext=fontfile=kalin.ttf:textfile={dosya('k2.txt', etiket)}:fontsize=32:fontcolor={I2}"
+             f":x=1000-tw:y={SERIT_UST_Y + 31}")
+    s.append(f"drawtext=fontfile=kalin.ttf:textfile={dosya('k3.txt', chr(10).join(satirlar))}:fontsize=104"
              f":fontcolor=white:x=60:y={y_baslik}:line_spacing=16:shadowcolor=black@0.8:shadowy=5")
-    s.append(f"drawbox=x=60:y={y_alt - 30}:w=200:h=10:color={V}:t=fill")
-    s.append(f"drawtext=fontfile=kalin.ttf:textfile={dosya('k4.txt', alt_yazi)}:fontsize=42:fontcolor={I2}"
-             f":x=60:y={y_alt}:shadowcolor=black@0.7:shadowy=3")
     if klipler and ilk.get("foto_atif"):
         s.append(f"drawtext=fontfile=normal.ttf:textfile={dosya('k5.txt', ilk['foto_atif'].split(' (')[0])}"
                  f":fontsize=24:fontcolor=0xE4E6EB:x=60:y=1440")

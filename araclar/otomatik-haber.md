@@ -45,16 +45,18 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
     {
       "kategori": "SPOR",
       "baslik": "En fazla 60 karakter, somut başlık",
-      "detaylar": ["1-2 cümle, her biri en fazla 120 karakter, somut bilgiler"],
+      "detaylar": ["Tek kısa cümle, en fazla 120 karakter, en önemli somut bilgi"],
       "kaynaklar": ["AA", "TRT Spor", "NTV"]
     }
   ]
 }
 ```
 
+**Sade ekran (Atahan'ın kuralı, 14 Aralık 2026):** videoda her haber için sadece başlık ve **tek kısa cümle** görünür (karede en fazla 6 parça). Diğer detayları videoya değil `aciklama.txt`'ye yaz.
+
 `kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). İlk ya da en ilginç haber hakkında bir soru ya da yarım bilgi olur ama **cevabı ve başlığı vermez** (ör. "Kadıköy'deki maçta kazanan kim?", "Karadeniz'de hangi illerde okullar tatil?"). Doğru olmalı, abartı, "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
 
-`aciklama.txt`: İlk satır bültenin adı ve tarihi ("Akşam bülteni, 13 Aralık"). Sonra her haber için bir satır özet. Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag. "Son dakika", "şok", "flaş", em dash (—) ve abartılı kelimeler yok.
+`aciklama.txt`: İlk satır bültenin adı ve tarihi ("Akşam bülteni, 13 Aralık"). Sonra her haber için 1-2 cümlelik özet (videoda yer almayan detaylar burada). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag. "Son dakika", "şok", "flaş", em dash (—) ve abartılı kelimeler yok.
 
 `rapor.json`:
 ```json
@@ -94,14 +96,15 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
 ## 5b. Video
 - `python3 araclar/haber_video.py videolar/otomatik/<klasör>/haber.json` çalıştır.
 - Video tarzı (Atahan'ın kuralları, 14 Aralık 2026) araçta hazır: her bülten turuncu vurgulu farklı bir renk temasıyla, her seferinde farklı hareketli müzikle, bölümler arası geçiş efektleriyle ve kısa (3 haber ~25 sn) çıkar; giriş haber başlığı vermez, kapanış kartı renklidir. Bunları elle değiştirme.
-- `kapak.jpg` da oluşur (görsel + bülten adı + ilk başlık + diğer konular). Paylaşım aracı onu kendisi Instagram kapağı olarak gönderir. `kapak.jpg`'yi de Read ile aç ve kontrol et.
+- `kapak.jpg` da oluşur (görsel + üst şerit + ilk başlık). Paylaşım aracı onu kendisi Instagram kapağı olarak gönderir. `kapak.jpg`'yi de Read ile aç ve kontrol et.
 - Oluşan `kare-*.png` dosyalarının hepsini Read ile aç ve kontrol et: arka plan konuya uygun ve yazılar okunaklı olmalı, yazılar taşmamış ve üst üste binmemiş olmalı, Türkçe karakterler doğru görünmeli, tarih bugün olmalı, yazım hatası olmamalı. Sorun varsa `haber.json`'u kısaltıp videoyu yeniden üret.
 - **Piyasa şeridi (Atahan'ın kuralı, 13 Aralık 2026):** Her bülten videosunun en altında kayan bir şeritte dolar, euro ve gram altın satış fiyatları olur. `haber_video.py` fiyatları video üretildiği anda kendisi çeker; elle fiyat yazma, `--piyasa-yok` kullanma. Karelerde altta kırmızı "PİYASA" etiketi ve yanında fiyatlar görünmeli. Çıktıda "Piyasa fiyatları alınamadı" uyarısı varsa 1 dakika bekleyip videoyu bir kez daha üret; yine alınamazsa şeritsiz paylaş ve günlüğe "piyasa şeridi yok: fiyat alınamadı" yaz. Uydurma ya da eski fiyat asla yazma.
 
 ## 6. Paylaşım
 - `MOD=deneme` ise paylaşma; 7. adıma geç.
 - Değilse tek bir kez çalıştır:
-  `python3 araclar/ig_yukle.py yukle --hesap sabahabertr --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --otomatik --rapor videolar/otomatik/<klasör>/rapor.json --saat <SAAT>`
+  `python3 araclar/ig_yukle.py yukle --hesap sabahabertr --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --otomatik --rapor videolar/otomatik/<klasör>/rapor.json --saat <SAAT> --story`
+- `--story` ile Reel paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (Atahan'ın isteği). Story paylaşılamazsa araç uyarı yazar; tekrar deneme, günlüğe "story yok" yaz.
 - Araç bir kontrolde durursa tekrar deneme, kontrolleri atlatmaya çalışma, dosyaları kontrolden geçsin diye değiştirme.
 
 ## 7. Günlük
