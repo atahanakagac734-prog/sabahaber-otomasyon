@@ -72,5 +72,12 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
 - Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY). Bunları asla yazdırma veya dosyaya koyma.
 - Açma/kapama anahtarı `instagram/otomatik.txt` (depoda). Sadece Atahan'ın isteğiyle değiştir.
 - Her bülten videosunun en altında kayan bir piyasa şeridi olur: dolar, euro ve gram altın satış fiyatları, video üretildiği anda çekilir (Atahan'ın kuralı, 13 Aralık 2026). Fiyat alınamazsa şerit gösterilmez; uydurma fiyat yazılmaz.
+- Video tarzı (Atahan'ın kuralları, 14 Aralık 2026; `araclar/haber_video.py` bunları uygular):
+  - Hareketli ve her bültende farklı arka plan müziği (`araclar/muzik_uret.py`); hep aynı müzik olmaz.
+  - Daha fazla görsel ve efekt: her habere mümkünse 2 farklı görüntü, bölümler arası geçiş efektleri, kayan kutular.
+  - Girişte haber başlıkları verilmez; merak uyandıran, cevabı vermeyen kısa bir "kanca" cümlesi ve konu etiketleri olur.
+  - Videolar eskisinden biraz kısa (3 haber ~25 sn).
+  - Renkli, turuncu vurgulu temalar; kapanış kartı simsiyah olmaz.
+  - Her videonun görselli ve açıklamalı bir kapağı olur (`kapak.jpg`), Instagram'a kapak olarak gönderilir.
 - Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den, temsili görüntü olarak işaretlenir.
 - Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.

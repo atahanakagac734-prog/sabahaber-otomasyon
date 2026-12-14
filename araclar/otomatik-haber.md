@@ -40,6 +40,7 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
 {
   "tur": "<TUR>",
   "tarih": "<bugün YYYY-AA-GG>",
+  "kanca": "Kadıköy'deki maçta kazanan kim?",
   "haberler": [
     {
       "kategori": "SPOR",
@@ -50,6 +51,8 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
   ]
 }
 ```
+
+`kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). İlk ya da en ilginç haber hakkında bir soru ya da yarım bilgi olur ama **cevabı ve başlığı vermez** (ör. "Kadıköy'deki maçta kazanan kim?", "Karadeniz'de hangi illerde okullar tatil?"). Doğru olmalı, abartı, "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
 
 `aciklama.txt`: İlk satır bültenin adı ve tarihi ("Akşam bülteni, 13 Aralık"). Sonra her haber için bir satır özet. Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag. "Son dakika", "şok", "flaş", em dash (—) ve abartılı kelimeler yok.
 
@@ -79,12 +82,14 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
 ## 5. Arka plan görüntüsü (Pixabay)
 - Haber kanallarının, TV'lerin veya sitelerin kendi görüntülerini ve fotoğraflarını **asla** indirme veya kullanma.
 - Her haber için konuyu genel olarak anlatan, İngilizce kısa bir arama yaz (ör. maç için "football stadium night", sel için "heavy rain street", kar için "snowfall city") ve çalıştır:
-  `python3 araclar/gorsel_bul.py "<arama>" videolar/otomatik/<klasör>/arka-<sıra>.mp4`
-- İndirilirse `haber.json`'da o haberin `"arka_plan"` alanına `"arka-<sıra>.mp4"` yaz. Bulunamazsa alanı boş bırak, düz koyu zemin kullanılır.
+  `python3 araclar/gorsel_bul.py "<arama>" videolar/otomatik/<klasör>/arka-<sıra>a.mp4  (ikinci görüntü için arka-<sıra>b.mp4)`
+- **Daha fazla görsel (Atahan'ın kuralı, 14 Aralık 2026):** Her haber için mümkünse **2 farklı** görüntü indir (iki ayrı arama, ör. "football stadium night" ve "football fans cheering"): `arka-<sıra>a.mp4` ve `arka-<sıra>b.mp4`. `haber.json`'da o haberin `"arka_plan"` alanına liste olarak yaz: `["arka-1a.mp4", "arka-1b.mp4"]`. Biri bulunamazsa tek dosya yaz; hiç yoksa alanı boş bırak, renkli hareketli zemin kullanılır.
 - Görüntü haberi yanlış anlatmamalı: gerçek olayın görüntüsüymüş gibi durmamalı, kişileri suçlu ya da mağdur gibi göstermemeli, kaza, yaralı, kan, silah veya çocuk içermemeli.
 
 ## 5b. Video
 - `python3 araclar/haber_video.py videolar/otomatik/<klasör>/haber.json` çalıştır.
+- Video tarzı (Atahan'ın kuralları, 14 Aralık 2026) araçta hazır: her bülten turuncu vurgulu farklı bir renk temasıyla, her seferinde farklı hareketli müzikle, bölümler arası geçiş efektleriyle ve kısa (3 haber ~25 sn) çıkar; giriş haber başlığı vermez, kapanış kartı renklidir. Bunları elle değiştirme.
+- `kapak.jpg` da oluşur (görsel + bülten adı + ilk başlık + diğer konular). Paylaşım aracı onu kendisi Instagram kapağı olarak gönderir. `kapak.jpg`'yi de Read ile aç ve kontrol et.
 - Oluşan `kare-*.png` dosyalarının hepsini Read ile aç ve kontrol et: arka plan konuya uygun ve yazılar okunaklı olmalı, yazılar taşmamış ve üst üste binmemiş olmalı, Türkçe karakterler doğru görünmeli, tarih bugün olmalı, yazım hatası olmamalı. Sorun varsa `haber.json`'u kısaltıp videoyu yeniden üret.
 - **Piyasa şeridi (Atahan'ın kuralı, 13 Aralık 2026):** Her bülten videosunun en altında kayan bir şeritte dolar, euro ve gram altın satış fiyatları olur. `haber_video.py` fiyatları video üretildiği anda kendisi çeker; elle fiyat yazma, `--piyasa-yok` kullanma. Karelerde altta kırmızı "PİYASA" etiketi ve yanında fiyatlar görünmeli. Çıktıda "Piyasa fiyatları alınamadı" uyarısı varsa 1 dakika bekleyip videoyu bir kez daha üret; yine alınamazsa şeritsiz paylaş ve günlüğe "piyasa şeridi yok: fiyat alınamadı" yaz. Uydurma ya da eski fiyat asla yazma.
 

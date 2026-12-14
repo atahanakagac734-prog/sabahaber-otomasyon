@@ -182,7 +182,7 @@ def supabase_istek(yontem, url, anahtar, govde=None, basliklar=None):
         hata(f"Supabase bağlantı hatası: {e.reason}")
 
 
-def videoyu_yukle(dosya):
+def videoyu_yukle(dosya, icerik_turu="video/mp4"):
     url, anahtar = supabase_ayar()
     boyut = os.path.getsize(dosya)
     if boyut > 50 * 1024 * 1024:
@@ -192,7 +192,7 @@ def videoyu_yukle(dosya):
     with open(dosya, "rb") as f:
         veri = f.read()
     supabase_istek("POST", f"{url}/storage/v1/object/{SUPABASE_KOVA}/{ad}", anahtar, veri,
-                   {"Content-Type": "video/mp4", "x-upsert": "true"})
+                   {"Content-Type": icerik_turu, "x-upsert": "true"})
     return ad, f"{url}/storage/v1/object/public/{SUPABASE_KOVA}/{ad}"
 
 
@@ -359,23 +359,44 @@ def yukle(args):
     if args.video:
         print("Video geçici olarak Supabase'e yükleniyor...")
         gecici_ad, video_url = videoyu_yukle(args.video)
+    # Kapak: --kapak verilmezse videonun yanındaki kapak.jpg kullanılır (varsa).
+    kapak = args.kapak
+    if not kapak and args.video:
+        aday = os.path.join(os.path.dirname(os.path.abspath(args.video)), "kapak.jpg")
+        kapak = aday if os.path.isfile(aday) else None
+    kapak_ad, kapak_url = None, None
+    if kapak:
+        try:
+            kapak_ad, kapak_url = videoyu_yukle(kapak, "image/jpeg")
+            print(f"Kapak yüklendi: {os.path.basename(kapak)}")
+        except SystemExit:
+            print("UYARI: Kapak yüklenemedi, Instagram videodan kendisi kapak seçecek.")
     try:
-        medya_id = yayinla(uid, token, video_url, aciklama, args.akista_goster)
+        medya_id = yayinla(uid, token, video_url, aciklama, args.akista_goster, kapak_url)
     finally:
         if gecici_ad:
             videoyu_sil(gecici_ad)
+        if kapak_ad:
+            videoyu_sil(kapak_ad)
     print(f"Paylaşıldı. Medya kimliği: {medya_id}")
     log_yaz(hesap, medya_id, aciklama, "Reel otomatik" if args.otomatik else "Reel")
 
 
-def yayinla(uid, token, video_url, aciklama, akista_goster):
+def yayinla(uid, token, video_url, aciklama, akista_goster, kapak_url=None):
     veri = {
         "media_type": "REELS",
         "video_url": video_url,
         "caption": aciklama,
         "share_to_feed": "true" if akista_goster else "false",
     }
-    kap = istek("POST", f"{uid}/media", token, veri)
+    kap = None
+    if kapak_url:
+        try:
+            kap = istek("POST", f"{uid}/media", token, dict(veri, cover_url=kapak_url))
+        except SystemExit:
+            print("UYARI: Instagram kapağı kabul etmedi, kapaksız devam ediliyor.")
+    if kap is None:
+        kap = istek("POST", f"{uid}/media", token, veri)
     kap_id = kap.get("id")
     if not kap_id:
         hata("Instagram bir kapsayıcı kimliği döndürmedi.")
@@ -422,6 +443,7 @@ def main():
     y.add_argument("--otomatik", action="store_true",
                    help="Zamanlanmış haber paylaşımı: EVET sormaz, otomatik kontrolleri uygular")
     y.add_argument("--rapor", help="Otomatik modda doğrulama raporu (rapor.json)")
+    y.add_argument("--kapak", help="Kapak görseli (.jpg). Verilmezse videonun yanındaki kapak.jpg kullanılır")
     y.add_argument("--saat", help="Otomatik modda bu saate (SS:DD) kadar bekleyip paylaş")
     y.set_defaults(fonk=yukle)
 
