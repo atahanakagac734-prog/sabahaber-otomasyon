@@ -78,7 +78,7 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
 - Siyasi haber yapılmaz (Atahan'ın kuralı): siyasetçi ziyaretleri, görüşmeleri, açıklamaları, zirveler, seçimler, partiler.
 - Seçilmeyecek diğer konular: son dakika ve sonucu belli olmayan olaylar, iddialar, soruşturma/dava/gözaltı, ölüm ve şiddet, çocuklar, sağlık iddiaları, yatırım yorumu.
 - Günde en fazla 2 otomatik paylaşım, aralarında en az 4 saat; sadece 08:00-09:30 ve 19:00-20:30 arasında.
-- Videolar `araclar\haber_video.py` ile kredi harcamadan, kendi cümlelerimizle ve başkasının görüntüsü kullanılmadan yapılır.
+- Videolar `araclar\bulten_ritim.py` (Ritim formatı; hata verirse yedek `araclar\haber_video.py`) ile kredi harcamadan, kendi cümlelerimizle ve başkasının görüntüsü kullanılmadan yapılır.
 - Her çalışma `instagram\otomatik-gunluk.md` ve `instagram\otomatik-calisma.log` dosyalarına yazılır; paylaşımlar `instagram\log.md`'ye "Reel otomatik" olarak kaydedilir.
 - Otomatik akış `.env.local`, `instagram\otomatik.txt` ve `araclar\` dosyalarını değiştirmez, bir kontrolde durursa tekrar denemez.
 
@@ -94,6 +94,7 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
   - Videolar eskisinden biraz kısa (3 haber ~25 sn).
   - Renkli, turuncu vurgulu temalar; kapanış kartı simsiyah olmaz.
   - Her videonun görselli bir kapağı olur (`kapak.jpg`), Instagram'a kapak olarak gönderilir.
+  - Ritim formatı (Atahan'ın seçimi, 14 Aralık 2026; `araclar/bulten_ritim.py`): yazılar müziğin vuruşuna oturarak kelime kelime gelir, kodla sentezlenmiş ses efektleri (whoosh, vuruş, tık, zil), kayma (whip pan) geçişleri, fotoğrafta vuruşla zıplayan yakınlaşma ve isteğe bağlı büyük rakam/skor kutusu (`vurgu`, sadece kaynakta geçen kesin rakam). Sade ekran kuralı geçerli: vurgu kutusu varsa cümle gösterilmez. Elle haber Reel'leri bu formata dahil değildir.
 - Sade ekran (Atahan'ın kuralı, 14 Aralık 2026): bir karede en fazla 6 parça olur. Haber karesi: arka plan görseli, tek üst şerit (logo + numara + kategori), kısa başlık, tek kısa cümle, tek alt satır (kaynak + "Temsili görüntü" ya da fotoğraf atfı), piyasa şeridi. Detaylar videoya değil açıklamaya yazılır. Kapak: görsel, üst şerit, büyük başlık.
 - Story (Atahan'ın isteği, 14 Aralık 2026): her bülten Reel'i paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`ig_yukle.py yukle ... --story`). Story paylaşılamazsa Reel geri alınmaz, tekrar denenmez. Story'ler günlük paylaşım sınırına sayılmaz.
 - Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den (video ya da fotoğraf), temsili görüntü olarak işaretlenir. Kişi haberinde Commons'tan serbest lisanslı kişi fotoğrafı kullanılabilir; o zaman videoda "Temsili görüntü" yerine atıf satırı yazar (`foto_atif`).

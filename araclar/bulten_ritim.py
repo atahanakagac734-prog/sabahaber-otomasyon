@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-bulten_ritim.py - "Ritim" formatı (DENEME): müziğin vuruşuna oturan, ses efektli, hareketli bülten Reel'i.
+bulten_ritim.py - "Ritim" formatı: müziğin vuruşuna oturan, ses efektli, hareketli bülten Reel'i.
 
 haber_video.py ile aynı haber.json'u okur, kredi harcamaz. Görüntü Pillow + numpy ile kare kare çizilir,
 ffmpeg ile birleştirilir. Müzik muzik_uret.py'den gelir; ses efektleri (whoosh, vuruş, tık, yükselen ses,
@@ -19,14 +19,22 @@ haber.json'da her habere isteğe bağlı:
 
 Kullanım:
   python3 araclar/bulten_ritim.py <haber.json> [--tarih-serbest] [--piyasa-yok]
-Çıktı: haber.json ile aynı klasöre video-ritim.mp4 ve kare-ritim.jpg (kontrol kareleri)
+Çıktı (haber.json ile aynı klasöre): video.mp4, kapak.jpg, kontrol için kare-giris.png, kare-1.png ...
+kare-son.png ve hepsini yan yana gösteren kare-ritim.jpg.
+Rutin bültenin videosu bu araçla yapılır (Atahan'ın seçimi, 14 Aralık 2026); hata verirse yedek olarak
+haber_video.py kullanılır. Arka plan video (.mp4) ise ortasından bir kare alınıp fotoğraf gibi hareketlendirilir.
+
+"vurgu" sadece kaynaklarda geçen kesin bir rakam için kullanılır (skor, derece, yüzde, tarih); uydurma ya da
+tahmini rakam yazılmaz. Emin değilsen vurgu koyma, tek kısa cümle görünür.
 """
 import json
 import math
 import os
 import random
+import shutil
 import subprocess
 import sys
+import tempfile
 import zlib
 
 import numpy as np
@@ -333,10 +341,20 @@ def main():
     # --- sabit katmanlar
     zemin = degrade_zemin(tema, r)
     karart = karartma_katmani()
+    is_klasoru = tempfile.mkdtemp(prefix="ritim-")
     fotolar = []
-    for h in haberler:
-        kl = [p for p in hv.arka_planlar(h, cikti) if hv.foto_mu(p)]
-        fotolar.append([foto_hazirla(p) for p in kl[:2]])
+    for i, h in enumerate(haberler):
+        hazir = []
+        for k, p in enumerate(hv.arka_planlar(h, cikti)[:2]):
+            if not hv.foto_mu(p):  # telifsiz video (gorsel_bul.py): ortasından bir kare durağan görsel olur
+                kare_yol = os.path.join(is_klasoru, f"v{i}-{k}.jpg")
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", p, "-frames:v", "1",
+                                "-q:v", "2", kare_yol], check=False)
+                if not os.path.isfile(kare_yol):
+                    continue
+                p = kare_yol
+            hazir.append(foto_hazirla(p))
+        fotolar.append(hazir)
 
     logo = metin_resmi("SabaHaber", font("siyah", 50), golge=False)
     piyasa = None if "--piyasa-yok" in sys.argv else hv.piyasa_getir()
@@ -539,11 +557,11 @@ def main():
         return kare_ciz(t)
 
     # --- ses
-    gecici = os.path.join(cikti, "_ritim_ses.wav")
+    gecici = os.path.join(is_klasoru, "ses.wav")
     bilgi = ses_yap(gecici, sure, muzik_tohum, olaylar)
 
     # --- görüntü
-    video = os.path.join(cikti, "video-ritim.mp4")
+    video = os.path.join(cikti, "video.mp4")
     komut = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
              "-r", str(FPS), "-i", "-", "-i", gecici, "-map", "0:v", "-map", "1:a",
              "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -551,24 +569,33 @@ def main():
     ff = subprocess.Popen(komut, stdin=subprocess.PIPE)
     toplam = int(sure * FPS)
     kontrol_zaman = [GIRIS - 0.3] + [bb + HABER - 0.4 for bb in bolum_bas] + [sure - 0.2]
+    kontrol_ad = ["kare-giris.png"] + [f"kare-{i + 1}.png" for i in range(n)] + ["kare-son.png"]
     kontrol = []
     for fi in range(toplam):
         t = fi / FPS
         kare = gecisli_kare(t).convert("RGB")
-        if any(abs(t - kz) < 0.5 / FPS for kz in kontrol_zaman):
-            kontrol.append(kare.resize((360, 640)))
+        for kz, ad in zip(kontrol_zaman, kontrol_ad):
+            if abs(t - kz) < 0.5 / FPS:
+                kare.save(os.path.join(cikti, ad))
+                kontrol.append(kare.resize((360, 640)))
         ff.stdin.write(kare.tobytes())
     ff.stdin.close()
     ff.wait()
-    os.remove(gecici)
     if ff.returncode != 0:
+        shutil.rmtree(is_klasoru, ignore_errors=True)
         hv.hata("ffmpeg video üretemedi")
+    # Kapak: haber_video.py'deki sade kapak (görsel, üst şerit, büyük başlık)
+    shutil.copy(hv.font_bul("kalin"), os.path.join(is_klasoru, "kalin.ttf"))
+    shutil.copy(hv.font_bul("normal"), os.path.join(is_klasoru, "normal.ttf"))
+    hv.kapak_yap(cikti, is_klasoru, video, b, tema, etiket.replace(" · ", "  ·  "), None)
+    shutil.rmtree(is_klasoru, ignore_errors=True)
     if kontrol:
         serit = Image.new("RGB", (360 * len(kontrol), 640))
         for i, k in enumerate(kontrol):
             serit.paste(k, (i * 360, 0))
         serit.save(os.path.join(cikti, "kare-ritim.jpg"), quality=88)
     print(f"Video hazır: {video} ({sure:.1f} sn, tempo {tempo}, tema {tema['ad']}, müzik tempo {bilgi['tempo']})")
+    print("Kontrol kareleri: " + ", ".join(kontrol_ad) + ", kare-ritim.jpg, kapak.jpg")
 
 
 if __name__ == "__main__":
