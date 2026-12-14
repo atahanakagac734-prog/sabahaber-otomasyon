@@ -30,8 +30,9 @@ Güvenlik kuralları:
   - Her paylaşımdan önce özeti gösterir ve klavyeden "EVET" yazılmasını bekler.
   - --otomatik modda EVET sorulmaz; onun yerine otomatik_kontrol() geçilmezse hiçbir şey paylaşılmaz:
     instagram/otomatik.txt "ACIK" olmalı, saat paylaşım aralığında olmalı, günde en fazla 2 otomatik
-    paylaşım ve aralarında en az 4 saat, rapor.json'daki her haber en az 2 güvenilir sitede ve
-    en az 2 bağımsız kökende (ör. AA ve BBC Türkçe; aynı ajansı aktaran siteler tek köken) doğrulanmış olmalı.
+    paylaşım ve aralarında en az 4 saat. rapor.json'daki her haber ya TEK_KAYNAK_YETERLI listesindeki
+    bir kaynakta (AA, TRT Haber, BBC Türkçe, Reuters gibi) yayımlanmış olmalı ya da en az 2 güvenilir
+    sitede ve en az 2 bağımsız kökende (aynı ajansı aktaran siteler tek köken) doğrulanmış olmalı.
 """
 import argparse
 import datetime
@@ -69,6 +70,14 @@ GUVENILIR_ALANLAR = {
     "trtspor.com.tr", "tff.org", "gov.tr",
     # 3 bağımsız köken kuralı için ek ajans ve yayın kuruluşları (13 Aralık 2026)
     "iha.com.tr", "dha.com.tr", "cnnturk.com", "milliyet.com.tr",
+}
+# Bu kaynaklardan birinde yayımlanan haber için ikinci kaynak aranmaz (Atahan'ın kuralı,
+# 14 Aralık 2026: "haber eğer güvenilir bir kaynaktansa iki tarafa başvurma"). Ajanslar,
+# kamu yayıncıları, uluslararası yayıncılar ve resmi kurumların kendi siteleri.
+# Diğer sitelerde 2 site + 2 bağımsız köken kuralı devam eder.
+TEK_KAYNAK_YETERLI = {
+    "aa.com.tr", "trthaber.com", "trtspor.com.tr", "bbc.com", "bbc.co.uk", "reuters.com",
+    "apnews.com", "dw.com", "gov.tr", "tff.org",
 }
 # Otomatik paylaşımın yapılabileceği saat aralıkları (bilgisayarın yerel saati).
 OTOMATIK_ARALIKLAR = [("08:00", "09:30"), ("19:00", "20:30")]
@@ -278,10 +287,15 @@ def otomatik_kontrol(args, aciklama):
             if not koken:
                 hata(f"{i}. haberde bir kaynağın 'koken' alanı boş.")
             kokenler.add(koken)
-        if len(alanlar) < 2:
-            hata(f"{i}. haber için en az 2 farklı güvenilir site gerekli, {len(alanlar)} var.")
-        if len(kokenler) < 2:
-            hata(f"{i}. haber yeterli kökene ({', '.join(kokenler)}) dayanmıyor; en az 2 bağımsız köken gerekli.")
+        if not alanlar:
+            hata(f"{i}. haberin hiç kaynağı yok.")
+        if not (alanlar & TEK_KAYNAK_YETERLI):
+            if len(alanlar) < 2:
+                hata(f"{i}. haber için en az 2 farklı güvenilir site gerekli, {len(alanlar)} var "
+                     "(ya da tek kaynak yeterli listesinden bir site).")
+            if len(kokenler) < 2:
+                hata(f"{i}. haber yeterli kökene ({', '.join(kokenler)}) dayanmıyor; en az 2 bağımsız köken "
+                     "ya da tek kaynak yeterli listesinden bir site gerekli.")
         if h.get("hassas_konu") is not False:
             hata(f"{i}. haberde hassas_konu false değil. Paylaşım yapılmadı.")
         if h.get("siyasi") is not False:
@@ -307,7 +321,7 @@ def otomatik_kontrol(args, aciklama):
         hata("Bugünkü otomatik paylaşım sınırı doldu.")
     if gecmis and simdi - max(gecmis) < datetime.timedelta(hours=OTOMATIK_EN_AZ_ARA_SAAT):
         hata(f"Son otomatik paylaşımdan bu yana {OTOMATIK_EN_AZ_ARA_SAAT} saat geçmedi.")
-    print(f"Otomatik kontroller geçti: {len(haberler)} haber, her biri en az 2 bağımsız kökenle; "
+    print(f"Otomatik kontroller geçti: {len(haberler)} haber, her biri güvenilir bir kaynakla doğrulandı; "
           f"bugün {len(bugun)} otomatik paylaşım yapılmış.")
 
 

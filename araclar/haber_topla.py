@@ -7,7 +7,10 @@ Kullanım (reel-studio klasöründe):
   python3 araclar/haber_topla.py                 (son 12 saat)
   python3 araclar/haber_topla.py --saat 6
 
-Çıktı: en az 3 farklı kaynakta geçen olaylar, kaynak sayısına göre sıralı.
+Çıktı iki bölümdür:
+  1. En az --en-az farklı kaynakta geçen olaylar, kaynak sayısına göre sıralı.
+  2. Sadece tek kaynakta geçen ama o kaynak TEK_KAYNAK_YETERLI listesinde olan haberler
+     (AA, TRT Haber, BBC Türkçe, DW Türkçe). Bunlar için ikinci kaynak aranmaz (14 Aralık 2026).
 Her olay için başlıklar ve bağlantılar yazılır; doğrulama için bağlantılar ayrıca okunmalıdır.
 """
 import argparse
@@ -21,7 +24,13 @@ import xml.etree.ElementTree as ET
 
 # Kaynak adı -> RSS adresleri. Alan adları ig_yukle.py içindeki GUVENILIR_ALANLAR ile uyumlu olmalı.
 KAYNAKLAR = {
-    "AA": ["https://www.aa.com.tr/tr/rss/default?cat=guncel"],
+    "AA": [
+        "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+        "https://www.aa.com.tr/tr/rss/default?cat=spor",
+        "https://www.aa.com.tr/tr/rss/default?cat=dunya",
+        "https://www.aa.com.tr/tr/rss/default?cat=ekonomi",
+        "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji",
+    ],
     "TRT Haber": ["https://www.trthaber.com/manset_articles.rss"],
     "BBC Türkçe": ["https://feeds.bbci.co.uk/turkce/rss.xml"],
     "DW Türkçe": ["https://rss.dw.com/xml/rss-tur-all"],
@@ -30,6 +39,8 @@ KAYNAKLAR = {
     "Habertürk": ["https://www.haberturk.com/rss"],
     "Hürriyet": ["https://www.hurriyet.com.tr/rss/anasayfa"],
 }
+# Tek başına yeterli sayılan kaynaklar (ig_yukle.py içindeki TEK_KAYNAK_YETERLI ile uyumlu).
+TEK_KAYNAK_YETERLI = {"AA", "TRT Haber", "BBC Türkçe", "DW Türkçe"}
 
 DURAK = set("""ve ile bir bu da de için ne mi mı mu mü olarak olan oldu daha en çok gibi kadar sonra önce
 ama ya ki her şu o yeni son dakika açıkladı açıklama dedi göre ilk iki üç büyük türkiye türkiyede
@@ -89,18 +100,22 @@ def akis_oku(url):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--saat", type=float, default=12)
-    p.add_argument("--en-az", type=int, default=3, help="Bir olayın geçmesi gereken en az kaynak sayısı")
+    p.add_argument("--en-az", type=int, default=2, help="1. bölümde bir olayın geçmesi gereken en az kaynak sayısı")
+    p.add_argument("--tek-kaynak", type=int, default=30, help="2. bölümde gösterilecek en fazla haber sayısı")
     args = p.parse_args()
     simdi = datetime.datetime.now(datetime.timezone.utc)
     sinir = simdi - datetime.timedelta(hours=args.saat)
 
-    haberler = []
+    haberler, linkler = [], set()
     for kaynak, adresler in KAYNAKLAR.items():
         for url in adresler:
             try:
                 for h in akis_oku(url):
                     if not h["baslik"] or (h["zaman"] and h["zaman"] < sinir):
                         continue
+                    if h["link"] and h["link"] in linkler:
+                        continue
+                    linkler.add(h["link"])
                     h["kaynak"] = kaynak
                     h["kok"] = kokler(h["baslik"] + " " + h["ozet"][:120])
                     haberler.append(h)
@@ -121,12 +136,15 @@ def main():
             en_iyi["haberler"].append(h)
         else:
             gruplar.append({"kok": h["kok"], "haberler": [h]})
-    sonuc = []
+    sonuc, tekler = [], []
     for g in gruplar:
         kaynaklar = {h["kaynak"] for h in g["haberler"]}
         if len(kaynaklar) >= args.en_az:
             sonuc.append((len(kaynaklar), g))
+        elif len(kaynaklar) == 1 and kaynaklar & TEK_KAYNAK_YETERLI:
+            tekler.append(g["haberler"][0])
     sonuc.sort(key=lambda x: -x[0])
+    tekler.sort(key=lambda h: h["zaman"] or sinir, reverse=True)
 
     print(f"{len(haberler)} haber okundu, {len(sonuc)} olay en az {args.en_az} kaynakta geçiyor.\n")
     for i, (sayi, g) in enumerate(sonuc[:10], 1):
@@ -139,6 +157,11 @@ def main():
             zaman = h["zaman"].astimezone().strftime("%H:%M") if h["zaman"] else "?"
             print(f"- [{h['kaynak']}] {zaman} {h['baslik']}\n  {h['link']}")
         print()
+
+    print(f"## Tek güvenilir kaynaktan haberler ({len(tekler)}; ikinci kaynak gerekmez)\n")
+    for h in tekler[:args.tek_kaynak]:
+        zaman = h["zaman"].astimezone().strftime("%H:%M") if h["zaman"] else "?"
+        print(f"- [{h['kaynak']}] {zaman} {h['baslik']}\n  {h['link']}")
 
 
 if __name__ == "__main__":
