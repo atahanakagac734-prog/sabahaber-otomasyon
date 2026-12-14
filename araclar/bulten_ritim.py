@@ -1,0 +1,575 @@
+#!/usr/bin/env python3
+"""
+bulten_ritim.py - "Ritim" formatı (DENEME): müziğin vuruşuna oturan, ses efektli, hareketli bülten Reel'i.
+
+haber_video.py ile aynı haber.json'u okur, kredi harcamaz. Görüntü Pillow + numpy ile kare kare çizilir,
+ffmpeg ile birleştirilir. Müzik muzik_uret.py'den gelir; ses efektleri (whoosh, vuruş, tık, yükselen ses,
+zil) burada sentezlenir, kimseye ait değildir.
+
+Farkları:
+  - Logo girişi: flaş + renk kayması (glitch) + vuruş sesi.
+  - Kanca ve başlık kelime kelime, vuruşa oturarak "pop" efektiyle gelir (her kelimede hafif tık).
+  - Haberler arası "whip pan" geçişi: hareket bulanıklığıyla kayma + whoosh.
+  - Fotoğraf her vuruşta hafifçe "zıplar" (zoom punch), sürekli yavaş yakınlaşır, ışık süzmesi geçer.
+  - Habere isteğe bağlı "vurgu" kutusu: büyük bir rakam/skor + kısa etiket, vuruş sesiyle çarpar.
+    (vurgu yoksa tek kısa cümle gösterilir; sade ekran kuralı: karede en fazla 6 parça)
+
+haber.json'da her habere isteğe bağlı:
+  "vurgu": {"buyuk": "3-1", "kucuk": "Kadıköy"}     (buyuk en fazla 8, kucuk en fazla 24 karakter)
+
+Kullanım:
+  python3 araclar/bulten_ritim.py <haber.json> [--tarih-serbest] [--piyasa-yok]
+Çıktı: haber.json ile aynı klasöre video-ritim.mp4 ve kare-ritim.jpg (kontrol kareleri)
+"""
+import json
+import math
+import os
+import random
+import subprocess
+import sys
+import zlib
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import haber_video as hv  # noqa: E402  (doğrulama, piyasa, temalar, arka plan listesi)
+import muzik_uret  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+SR = muzik_uret.ORNEK
+FONTLAR = {
+    "siyah": ["/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", "C:/Windows/Fonts/ariblk.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+    "kalin": ["/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf", "C:/Windows/Fonts/arialbd.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+    "normal": ["/usr/share/fonts/opentype/inter/Inter-Medium.otf", "C:/Windows/Fonts/arial.ttf",
+               "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"],
+}
+_font_onbellek = {}
+
+
+def font(tur, boyut):
+    a = (tur, boyut)
+    if a not in _font_onbellek:
+        yol = next((y for y in FONTLAR[tur] if os.path.exists(y)), None)
+        if not yol:
+            hv.hata(f"{tur} yazı tipi yok")
+        _font_onbellek[a] = ImageFont.truetype(yol, boyut)
+    return _font_onbellek[a]
+
+
+def renk(hex_):
+    h = hex_.replace("0x", "")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def yumusak(x):
+    x = min(1.0, max(0.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def zipla(x):
+    """0->1 arası, sonunda hafif taşıp yerine oturan (back-out) eğri."""
+    x = min(1.0, max(0.0, x))
+    c = 1.9
+    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+
+# ---------------------------------------------------------------- ses efektleri (sentez)
+def _gurultu(n, rng):
+    return rng.standard_normal(n)
+
+
+def whoosh(rng, sure=0.45):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    g = _gurultu(n, rng)
+    # zamanla açılıp kapanan bant geçiren: basit tek kutuplu filtrelerin farkı, kesim frekansı süpürülür
+    cikis = np.zeros(n)
+    a1 = a2 = 0.0
+    for i in range(n):
+        f = 300 + 5000 * math.sin(math.pi * t[i]) ** 2
+        k = 1 - math.exp(-2 * math.pi * f / SR)
+        a1 += k * (g[i] - a1)
+        a2 += 0.02 * (a1 - a2)
+        cikis[i] = a1 - a2
+    zarf = np.sin(np.pi * t) ** 2
+    return cikis * zarf * 0.9
+
+
+def vurus(rng, sure=0.9):
+    n = int(sure * SR)
+    t = np.arange(n) / SR
+    alt = np.sin(2 * np.pi * (38 * t + 110 * (1 - np.exp(-t * 18)) / 18)) * np.exp(-t * 4.5)
+    g = _gurultu(n, rng) * np.exp(-t * 28)
+    g = g - muzik_uret.alcak_gecir(g, 2500)
+    return alt * 0.95 + g * 0.35
+
+
+def tik(rng):
+    n = int(0.035 * SR)
+    t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 2400 * t) * 0.5 + _gurultu(n, rng) * 0.25) * np.exp(-t * 160) * 0.35
+
+
+def yukselen(rng, sure=1.2):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    g = _gurultu(n, rng)
+    g = g - muzik_uret.alcak_gecir(g, 1500)
+    ton = np.sin(2 * np.pi * np.cumsum(200 + 900 * t ** 2) / SR) * 0.25
+    return (g * 0.35 + ton) * t ** 2.2
+
+
+def zil(sure=1.4):
+    n = int(sure * SR)
+    t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((1318.5, 0.5), (1975.5, 0.3), (2637, 0.15)))
+    return s * np.exp(-t * 3.2) * 0.35
+
+
+def ses_yap(yol, sure, tohum, olaylar):
+    """Müzik + efektler; büyük vuruşlarda müzik kısa süre kısılır (ducking)."""
+    st, bilgi = muzik_uret.uret(sure, tohum)
+    if st.ndim == 1:
+        st = np.stack([st, st], axis=1)
+    st = st.astype(np.float64) * 0.75
+    n = st.shape[0]
+    fx = np.zeros(n)
+    duck = np.ones(n)
+    rng = np.random.default_rng(zlib.crc32(tohum.encode()))
+    kutuphane = {"whoosh": lambda: whoosh(rng), "vurus": lambda: vurus(rng), "tik": lambda: tik(rng),
+                 "yukselen": lambda: yukselen(rng), "zil": lambda: zil()}
+    onbellek = {}
+    for zaman, tur, hacim in olaylar:
+        if tur not in onbellek:
+            onbellek[tur] = kutuphane[tur]()
+        s = onbellek[tur] * hacim
+        if tur == "yukselen":  # yükselen ses olayın zamanında biter
+            bas = int(zaman * SR) - len(s)
+        else:
+            bas = int(zaman * SR)
+        bas = max(0, bas)
+        son = min(n, bas + len(s))
+        fx[bas:son] += s[: son - bas]
+        if tur == "vurus":
+            d = int(0.5 * SR)
+            e = np.linspace(0.45, 1, d)
+            son = min(n, bas + d)
+            duck[bas:son] = np.minimum(duck[bas:son], e[: son - bas])
+    karisim = st * duck[:, None] + fx[:, None] * 0.8
+    tepe = np.max(np.abs(karisim)) or 1
+    karisim = karisim / max(1.0, tepe / 0.95)
+    muzik_uret.yaz(yol, karisim)
+    return bilgi
+
+
+# ---------------------------------------------------------------- çizim yardımcıları
+def metin_resmi(metin, f, dolgu=(255, 255, 255), golge=True):
+    # Dikey ölçü her kelimede aynı olsun diye (kelimeler aynı satırda hizalı dursun) sabit harf kümesiyle ölçülür
+    _, ust, _, alt = f.getbbox("ÇĞİÖŞÜÂgjpqy|")
+    sol, sag = 0, int(math.ceil(f.getlength(metin)))
+    w, h = sag - sol + 16, alt - ust + 24
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if golge:
+        gol = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(gol).text((8 - sol, 14 - ust), metin, font=f, fill=(0, 0, 0, 170))
+        im = Image.alpha_composite(im, gol.filter(ImageFilter.GaussianBlur(5)))
+        d = ImageDraw.Draw(im)
+    d.text((8 - sol, 8 - ust), metin, font=f, fill=dolgu)
+    return im
+
+
+def yapistir(zemin, im, x, y, olcek=1.0, alfa=1.0):
+    if alfa <= 0.01:
+        return
+    if abs(olcek - 1) > 0.01:
+        w, h = max(1, int(im.width * olcek)), max(1, int(im.height * olcek))
+        cx, cy = x + im.width / 2, y + im.height / 2
+        im = im.resize((w, h), Image.BILINEAR)
+        x, y = int(cx - w / 2), int(cy - h / 2)
+    if alfa < 0.99:
+        a = im.getchannel("A").point(lambda v: int(v * alfa))
+        im = im.copy()
+        im.putalpha(a)
+    zemin.alpha_composite(im, (int(x), int(y)))
+
+
+def kelime_satirlari(metin, f, genislik):
+    """Kelimeleri satırlara böler; her kelime için (resim, x, y) döner."""
+    bosluk = f.getlength(" ")
+    satirlar, satir, x = [], [], 0
+    for k in metin.split():
+        w = f.getlength(k)
+        if satir and x + w > genislik:
+            satirlar.append(satir)
+            satir, x = [], 0
+        satir.append((k, x))
+        x += w + bosluk
+    if satir:
+        satirlar.append(satir)
+    return satirlar
+
+
+def degrade_zemin(tema, rng):
+    """Tema renklerinden çapraz degrade + yumuşak ışık lekeleri (bir kez çizilir)."""
+    c0, c1, c2 = renk(tema["z0"]), renk(tema["z1"]), renk(tema["z2"])
+    yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
+    t = (xx / (W / 4) * 0.4 + yy / (H / 4) * 0.6)
+    img = np.zeros((H // 4, W // 4, 3), np.float32)
+    for i in range(3):
+        img[..., i] = c0[i] * (1 - t) + c2[i] * t
+    for _ in range(3):
+        cx, cy = rng.uniform(0, W / 4), rng.uniform(0, H / 4)
+        r = rng.uniform(60, 160)
+        m = np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * r * r))[..., None]
+        img = img * (1 - m * 0.7) + np.array(c1, np.float32) * m * 0.7
+    kucuk = Image.fromarray(img.clip(0, 255).astype(np.uint8))
+    return kucuk.resize((W + 200, H + 200), Image.BICUBIC)
+
+
+def foto_hazirla(yol):
+    im = Image.open(yol).convert("RGB")
+    olcek = max((W * 1.25) / im.width, (H * 1.25) / im.height)
+    im = im.resize((int(im.width * olcek), int(im.height * olcek)), Image.LANCZOS)
+    # hafif koyulaştır ve sıcak ton
+    a = np.asarray(im).astype(np.int16)
+    a = (a * 0.62).clip(0, 255).astype(np.uint8)
+    return Image.fromarray(a)
+
+
+def foto_kare(foto, ilerleme, punch, kayma):
+    """ilerleme 0..1 boyunca yavaş zoom + kayma; punch vuruş anında ekstra zoom."""
+    z = 1.0 + 0.12 * ilerleme + punch
+    w, h = W * 1.25 / z, H * 1.25 / z
+    w, h = min(w, foto.width), min(h, foto.height)
+    cx = foto.width / 2 + kayma * (foto.width - w) / 2 * (ilerleme * 2 - 1)
+    cy = foto.height / 2
+    kutu = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    return foto.resize((W, H), Image.BILINEAR, box=kutu)
+
+
+def karartma_katmani():
+    """Üstte ve altta yazıların okunması için degrade karartma (bir kez)."""
+    y = np.linspace(0, 1, H, dtype=np.float32)
+    a = np.clip(0.55 - y * 1.4, 0, 1) + np.clip((y - 0.38) * 1.5, 0, 0.88)
+    al = (a * 255).astype(np.uint8)
+    katman = np.zeros((H, W, 4), np.uint8)
+    katman[..., 3] = al[:, None]
+    return Image.fromarray(katman, "RGBA")
+
+
+def isik_suzmesi(ilerleme, renk_):
+    """Ekranı çapraz geçen turuncu ışık (light leak); küçük çizilip büyütülür."""
+    kw, kh = W // 8, H // 8
+    yy, xx = np.mgrid[0:kh, 0:kw].astype(np.float32)
+    merkez = -40 + ilerleme * (kw + kh + 80)
+    d = (xx + yy * 0.5) - merkez
+    m = np.exp(-(d ** 2) / (2 * 18 ** 2)) * 0.55
+    k = np.zeros((kh, kw, 4), np.uint8)
+    k[..., 0], k[..., 1], k[..., 2] = renk_
+    k[..., 3] = (m * 255).astype(np.uint8)
+    return Image.fromarray(k, "RGBA").resize((W, H), Image.BILINEAR)
+
+
+def hareket_bulaniklik(kare, kayma):
+    """Yatay kayma + hareket bulanıklığı (whip pan)."""
+    a = np.asarray(kare.convert("RGB"))
+    out = np.zeros_like(a, dtype=np.uint16)
+    adim = 7
+    for i in range(adim):
+        out += np.roll(a, int(kayma + (i - adim // 2) * 22), axis=1)
+    return Image.fromarray((out // adim).astype(np.uint8)).convert("RGBA")
+
+
+def rgb_kayma(kare, miktar):
+    a = np.asarray(kare.convert("RGB")).copy()
+    m = int(miktar)
+    a[..., 0] = np.roll(a[..., 0], m, axis=1)
+    a[..., 2] = np.roll(a[..., 2], -m, axis=1)
+    return Image.fromarray(a).convert("RGBA")
+
+
+# ---------------------------------------------------------------- ana akış
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 1:
+        hv.hata("Kullanım: python3 araclar/bulten_ritim.py <haber.json>")
+    yol = os.path.abspath(args[0])
+    cikti = os.path.dirname(yol)
+    with open(yol, encoding="utf-8") as fh:
+        b = json.load(fh)
+    hv.dogrula(b, tarih_kontrol="--tarih-serbest" not in sys.argv)
+    for i, h in enumerate(b["haberler"], 1):
+        v = h.get("vurgu")
+        if v and (len(v.get("buyuk", "")) > 8 or len(v.get("kucuk", "")) > 24):
+            hv.hata(f"{i}. haberin vurgusu çok uzun (buyuk en fazla 8, kucuk en fazla 24 karakter).")
+
+    tohum = f"{b['tarih']}-{b['tur']}-ritim"
+    r = random.Random(tohum)
+    tema = r.choice(hv.TEMALAR)
+    V, I2, K = renk(tema["vurgu"]), renk(tema["ikinci"]), renk(tema["koyu"])
+
+    # Tempo önce belirlenir, görüntü vuruşlara oturur.
+    muzik_tohum = f"{b['tarih']}-{b['tur']}"
+    # muzik_uret.uret ilk olarak tempoyu seçer; aynı tohumla aynı tempo bulunur
+    tempo = random.Random(muzik_tohum).choice([112, 116, 120, 124, 126, 128])
+    vur = 60.0 / tempo
+    haberler = b["haberler"]
+    n = len(haberler)
+    GIRIS = 8 * vur            # 2 ölçü
+    HABER = 12 * vur           # 3 ölçü
+    SON = 6 * vur
+    sure = GIRIS + n * HABER + SON
+    bolum_bas = [GIRIS + i * HABER for i in range(n)]
+    son_bas = GIRIS + n * HABER
+
+    yil, ay, gun = (int(x) for x in b["tarih"].split("-"))
+    etiket = f"{gun} {hv.AYLAR[ay - 1]} · {'SABAH' if b['tur'] == 'sabah' else 'AKŞAM'}"
+    kanca = b.get("kanca") or f"{n} haber, {int(sure)} saniye"
+
+    # --- sabit katmanlar
+    zemin = degrade_zemin(tema, r)
+    karart = karartma_katmani()
+    fotolar = []
+    for h in haberler:
+        kl = [p for p in hv.arka_planlar(h, cikti) if hv.foto_mu(p)]
+        fotolar.append([foto_hazirla(p) for p in kl[:2]])
+
+    logo = metin_resmi("SabaHaber", font("siyah", 50), golge=False)
+    piyasa = None if "--piyasa-yok" in sys.argv else hv.piyasa_getir()
+    if piyasa:
+        f_p = font("kalin", 32)
+        serit_w = 780
+        p_im = metin_resmi(piyasa, f_p, golge=False)
+        serit_uzun = Image.new("RGBA", (p_im.width * 2, 60), K + (235,))
+        serit_uzun.alpha_composite(p_im, (0, 30 - p_im.height // 2 + 4))
+        serit_uzun.alpha_composite(p_im, (p_im.width, 30 - p_im.height // 2 + 4))
+        p_etiket = Image.new("RGBA", (180, 60), V + (255,))
+        ImageDraw.Draw(p_etiket).text((90, 31), "PİYASA", font=f_p, fill="white", anchor="mm")
+
+    def ust_serit(kare, bilgi, t_bas, t):
+        k = yumusak((t - t_bas) / 0.35)
+        y = int(240 - 140 * (1 - k))
+        ser = Image.new("RGBA", (960, 96), K + (200,))
+        d = ImageDraw.Draw(ser)
+        d.rectangle((0, 0, 10, 96), fill=V)
+        ser.alpha_composite(logo, (30, 48 - logo.height // 2))
+        d.text((940, 50), bilgi, font=font("kalin", 32), fill=I2, anchor="rm")
+        yapistir(kare, ser, 60, y, alfa=k)
+
+    def alt_parcalar(kare, t, alt_metin=None, alt_bas=0):
+        if alt_metin:
+            a = yumusak((t - alt_bas) / 0.4)
+            im = metin_resmi(alt_metin, font("normal", 28), (228, 230, 235))
+            yapistir(kare, im, 60, 1372, alfa=a)
+        if piyasa:
+            kare.alpha_composite(p_etiket, (60, 1432))
+            off = int(t * 110) % p_im.width
+            kare.alpha_composite(serit_uzun.crop((off, 0, off + serit_w, 60)), (240, 1432))
+
+    def kelime_kelime(kare, metin, f, x0, y0, t, t_bas, aralik, satir_h, genislik=960, renkli=None):
+        satirlar = kelime_satirlari(metin, f, genislik)
+        j = 0
+        for si, satir in enumerate(satirlar):
+            for k, kx in satir:
+                kb = t_bas + j * aralik
+                p = (t - kb) / 0.28
+                if p > 0:
+                    dol = renkli if (renkli and k.strip(".,") in renkli[0]) else (255, 255, 255)
+                    if renkli and k.strip(".,") in renkli[0]:
+                        dol = renkli[1]
+                    im = metin_resmi(k, f, dol)
+                    olc = 1.0 + 0.35 * (1 - zipla(p))
+                    yapistir(kare, im, x0 + kx - 8, y0 + si * satir_h + int(30 * (1 - yumusak(p))),
+                             olcek=olc, alfa=yumusak(p * 1.6))
+                j += 1
+        return len(satirlar), j
+
+    olaylar = []  # (zaman, tür, hacim)
+    # Ses olayları
+    olaylar.append((0.02, "vurus", 1.0))
+    for j in range(len(kanca.split())):
+        olaylar.append((2 * vur + j * vur / 2, "tik", 0.8))
+    olaylar.append((GIRIS - 0.05, "yukselen", 0.6))
+    for i, h in enumerate(haberler):
+        t0 = bolum_bas[i]
+        olaylar.append((t0 - 0.2, "whoosh", 1.0))
+        for j in range(len(h["baslik"].split())):
+            olaylar.append((t0 + 2 * vur + j * vur / 4, "tik", 0.45))
+        if h.get("vurgu"):
+            olaylar.append((t0 + 6 * vur, "vurus", 0.9))
+        if len(fotolar[i]) == 2:
+            olaylar.append((t0 + 6 * vur - 0.15, "whoosh", 0.5))
+    olaylar.append((son_bas - 0.2, "whoosh", 1.0))
+    olaylar.append((son_bas + 1 * vur, "vurus", 1.0))
+    olaylar.append((son_bas + 2 * vur, "zil", 0.8))
+
+    def kare_ciz(t):
+        # ---- giriş
+        if t < GIRIS:
+            kx = int(100 * math.sin(t * 0.6))
+            kare = zemin.crop((100 + kx, 100, 100 + kx + W, 100 + H)).convert("RGBA")
+            # akan çapraz çizgiler
+            d = ImageDraw.Draw(kare, "RGBA")
+            for s in range(-4, 12):
+                x = (s * 220 + t * 260) % (W + 1100) - 600
+                d.polygon([(x, 0), (x + 40, 0), (x + 40 + 600, H), (x + 600, H)], fill=V + (14,))
+            ust_serit(kare, etiket, 0.15, t)
+            # logo çarpması
+            p = t / (vur * 1.2)
+            if p < 1.6:
+                bl = metin_resmi("SabaHaber", font("siyah", 150))
+                yapistir(kare, bl, (W - bl.width) / 2, 760, olcek=1 + 0.8 * (1 - zipla(p)),
+                         alfa=min(1, p * 3) * (1 - yumusak((p - 1.2) / 0.4)))
+            # kanca kelime kelime (2. vuruştan itibaren)
+            if t > 2 * vur:
+                etk = metin_resmi(f"BUGÜN {n} HABER", font("kalin", 40), (20, 20, 20), golge=False)
+                kutu = Image.new("RGBA", (etk.width + 40, 70), V + (255,))
+                kutu.alpha_composite(etk, (20, 35 - etk.height // 2))
+                a = yumusak((t - 2 * vur) / 0.3)
+                yapistir(kare, kutu, 60 - 300 * (1 - a), 500, alfa=a)
+                kelime_kelime(kare, kanca, font("siyah", 100), 60, 600, t, 2 * vur + 0.05, vur / 2, 118)
+            alt_parcalar(kare, t)
+            # flaş ve glitch
+            if t < 0.25:
+                kare = rgb_kayma(kare, 30 * (1 - t / 0.25))
+                beyaz = Image.new("RGBA", (W, H), (255, 255, 255, int(255 * (1 - t / 0.25))))
+                kare.alpha_composite(beyaz)
+            return kare
+
+        # ---- haberler
+        for i, h in enumerate(haberler):
+            t0 = bolum_bas[i]
+            if t0 <= t < t0 + HABER:
+                lt = t - t0
+                fl = fotolar[i]
+                ikinci = len(fl) == 2 and lt >= 6 * vur
+                if fl:
+                    foto = fl[1] if ikinci else fl[0]
+                    yerel = (lt - 6 * vur) / (6 * vur) if ikinci else lt / (6 * vur if len(fl) == 2 else HABER)
+                    faz = (lt % vur) / vur
+                    punch = 0.035 * math.exp(-faz * 6) if lt > 2 * vur else 0
+                    kare = foto_kare(foto, yerel, punch, 1 if i % 2 else -1).convert("RGBA")
+                else:
+                    kx = int(60 * math.sin(t * 0.8))
+                    kare = zemin.crop((100 + kx, 100, 100 + kx + W, 100 + H)).convert("RGBA")
+                kare.alpha_composite(karart)
+                # ışık süzmesi bölüm başında
+                if lt < 1.2:
+                    kare.alpha_composite(isik_suzmesi(lt / 1.2, V))
+                bilgi = f"{i + 1}/{n} · {hv.buyuk(h['kategori'])}"
+                ust_serit(kare, bilgi, t0 + 0.1, t)
+                # başlık kelime kelime
+                f_b = font("siyah", 84)
+                satir_say, _ = kelime_kelime(kare, h["baslik"], f_b, 60, 560, t, t0 + 2 * vur, vur / 4, 100)
+                # turuncu alt çizgi uzar
+                cz = yumusak((t - (t0 + 2 * vur)) / 0.6)
+                ImageDraw.Draw(kare).rectangle((60, 560 + satir_say * 100 + 18, 60 + int(260 * cz),
+                                                560 + satir_say * 100 + 30), fill=V)
+                y2 = 560 + satir_say * 100 + 80
+                v = h.get("vurgu")
+                if v:
+                    p = (t - (t0 + 6 * vur)) / 0.35
+                    if p > 0:
+                        bb = metin_resmi(v["buyuk"], font("siyah", 210), (255, 255, 255))
+                        kk = metin_resmi(v.get("kucuk", ""), font("kalin", 42), (255, 255, 255)) if v.get("kucuk") else None
+                        kutu_w = max(bb.width, kk.width if kk else 0) + 80
+                        kutu_h = bb.height + (kk.height if kk else 0) + 40
+                        kutu = Image.new("RGBA", (kutu_w, kutu_h), (0, 0, 0, 0))
+                        ImageDraw.Draw(kutu).rounded_rectangle((0, 0, kutu_w - 1, kutu_h - 1), 28,
+                                                                fill=V + (235,))
+                        kutu.alpha_composite(bb, (40, 6))
+                        if kk:
+                            kutu.alpha_composite(kk, (44, bb.height + 4))
+                        yapistir(kare, kutu, 60, y2, olcek=1 + 0.6 * (1 - zipla(p)), alfa=yumusak(p * 2))
+                        if p < 0.5:  # çarpma anında hafif sarsıntı
+                            s = int(14 * (1 - p / 0.5) * math.sin(p * 60))
+                            kare = Image.fromarray(np.roll(np.asarray(kare), s, axis=0))
+                else:
+                    f_d = font("normal", 48)
+                    a = yumusak((t - (t0 + 5 * vur)) / 0.4)
+                    satirlar = hv.satirla(h["detaylar"][0], 34)
+                    for si, st in enumerate(satirlar):
+                        yapistir(kare, metin_resmi(st, f_d), 60 - 60 * (1 - a), y2 + si * 64, alfa=a)
+                alt = "Kaynak: " + ", ".join(h["kaynaklar"])
+                if h.get("foto_atif"):
+                    alt += " · " + h["foto_atif"].split(" (")[0]
+                elif fl:
+                    alt += " · Temsili görüntü"
+                alt_parcalar(kare, t, alt, t0 + 4 * vur)
+                return kare
+
+        # ---- son
+        lt = t - son_bas
+        kx = int(100 * math.sin(t * 0.6))
+        kare = zemin.crop((100 + kx, 100, 100 + kx + W, 100 + H)).convert("RGBA")
+        if lt < 1.2:
+            kare.alpha_composite(isik_suzmesi(lt / 1.2, V))
+        ust_serit(kare, etiket, son_bas, t)
+        p = (lt - vur) / 0.35
+        if p > 0:
+            yapistir(kare, metin_resmi("Takip et", font("siyah", 140)), 60, 620,
+                     olcek=1 + 0.5 * (1 - zipla(p)), alfa=yumusak(p * 2))
+        p2 = (lt - 1.5 * vur) / 0.35
+        if p2 > 0:
+            hesap = metin_resmi("@sabahabertr", font("siyah", 76), golge=False)
+            kutu = Image.new("RGBA", (hesap.width + 50, 110), V + (255,))
+            kutu.alpha_composite(hesap, (25, 55 - hesap.height // 2 + 4))
+            yapistir(kare, kutu, 60 - 400 * (1 - yumusak(p2)), 810)
+        p3 = (lt - 2.5 * vur) / 0.4
+        if p3 > 0:
+            yapistir(kare, metin_resmi("Sabah 08:30 · Akşam 19:30", font("kalin", 48), I2), 60, 960,
+                     alfa=yumusak(p3))
+        alt_parcalar(kare, t)
+        return kare
+
+    def gecisli_kare(t):
+        """Bölüm sınırlarında whip pan: çıkan sola kayar, giren sağdan gelir, hareket bulanıklığıyla."""
+        sinirlar = bolum_bas + [son_bas]
+        for s in sinirlar:
+            if s - 0.2 <= t < s:
+                k = yumusak((t - (s - 0.2)) / 0.2)
+                return hareket_bulaniklik(kare_ciz(t), -k * W * 0.6)
+            if s <= t < s + 0.2:
+                k = 1 - yumusak((t - s) / 0.2)
+                return hareket_bulaniklik(kare_ciz(t), k * W * 0.6)
+        return kare_ciz(t)
+
+    # --- ses
+    gecici = os.path.join(cikti, "_ritim_ses.wav")
+    bilgi = ses_yap(gecici, sure, muzik_tohum, olaylar)
+
+    # --- görüntü
+    video = os.path.join(cikti, "video-ritim.mp4")
+    komut = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+             "-r", str(FPS), "-i", "-", "-i", gecici, "-map", "0:v", "-map", "1:a",
+             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+             "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", video]
+    ff = subprocess.Popen(komut, stdin=subprocess.PIPE)
+    toplam = int(sure * FPS)
+    kontrol_zaman = [GIRIS - 0.3] + [bb + HABER - 0.4 for bb in bolum_bas] + [sure - 0.2]
+    kontrol = []
+    for fi in range(toplam):
+        t = fi / FPS
+        kare = gecisli_kare(t).convert("RGB")
+        if any(abs(t - kz) < 0.5 / FPS for kz in kontrol_zaman):
+            kontrol.append(kare.resize((360, 640)))
+        ff.stdin.write(kare.tobytes())
+    ff.stdin.close()
+    ff.wait()
+    os.remove(gecici)
+    if ff.returncode != 0:
+        hv.hata("ffmpeg video üretemedi")
+    if kontrol:
+        serit = Image.new("RGB", (360 * len(kontrol), 640))
+        for i, k in enumerate(kontrol):
+            serit.paste(k, (i * 360, 0))
+        serit.save(os.path.join(cikti, "kare-ritim.jpg"), quality=88)
+    print(f"Video hazır: {video} ({sure:.1f} sn, tempo {tempo}, tema {tema['ad']}, müzik tempo {bilgi['tempo']})")
+
+
+if __name__ == "__main__":
+    main()
