@@ -6,3 +6,7 @@ SUPABASE_URL=
 SUPABASE_SECRET_KEY=
 PIXABAY_API_KEY=
 PEXELS_API_KEY=
+# YouTube (Google Cloud > Clients > Masaüstü uygulaması); YT_REFRESH_TOKEN'ı 'py araclar\yt_yukle.py yetki' kendisi yazar
+YT_CLIENT_ID=
+YT_CLIENT_SECRET=
+YT_REFRESH_TOKEN=
