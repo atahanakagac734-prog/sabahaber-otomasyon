@@ -14,7 +14,14 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - Onları asla ekrana yazdırma, koda veya başka bir dosyaya kopyalama, sohbete yapıştırma.
 
 ## Dosya yolları (önemli)
-- ig-* skill'leri ya plugin olarak (`/plugin install instagram-agent`) ya da `.claude/skills/ig-*` klasörlerinde kurulu.
+- ig-* skill'leri sadece laptoptaki `reel-studio/.claude/skills/ig-*` klasöründe kurulu; bu depoda ve buluttaki zamanlanmış görevde yoklar. Skill'lerin araçları İngilizce'ye göre yazılmış ve Türkçe metni bozuyor (ör. `humanize.py` "15. haftasında" kelimesini "15. Haftasında" yapıyor, `hookscore.py` her Türkçe kancaya 30/100 veriyor). Bu yüzden paylaşım akışlarında doğrudan çağrılmazlar.
+- Skill'lerin Türkçe'de doğru çalışan kuralları `araclar/metin_kontrol.py` içinde (14 Aralık 2026):
+  - ig-human: görünmez karakter, em dash, kıvrık tırnak temizliği (kelimelere dokunmaz) ve abartılı ifade listesi.
+  - ig-caption: ilk satır 125 karakterde tam görünür, en fazla 5 hashtag en altta, açıklamada link yok, `Kaynak:` satırı var.
+  - ig-reel: ekran yazıları kısa (kanca en fazla 50 karakter, bülten başlığı 60, elle haber başlığı 40).
+  - ig-story: Story'nin yazı güvenli alanı (y 250-1600); aşağıdaki "y 250-1500" kuralı bunun içinde kaldığı için ek iş gerekmiyor. Skill'in anket/soru kutusu önerileri API ile atılamadığı için kullanılmıyor.
+- Hem rutin bültende hem elle haberde, paylaşımdan önce `metin_kontrol.py` çalışır; `HATA` verirse paylaşılmaz.
+- ig-audit, ig-plan, ig-profile, ig-viral, ig-carousel, ig-repurpose, ig-comment, ig-reply, ig-dm paylaşım akışlarına bağlı değil. Atahan isterse sohbette (laptopta) elle kullanılır; yorum/DM skill'leri "Hesap güvenliği" kurallarına ve onay kuralına tabidir.
 - Skill'ler `~/.claude/instagram/` yolundan bahsediyor. Bu projede o yolun yerine her zaman `./instagram/` klasörünü kullan:
   - ses profili: `./instagram/voice.md`
   - viral örnekler: `./instagram/swipe.md`
@@ -95,5 +102,6 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
 - Atahan'ın elle verdiği tek haber, kısa (~9 sn) bir Reel olarak paylaşılır (Atahan'ın kararı, 14 Aralık 2026: takipçi azken Reel daha çok erişim alıyor; önceki "tek fotoğraflı post" kuralının yerine geçer). Reel, `elle_post.py`'nin ürettiği haber görselinden yapılır (`reel.mp4` + `kapak.jpg`); bülten Reel şablonu kullanılmaz. Rutin bülten sistemine (zamanlama, `haber.json`, Reel şablonu, `log.md`) dahil edilmez; kaydı `elle-haber/kayit.md`'de tutulur.
 - Görsel: önce `python3 araclar/foto_bul.py --kisi "Ad Soyad" <klasör>/foto.jpg` (kişi haberi) ya da konu araması, sonra `python3 araclar/elle_post.py <klasör>/post.json` ile 1080x1350 `gorsel.jpg`, ondan 1080x1920 `reel.mp4`, `kapak.jpg` ve `story.jpg`. Fotoğraf yoksa aynı araç tasarım kart çizer. Vefat gibi üzücü haberlerde `post.json`'a `"sessiz": true` yaz (hareketli müzik olmaz).
 - Fotoğrafın `ATIF:` satırı açıklamada `Kaynak:` satırının altına eklenir.
+- Paylaşmadan önce metin kontrolü: `python3 araclar/metin_kontrol.py <klasör>/aciklama.txt --post <klasör>/post.json --duzelt`. `HATA` varsa metni düzelt ve tekrar çalıştır; geçmeden paylaşma.
 - Story: Reel paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`--story`); Reel yerine istisnai olarak tek fotoğraf atılırsa Story için `story.jpg` kullanılır (resmi API, `media_type=STORIES`; elle iş akışında `ig_yukle.py story --hesap sabahabertr --gorsel <klasör>/story.jpg` EVET ister). Bülten Story'siyle karıştırılmaz.
 - Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.
