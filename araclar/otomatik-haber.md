@@ -56,7 +56,11 @@ Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saa
 
 `kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). İlk ya da en ilginç haber hakkında bir soru ya da yarım bilgi olur ama **cevabı ve başlığı vermez** (ör. "Kadıköy'deki maçta kazanan kim?", "Karadeniz'de hangi illerde okullar tatil?"). Doğru olmalı, abartı, "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
 
-`aciklama.txt`: İlk satır bültenin adı ve tarihi ("Akşam bülteni, 13 Aralık"). Sonra her haber için 1-2 cümlelik özet (videoda yer almayan detaylar burada). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag. "Son dakika", "şok", "flaş", em dash (—) ve abartılı kelimeler yok.
+`aciklama.txt`: İlk satır bültenin adı ve tarihi ("Akşam bülteni, 13 Aralık"). Sonra her haber için 1-2 cümlelik özet (videoda yer almayan detaylar burada). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag, en altta tek satırda. "Son dakika", "şok", "flaş", em dash (—), link ve abartılı kelimeler yok.
+
+**Metin kontrolü (ig-human + ig-caption skill'lerinin Türkçe kuralları):** `haber.json` ve `aciklama.txt` yazıldıktan sonra çalıştır:
+`python3 araclar/metin_kontrol.py videolar/otomatik/<klasör>/aciklama.txt --haber videolar/otomatik/<klasör>/haber.json --duzelt`
+Araç görünmez karakterleri ve em dash/kıvrık tırnakları kendisi düzeltir. `HATA` satırı çıkarsa metni (`aciklama.txt` ya da `haber.json`) kendi cümlelerinle düzelt ve tekrar çalıştır. İki düzeltmeden sonra hâlâ `HATA` varsa paylaşma, günlüğe "metin kontrolü geçmedi: <hata>" yaz ve dur. Skill'lerin kendi İngilizce araçlarını (`humanize.py`, `detect.py`, `caption.py`, `hookscore.py`) bu akışta çalıştırma: Türkçe metni bozuyorlar.
 
 `rapor.json`:
 ```json
