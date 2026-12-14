@@ -11,8 +11,8 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 
 ## 2. Bülten: 3-4 haber
 Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan (ör. spor) en fazla 2 haber**. `rapor.json`'da her haberin `kategori` alanı da olsun.
-- **Akşam bülteni (TUR=aksam):** Mutlaka 1 spor haberi: bu akşam oynanacak önemli bir maç varsa maçın saati, stadı, yayın kanalı ve takımların puan durumu; biten maç varsa skoru ve golleri atanlar. Gerisi günün gündem, ekonomi, hava durumu, dünya haberleri.
-- **Sabah bülteni (TUR=sabah):** Dünkü önemli maçların sonuçları (varsa), bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar), ekonomi ve dünyadan bir haber.
+- **Akşam bülteni (TUR=aksam):** günün ilgi çekici gündem, spor, ekonomi, hava durumu, dünya, bilim ve kültür haberleri. Spor haberi zorunlu değil.
+- **Sabah bülteni (TUR=sabah):** bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar), ekonomi ve dünyadan bir haber.
 - Haber bulmak için `python3 araclar/haber_topla.py --saat 14` çalıştır. Çıktının iki bölümü var: birden çok kaynakta geçen olaylar ve **tek güvenilir kaynaktan haberler** (AA, TRT Haber, BBC Türkçe, DW Türkçe; ikinci kaynak gerekmez). İkisinden de seçebilirsin; çok kaynakta geçmesi bir haberi daha iyi yapmaz. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
 
 **İlgi çekicilik (Atahan'ın kuralı, 14 Aralık 2026):** yasak olmayan adaylar arasından insanların konuşacağı, paylaşacağı, "bunu duydun mu?" diyeceği haberleri seç. Önce ilgi çekici olanı seç, sonra doğrula; sıkıcı ama kolay doğrulanan bir haberi, ilginç bir haberin yerine koyma. Öncelik sırası:
@@ -21,7 +21,8 @@ Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan 
   3. Herkesin hayatına dokunan: maaş, fiyat, vergi, tatil, ulaşım, hava durumu uyarısı.
   Kurum içi toplantılar, protokol ziyaretleri, ödül törenleri, "çalışma başlatıldı" türü duyurular ve rakam yığını ekonomi haberleri son tercih olsun. Her haber için kendine sor: "Bunu gören biri videoyu durdurur mu?" Cevap hayırsa daha ilginç bir aday ara. Bu kural aşağıdaki "seçme" listesini gevşetmez.
 
-Maçlar: o akşam büyük bir maç varsa (derbi, milli maç, Avrupa kupası) saat, stat ve yayın kanalıyla ilk sıralara koy. Maç bittiyse ve sonucu güvenilir bir kaynakta (3. adımdaki kurala göre) gördüysen skoru ver. Sonucu doğrulayamıyorsan sadece kaynakta yazanı yaz; saat geçti diye "başladı" ya da "bitti" deme. Sabah bülteninde dünkü maçı sonucu olmadan verme.
+**Maç haberleri (Atahan'ın kuralı, 14 Aralık 2026: "her haberde maç haberi paylaşma, sadece derbi falan olduğunda paylaş"):** her bültene maç haberi koyma. Maç haberi (maç öncesi, saat, yayın kanalı, skor) sadece büyük maçlarda verilir: Galatasaray, Fenerbahçe, Beşiktaş ve Trabzonspor'un birbiriyle oynadığı derbiler, milli takım maçları, Türk takımlarının Avrupa kupası maçları, final ve şampiyonluğu belirleyen maçlar. Sıradan lig maçlarını (ön izleme ya da sonuç) seçme. Maç dışındaki ilgi çekici spor haberleri (transfer, teknik direktör değişikliği, istifa, rekor, F1, NBA) bu kurala girmez, seçilebilir.
+Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıralara koy. Maç bittiyse ve sonucu güvenilir bir kaynakta (3. adımdaki kurala göre) gördüysen skoru ver. Sonucu doğrulayamıyorsan sadece kaynakta yazanı yaz; saat geçti diye "başladı" ya da "bitti" deme. Sabah bülteninde dünkü büyük maçı sonucu olmadan verme.
 
 Şu konuları **seçme**:
 - Son dakika gelişmeleri, sonucu henüz belli olmayan olaylar, iddia ve söylentiler.
