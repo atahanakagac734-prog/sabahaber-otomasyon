@@ -15,7 +15,7 @@ Atahan: "Şimdiden kur. Ama hemen kullanmaya başlama. 15 tane videodan sonra ku
 ## 2. Yorum (ig-audit skill'inin kuralları, Türkçe)
 Rapor dosyasını oku ve en sondaki `{{YORUM}}` yerine 3-5 maddelik Türkçe bir yorum yaz:
 - Ham izlenmeye değil **sıra dışılık katına** (izlenme / hesabın medyanı) ve **gönderme oranına** (paylaşım / erişim) bak.
-- En iyi ve en zayıf Reel'ler arasındaki farkı bul: tür (sabah/akşam bülteni, elle haber), konu (ilk satırdan ve haber başlıklarından), uzunluk. Gün ve saate **en son** bak.
+- En iyi ve en zayıf Reel'ler arasındaki farkı bul: tür (sabah/öğle/akşam bülteni, elle haber), konu (ilk satırdan ve haber başlıklarından), uzunluk. Gün ve saate **en son** bak.
 - Erişim yüksek ama takip yoksa bunun video değil profil sorunu olduğunu söyle.
 - Her bulguyu kanıtıyla (sayı ve n) yaz ve ne kadar emin olduğunu söyle. Az veriyle örüntü uydurma; "bu kadar veriyle söylenemez" demek daha doğru.
 - Sonunda tek satır: **DAHA ÇOK:** ... ve **DAHA AZ:** ...

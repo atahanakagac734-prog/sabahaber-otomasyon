@@ -17,7 +17,7 @@ Kullanım (reel-studio klasöründe):
 
 Bülten dosyası şöyle olmalı:
 {
-  "tur": "sabah",                         (sabah ya da aksam)
+  "tur": "sabah",                         (sabah, ogle ya da aksam)
   "tarih": "2026-12-14",                  (bugünün tarihi olmalı)
   "kanca": "Kadıköy'deki maçta kazanan kim?",   (isteğe bağlı, en fazla 50 karakter: girişte görünen
                                            merak cümlesi; cevabı/başlığı vermez, doğru ve abartısız olur)
@@ -101,6 +101,9 @@ def hata(mesaj):
     sys.exit(1)
 
 
+TUR_ADLARI = {"sabah": "SABAH", "ogle": "ÖĞLE", "aksam": "AKŞAM"}
+
+
 def font_bul(tur):
     for yol in FONT_ADAYLARI[tur]:
         if os.path.exists(yol):
@@ -120,8 +123,8 @@ def dogrula(b, tarih_kontrol=True):
     for alan in ("tur", "tarih", "haberler"):
         if alan not in b:
             hata(f"haber.json içinde '{alan}' yok.")
-    if b["tur"] not in ("sabah", "aksam"):
-        hata("tur 'sabah' ya da 'aksam' olmalı.")
+    if b["tur"] not in TUR_ADLARI:
+        hata("tur 'sabah', 'ogle' ya da 'aksam' olmalı.")
     if tarih_kontrol and b["tarih"] != datetime.date.today().isoformat():
         hata(f"tarih bugünün tarihi değil: {b['tarih']} (bugün {datetime.date.today().isoformat()}).")
     if not (3 <= len(b["haberler"]) <= 4):
@@ -256,7 +259,7 @@ def main():
 
     yil, ay, gun = (int(x) for x in b["tarih"].split("-"))
     # Üst şeritte logonun yanına sığsın diye kısa: "14 ARALIK  ·  AKŞAM"
-    etiket = f"{gun} {AYLAR[ay - 1]}  ·  {'SABAH' if b['tur'] == 'sabah' else 'AKŞAM'}"
+    etiket = f"{gun} {AYLAR[ay - 1]}  ·  {TUR_ADLARI[b['tur']]}"
     haberler = b["haberler"]
     n = len(haberler)
 
@@ -373,7 +376,7 @@ def main():
         f.append(yazi("Takip et", "kalin", 120, MUREKKEP, 60, 640, bas + 0.1, bit))
         kayan_kutu(60, 810, 640, 96, V, bas + 0.2, bit)
         f.append(yazi("@sabahabertr", "kalin", 72, MUREKKEP, 84, 820, bas + 0.3, bit, golge=False))
-        f.append(yazi("Sabah 08:30  ·  Akşam 19:30", "kalin", 44, I2, 60, 960, bas + 0.4, bit))
+        f.append(yazi("08:30  ·  13:30  ·  19:30", "kalin", 44, I2, 60, 960, bas + 0.4, bit))
         kareler.append(("kare-son.png", sure - 0.3))
 
         # Arka planlar: giriş ve son hareketli degrade, haberlerde konuyla ilgili görüntüler
