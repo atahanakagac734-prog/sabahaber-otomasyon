@@ -86,11 +86,14 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
   - Girişte haber başlıkları verilmez; merak uyandıran, cevabı vermeyen kısa bir "kanca" cümlesi ve konu etiketleri olur.
   - Videolar eskisinden biraz kısa (3 haber ~25 sn).
   - Renkli, turuncu vurgulu temalar; kapanış kartı simsiyah olmaz.
-  - Her videonun görselli ve açıklamalı bir kapağı olur (`kapak.jpg`), Instagram'a kapak olarak gönderilir.
+  - Her videonun görselli bir kapağı olur (`kapak.jpg`), Instagram'a kapak olarak gönderilir.
+- Sade ekran (Atahan'ın kuralı, 14 Aralık 2026): bir karede en fazla 6 parça olur. Haber karesi: arka plan görseli, tek üst şerit (logo + numara + kategori), kısa başlık, tek kısa cümle, tek alt satır (kaynak + "Temsili görüntü" ya da fotoğraf atfı), piyasa şeridi. Detaylar videoya değil açıklamaya yazılır. Kapak: görsel, üst şerit, büyük başlık.
+- Story (Atahan'ın isteği, 14 Aralık 2026): her bülten Reel'i paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`ig_yukle.py yukle ... --story`). Story paylaşılamazsa Reel geri alınmaz, tekrar denenmez. Story'ler günlük paylaşım sınırına sayılmaz.
 - Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den (video ya da fotoğraf), temsili görüntü olarak işaretlenir. Kişi haberinde Commons'tan serbest lisanslı kişi fotoğrafı kullanılabilir; o zaman videoda "Temsili görüntü" yerine atıf satırı yazar (`foto_atif`).
 
 ## Elle verilen haberler (rutin bültenden ayrı)
 - Atahan'ın elle verdiği tek haber, Reel değil tek fotoğraflı post olur. Rutin bülten sistemine (zamanlama, `haber.json`, Reel şablonu, `log.md`) dahil edilmez; kaydı `elle-haber/kayit.md`'de tutulur.
 - Görsel: önce `python3 araclar/foto_bul.py --kisi "Ad Soyad" <klasör>/foto.jpg` (kişi haberi) ya da konu araması, sonra `python3 araclar/elle_post.py <klasör>/post.json` ile 1080x1350 `gorsel.jpg`. Fotoğraf yoksa aynı araç tasarım kart çizer.
 - Fotoğrafın `ATIF:` satırı açıklamada `Kaynak:` satırının altına eklenir.
+- Story: `elle_post.py` aynı klasöre 1080x1920 `story.jpg` de üretir. Post paylaşıldıktan hemen sonra bu görsel Story olarak paylaşılır (resmi API, `media_type=STORIES`; elle iş akışında `ig_yukle.py story --hesap sabahabertr --gorsel <klasör>/story.jpg` EVET ister). Bülten Story'siyle karıştırılmaz.
 - Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.

@@ -21,14 +21,14 @@ post.json:
                                              yanındaki foto.json'dan atıf satırı otomatik okunur)
 }
 
-Çıktı: aynı klasöre gorsel.jpg. Fotoğraf kullanıldıysa atıf satırı ekrana da yazılır; açıklamaya
+Çıktı: aynı klasöre gorsel.jpg ve Story için 1080x1920 story.jpg (post görseli bulanık zemin üstünde). Fotoğraf kullanıldıysa atıf satırı ekrana da yazılır; açıklamaya
 (aciklama.txt) "Kaynak" satırının altına aynen eklenmelidir.
 """
 import json
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 GEN, YUK = 1080, 1350
 KENAR = 80
@@ -83,6 +83,22 @@ def kapla(resim, w, h, odak_y=0.35):
     x = (r.width - w) // 2
     y = int(max(0, min(r.height - h, r.height * odak_y - h / 2)))
     return r.crop((x, y, x + w, y + h))
+
+
+def story_yap(img, klasor):
+    """Story (1080x1920): post görseli ortada, aynı görselin bulanık ve koyu hali zeminde, üstte kısa etiket.
+    Yazılar x 60-1020 ve y 250-1500 içinde kalır."""
+    zemin = kapla(img, 1080, 1920, 0.5).resize((270, 480)).filter(ImageFilter.GaussianBlur(12)).resize((1080, 1920))
+    zemin = Image.blend(zemin, Image.new("RGB", zemin.size, ZEMIN), 0.55)
+    kart = img.resize((920, 1150), Image.LANCZOS)
+    zemin.paste(kart, (80, 340))
+    ciz = ImageDraw.Draw(zemin)
+    ciz.rectangle((76, 336, 1003, 1493), outline=TURUNCU, width=4)
+    ciz.rectangle((80, 262, 92, 302), fill=TURUNCU)
+    ciz.text((110, 260), "Yeni gönderi  ·  @sabahabertr", font=font("yari", 36), fill=BEYAZ)
+    cikti = os.path.join(klasor, "story.jpg")
+    zemin.save(cikti, "JPEG", quality=92)
+    print(f"Story görseli: {cikti}")
 
 
 def main():
@@ -186,6 +202,7 @@ def main():
     cikti = os.path.join(klasor, "gorsel.jpg")
     img.save(cikti, "JPEG", quality=92)
     print(f"Hazır: {cikti} ({'fotoğraflı' if foto else 'tasarım kart'})")
+    story_yap(img, klasor)
     if atif:
         print(f"ATIF (açıklamaya ekle): {atif}")
 

@@ -9,10 +9,15 @@ Kullanım (reel-studio klasöründe, PowerShell'de):
   py araclar\\ig_yukle.py yukle    --hesap sabahabertr --video videolar\\saba-tanitim.mp4 --aciklama-dosyasi aciklama.txt
   (ya da --video yerine herkese açık bir --video-url verilebilir)
   py araclar\\ig_yukle.py yenile   --hesap sabahabertr
+  py araclar\\ig_yukle.py story    --hesap sabahabertr --gorsel <klasor>\\story.jpg   (ya da --video; EVET ister)
+
+Story (Atahan'ın isteği, 14 Aralık 2026): yukle komutuna --story eklenirse Reel paylaşıldıktan hemen sonra
+aynı video Story olarak da paylaşılır (otomatik modda da). Story paylaşılamazsa Reel geri alınmaz, sadece uyarı
+yazılır. Story'ler log.md'ye "Story" / "Story otomatik" olarak yazılır ve günlük otomatik Reel sınırına sayılmaz.
 
 Otomatik mod (zamanlanmış haber paylaşımı, EVET sormaz ama sıkı kontrol yapar):
   py araclar\\ig_yukle.py yukle --hesap sabahabertr --video <klasor>\\video.mp4 \\
-      --aciklama-dosyasi <klasor>\\aciklama.txt --otomatik --rapor <klasor>\\rapor.json --saat 08:30
+      --aciklama-dosyasi <klasor>\\aciklama.txt --otomatik --rapor <klasor>\\rapor.json --saat 08:30 --story
 
 Anahtarlar .env.local dosyasından okunur (asla ekrana yazılmaz):
   IG_SABAHABERTR_TOKEN=...      (Meta panelinden üretilen erişim anahtarı)
@@ -341,6 +346,7 @@ def yukle(args):
     print(f"Hesap     : @{hesap}")
     print(f"Video     : {args.video or args.video_url}")
     print(f"Ana akışta da göster: {'evet' if args.akista_goster else 'hayır'}")
+    print(f"Story olarak da paylaş: {'evet' if args.story else 'hayır'}")
     print("Açıklama  :")
     print(aciklama or "(boş)")
     print("=" * 60)
@@ -373,13 +379,21 @@ def yukle(args):
             print("UYARI: Kapak yüklenemedi, Instagram videodan kendisi kapak seçecek.")
     try:
         medya_id = yayinla(uid, token, video_url, aciklama, args.akista_goster, kapak_url)
+        print(f"Paylaşıldı. Medya kimliği: {medya_id}")
+        log_yaz(hesap, medya_id, aciklama, "Reel otomatik" if args.otomatik else "Reel")
+        if args.story:
+            # Aynı video, geçici bağlantı silinmeden Story olarak da paylaşılır. Hata Reel'i etkilemez.
+            try:
+                story_id = story_yayinla(uid, token, video_url, video=True)
+                print(f"Story paylaşıldı. Medya kimliği: {story_id}")
+                log_yaz(hesap, story_id, aciklama, "Story otomatik" if args.otomatik else "Story")
+            except SystemExit:
+                print("UYARI: Story paylaşılamadı (Reel paylaşıldı). Tekrar denenmeyecek.")
     finally:
         if gecici_ad:
             videoyu_sil(gecici_ad)
         if kapak_ad:
             videoyu_sil(kapak_ad)
-    print(f"Paylaşıldı. Medya kimliği: {medya_id}")
-    log_yaz(hesap, medya_id, aciklama, "Reel otomatik" if args.otomatik else "Reel")
 
 
 def yayinla(uid, token, video_url, aciklama, akista_goster, kapak_url=None):
@@ -418,6 +432,52 @@ def yayinla(uid, token, video_url, aciklama, akista_goster, kapak_url=None):
     return sonuc.get("id")
 
 
+def story_yayinla(uid, token, medya_url, video):
+    """Herkese açık bir video/görsel bağlantısını Instagram Story olarak paylaşır (resmi API, media_type=STORIES)."""
+    veri = {"media_type": "STORIES", ("video_url" if video else "image_url"): medya_url}
+    kap_id = istek("POST", f"{uid}/media", token, veri).get("id")
+    if not kap_id:
+        hata("Instagram Story için kapsayıcı kimliği döndürmedi.")
+    for _ in range(20 if video else 6):
+        time.sleep(15 if video else 5)
+        kod = istek("GET", f"{kap_id}?fields=status_code", token).get("status_code")
+        if kod == "FINISHED":
+            break
+        if kod in ("ERROR", "EXPIRED"):
+            hata(f"Story işlenemedi: {kod}")
+    else:
+        hata("Story zamanında hazır olmadı.")
+    return istek("POST", f"{uid}/media_publish", token, {"creation_id": kap_id}).get("id")
+
+
+def story(args):
+    """Tek bir görseli (1080x1920 .jpg) ya da videoyu Story olarak paylaşır. Her zaman EVET ister."""
+    hesap, token, user_id = hesap_bilgisi(args.hesap)
+    dosya = args.gorsel or args.video
+    if bool(args.gorsel) == bool(args.video):
+        hata("--gorsel ya da --video seçeneklerinden tam olarak birini ver.")
+    if not os.path.isfile(dosya):
+        hata(f"Dosya bulunamadı: {dosya}")
+    bilgi = kullanici_bul(token, user_id)
+    if (bilgi.get("username") or "").lower() != hesap:
+        hata(f"USER_ID @{hesap} hesabına ait değil. Paylaşım iptal.")
+    print("=" * 60)
+    print(f"Hesap : @{hesap}")
+    print(f"Story : {dosya}")
+    print("=" * 60)
+    onay = input("Bu Story'yi ŞİMDİ paylaşmak için büyük harflerle EVET yaz: ").strip().lstrip("\ufeff")
+    if onay != "EVET":
+        print("İptal edildi, hiçbir şey paylaşılmadı.")
+        return
+    gecici_ad, url = videoyu_yukle(dosya, "video/mp4" if args.video else "image/jpeg")
+    try:
+        story_id = story_yayinla(user_id, token, url, video=bool(args.video))
+    finally:
+        videoyu_sil(gecici_ad)
+    print(f"Story paylaşıldı. Medya kimliği: {story_id}")
+    log_yaz(hesap, story_id, os.path.basename(dosya), "Story")
+
+
 def yenile(args):
     hesap_bilgisi(args.hesap)
     print("Bu anahtar türü (sistem kullanıcısı anahtarı) süresi dolmayan bir anahtardır, yenilemeye gerek yok.")
@@ -445,7 +505,14 @@ def main():
     y.add_argument("--rapor", help="Otomatik modda doğrulama raporu (rapor.json)")
     y.add_argument("--kapak", help="Kapak görseli (.jpg). Verilmezse videonun yanındaki kapak.jpg kullanılır")
     y.add_argument("--saat", help="Otomatik modda bu saate (SS:DD) kadar bekleyip paylaş")
+    y.add_argument("--story", action="store_true", help="Reel'den hemen sonra aynı videoyu Story olarak da paylaş")
     y.set_defaults(fonk=yukle)
+
+    st = alt.add_parser("story", help="Bir görseli ya da videoyu Story olarak paylaş (onay ister)")
+    st.add_argument("--hesap", required=True)
+    st.add_argument("--gorsel", help="1080x1920 .jpg görsel")
+    st.add_argument("--video", help=".mp4 video (en fazla 60 sn)")
+    st.set_defaults(fonk=story)
 
     r = alt.add_parser("yenile", help="Anahtar yenileme bilgisi")
     r.add_argument("--hesap", required=True)
