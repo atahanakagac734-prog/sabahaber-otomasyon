@@ -101,7 +101,7 @@ Atahan 08:30 ve 19:30'da okulda olduğu için bu iki paylaşım onay beklemeden 
 - Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den (video ya da fotoğraf), temsili görüntü olarak işaretlenir. Kişi haberinde Commons'tan serbest lisanslı kişi fotoğrafı kullanılabilir; o zaman videoda "Temsili görüntü" yerine atıf satırı yazar (`foto_atif`).
 
 ## YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026)
-- Rutin bülten Reel'i Instagram'a paylaşıldıktan hemen sonra aynı video SabaHaber YouTube kanalına Shorts olarak yüklenir: `python3 araclar/yt_yukle.py yukle ... --otomatik` (talimat: `araclar/otomatik-haber.md` 6b). Onay sorulmaz; araç sadece Instagram'a o bülten gittiyse, aynı bülten daha önce yüklenmediyse ve günde en fazla 2 kez yükler.
+- Rutin bülten Reel'i Instagram'a paylaşıldıktan hemen sonra aynı video SabaHaber YouTube kanalına Shorts olarak yüklenir: `python3 araclar/yt_yukle.py yukle ... --otomatik` (talimat: `araclar/otomatik-haber.md` 6b). Onay sorulmaz; araç sadece Instagram'a o bülten gittiyse, aynı bülten daha önce yüklenmediyse ve günde en fazla 3 kez (08:30, 13:30, 19:30 bültenleri) yükler.
 - Sadece Google'ın resmi YouTube Data API'si kullanılır (ücretsiz). Paylaşım yapılacak tek YouTube kanalı SabaHaber'dir; kişisel kanallar kullanılmaz.
 - Anahtarlar: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (laptopta `.env.local`, bulutta ortam değişkenleri). `YT_REFRESH_TOKEN` laptopta bir kez `py araclar\yt_yukle.py yetki` ile alınır. Durum: `python3 araclar/yt_yukle.py kontrol`. Anahtarlar yoksa araç "YOUTUBE AYARLI DEĞİL" yazar ve Instagram akışı aynen devam eder.
 - Yüklemeler `instagram/log.md`'ye "YouTube Short otomatik" olarak yazılır.

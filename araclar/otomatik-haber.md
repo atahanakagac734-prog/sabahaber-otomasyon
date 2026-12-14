@@ -122,7 +122,7 @@ Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesin
 ## 6b. YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026)
 - Sadece 6. adımda Instagram Reel'i paylaşıldıysa, hemen ardından aynı videoyu YouTube'a Shorts olarak bir kez yükle:
   `python3 araclar/yt_yukle.py yukle --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --haber videolar/otomatik/<klasör>/haber.json --otomatik`
-- Araç kendisi de kontrol eder: son 3 saatte Instagram'a otomatik Reel gitmemişse, bu bülten zaten yüklendiyse ya da bugün 2 yükleme yapıldıysa yüklemez. Başlık `kanca | bülten adı` olur, açıklama `aciklama.txt`'nin aynısıdır.
+- Araç kendisi de kontrol eder: son 3 saatte Instagram'a otomatik Reel gitmemişse, bu bülten zaten yüklendiyse ya da bugün 3 yükleme yapıldıysa yüklemez. Başlık `kanca | bülten adı` olur, açıklama `aciklama.txt`'nin aynısıdır.
 - Çıktıda "YOUTUBE AYARLI DEĞİL" yazarsa günlüğe "youtube yok: ayarlı değil" yaz ve devam et. Başka bir hata olursa tekrar deneme, günlüğe "youtube yok: <hata>" yaz. YouTube'un başarısız olması Instagram paylaşımını geri almaz.
 - `MOD=deneme` ise YouTube'a da yükleme.
 

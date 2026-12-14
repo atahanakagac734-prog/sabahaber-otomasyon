@@ -3,7 +3,7 @@
 yt_yukle.py - SabaHaber YouTube kanalına resmi YouTube Data API v3 ile Shorts yükleme aracı.
 
 Sadece standart Python kütüphanesi kullanır, ek paket gerekmez. Ücretsizdir (YouTube Data API kotası:
-günde 100 video yükleme hakkı; bizim ihtiyacımız günde 2).
+günde 100 video yükleme hakkı; bizim ihtiyacımız günde 3).
 
 Kullanım:
   py araclar\\yt_yukle.py yetki                 (laptopta, BİR KEZ: Google giriş ekranı açılır, izin verilir)
@@ -18,7 +18,7 @@ hiçbir şey yüklenmez:
   - log.md'de son 3 saat içinde bir "Reel otomatik" kaydı olmalı (yani Instagram'daki bütün kontroller
     geçmiş ve Reel paylaşılmış olmalı). Instagram'a gitmeyen bülten YouTube'a da gitmez.
   - O Reel'den sonra YouTube'a otomatik yükleme yapılmamış olmalı (aynı bülten iki kez gitmez).
-  - Günde en fazla 2 otomatik YouTube yüklemesi.
+  - Günde en fazla 3 otomatik YouTube yüklemesi (08:30, 13:30, 19:30 bültenleri).
   - Açıklamada "Kaynak" satırı olmalı, yasak ifade olmamalı.
 YouTube ayarlı değilse (anahtarlar yoksa) araç "YOUTUBE AYARLI DEĞİL" yazar ve hata vermeden çıkar;
 Instagram akışı bundan etkilenmez.
@@ -58,7 +58,7 @@ YUKLEME_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 KAPSAMLAR = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
 
 KATEGORI_HABER = "25"  # YouTube "Haberler ve Politika" kategorisi
-OTOMATIK_GUNLUK_EN_FAZLA = 2
+OTOMATIK_GUNLUK_EN_FAZLA = 3
 REEL_SONRASI_EN_COK_SAAT = 3
 YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
 LOG_TUR_OTOMATIK = "YouTube Short otomatik"
