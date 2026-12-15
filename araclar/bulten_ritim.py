@@ -10,7 +10,7 @@ Farkları:
   - Logo girişi: flaş + renk kayması (glitch) + vuruş sesi.
   - Kanca ve başlık kelime kelime, vuruşa oturarak "pop" efektiyle gelir (her kelimede hafif tık).
   - Haberler arası "whip pan" geçişi: hareket bulanıklığıyla kayma + whoosh.
-  - Fotoğraf her vuruşta hafifçe "zıplar" (zoom punch), sürekli yavaş yakınlaşır, ışık süzmesi geçer.
+  - Fotoğraf sürekli yavaş yakınlaşır, ışık süzmesi geçer. Vuruşta zıplayan zoom yok (Atahan'ın kuralı, 15 Aralık 2026).
   - Habere isteğe bağlı "vurgu" kutusu: büyük bir rakam/skor + kısa etiket, vuruş sesiyle çarpar.
     (vurgu yoksa tek kısa cümle gösterilir; sade ekran kuralı: karede en fazla 6 parça)
 
@@ -468,8 +468,7 @@ def main():
                 if fl:
                     foto = fl[1] if ikinci else fl[0]
                     yerel = (lt - 6 * vur) / (6 * vur) if ikinci else lt / (6 * vur if len(fl) == 2 else HABER)
-                    faz = (lt % vur) / vur
-                    punch = 0.035 * math.exp(-faz * 6) if lt > 2 * vur else 0
+                    punch = 0  # vuruşta zıplayan zoom kaldırıldı (Atahan, 15 Aralık 2026)
                     kare = foto_kare(foto, yerel, punch, 1 if i % 2 else -1).convert("RGBA")
                 else:
                     kx = int(60 * math.sin(t * 0.8))
