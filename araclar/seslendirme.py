@@ -13,8 +13,8 @@ Okuma hızı: HIZ_ENFAZLA (en fazla bu kadar hızlandırılır; üstü için bö
 
 Kullanım (elle haber ya da deneme):
   python3 araclar/seslendirme.py "Okunacak metin" cikti.wav [--ses Puck] [--hiz 1.1]
-  python3 araclar/seslendirme.py --haber videolar/otomatik/<klasör>/haber.json   (bülten metinlerini üretir, sürelerini yazar)
-Kod içinden: seslendir_bulten(b, klasor) -> {"kanca": (wav, sn), "haber0": ..., "kapanis": ...} ya da None.
+  python3 araclar/seslendirme.py --haber videolar/otomatik/<klasör>/haber.json   (kancanın sesini üretir, süresini yazar)
+Kod içinden: seslendir_bulten(b, klasor) -> {"kanca": (wav, sn)} ya da None. Rutin bültende SADECE kanca okunur.
 """
 import base64
 import hashlib
@@ -201,15 +201,11 @@ def hizlandir(wav_yolu, hiz):
 
 
 def seslendir_bulten(b, klasor, ses=None):
-    """haber.json içeriği için kanca, her haber ve kapanış sesini üretir (hepsi ya da hiçbiri)."""
-    parcalar = {}
-    kanca = b.get("kanca")
-    if kanca:
-        parcalar["kanca"] = okunus(kanca)
-    for i, h in enumerate(b["haberler"]):
-        parcalar[f"haber{i}"] = haber_metni(h)
-    parcalar["kapanis"] = okunus(b.get("kapanis_ses") or "Daha fazlası için SabaHaber'i takip et.")
-    return parcalari_uret(parcalar, klasor, ses)
+    """Sadece bültenin başındaki kancayı (hook) seslendirir (Atahan'ın kararı, 15 Aralık 2026): dikkat çekmek için.
+    Haber başlıkları, cümleler ve kapanış okunmaz. Dönüş: {"kanca": (wav, sn)} ya da None (sessiz)."""
+    if not b.get("kanca"):
+        return None
+    return parcalari_uret({"kanca": okunus(b["kanca"])}, klasor, ses)
 
 
 # ---------------------------------------------------------------- komut satırı

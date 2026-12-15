@@ -61,9 +61,9 @@ Bir İngilizce animasyon dersindeki ilkeler kalıcı kural oldu. Hepsi kodla uyg
 - Kamera yavaş ve yumuşak yakınlaşır; müziğin vuruşuna göre zıplamaz (yukarıdaki kural).
 
 ## Seslendirme (Atahan'ın isteği, 15 Aralık 2026; rutin bülten)
-- Rutin bülten videoları Gemini TTS ile seslendirilir (`araclar/seslendirme.py`, `bulten_ritim.py` kendisi çağırır). Varsayılan ses **Charon** (derin, ciddi spiker); değiştirmek için `seslendirme.py` içindeki tek değişken `SES_ADI` (Puck canlı, şakacı). Anahtar `GEMINI_API_KEY` (laptopta `.env.local`, bulutta ortam değişkeni): asla yazdırma, loglama ya da sohbete koyma.
-- Okunanlar: kanca (ilk 1-2 sn'de başlar), her haberin başlığı + tek cümlesi, kapanış. Metin ekrandakiyle uyumlu, kısa (haber başına ~15-18 kelime) ve okunacak şekilde yazılır; gerekirse haberde `"seslendirme"` alanı. Ayrıntı: `araclar/otomatik-haber.md` 5c.
-- Gemini limiti dolarsa ya da cevap vermezse (Atahan'ın kararı): edge-tts, Piper gibi yedek ses ASLA kullanılmaz ("TTS çok kötü"); o bülten sadece müzik ve ses efektiyle sessiz yapılır, paylaşım normal devam eder. Ücretsiz katman günde 3 bülten içindir; kredi harcayan ses aracı kullanılmaz.
+- Rutin bülten videolarında ses (Gemini TTS, `araclar/seslendirme.py`, `bulten_ritim.py` kendisi çağırır) SADECE videonun başındaki kancayı (hook) okur; dikkat çekmek için (Atahan'ın kararı, 15 Aralık 2026). Haber başlıkları, cümleler ve kapanış okunmaz; kancadan sonra video müzik ve efektlerle sessiz devam eder. Kanca ilk 2-3 saniyede başlar, gerekirse en fazla %25 hızlanır, süre uzamaz.
+- Varsayılan ses **Charon** (derin, ciddi spiker); değiştirmek için `seslendirme.py` içindeki tek değişken `SES_ADI` (Puck canlı, şakacı). Anahtar `GEMINI_API_KEY` (laptopta `.env.local`, bulutta ortam değişkeni): asla yazdırma, loglama ya da sohbete koyma.
+- Gemini limiti dolarsa ya da cevap vermezse: edge-tts, Piper gibi yedek ses ASLA kullanılmaz ("TTS çok kötü"); o bülten kancasız sesle, sadece müzik ve efektle yapılır, paylaşım normal devam eder. Günde 3 kısa kanca ücretsiz katmana rahat sığar; kredi harcayan ses aracı kullanılmaz.
 - Elle haberlerde de aynı araç kullanılabilir (`python3 araclar/seslendirme.py "metin" cikti.wav`) ama elle haber akışı değişmedi.
 
 ## Hesap güvenliği

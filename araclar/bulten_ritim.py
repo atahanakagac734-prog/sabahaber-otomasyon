@@ -402,18 +402,12 @@ def main():
             yol, sn = anlatim[ad]
             hiz = min(seslendirme.HIZ_ENFAZLA, max(1.0, sn / bos_sn))
             return yol, seslendirme.hizlandir(yol, hiz)
-        # her parçanın başlama gecikmesi (görünen yazıyla birlikte): kanca 2. vuruşta, haber 0.45 sn, kapanış 1 vuruş
+        # Sadece kanca okunur (Atahan, 15 Aralık 2026): 2. vuruşta (~1 sn) başlar, gerekirse en fazla %25 hızlanır
         if "kanca" in anlatim:
-            yol, sn = hizla("kanca", GIRIS_V * vur - 2 * vur - 0.3)
-            GIRIS_V = bolum_vurus(2 * vur + sn + 0.4, 8)
+            yol, sn = hizla("kanca", GIRIS_V * vur - 2 * vur - 0.15)
+            GIRIS_V = bolum_vurus(2 * vur + sn + 0.1, 8)
             konusma["kanca"] = [2 * vur, yol, sn]
-        for i in range(n):
-            yol, sn = hizla(f"haber{i}", 12 * vur - 0.45 - 0.35)
-            HABER_V[i] = bolum_vurus(0.45 + sn + 0.45, 12)
-            konusma[f"haber{i}"] = [0.45, yol, sn]
-        yol, sn = anlatim["kapanis"]
-        konusma["kapanis"] = [vur, yol, sn]
-        SON_V = bolum_vurus(vur + sn + 0.3, 6)
+
     GIRIS = GIRIS_V * vur
     HABER_S = [v * vur for v in HABER_V]
     SON = SON_V * vur
