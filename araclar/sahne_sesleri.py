@@ -31,6 +31,20 @@ Ses adları:
   cizik      çizgi çizme (kısa süpürme)
   yukari     yükselen kısa ton (zam oku, artış)
   asagi      alçalan kısa ton (düşüş)
+  kasa       yazar kasa "çiling" (para kazanma, maaş, fiyat)
+  tiktak     saat tik-tak'ı                                     [süreli]
+  zil        tek vuruşluk metal zil (okul, ring, karar anı)
+  deklansor  fotoğraf makinesi deklanşörü (flaş)
+  citirti    ateş çıtırtısı                                     [süreli]
+  dalga      su / dalga hışırtısı                                [süreli]
+  vizilti    elektrik vızıltısı, uğultu                          [süreli]
+  sonme      elektriğin kesilmesi (alçalan uğultu + tık)
+  fisek      havai fişek: yükselen ıslık + patlama
+  servo      robot motoru (kısa vızz)
+  gumbur     derinden gelen gümbürtü (deprem, sismograf)          [süreli]
+  flap       döner rakam panosu (tabela) tıkırtısı
+  kalem      kalemle yazma / imza
+  duduk      hakem düdüğü (kısa, titreşimli)
 """
 import math
 
@@ -201,7 +215,8 @@ def tikirti(rng, sure=3.0):
 def gurleme(rng, sure=3.0):
     n = int(sure * SR)
     t = np.linspace(0, 1, n)
-    g = muzik_uret.alcak_gecir(_gur(rng, n), 450 + 900 * t)
+    ham = _gur(rng, n)   # kesim frekansı zamanla yükselir: alçak ve yüksek süzülmüş iki sesi karıştır
+    g = muzik_uret.alcak_gecir(ham, 450) * (1 - t) + muzik_uret.alcak_gecir(ham, 1350) * t
     alt = np.sin(2 * np.pi * np.cumsum(50 + 40 * t) / SR) * 0.4
     return (g * 1.1 + alt) * np.minimum(1, t * 6) * (0.4 + 0.6 * t) * np.minimum(1, (1 - t) * 8 + 0.2) * 0.6
 
@@ -244,6 +259,145 @@ def asagi(rng, sure=0.5):
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t) ** 0.7 * 0.35
 
 
+def kasa(rng, sure=0.7):
+    n = int(sure * SR)
+    t = _t(n)
+    tik_ = _bant(_gur(rng, n), 1500, 6000) * np.exp(-t * 90) * 0.4
+    s = np.zeros(n)
+    for k, f0 in enumerate((2093, 2637, 3136)):
+        d = np.maximum(t - 0.07 - k * 0.035, 0)
+        s += np.sin(2 * np.pi * f0 * d) * np.exp(-d * 7) * (d > 0) * 0.28
+    return (tik_ + s) * 0.6
+
+
+def tiktak(rng, sure=2.0):
+    n = int(sure * SR)
+    out = np.zeros(n)
+    adim_ = int(SR * 0.5)
+    for i, bas in enumerate(range(0, n - 1200, adim_)):
+        k = np.arange(1200) / SR
+        f0 = 2400 if i % 2 == 0 else 1900
+        out[bas:bas + 1200] += (np.sin(2 * np.pi * f0 * k) * 0.5 + _bant(_gur(rng, 1200), 2000, 7000) * 0.4) * \
+            np.exp(-k * 160)
+    return out * 0.45
+
+
+def zil(rng, sure=1.2):
+    n = int(sure * SR)
+    t = _t(n)
+    s = sum(np.sin(2 * np.pi * f * t) * a * np.exp(-t * d) for f, a, d in
+            ((880, 0.5, 3.0), (1760 * 1.01, 0.25, 4.5), (2640 * 1.02, 0.15, 6.0), (3520 * 0.99, 0.08, 8.0)))
+    return s * np.minimum(1, t * 400) * 0.4
+
+
+def deklansor(rng, sure=0.16):
+    n = int(sure * SR)
+    t = _t(n)
+    a = _bant(_gur(rng, n), 1200, 7000) * np.exp(-t * 120)
+    d = np.maximum(t - 0.07, 0)
+    b = _bant(_gur(rng, n), 900, 5000) * np.exp(-d * 140) * (t > 0.07)
+    return (a * 0.5 + b * 0.4) * 0.6
+
+
+def citirti(rng, sure=3.0):
+    n = int(sure * SR)
+    t = np.linspace(0, sure, n)
+    out = _bant(_gur(rng, n), 100, 900) * 0.18
+    for _ in range(int(sure * 30)):
+        i = rng.integers(0, n - 500)
+        k = np.arange(500) / SR
+        out[i:i + 500] += _bant(_gur(rng, 500), 1500, 7000) * np.exp(-k * 300) * rng.uniform(0.2, 0.8)
+    gir = np.minimum(1, t / 0.4) * np.minimum(1, (sure - t) / 0.4)
+    return out * gir * 0.5
+
+
+def dalga(rng, sure=3.0):
+    n = int(sure * SR)
+    t = np.linspace(0, sure, n)
+    g = _bant(_gur(rng, n), 200, 3000)
+    lfo = 0.45 + 0.55 * np.sin(2 * np.pi * 0.4 * t) ** 2
+    gir = np.minimum(1, t / 0.5) * np.minimum(1, (sure - t) / 0.5)
+    return g * lfo * gir * 0.4
+
+
+def vizilti(rng, sure=2.0):
+    n = int(sure * SR)
+    t = np.linspace(0, sure, n)
+    s = np.sin(2 * np.pi * 100 * t) * 0.5 + np.sin(2 * np.pi * 200 * t) * 0.25 + np.sin(2 * np.pi * 300 * t) * 0.12
+    s += _bant(_gur(rng, n), 2000, 6000) * 0.05
+    gir = np.minimum(1, t / 0.3) * np.minimum(1, (sure - t) / 0.3)
+    return s * gir * 0.22
+
+
+def sonme(rng, sure=0.8):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    f = 100 * (1 - 0.7 * t)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 - t) ** 2 * 0.4
+    tik_ = _bant(_gur(rng, n), 1000, 6000) * np.exp(-np.arange(n) / SR * 90) * 0.5
+    return (s + tik_) * 0.6
+
+
+def fisek(rng, sure=1.3):
+    n = int(sure * SR)
+    t = _t(n)
+    yuk = 0.65
+    ust = t < yuk
+    f = 900 + 1500 * (t / yuk)
+    isl = np.sin(2 * np.pi * np.cumsum(f) / SR) * ust * np.minimum(1, t / 0.1) * 0.18
+    d = np.maximum(t - yuk, 0)
+    bum = (np.sin(2 * np.pi * 70 * d) * np.exp(-d * 7) * 0.7 +
+           _bant(_gur(rng, n), 300, 6000) * np.exp(-d * 5) * 0.45) * (t >= yuk)
+    return (isl + bum) * 0.6
+
+
+def servo(rng, sure=0.35):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    f = 300 + 500 * np.sin(np.pi * t)
+    s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * 0.2
+    return muzik_uret.alcak_gecir(s, 2500) * np.sin(np.pi * t) * 0.35
+
+
+def gumbur(rng, sure=2.0):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    g = muzik_uret.alcak_gecir(_gur(rng, n), 120)
+    g = g / (np.abs(g).max() + 1e-9)
+    alt = np.sin(2 * np.pi * 38 * np.arange(n) / SR) * 0.4
+    zarf = np.minimum(1, t * 4) * np.minimum(1, (1 - t) * 3)
+    return (g * 0.8 + alt) * zarf * (0.7 + 0.3 * np.sin(2 * np.pi * 7 * t * sure)) * 0.6
+
+
+def flap(rng, sure=0.25):
+    n = int(sure * SR)
+    out = np.zeros(n)
+    for k in range(4):
+        bas = int(k * 0.05 * SR)
+        m = min(600, n - bas)
+        kk = np.arange(m) / SR
+        out[bas:bas + m] += _bant(_gur(rng, m), 1500, 7000) * np.exp(-kk * 250) * 0.5
+    return out * 0.6
+
+
+def kalem(rng, sure=0.6):
+    n = int(sure * SR)
+    t = np.linspace(0, sure, n)
+    g = _bant(_gur(rng, n), 2500, 8000)
+    lfo = 0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 7 * t))
+    return g * lfo * np.sin(np.pi * t / sure) * 0.25
+
+
+
+def duduk(rng, sure=0.6):
+    n = int(sure * SR)
+    t = _t(n)
+    f = 2900 + 180 * np.sign(np.sin(2 * np.pi * 34 * t))   # topun içindeki bilye: hızlı titreşim
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) + _bant(_gur(rng, n), 2500, 5000) * 0.15
+    zarf = np.minimum(1, t / 0.02) * np.minimum(1, (sure - t) / 0.08)
+    return s * zarf * 0.22
+
+
 # ad -> (fonksiyon, süreli_mi)
 SESLER = {
     "tink": (tink, False), "kagit": (kagit, False), "motor": (motor, True), "jet": (jet, True),
@@ -252,6 +406,10 @@ SESLER = {
     "ping": (ping, False), "pop": (pop, False), "bip": (bip, False), "korna": (korna, False),
     "tikirti": (tikirti, True), "gurleme": (gurleme, True), "alkis": (alkis, True), "pat": (pat, False),
     "cizik": (cizik, False), "yukari": (yukari, False), "asagi": (asagi, False),
+    "kasa": (kasa, False), "tiktak": (tiktak, True), "zil": (zil, False), "deklansor": (deklansor, False),
+    "citirti": (citirti, True), "dalga": (dalga, True), "vizilti": (vizilti, True), "sonme": (sonme, False),
+    "fisek": (fisek, False), "servo": (servo, False), "gumbur": (gumbur, True), "flap": (flap, False),
+    "kalem": (kalem, False), "duduk": (duduk, False),
 }
 
 

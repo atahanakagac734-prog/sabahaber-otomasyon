@@ -37,3 +37,8 @@ def ciz(tv, lt, sure, yazi, r):
         y = (rr.uniform(0, 520) + lt * rr.uniform(70, 140)) % 520
         x = rr.uniform(0, BW) + 18 * math.sin(lt * 1.4 + i)
         tv.elips((x - s, y - s, x + s, y + s), fill=a((255, 255, 255), 0.9))
+
+
+def SES(sure):
+    """Hafif rüzgar ve tabela sallanırken zil."""
+    return [(0.0, "ruzgar", 0.2, sure), (0.6, "zil", 0.35)]

@@ -30,3 +30,8 @@ def ciz(tv, lt, sure, yazi, r):
     for h in range(5):
         yy = 320 + h * 28
         tv.cizgi([(x0 - 40 - h * 20, yy), (x0 - 240 - h * 30, yy)], 4, fill=a((255, 255, 255), 0.4))
+
+
+def SES(sure):
+    """Raylarda tıkırtı ve korna."""
+    return [(0.0, "tikirti", 0.45, sure), (0.3, "korna", 0.4)]

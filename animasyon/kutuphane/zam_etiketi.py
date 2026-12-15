@@ -32,3 +32,8 @@ def ciz(tv, lt, sure, yazi, r):
         ox, oy = 760, 420 - 300 * q
         tv.poli([(ox, oy - 70), (ox + 60, oy), (ox + 25, oy), (ox + 25, oy + 120), (ox - 25, oy + 120),
                  (ox - 25, oy), (ox - 60, oy)], fill=a((80, 220, 120), q))
+
+
+def SES(sure):
+    """Çizgi çekilirken cızık, ok fırlarken yükselen ton."""
+    return [(0.0, "kagit", 0.35), (0.6, "cizik", 0.5), (1.1, "yukari", 0.55)]

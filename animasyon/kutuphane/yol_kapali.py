@@ -36,3 +36,8 @@ def ciz(tv, lt, sure, yazi, r):
         p = e((lt - i * 0.4) / 1.4)
         _araba(tv, -200 + (hedef + 200) * p, 462, renk)
     tv.yazi((700, 210), (yazi or "YOL KAPALI")[:12], 44, a((255, 255, 255), e((lt - 1.0) / 0.4)))
+
+
+def SES(sure):
+    """Uyarı lambası bip'leri, araçlar dururken motor, yazıda damga."""
+    return [(0.0, "motor", 0.3, 1.4)] + [(0.2 + k * 0.4, "bip", 0.2) for k in range(int(sure / 0.4))] + [(1.0, "damga", 0.4)]

@@ -32,7 +32,7 @@ Animasyon kütüphanesi: animasyon/kutuphane/*.py dosyaları otomatik yüklenir,
 
 Kullanım:
   python3 araclar/sahneler.py liste                          (bütün sahneler: yerleşik + kütüphane)
-  python3 araclar/sahneler.py onizle <klasör> [ad ...]        (her sahne için 4 sn mp4 + jpg önizleme)
+  python3 araclar/sahneler.py onizle <klasör> [ad ...]        (her sahne için 5 sn sesli mp4 + jpg önizleme)
   python3 araclar/sahneler.py <sahne> <çıktı.jpg> [zaman_sn]  (tek kare)
 """
 import math
@@ -88,7 +88,9 @@ class Tuval:
         self.d = ImageDraw.Draw(self.im)
 
     def _k(self, xy):
-        return [v * SS for v in xy]
+        # ters sırada verilen köşeler (x1 < x0 ya da y1 < y0) Pillow'da hata verir: sırala
+        x0, y0, x1, y1 = xy
+        return [min(x0, x1) * SS, min(y0, y1) * SS, max(x0, x1) * SS, max(y0, y1) * SS]
 
     def elips(self, xy, **kw):
         self.d.ellipse(self._k(xy), **self._kw(kw))
@@ -514,6 +516,8 @@ def _kutuphane_yukle():
     import importlib.util
     if not os.path.isdir(KUTUPHANE):
         return
+    if KUTUPHANE not in sys.path:   # sahneler ortak yardımcıları `from _ortak import ...` ile alabilsin
+        sys.path.insert(0, KUTUPHANE)
     for ad in sorted(os.listdir(KUTUPHANE)):
         if not ad.endswith(".py") or ad.startswith("_"):
             continue
@@ -551,14 +555,48 @@ ISLEVLER = {"para": para, "araba": araba, "ayrilik": ayrilik, "kurul": kurul, "r
 _kutuphane_yukle()
 
 
-def onizle(ad, cikti_klasoru, sure=4.0, fps=20):
-    """Bir sahnenin kısa önizleme videosunu (mp4) ve ortadan bir karesini (jpg) üretir."""
+def _onizleme_sesi(ad, sure, wav):
+    """Sahnenin ses olaylarını (sahne_sesleri.py) karıştırıp wav yazar. Sesi yoksa False döner."""
+    import wave
+    import sahne_sesleri
+    olaylar = ses_olaylari({"sahne": ad}, sure)
+    if not olaylar:
+        return False
+    sr = sahne_sesleri.SR
+    buf = np.zeros(int(sure * sr) + 1)
+    rng = np.random.default_rng(7)
+    for o in olaylar:
+        zaman, tur, hacim = o[:3]
+        ssure = o[3] if len(o) > 3 else None
+        x = sahne_sesleri.uret(tur, rng, ssure) * hacim
+        bas = max(0, int(zaman * sr))
+        son = min(len(buf), bas + len(x))
+        if son > bas:
+            buf[bas:son] += x[:son - bas]
+    tepe = np.abs(buf).max()
+    if tepe > 0.95:
+        buf *= 0.95 / tepe
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((buf * 32767).astype(np.int16).tobytes())
+    return True
+
+
+def onizle(ad, cikti_klasoru, sure=5.0, fps=20):
+    """Bir sahnenin kısa önizleme videosunu (mp4, varsa sesiyle) ve ortadan bir karesini (jpg) üretir."""
     import subprocess
+    import tempfile
     os.makedirs(cikti_klasoru, exist_ok=True)
     mp4 = os.path.join(cikti_klasoru, ad + ".mp4")
-    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
-                          f"{BW + 40}x{BH + 40}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt",
-                          "yuv420p", "-crf", "26", mp4], stdin=subprocess.PIPE)
+    wav = os.path.join(tempfile.gettempdir(), f"onizle_{ad}.wav")
+    sesli = _onizleme_sesi(ad, sure, wav)
+    giris = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{BW + 40}x{BH + 40}", "-r", str(fps), "-i", "-"]
+    if sesli:
+        giris += ["-i", wav, "-c:a", "aac", "-b:a", "96k", "-shortest"]
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y"] + giris +
+                         ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "26", mp4], stdin=subprocess.PIPE)
     orta = None
     for i in range(int(sure * fps)):
         zem = Image.new("RGBA", (BW + 40, BH + 40), (30, 36, 60, 255))
@@ -570,6 +608,8 @@ def onizle(ad, cikti_klasoru, sure=4.0, fps=20):
         p.stdin.write(rgb.tobytes())
     p.stdin.close()
     p.wait()
+    if sesli and os.path.exists(wav):
+        os.remove(wav)
     jpg = os.path.join(cikti_klasoru, ad + ".jpg")
     orta.resize(((BW + 40) // 2, (BH + 40) // 2)).save(jpg, quality=80)
     return mp4, jpg
