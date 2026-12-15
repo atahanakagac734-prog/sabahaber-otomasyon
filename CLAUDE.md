@@ -47,6 +47,11 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - 1080 x 1920 karede yazıları x 60-1020 ve y 250-1500 arasında tut.
 - Her reel kendi görünümü ve kendi açılışıyla olsun. Eski bir videoyu yeniden kodlayıp yeni diye sunma.
 
+## Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026; rutin bülten ve elle haber)
+- Bir haberde bir kişiden bahsedildiğinde, adının altında farklı yazı tipi ve renkte o kişinin en çok neyle tanındığı yazılır (ör. "Warren Buffett" altında "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı"). İzleyici kişiyi tanımıyor olabilir; "Bu adam kim?" diye kaydırıp geçmesin.
+- Rutin bültende `haber.json`'daki `"kisi"` alanı (en fazla 70 karakter), elle haberde görselin/videonun başlık altı satırı. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır.
+- Tanıtma sadece doğrulanmış bilgidir (kaynakta ya da güvenilir bir kaynakta yazan unvan, görev, başarı). Emin olunmayan unvan yazılmaz.
+
 ## Hesap güvenliği
 - Sadece Meta'nın resmi Instagram API'sini kullan. Tarayıcı otomasyonu, otomatik takip/beğeni/yorum botu veya şifre isteyen üçüncü taraf araç önerme ve kullanma.
 - Günde 1-3 paylaşım, aralarında en az birkaç saat.
@@ -93,6 +98,7 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
   - Hareketli ve her bültende farklı arka plan müziği (`araclar/muzik_uret.py`); hep aynı müzik olmaz.
   - Daha fazla görsel ve efekt: her habere mümkünse 2 farklı görüntü, bölümler arası geçiş efektleri, kayan kutular.
   - Girişte haber başlıkları verilmez; merak uyandıran, cevabı vermeyen kısa bir "kanca" cümlesi ve konu etiketleri olur.
+  - Kanca (Atahan'ın kuralı, 15 Aralık 2026): haberdeki dikkat çeken unsuru (büyük para, ünlü isim, beklenmedik sonuç, izleyicinin hayatı) cevabı videoda olan bir merak sorusuna çevirir. "Warren Buffett'ın vasiyeti açıklandı" değil, "Warren Buffett vefat edince arkasında kaç milyar dolar bıraktı?". Düz duyuru kanca olmaz. Kanca ilk haber hakkındadır, kısa ve tek fikirdir; vaat ettiği cevap videoda görünür, abartı ve yanıltma yoktur. En az 3 kanca yazılıp en güçlüsü seçilir. Ayrıntı ve örnekler: `araclar/otomatik-haber.md`.
   - Videolar eskisinden biraz kısa (3 haber ~25 sn).
   - Renkli, turuncu vurgulu temalar; kapanış kartı simsiyah olmaz.
   - Her videonun görselli bir kapağı olur (`kapak.jpg`), Instagram'a kapak olarak gönderilir.
@@ -125,6 +131,7 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
 ## Elle verilen haberler (rutin bültenden ayrı)
 - Atahan'ın elle verdiği tek haber, kısa (~9 sn) bir Reel olarak paylaşılır (Atahan'ın kararı, 14 Aralık 2026: takipçi azken Reel daha çok erişim alıyor; önceki "tek fotoğraflı post" kuralının yerine geçer). Reel, `elle_post.py`'nin ürettiği haber görselinden yapılır (`reel.mp4` + `kapak.jpg`); bülten Reel şablonu kullanılmaz. Rutin bülten sistemine (zamanlama, `haber.json`, Reel şablonu, `log.md`) dahil edilmez; kaydı `elle-haber/kayit.md`'de tutulur.
 - Görsel: önce `python3 araclar/foto_bul.py --kisi "Ad Soyad" <klasör>/foto.jpg` (kişi haberi) ya da konu araması, sonra `python3 araclar/elle_post.py <klasör>/post.json` ile 1080x1350 `gorsel.jpg`, ondan 1080x1920 `reel.mp4`, `kapak.jpg` ve `story.jpg`. Fotoğraf yoksa aynı araç tasarım kart çizer. Vefat gibi üzücü haberlerde `post.json`'a `"sessiz": true` yaz (hareketli müzik olmaz).
+- Elle haberde de açılış yazısı (ilk görünen başlık/kanca) yukarıdaki kanca kuralına uyar: dikkat çeken unsuru merak sorusuna çevirir, cevabı videoda verir. Adı geçen kişi için tanıtma satırı yazılır.
 - Fotoğrafın `ATIF:` satırı açıklamada `Kaynak:` satırının altına eklenir.
 - Paylaşmadan önce metin kontrolü: `python3 araclar/metin_kontrol.py <klasör>/aciklama.txt --post <klasör>/post.json --duzelt`. `HATA` varsa metni düzelt ve tekrar çalıştır; geçmeden paylaşma.
 - Story: Reel paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`--story`); Reel yerine istisnai olarak tek fotoğraf atılırsa Story için `story.jpg` kullanılır (resmi API, `media_type=STORIES`; elle iş akışında `ig_yukle.py story --hesap sabahabertr --gorsel <klasör>/story.jpg` EVET ister). Bülten Story'siyle karıştırılmaz.

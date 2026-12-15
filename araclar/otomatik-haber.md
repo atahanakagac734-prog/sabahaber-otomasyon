@@ -69,7 +69,18 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
   - Hava uyarısında nerede, ne zaman, ne kadar şiddetli ve günlük hayata etkisi (ör. "saatte 60-75 km rüzgar, deniz ulaşımında aksama olabilir") yazılır. Bu rakam ve etki kaynakta (ya da MGM'nin kendi sayfasında) yazmıyorsa uydurma; o haberi seçme ya da rakamı veren ikinci bir güvenilir kaynak bul.
   - Bir haberin en önemli sorusunun cevabı kaynakta yoksa o haber bu bülten için zayıftır; daha ilginç ve eksiksiz bir aday ara.
 
-`kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). İlk ya da en ilginç haber hakkında bir soru ya da yarım bilgi olur ama **cevabı ve başlığı vermez** (ör. "Kadıköy'deki maçta kazanan kim?", "Karadeniz'de hangi illerde okullar tatil?"). Doğru olmalı, abartı, "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
+`kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). **Kanca her zaman ilk haber hakkındadır** (cevap birkaç saniye sonra gelsin) ve cevabı vermez. Doğru olmalı; "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
+
+**Kanca nasıl yazılır (Atahan'ın kuralı, 15 Aralık 2026: "Warren Buffett'ın vasiyeti açıklandı" yerine "Warren Buffett vefat edince arkasında kaç milyar dolar bıraktı?"):**
+  1. Önce haberde izleyiciyi durduracak tek şeyi bul: büyük para ya da rakam, tanınan isim, beklenmedik sonuç, izleyicinin kendi hayatı (maaş, fiyat, tatil).
+  2. O şeyi cevabı videoda olan bir soruya ya da yarım bilgiye çevir: "kaç milyar dolar?", "kim ayrıldı?", "hangi illerde?", "ne kadar zam?". Düz duyuru yazma ("... açıklandı", "... toplandı", "... oldu").
+  3. Tanınan ismi ve büyük rakamın birimini (milyar dolar, yüzde, km/saat) kancada kullan, rakamın kendisini sakla.
+  4. Kısa tut: mümkünse 4-7 kelime, en fazla 50 karakter; tek fikir.
+  5. En az 3 kanca yaz, her biri için "Bunu görsem kaydırmayı bırakır mıydım?" diye sor, en güçlüsünü seç.
+  6. Kancanın vaat ettiğini video vermeli: soru sorduysan cevap (rakam, isim) ilk haberde ekranda görünmeli. Abartılı ya da yanıltıcı kanca izleyiciyi ilk saniyede tutsa da güveni ve izlenme süresini düşürür.
+  Örnekler: "Buffett arkasında kaç milyar dolar bıraktı?", "Ferrari'de 4 yıl sonra kim ayrıldı?", "EuroLeague'e kaç takım katılıyor?", "Hangi illerde okullar tatil?"
+
+**Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026: "Warren Buffett kim? Ben unuttum. Bir insandan bahsederken onun en çok neyle tanındığını belirteceksin"):** haberde adı geçen her kişi için `haber.json`'da o habere `"kisi"` alanı yaz: kişinin **en çok neyle tanındığı**, kısa (en fazla 70 karakter), kaynakta ya da güvenilir bir kaynakta yazan bilgiyle (ör. "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı", "Ferrari'nin F1 takım patronu", "Real Madrid'in milli futbolcusu"). Videoda başlığın altında farklı yazı tipi ve renkte görünür. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır. Emin olmadığın unvanı yazma.
 
 `aciklama.txt`: İlk satır bültenin adı ve tarihi ("Sabah bülteni, 14 Aralık", "Öğle bülteni, 14 Aralık" ya da "Akşam bülteni, 13 Aralık"). Sonra her haber için 2-3 cümlelik özet: ne oldu, önce nasıldı şimdi ne değişiyor, kim, kaç, ne zaman ve bunun izleyiciye etkisi (videoda yer almayan detaylar burada; sadece kaynakta yazanlar). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag, en altta tek satırda. "Son dakika", "şok", "flaş", em dash (—), link ve abartılı kelimeler yok.
 

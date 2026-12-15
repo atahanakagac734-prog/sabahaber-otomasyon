@@ -18,6 +18,8 @@ haber.json'da her habere isteğe bağlı:
   "vurgu": {"buyuk": "3-1", "kucuk": "Kadıköy"}     (buyuk en fazla 8, kucuk en fazla 24 karakter)
   "sahne": "para" ya da ["araba", "ayrilik"]        (konuyu anlatan animasyon, araclar/sahneler.py)
   "sahne_yazi": "AYRILDI"                           (isteğe bağlı kısa sahne yazısı)
+  "kisi": "Berkshire Hathaway'in kurucusu"          (adı geçen kişinin en çok neyle tanındığı; başlığın
+                                                     altında farklı yazı tipi ve renkte, en fazla 70 karakter)
 
 Kullanım:
   python3 araclar/bulten_ritim.py <haber.json> [--tarih-serbest] [--piyasa-yok]
@@ -317,6 +319,8 @@ def main():
         v = h.get("vurgu")
         if v and (len(v.get("buyuk", "")) > 8 or len(v.get("kucuk", "")) > 24):
             hv.hata(f"{i}. haberin vurgusu çok uzun (buyuk en fazla 8, kucuk en fazla 24 karakter).")
+        if h.get("kisi") and not (5 <= len(h["kisi"]) <= 70):
+            hv.hata(f"{i}. haberin kisi (tanıtma) satırı 5-70 karakter olmalı.")
         sh = sahneler.dogrula(h, i)
         if sh:
             hv.hata(sh)
@@ -487,9 +491,15 @@ def main():
                 kare.alpha_composite(karart)
                 # konuyu anlatan animasyon: başlık ve cümlenin altındaki boş alana, yazının altında kalır
                 if sahne_anı:
-                    sk = sahneler.ciz(h, lt - 4 * vur, HABER - 4 * vur, 1.0)
+                    # sahne yazının bittiği yerden 1360'a kadar olan alana sığdırılır, yazıyla çakışmaz
+                    y_yazi = 560 + len(kelime_satirlari(h["baslik"], font("siyah", 84), 960)) * 100 + 80
+                    if h.get("kisi"):
+                        y_yazi += 52 * len(hv.satirla(h["kisi"], 40)[:2]) + 10
+                    y_yazi += len(hv.satirla(h["detaylar"][0], 34)) * 64 + 10
+                    olc = max(0.55, min(1.0, (1360 - y_yazi) / sahneler.BH))
+                    sk = sahneler.ciz(h, lt - 4 * vur, HABER - 4 * vur, olc)
                     if sk is not None:
-                        kare.alpha_composite(sk, (60, 1360 - sk.height))
+                        kare.alpha_composite(sk, (60 + (960 - sk.width) // 2, 1360 - sk.height))
                 # ışık süzmesi bölüm başında
                 if lt < 1.2:
                     kare.alpha_composite(isik_suzmesi(lt / 1.2, V))
@@ -503,6 +513,15 @@ def main():
                 ImageDraw.Draw(kare).rectangle((60, 560 + satir_say * 100 + 18, 60 + int(260 * cz),
                                                 560 + satir_say * 100 + 30), fill=V)
                 y2 = 560 + satir_say * 100 + 80
+                # kişi tanıtma satırı (Atahan'ın kuralı, 15 Aralık 2026): adı geçen kişinin en çok neyle
+                # tanındığı, başlığın altında farklı yazı tipi ve renkte
+                if h.get("kisi"):
+                    a_k = yumusak((t - (t0 + 3 * vur)) / 0.4)
+                    if a_k > 0:
+                        for si, st in enumerate(hv.satirla(h["kisi"], 40)[:2]):
+                            yapistir(kare, metin_resmi(st, font("kalin", 40), I2), 60 + 40 * (1 - a_k),
+                                     y2 - 20 + si * 52, alfa=a_k)
+                    y2 += 52 * len(hv.satirla(h["kisi"], 40)[:2]) + 10
                 v = None if sahneler.liste(h) else h.get("vurgu")
                 if v:
                     p = (t - (t0 + 6 * vur)) / 0.35
