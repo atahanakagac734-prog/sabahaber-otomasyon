@@ -23,6 +23,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 # Kaynak adı -> RSS adresleri. Alan adları ig_yukle.py içindeki GUVENILIR_ALANLAR ile uyumlu olmalı.
+# Tam liste, seviyeler (A/B/C) ve test sonuçları: araclar/guvenilir-kaynaklar.md
 KAYNAKLAR = {
     "AA": [
         "https://www.aa.com.tr/tr/rss/default?cat=guncel",
@@ -31,12 +32,26 @@ KAYNAKLAR = {
         "https://www.aa.com.tr/tr/rss/default?cat=ekonomi",
         "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji",
     ],
-    "TRT Haber": ["https://www.trthaber.com/manset_articles.rss"],
+    "TRT Haber": [
+        "https://www.trthaber.com/manset_articles.rss",
+        "https://www.trthaber.com/spor_articles.rss",
+        "https://www.trthaber.com/ekonomi_articles.rss",
+        "https://www.trthaber.com/dunya_articles.rss",
+        "https://www.trthaber.com/bilim_teknoloji_articles.rss",
+        "https://www.trthaber.com/saglik_articles.rss",
+    ],
     "BBC Türkçe": ["https://feeds.bbci.co.uk/turkce/rss.xml"],
     "DW Türkçe": ["https://rss.dw.com/xml/rss-tur-all"],
     "Euronews Türkçe": ["https://tr.euronews.com/rss"],
-    "NTV": ["https://www.ntv.com.tr/gundem.rss"],
-    "Habertürk": ["https://www.haberturk.com/rss"],
+    "NTV": [
+        "https://www.ntv.com.tr/gundem.rss",
+        "https://www.ntv.com.tr/sporskor.rss",
+        "https://www.ntv.com.tr/ekonomi.rss",
+        "https://www.ntv.com.tr/dunya.rss",
+        "https://www.ntv.com.tr/teknoloji.rss",
+    ],
+    "Habertürk": ["https://www.haberturk.com/rss", "https://www.haberturk.com/rss/spor.xml"],
+    "CNN Türk": ["https://www.cnnturk.com/feed/rss/all/news", "https://www.cnnturk.com/feed/rss/spor/news"],
     "Hürriyet": ["https://www.hurriyet.com.tr/rss/anasayfa"],
 }
 # Tek başına yeterli sayılan kaynaklar (ig_yukle.py içindeki TEK_KAYNAK_YETERLI ile uyumlu).
