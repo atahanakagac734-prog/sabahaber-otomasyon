@@ -10,12 +10,14 @@ Farkları:
   - Logo girişi: flaş + renk kayması (glitch) + vuruş sesi.
   - Kanca ve başlık kelime kelime, vuruşa oturarak "pop" efektiyle gelir (her kelimede hafif tık).
   - Haberler arası "whip pan" geçişi: hareket bulanıklığıyla kayma + whoosh.
-  - Fotoğraf her vuruşta hafifçe "zıplar" (zoom punch), sürekli yavaş yakınlaşır, ışık süzmesi geçer.
+  - Fotoğraf sürekli yavaş yakınlaşır, ışık süzmesi geçer. Vuruşta zıplayan zoom yok (Atahan'ın kuralı, 15 Aralık 2026).
   - Habere isteğe bağlı "vurgu" kutusu: büyük bir rakam/skor + kısa etiket, vuruş sesiyle çarpar.
     (vurgu yoksa tek kısa cümle gösterilir; sade ekran kuralı: karede en fazla 6 parça)
 
 haber.json'da her habere isteğe bağlı:
   "vurgu": {"buyuk": "3-1", "kucuk": "Kadıköy"}     (buyuk en fazla 8, kucuk en fazla 24 karakter)
+  "sahne": "para" ya da ["araba", "ayrilik"]        (konuyu anlatan animasyon, araclar/sahneler.py)
+  "sahne_yazi": "AYRILDI"                           (isteğe bağlı kısa sahne yazısı)
 
 Kullanım:
   python3 araclar/bulten_ritim.py <haber.json> [--tarih-serbest] [--piyasa-yok]
@@ -43,6 +45,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import haber_video as hv  # noqa: E402  (doğrulama, piyasa, temalar, arka plan listesi)
 import muzik_uret  # noqa: E402
+import sahneler  # noqa: E402  (konuyu anlatan animasyonlar, Atahan'ın isteği 15 Aralık 2026)
 
 W, H, FPS = 1080, 1920, 30
 SR = muzik_uret.ORNEK
@@ -314,6 +317,9 @@ def main():
         v = h.get("vurgu")
         if v and (len(v.get("buyuk", "")) > 8 or len(v.get("kucuk", "")) > 24):
             hv.hata(f"{i}. haberin vurgusu çok uzun (buyuk en fazla 8, kucuk en fazla 24 karakter).")
+        sh = sahneler.dogrula(h, i)
+        if sh:
+            hv.hata(sh)
 
     tohum = f"{b['tarih']}-{b['tur']}-ritim"
     r = random.Random(tohum)
@@ -417,9 +423,11 @@ def main():
         olaylar.append((t0 - 0.2, "whoosh", 1.0))
         for j in range(len(h["baslik"].split())):
             olaylar.append((t0 + 2 * vur + j * vur / 4, "tik", 0.45))
-        if h.get("vurgu"):
+        if h.get("vurgu") and not sahneler.liste(h):
             olaylar.append((t0 + 6 * vur, "vurus", 0.9))
-        if len(fotolar[i]) == 2:
+        if sahneler.liste(h):
+            olaylar.append((t0 + 4 * vur - 0.15, "whoosh", 0.5))
+        elif len(fotolar[i]) == 2:
             olaylar.append((t0 + 6 * vur - 0.15, "whoosh", 0.5))
     olaylar.append((son_bas - 0.2, "whoosh", 1.0))
     olaylar.append((son_bas + 1 * vur, "vurus", 1.0))
@@ -464,17 +472,24 @@ def main():
             if t0 <= t < t0 + HABER:
                 lt = t - t0
                 fl = fotolar[i]
-                ikinci = len(fl) == 2 and lt >= 6 * vur
-                if fl:
+                # sahne varsa: ilk 4 vuruş fotoğraf, sonra renkli zemin üstünde büyük animasyon
+                sahne_var = bool(sahneler.liste(h))
+                sahne_anı = sahne_var and lt >= 4 * vur
+                ikinci = len(fl) == 2 and lt >= 6 * vur and not sahne_var
+                if fl and not sahne_anı:
                     foto = fl[1] if ikinci else fl[0]
-                    yerel = (lt - 6 * vur) / (6 * vur) if ikinci else lt / (6 * vur if len(fl) == 2 else HABER)
-                    faz = (lt % vur) / vur
-                    punch = 0.035 * math.exp(-faz * 6) if lt > 2 * vur else 0
+                    yerel = (lt - 6 * vur) / (6 * vur) if ikinci else lt / (4 * vur if sahne_var else (6 * vur if len(fl) == 2 else HABER))
+                    punch = 0  # vuruşta zıplayan zoom kaldırıldı (Atahan, 15 Aralık 2026)
                     kare = foto_kare(foto, yerel, punch, 1 if i % 2 else -1).convert("RGBA")
                 else:
                     kx = int(60 * math.sin(t * 0.8))
                     kare = zemin.crop((100 + kx, 100, 100 + kx + W, 100 + H)).convert("RGBA")
                 kare.alpha_composite(karart)
+                # konuyu anlatan animasyon: başlık ve cümlenin altındaki boş alana, yazının altında kalır
+                if sahne_anı:
+                    sk = sahneler.ciz(h, lt - 4 * vur, HABER - 4 * vur, 1.0)
+                    if sk is not None:
+                        kare.alpha_composite(sk, (60, 1360 - sk.height))
                 # ışık süzmesi bölüm başında
                 if lt < 1.2:
                     kare.alpha_composite(isik_suzmesi(lt / 1.2, V))
@@ -488,7 +503,7 @@ def main():
                 ImageDraw.Draw(kare).rectangle((60, 560 + satir_say * 100 + 18, 60 + int(260 * cz),
                                                 560 + satir_say * 100 + 30), fill=V)
                 y2 = 560 + satir_say * 100 + 80
-                v = h.get("vurgu")
+                v = None if sahneler.liste(h) else h.get("vurgu")
                 if v:
                     p = (t - (t0 + 6 * vur)) / 0.35
                     if p > 0:
