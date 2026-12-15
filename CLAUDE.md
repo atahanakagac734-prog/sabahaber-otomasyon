@@ -104,6 +104,9 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
 - Her çalışma `instagram\otomatik-gunluk.md` ve `instagram\otomatik-calisma.log` dosyalarına yazılır; paylaşımlar `instagram\log.md`'ye "Reel otomatik" olarak kaydedilir.
 - Otomatik akış `.env.local`, `instagram\otomatik.txt` ve `araclar\` dosyalarını değiştirmez, bir kontrolde durursa tekrar denemez.
 
+## Tek haber denemesi (Atahan'ın kararı, 15 Aralık 2026; SADECE 16 Aralık 2026)
+- Yarınki (16 Aralık 2026) üç bülten (08:30, 13:30, 19:30) tek güçlü haberle çıkar: kanca soru, 12-20 sn, habere uygun animasyon, sesli kanca. Sebep: izleyici videoyu ortalama 2-6 sn izliyor. Tarihe bağlıdır: 17 Aralık'tan itibaren eski format (3-4 haber) kendiliğinden döner; araçlar (`haber_video.py`, `ig_yukle.py`) sadece o gün tam 1 haber ister. Günlükte "[TEK HABER]" etiketi; sonuçlar ertesi gün eski formatla karşılaştırılır. Ayrıntı: `araclar/otomatik-haber.md` 2-0.
+
 ## Bulutta çalışma (13 Aralık 2026'dan itibaren)
 - Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (08:30 sabah özeti, 13:30 öğle bülteni, 19:30 akşam bülteni, Türkiye saati). Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa öğle bülteni atlanır. Talimat: `araclar/otomatik-haber.md`.
 - Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, GEMINI_API_KEY). Bunları asla yazdırma veya dosyaya koyma.

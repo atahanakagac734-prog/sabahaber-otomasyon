@@ -271,7 +271,12 @@ def otomatik_kontrol(args, aciklama):
         rapor = json.load(f)
 
     haberler = rapor.get("haberler") or []
-    if not (3 <= len(haberler) <= 4):
+    # Tek haber denemesi (Atahan, 15 Aralık 2026): sadece 16 Aralık 2026'da bülten tek haberdir.
+    tek_gun = time.strftime("%Y-%m-%d") in {"2026-12-16"}
+    if tek_gun:
+        if len(haberler) != 1:
+            hata("16 Aralık 2026 tek haber günü: rapor.json'da tam 1 haber olmalı.")
+    elif not (3 <= len(haberler) <= 4):
         hata("rapor.json'da 3-4 haber olmalı.")
     konular = [str(h.get("kategori", "")).strip().lower() for h in haberler]
     for konu in set(konular):
