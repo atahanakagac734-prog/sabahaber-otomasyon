@@ -60,6 +60,12 @@ Bir İngilizce animasyon dersindeki ilkeler kalıcı kural oldu. Hepsi kodla uyg
 - Yönetmen notu: her videoda kodlamadan önce hareket, ışık, kamera ve ses kararları yazılır (`yonetim.md`, şablon `animasyon/YONETMEN_NOTU.md`). Bülten aracı dosya yoksa uyarı verir.
 - Kamera yavaş ve yumuşak yakınlaşır; müziğin vuruşuna göre zıplamaz (yukarıdaki kural).
 
+## Seslendirme (Atahan'ın isteği, 15 Aralık 2026; rutin bülten)
+- Rutin bülten videoları Gemini TTS ile seslendirilir (`araclar/seslendirme.py`, `bulten_ritim.py` kendisi çağırır). Varsayılan ses **Charon** (derin, ciddi spiker); değiştirmek için `seslendirme.py` içindeki tek değişken `SES_ADI` (Puck canlı, şakacı). Anahtar `GEMINI_API_KEY` (laptopta `.env.local`, bulutta ortam değişkeni): asla yazdırma, loglama ya da sohbete koyma.
+- Okunanlar: kanca (ilk 1-2 sn'de başlar), her haberin başlığı + tek cümlesi, kapanış. Metin ekrandakiyle uyumlu, kısa (haber başına ~15-18 kelime) ve okunacak şekilde yazılır; gerekirse haberde `"seslendirme"` alanı. Ayrıntı: `araclar/otomatik-haber.md` 5c.
+- Gemini limiti dolarsa ya da cevap vermezse (Atahan'ın kararı): edge-tts, Piper gibi yedek ses ASLA kullanılmaz ("TTS çok kötü"); o bülten sadece müzik ve ses efektiyle sessiz yapılır, paylaşım normal devam eder. Ücretsiz katman günde 3 bülten içindir; kredi harcayan ses aracı kullanılmaz.
+- Elle haberlerde de aynı araç kullanılabilir (`python3 araclar/seslendirme.py "metin" cikti.wav`) ama elle haber akışı değişmedi.
+
 ## Hesap güvenliği
 - Sadece Meta'nın resmi Instagram API'sini kullan. Tarayıcı otomasyonu, otomatik takip/beğeni/yorum botu veya şifre isteyen üçüncü taraf araç önerme ve kullanma.
 - Günde 1-3 paylaşım, aralarında en az birkaç saat.
@@ -99,7 +105,7 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
 
 ## Bulutta çalışma (13 Aralık 2026'dan itibaren)
 - Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (08:30 sabah özeti, 13:30 öğle bülteni, 19:30 akşam bülteni, Türkiye saati). Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa öğle bülteni atlanır. Talimat: `araclar/otomatik-haber.md`.
-- Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN). Bunları asla yazdırma veya dosyaya koyma.
+- Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, GEMINI_API_KEY). Bunları asla yazdırma veya dosyaya koyma.
 - Açma/kapama anahtarı `instagram/otomatik.txt` (depoda). Sadece Atahan'ın isteğiyle değiştir.
 - Her bülten videosunun en altında kayan bir piyasa şeridi olur: dolar, euro ve gram altın satış fiyatları, video üretildiği anda çekilir (Atahan'ın kuralı, 13 Aralık 2026). Fiyat alınamazsa şerit gösterilmez; uydurma fiyat yazılmaz.
 - Video tarzı (Atahan'ın kuralları, 14 Aralık 2026; `araclar/haber_video.py` bunları uygular):

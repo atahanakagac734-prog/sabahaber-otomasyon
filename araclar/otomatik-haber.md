@@ -137,6 +137,13 @@ Videoyu üretmeden önce bülten klasörüne `yonetim.md` yaz (şablon: `animasy
 
 - **Animasyon kontrolü (paylaşmadan önce):** `haber.json`'da en az bir `"sahne"` olduğunu ve `yonetim.md` dosyasının yazıldığını doğrula; videoyu ürettikten sonra çıktıda sahne uyarısı olmamalı ve `kare-*.png` içinde animasyon görünmeli. Hiçbir haberde sahne yoksa nedenini günlüğe yaz ("animasyon yok: katalogda uyan sahne yok"); bu yalnızca gerçekten hiçbir haber katalogdaki sahnelere uymuyorsa ve yeni sahne de kodlanamadıysa kabul edilir.
 
+## 5c. Seslendirme (Atahan'ın isteği, 15 Aralık 2026)
+Bülten videosu Gemini TTS ile seslendirilir; `bulten_ritim.py` bunu kendisi yapar (`araclar/seslendirme.py`), ayrı komut gerekmez. Ses **Charon** (derin, ciddi spiker); değiştirmek için `seslendirme.py` başındaki tek değişken `SES_ADI` (ya da `TTS_SES` ortam değişkeni; Puck canlı ve şakacı). `GEMINI_API_KEY` bulut ortamında ortam değişkeni olarak durur: asla yazdırma, loglama ya da dosyaya koyma.
+- Okunanlar: kanca (videonun ilk 1-2 saniyesinde başlar), her haberin başlığı + tek cümlesi (ekrandakiyle aynı) ve kapanışta "Daha fazlası için SabaHaber'i takip et." Ses müziği ve efektleri kısar; konuşma önde durur.
+- **Metni seslendirmeye uygun yaz:** başlık + cümle birlikte okununca en fazla yaklaşık 15-18 kelime olsun (Gemini yavaş okur, ~2,5 kelime/sn). Uzun metin gerekirse bölüm uzar (ölçü ölçü), ses en fazla %25 hızlandırılır; bülten 25 saniyeden ~35 saniyeye çıkabilir, bu yüzden cümleleri kısa tut. İsimleri ve rakamları okunacak şekilde yaz; ekranda başka, sesle okunacakta farklı yazmak gerekirse habere `"seslendirme": "..."` alanı ekle (ör. ekranda "3-1", seslendirmede "üç bir"). `%`, `₺`, `TL`, `km/s` ve `3-1` türü skorlar otomatik düzeltilir. Seslendirme metni ekrandaki yazıyla aynı bilgiyi söylemeli, yeni iddia eklememeli.
+- **Gemini limiti dolarsa ya da cevap vermezse (Atahan'ın kararı):** edge-tts, Piper ya da başka bir yedek ses KULLANILMAZ. Araç otomatik olarak o bülteni sessiz (müzik + ses efektli) yapar ve "Seslendirme yok" yazar; günlüğe "seslendirme yok: <neden>" yaz ve bülteni normal paylaş. Seslendirme için kredi harcayan araç kullanılmaz (Gemini ücretsiz katmandır, günde 3 bülten).
+- `--sessiz` bayrağıyla bilerek sessiz video da yapılabilir (rutin akışta kullanma).
+
 ## 6. Paylaşım
 - `MOD=deneme` ise paylaşma; 7. adıma geç.
 - Değilse tek bir kez çalıştır:
