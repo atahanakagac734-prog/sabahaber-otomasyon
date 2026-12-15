@@ -28,8 +28,12 @@ Sahneler:
   telefon   telefon ekranında mesaj baloncukları belirir (teknoloji, uygulama, sosyal medya)
   kupa      kupa yükselir, konfeti yağar (şampiyonluk, ödül)
 
-Kullanım (önizleme):
-  python3 araclar/sahneler.py <sahne> <çıktı.jpg> [zaman_sn]
+Animasyon kütüphanesi: animasyon/kutuphane/*.py dosyaları otomatik yüklenir, katalog animasyon/kutuphane/KATALOG.md.
+
+Kullanım:
+  python3 araclar/sahneler.py liste                          (bütün sahneler: yerleşik + kütüphane)
+  python3 araclar/sahneler.py onizle <klasör> [ad ...]        (her sahne için 4 sn mp4 + jpg önizleme)
+  python3 araclar/sahneler.py <sahne> <çıktı.jpg> [zaman_sn]  (tek kare)
 """
 import math
 import os
@@ -483,9 +487,76 @@ def kupa(tv, lt, sure, v, r):
                 fill=renkler[i % 5] + (255,))
 
 
+
+# ---------------------------------------------------------------- animasyon kütüphanesi
+# Atahan'ın isteği (15 Aralık 2026): üretilen her animasyon isimlendirilip depoda saklanır ve
+# tekrar gerektiğinde yeniden kullanılır. Yerleşik 14 sahnenin yanında animasyon/kutuphane/*.py
+# dosyaları otomatik yüklenir. Her dosyada:
+#   BILGI = {"ad": "okul_tatil", "anlatir": "...", "kullan": "...", "kullanma": "..."}
+#   def ciz(tv, lt, sure, yazi, r): ...      (tv: Tuval, lt: sahne içi saniye, sure: sahne süresi)
+# Yardımcılar: Tuval, para_ciz, banknot_ciz, insan_ciz, yer_ciz, bulut_ciz, top_ciz, e (yumuşatma), a (renk+alfa)
+KUTUPHANE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "animasyon", "kutuphane")
+KUTUPHANE_BILGI = {}
+
+
+def _kutuphane_yukle():
+    import importlib.util
+    if not os.path.isdir(KUTUPHANE):
+        return
+    for ad in sorted(os.listdir(KUTUPHANE)):
+        if not ad.endswith(".py") or ad.startswith("_"):
+            continue
+        yol = os.path.join(KUTUPHANE, ad)
+        try:
+            spec = importlib.util.spec_from_file_location("kutuphane_" + ad[:-3], yol)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            bilgi = getattr(mod, "BILGI", {})
+            isim = bilgi.get("ad") or ad[:-3]
+            if isim in ISLEVLER:
+                print(f"UYARI: kütüphanede aynı isimli sahne var, atlandı: {isim}", file=sys.stderr)
+                continue
+            ISLEVLER[isim] = mod.ciz
+            KUTUPHANE_BILGI[isim] = bilgi
+            SAHNELER.append(isim)
+        except Exception as hata:  # bozuk bir kütüphane dosyası bülteni durdurmasın
+            print(f"UYARI: kütüphane sahnesi yüklenemedi ({ad}): {hata}", file=sys.stderr)
+
+
+# kütüphane dosyaları için kısa adlar
+para_ciz, banknot_ciz, insan_ciz, yer_ciz, bulut_ciz, top_ciz, e, a = (
+    _para, _banknot, _insan, _yer, _bulut, _top, _e, _a)
+
 ISLEVLER = {"para": para, "araba": araba, "ayrilik": ayrilik, "kurul": kurul, "ruzgar": ruzgar,
             "yagmur": yagmur, "kar": kar, "grafik": grafik, "dusus": dusus, "futbol": futbol,
             "basketbol": basketbol, "ucak": ucak, "telefon": telefon, "kupa": kupa}
+
+
+_kutuphane_yukle()
+
+
+def onizle(ad, cikti_klasoru, sure=4.0, fps=20):
+    """Bir sahnenin kısa önizleme videosunu (mp4) ve ortadan bir karesini (jpg) üretir."""
+    import subprocess
+    os.makedirs(cikti_klasoru, exist_ok=True)
+    mp4 = os.path.join(cikti_klasoru, ad + ".mp4")
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
+                          f"{BW + 40}x{BH + 40}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt",
+                          "yuv420p", "-crf", "26", mp4], stdin=subprocess.PIPE)
+    orta = None
+    for i in range(int(sure * fps)):
+        zem = Image.new("RGBA", (BW + 40, BH + 40), (30, 36, 60, 255))
+        k = ciz({"sahne": ad}, i / fps, sure)
+        zem.alpha_composite(k, (20, 20))
+        rgb = zem.convert("RGB")
+        if i == int(sure * fps * 0.55):
+            orta = rgb
+        p.stdin.write(rgb.tobytes())
+    p.stdin.close()
+    p.wait()
+    jpg = os.path.join(cikti_klasoru, ad + ".jpg")
+    orta.resize(((BW + 40) // 2, (BH + 40) // 2)).save(jpg, quality=80)
+    return mp4, jpg
 
 
 def liste(h):
@@ -532,6 +603,17 @@ def ciz(h, lt, sure, olcek=1.0):
 
 
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "liste":
+        for ad in SAHNELER:
+            b = KUTUPHANE_BILGI.get(ad)
+            print(f"{ad:16s} {'kütüphane' if b else 'yerleşik'}  {(b or {}).get('anlatir', '')}")
+        return
+    if len(sys.argv) >= 3 and sys.argv[1] == "onizle":
+        hedef = sys.argv[2]
+        adlar = sys.argv[3:] or SAHNELER
+        for ad in adlar:
+            print("önizleme:", *onizle(ad, hedef))
+        return
     if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(1)
