@@ -108,6 +108,11 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
 - Yüklemeler `instagram/log.md`'ye "YouTube Short otomatik" olarak yazılır.
 - Elle haberler şimdilik YouTube'a gitmez (Atahan isterse ayrıca eklenir).
 
+## Konuya özel animasyonlar (Atahan'ın isteği, 15 Aralık 2026)
+- Haberi anlatan animasyonlar kullanılır (para haberinde düşüp dönen para, araba haberinde ekrandan geçen araba, toplantı haberinde yuvarlak masa ve düşünce baloncuğu). Ritme göre büyüyüp küçülen (zıplayan) arka plan yakınlaştırması kullanılmaz.
+- Araçlar ve hangi animasyona hangisinin yaradığı: `animasyon/BENIOKU.md`. Ana araç Remotion (`animasyon/remotion/`, skill'leri `.claude/skills/remotion-*`), Python tarafında pycairo, cairosvg, rlottie-python (`animasyon/requirements.txt`).
+- Çizimler sadece kodla ya da CC0/ücretsiz lisanslı kaynaklardan (Open Peeps, Humaaans, Kenney, Openclipart, LottieFiles ücretsiz). Marka logosu çizilmez.
+
 ## Haftalık performans raporu (rutin bültenden ve elle haberden ayrı)
 - ig-audit skill'inin Türkçe uyarlaması: `araclar/haftalik_rapor.py` (sadece okur, hiçbir şey paylaşmaz) ve talimatı `araclar/haftalik-rapor.md`. Buluttaki haftalık zamanlanmış görev her pazar çalıştırır.
 - Atahan'ın kuralı (14 Aralık 2026): hesapta 15 Reel olana kadar rapor üretilmez; araç `BEKLE` yazar, görev sessizce çıkar.
