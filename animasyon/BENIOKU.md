@@ -60,3 +60,6 @@ Kullanılmayanlar: Higgsfield ve benzeri kredili araçlar, marka logoları (Ferr
 - **Motion Canvas**: ücretsiz (MIT) ama son kararlı sürüm 2024 sonu, Remotion kadar desteklenmiyor.
 - **skia-python**: bulutta sistem kütüphanesi (libEGL) eksik olduğu için çalışmadı; pycairo aynı işi görüyor.
 - **Blender (headless)**: ücretsiz, 3D için güçlü ama büyük kurulum ve yavaş render; şimdilik gerek yok.
+
+## Animasyon yönetimi ilkeleri
+Hareket (ease, anticipation, follow-through), tek odaklı ışık, telifsiz ses efektleri ve yazılı yönetmen notu için bkz. `YONETMEN_NOTU.md`; kod: `araclar/hareket.py`, `araclar/sahne_sesleri.py`. Hazır reklam araçları (Creago vb.) kullanılmaz.

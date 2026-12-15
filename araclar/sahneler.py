@@ -40,7 +40,11 @@ import os
 import random
 import sys
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hareket  # noqa: E402  (ease, anticipation, follow-through, ışık: animasyon yönetimi ilkeleri)
 
 BW, BH = 960, 520          # sahne alanı (karede x 60-1020)
 SS = 2                     # yumuşak kenar için 2 kat büyük çizilip küçültülür
@@ -150,14 +154,15 @@ def para(tv, lt, sure, v, r):
     zemin = 480
     _yer(tv, zemin + 20, 0.4)
     rr = random.Random(11)
+    oge = []  # tüm rastgele değerler döngüden önce çekilir: kareler arasında titreme olmaz
     for i in range(22):
-        x = rr.uniform(40, BW - 40)
-        t0 = rr.uniform(0, max(0.5, sure - 1.6))
-        hiz = rr.uniform(0.8, 1.2)
+        oge.append((rr.uniform(40, BW - 40), rr.uniform(0, max(0.5, sure - 1.6)), rr.uniform(0.8, 1.2),
+                    rr.uniform(22, 36), rr.uniform(5, 10), rr.uniform(-180, 180)))
+    for i, (x, t0, hiz, boy, don, aci) in enumerate(oge):
         dt = lt - t0
         if dt < 0:
             continue
-        y = -60 + 0.5 * 2200 * hiz * dt * dt
+        y = -60 + 0.5 * 2200 * hiz * dt * dt   # yerçekimi: ease-in (hızlanarak düşer)
         alfa = 1.0
         if y >= zemin:
             tc = math.sqrt((zemin + 60) / (0.5 * 2200 * hiz))
@@ -167,9 +172,9 @@ def para(tv, lt, sure, v, r):
             if alfa <= 0:
                 continue
         if i % 3:
-            _para(tv, x, y, rr.uniform(22, 36), dt * rr.uniform(5, 10), alfa)
+            _para(tv, x, y, boy, dt * don, alfa)
         else:
-            _banknot(tv, x, y, rr.uniform(-180, 180) * dt, alfa)
+            _banknot(tv, x, y, aci * dt, alfa)
 
 
 def _f1(tv, x, y, govde, s=1.0):
@@ -194,6 +199,9 @@ def araba(tv, lt, sure, v, r):
         tv.dik((x, 478, x + 40, 490), 0, fill=(KIRMIZI if k % 2 else BEYAZ) + (200,))
     # izleyen takım patronu (sol altta, kulaklıklı)
     bak = 0.5 * math.sin(lt * 3)
+    tur0 = 1.6
+    for g0 in range(int(sure / tur0) + 1):   # araba geçince kol ve kafa onu izler, sonra yavaşça söner
+        bak += 1.2 * hareket.takip(lt, g0 * tur0 + 0.9, 1.0, 3.5, 3.0) if lt > g0 * tur0 + 0.9 else 0
     _insan(tv, 110, 470, 2.0, GRI)
     tv.cizgi([(80, 240), (110, 222), (140, 240)], 7, fill=(30, 30, 30, 255))   # kulaklık
     tv.elips((72, 236, 90, 262), fill=(30, 30, 30, 255))
@@ -204,7 +212,7 @@ def araba(tv, lt, sure, v, r):
     for g in range(int(sure / tur) + 1):
         p = (lt - g * tur) / 1.1
         if 0 <= p <= 1:
-            x = -320 + (BW + 640) * p
+            x = -320 + (BW + 640) * (0.45 * p + 0.55 * hareket.ease_in_out(p))   # sabit hız değil
             for h in range(6):
                 yy = 380 + h * 14
                 tv.cizgi([(x - 200 - h * 25, yy), (x - 420 - h * 30, yy)], 4, fill=_a(BEYAZ, 0.5 - h * 0.06))
@@ -376,10 +384,12 @@ def futbol(tv, lt, sure, v, r):
     for k in range(1, 9):
         y = 230 + k * 28
         tv.cizgi([(gx + 4, y), (gx + 216 + titre, y)], 2, fill=_a(BEYAZ, 0.45))
-    p = min(1, faz / 0.45)
-    x = 120 + (gx + 110 - 120) * p
+    ham = min(1, faz / 0.45)
+    p = hareket.ease_out(max(0.0, (ham - 0.12) / 0.88))   # şuttan önce kısa bekleyiş, sonra hızlı çıkış
+    geri = 22 * math.sin(math.pi * min(1.0, ham / 0.12)) if ham < 0.12 else 0   # topa vurmadan önce geri çekilme
+    x = 120 + (gx + 110 - 120) * p - geri
     y = 450 - 220 * math.sin(math.pi * p * 0.9) + 60 * p
-    _top(tv, x, y, 34, lt * 12)
+    _top(tv, x, y, 34, lt * 12 * (1 if ham >= 0.12 else 0.2))
 
 
 def _top(tv, x, y, r, aci):
@@ -420,7 +430,7 @@ def basketbol(tv, lt, sure, v, r):
 
 
 def ucak(tv, lt, sure, v, r):
-    p = (lt % 3.0) / 3.0
+    p = hareket.ease_in((lt % 3.0) / 3.0) * 0.6 + ((lt % 3.0) / 3.0) * 0.4   # kalkış: hızlanarak
     x = -120 + (BW + 240) * p
     y = 380 - 260 * p
     for k in range(int(p * 30)):
@@ -462,22 +472,23 @@ def telefon(tv, lt, sure, v, r):
 
 
 def kupa(tv, lt, sure, v, r):
-    p = _e(lt / 0.8)
+    p = hareket.hazirlik(lt / 0.9, 0.06, 0.6)   # kısa çömelme, sonra yükselip hafif taşar
     y = 520 - 420 * p
-    tv.poli([(400, y), (560, y), (540, y + 140), (420, y + 140)], fill=ALTIN + (255,))
-    tv.elips((340, y + 10, 410, y + 90), outline=ALTIN + (255,), width=12)
-    tv.elips((550, y + 10, 620, y + 90), outline=ALTIN + (255,), width=12)
+    sal = hareket.takip(lt, 0.9, 6.0, 4.0, 3.0)   # durunca üst parça biraz daha sallanır
+    tv.poli([(400 + sal, y), (560 + sal, y), (540, y + 140), (420, y + 140)], fill=ALTIN + (255,))
+    tv.elips((340 + sal, y + 10, 410 + sal, y + 90), outline=ALTIN + (255,), width=12)
+    tv.elips((550 + sal, y + 10, 620 + sal, y + 90), outline=ALTIN + (255,), width=12)
     tv.dik((460, y + 140, 500, y + 200), 4, fill=KOYU_ALTIN + (255,))
     tv.dik((410, y + 200, 550, y + 240), 8, fill=KOYU_ALTIN + (255,))
     rr = random.Random(4)
     renkler = [(255, 150, 40), (80, 200, 255), (255, 80, 120), (120, 230, 120), ALTIN]
-    for i in range(60):
-        t0 = rr.uniform(0.6, 1.4)
+    kon = [(rr.uniform(0.6, 1.4), rr.uniform(40, BW - 40), rr.uniform(120, 220)) for _ in range(60)]
+    for i, (t0, x0, vy) in enumerate(kon):
         dt = lt - t0
         if dt < 0:
             continue
-        x = rr.uniform(40, BW - 40) + 30 * math.sin(dt * 3 + i)
-        yy = -20 + dt * rr.uniform(120, 220)
+        x = x0 + 30 * math.sin(dt * 3 + i)
+        yy = -20 + dt * vy
         if yy > 520:
             continue
         a = dt * 4 + i
@@ -485,7 +496,6 @@ def kupa(tv, lt, sure, v, r):
                  (x - 10 * math.cos(a) + 4, yy - 6 * math.sin(a) + 8), (x + 10 * math.cos(a) + 4,
                                                                          yy + 6 * math.sin(a) + 8)],
                 fill=renkler[i % 5] + (255,))
-
 
 
 # ---------------------------------------------------------------- animasyon kütüphanesi
@@ -497,6 +507,7 @@ def kupa(tv, lt, sure, v, r):
 # Yardımcılar: Tuval, para_ciz, banknot_ciz, insan_ciz, yer_ciz, bulut_ciz, top_ciz, e (yumuşatma), a (renk+alfa)
 KUTUPHANE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "animasyon", "kutuphane")
 KUTUPHANE_BILGI = {}
+KUTUPHANE_SES = {}   # kütüphane dosyası SES(sure) tanımlarsa buraya girer
 
 
 def _kutuphane_yukle():
@@ -518,6 +529,8 @@ def _kutuphane_yukle():
                 continue
             ISLEVLER[isim] = mod.ciz
             KUTUPHANE_BILGI[isim] = bilgi
+            if hasattr(mod, "SES"):
+                KUTUPHANE_SES[isim] = mod.SES
             SAHNELER.append(isim)
         except Exception as hata:  # bozuk bir kütüphane dosyası bülteni durdurmasın
             print(f"UYARI: kütüphane sahnesi yüklenemedi ({ad}): {hata}", file=sys.stderr)
@@ -526,6 +539,9 @@ def _kutuphane_yukle():
 # kütüphane dosyaları için kısa adlar
 para_ciz, banknot_ciz, insan_ciz, yer_ciz, bulut_ciz, top_ciz, e, a = (
     _para, _banknot, _insan, _yer, _bulut, _top, _e, _a)
+# hareket ilkeleri (kütüphane sahneleri için): ease_in, ease_out, ease_in_out, hazirlik, takip, yay, sicrama, asma
+ease_in, ease_out, ease_in_out = hareket.ease_in, hareket.ease_out, hareket.ease_in_out
+hazirlik, takip, yay, sicrama, asma = hareket.hazirlik, hareket.takip, hareket.yay, hareket.sicrama, hareket.asma
 
 ISLEVLER = {"para": para, "araba": araba, "ayrilik": ayrilik, "kurul": kurul, "ruzgar": ruzgar,
             "yagmur": yagmur, "kar": kar, "grafik": grafik, "dusus": dusus, "futbol": futbol,
@@ -583,6 +599,32 @@ def dogrula(h, i):
     return None
 
 
+# Sahnenin gözün gideceği tek odak noktası (sahne ölçeğinde 0-1). Yoksa ortanın biraz altı.
+ODAK = {"para": (0.5, 0.75), "araba": (0.5, 0.82), "ayrilik": (0.8, 0.6), "kurul": (0.5, 0.6),
+        "ruzgar": (0.45, 0.6), "yagmur": (0.5, 0.45), "kar": (0.5, 0.5), "grafik": (0.6, 0.45),
+        "dusus": (0.6, 0.55), "futbol": (0.8, 0.65), "basketbol": (0.6, 0.45), "ucak": (0.5, 0.55),
+        "telefon": (0.5, 0.5), "kupa": (0.5, 0.55)}
+
+
+def _isik_ve_kamera(katman, ad, ilerleme):
+    """Tek parlak odak (arkada sıcak ışık havuzu), kenarlarda koyulaşma (vinyet), yavaş dolly-in."""
+    w, h = katman.size
+    fx, fy = KUTUPHANE_BILGI.get(ad, {}).get("odak") or ODAK.get(ad, (0.5, 0.58))
+    fx, fy = fx * w, fy * h
+    zemin = Image.fromarray(hareket.isik_havuzu(w, h, fx, fy, guc=0.40, yaricap=0.45), "RGBA")
+    zemin.alpha_composite(katman)
+    a = np.asarray(zemin).copy()
+    m = hareket.odak_maskesi(w, h, fx, fy, 0.75, 0.55)
+    a[..., :3] = (a[..., :3] * m[..., None]).astype(np.uint8)
+    im = Image.fromarray(a, "RGBA")
+    z = hareket.kamera_olcegi(ilerleme, 0.05)
+    if z > 1.001:
+        cw, ch = w / z, h / z
+        kx, ky = fx - (fx / w) * cw, fy - (fy / h) * ch
+        im = im.resize((w, h), Image.BILINEAR, box=(kx, ky, kx + cw, ky + ch))
+    return im
+
+
 def ciz(h, lt, sure, olcek=1.0):
     """Haberin sahnesini lt (bölüm içi saniye) anında çizer; RGBA katman döner ya da None."""
     s = liste(h)
@@ -593,13 +635,75 @@ def ciz(h, lt, sure, olcek=1.0):
     yerel = lt - k * parca
     tv = Tuval()
     ISLEVLER[s[k]](tv, yerel, parca, h.get("sahne_yazi"), random.Random(k))
-    katman = tv.sonuc(olcek)
+    katman = _isik_ve_kamera(tv.sonuc(olcek), s[k], yerel / max(parca, 0.01))
     # parça başında/sonunda yumuşak giriş-çıkış
     a = _e(yerel / 0.35) * (1 - _e((yerel - (parca - 0.3)) / 0.3))
     if a < 1:
         al = katman.getchannel("A").point(lambda v: int(v * a))
         katman.putalpha(al)
     return katman
+
+
+# ---------------------------------------------------------------- ses efektleri
+# Her sahne için (saniye, ses adı, hacim[, süre]) listesi; sahne_sesleri.py'deki telifsiz sentez sesleri.
+def _periyot(t0, aralik, bitis, ad, hacim):
+    out, t = [], t0
+    while t < bitis:
+        out.append((t, ad, hacim))
+        t += aralik
+    return out
+
+
+def _para_ses(sure):
+    rr = random.Random(11)
+    out = []
+    for i in range(22):
+        rr.uniform(40, BW - 40)
+        t0 = rr.uniform(0, max(0.5, sure - 1.6))
+        hiz = rr.uniform(0.8, 1.2)
+        for _ in range(3):
+            rr.uniform(0, 1)
+        tc = math.sqrt((480 + 60) / (0.5 * 2200 * hiz))
+        out.append((t0 + tc, "tink" if i % 3 else "kagit", 0.45))
+    return out
+
+
+SES_OLAYLARI = {
+    "para": _para_ses,
+    "araba": lambda sure: [(g * 1.6 + 0.1, "motor", 0.7, 1.1) for g in range(int(sure / 1.6) + 1)],
+    "ayrilik": lambda sure: _periyot(0.3, 0.3, sure * 0.55, "adim", 0.35)
+    + [(0.2 + sure * 0.55, "kapi", 0.7), (sure * 0.5, "damga", 0.9)],
+    "kurul": lambda sure: _periyot(0.5, 0.9, sure - 0.3, "pop", 0.45),
+    "ruzgar": lambda sure: [(0.0, "ruzgar", 0.5, sure)],
+    "yagmur": lambda sure: [(0.0, "yagmur", 0.45, sure)],
+    "kar": lambda sure: [(0.0, "ruzgar", 0.2, sure)],
+    "grafik": lambda sure: [(0.2, "yukari", 0.5)] + _periyot(0.5, 0.45, sure - 0.3, "ping", 0.3),
+    "dusus": lambda sure: [(0.2, "asagi", 0.55)],
+    "futbol": lambda sure: [(g * 2.0 + 0.24, "sut", 0.8) for g in range(int(sure / 2.0) + 1)]
+    + [(g * 2.0 + 0.9, "file", 0.55) for g in range(int(sure / 2.0) + 1)],
+    "basketbol": lambda sure: [(g * 2.0 + 1.0, "sek", 0.6) for g in range(int(sure / 2.0) + 1)],
+    "ucak": lambda sure: [(0.0, "jet", 0.55, sure)],
+    "telefon": lambda sure: _periyot(0.4, 0.8, sure - 0.3, "ping", 0.45),
+    "kupa": lambda sure: [(0.1, "yukari", 0.5), (0.9, "pat", 0.8), (1.0, "alkis", 0.5, max(1.0, sure - 1.0))]
+    + _periyot(0.9, 0.18, min(sure, 2.2), "pop", 0.3),
+}
+
+
+def ses_olaylari(h, sure):
+    """Haberin sahneleri için (bölüm içi saniye, ses, hacim[, süre]) listesi."""
+    s = liste(h)
+    out = []
+    if not s:
+        return out
+    parca = sure / len(s)
+    for k, ad in enumerate(s):
+        f = SES_OLAYLARI.get(ad) or (KUTUPHANE_SES.get(ad))
+        if not f:
+            continue
+        for o in f(parca):
+            if o[0] < parca:
+                out.append((o[0] + k * parca,) + tuple(o[1:]))
+    return out
 
 
 def main():

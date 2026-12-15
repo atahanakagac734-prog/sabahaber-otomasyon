@@ -47,6 +47,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import haber_video as hv  # noqa: E402  (doğrulama, piyasa, temalar, arka plan listesi)
 import muzik_uret  # noqa: E402
+import hareket  # noqa: E402
+import sahne_sesleri  # noqa: E402  (konu efektleri: tıngırtı, motor, adım, alkış ...)
 import sahneler  # noqa: E402  (konuyu anlatan animasyonlar, Atahan'ın isteği 15 Aralık 2026)
 
 W, H, FPS = 1080, 1920, 30
@@ -155,10 +157,16 @@ def ses_yap(yol, sure, tohum, olaylar):
     kutuphane = {"whoosh": lambda: whoosh(rng), "vurus": lambda: vurus(rng), "tik": lambda: tik(rng),
                  "yukselen": lambda: yukselen(rng), "zil": lambda: zil()}
     onbellek = {}
-    for zaman, tur, hacim in olaylar:
-        if tur not in onbellek:
-            onbellek[tur] = kutuphane[tur]()
-        s = onbellek[tur] * hacim
+    for olay in olaylar:
+        zaman, tur, hacim = olay[:3]
+        ssure = olay[3] if len(olay) > 3 else None   # isteğe bağlı 4. değer: süreli seslerde uzunluk
+        anahtar = (tur, round(ssure, 1) if ssure else None)
+        if anahtar not in onbellek:
+            if tur in kutuphane:
+                onbellek[anahtar] = kutuphane[tur]()
+            else:  # sahne_sesleri.py: konu efektleri (telifsiz, kodla sentezlenmiş)
+                onbellek[anahtar] = sahne_sesleri.uret(tur, rng, ssure)
+        s = onbellek[anahtar] * hacim
         if tur == "yukselen":  # yükselen ses olayın zamanında biter
             bas = int(zaman * SR) - len(s)
         else:
@@ -255,7 +263,7 @@ def foto_hazirla(yol):
 
 def foto_kare(foto, ilerleme, punch, kayma):
     """ilerleme 0..1 boyunca yavaş zoom + kayma; punch vuruş anında ekstra zoom."""
-    z = 1.0 + 0.12 * ilerleme + punch
+    z = 1.0 + 0.12 * hareket.ease_in_out(min(1.0, max(0.0, ilerleme))) + punch   # sabit hız değil, ease in-out
     w, h = W * 1.25 / z, H * 1.25 / z
     w, h = min(w, foto.width), min(h, foto.height)
     cx = foto.width / 2 + kayma * (foto.width - w) / 2 * (ilerleme * 2 - 1)
@@ -315,6 +323,15 @@ def main():
     with open(yol, encoding="utf-8") as fh:
         b = json.load(fh)
     hv.dogrula(b, tarih_kontrol="--tarih-serbest" not in sys.argv)
+    # Yönetmen notu (Atahan'ın kuralı, 15 Aralık 2026): kodlamadan önce hareket/ışık/kamera/ses kararları yazılır.
+    ynt = os.path.join(cikti, "yonetim.md")
+    if not os.path.exists(ynt):
+        print("UYARI: yonetim.md yok. Önce animasyon/YONETMEN_NOTU.md şablonuna göre yaz.", file=sys.stderr)
+    else:
+        metin = open(ynt, encoding="utf-8").read().lower()
+        eksik = [x for x in ("hareket", "ışık", "kamera", "ses") if x not in metin]
+        if eksik:
+            print("UYARI: yonetim.md içinde eksik bölüm: " + ", ".join(eksik), file=sys.stderr)
     for i, h in enumerate(b["haberler"], 1):
         v = h.get("vurgu")
         if v and (len(v.get("buyuk", "")) > 8 or len(v.get("kucuk", "")) > 24):
@@ -431,6 +448,8 @@ def main():
             olaylar.append((t0 + 6 * vur, "vurus", 0.9))
         if sahneler.liste(h):
             olaylar.append((t0 + 4 * vur - 0.15, "whoosh", 0.5))
+            for o in sahneler.ses_olaylari(h, HABER - 4 * vur):   # her önemli harekete uygun efekt
+                olaylar.append((t0 + 4 * vur + o[0],) + tuple(o[1:]))
         elif len(fotolar[i]) == 2:
             olaylar.append((t0 + 6 * vur - 0.15, "whoosh", 0.5))
     olaylar.append((son_bas - 0.2, "whoosh", 1.0))

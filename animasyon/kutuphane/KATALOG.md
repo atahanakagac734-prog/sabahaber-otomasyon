@@ -49,3 +49,6 @@ Bunlar bülten sahnesi değil, tek haber için yazılmış tam videolardır. Ben
 5. Dosyayı, önizlemeyi ve katalog satırını depoya kaydet. Bir dahaki aynı türde haberde bu sahne kullanılır.
 
 Sahneler sadece kaynakta yazan olayı canlandırır: kişileri suçlu ya da mağdur gibi göstermez; kaza, kan, silah, şiddet ve çocuk çizmez.
+
+## Animasyon ilkeleri (15 Aralık 2026)
+Yeni sahnelerde: sabit hız yok (`sahneler.ease_in_out`, `ease_out`), fırlamadan önce `hazirlik`, durduktan sonra `takip`; tek ışık odağı için `BILGI["odak"] = (x, y)` (0-1); sesler için dosyada `SES(sure)` tanımla (`araclar/sahne_sesleri.py` adları). Ayrıntı: `animasyon/YONETMEN_NOTU.md`. Işık havuzu, vinyet ve yavaş kamera `sahneler.ciz` tarafından otomatik eklenir.

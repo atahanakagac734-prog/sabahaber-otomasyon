@@ -2,3 +2,5 @@
 - 2026-12-13 22:16 | @sabahabertr | Reel | medya id 18124810229068708 | Akşam bülteni, 13 Aralık
 - 2026-12-14 15:28 | @sabahabertr | Reel | medya id 18222034468361606 | Sabah bülteni, 14 Aralık
 - 2026-12-15 15:43 | YouTube SabaHaber | YouTube Short | video id 0jwerEnFgNk | Warren Buffett'ın vasiyeti ortaya çıktı: çalışanlarına milyonlarca dolar bıraktı
+- 2026-12-15 17:41 | @sabahabertr | Reel | medya id 18136461961793818 | Warren Buffett'ın vasiyeti ortaya çıktı: çalışanlarına milyonlarca dolar bıraktı
+- 2026-12-15 17:42 | @sabahabertr | Story | medya id 18027363278948117 | Warren Buffett'ın vasiyeti ortaya çıktı: çalışanlarına milyonlarca dolar bıraktı

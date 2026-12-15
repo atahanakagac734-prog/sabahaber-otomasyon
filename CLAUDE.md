@@ -52,6 +52,14 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - Rutin bültende `haber.json`'daki `"kisi"` alanı (en fazla 70 karakter), elle haberde görselin/videonun başlık altı satırı. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır.
 - Tanıtma sadece doğrulanmış bilgidir (kaynakta ya da güvenilir bir kaynakta yazan unvan, görev, başarı). Emin olunmayan unvan yazılmaz.
 
+## Animasyon yönetimi (Atahan'ın kuralı, 15 Aralık 2026)
+Bir İngilizce animasyon dersindeki ilkeler kalıcı kural oldu. Hepsi kodla uygulanır; videoda tanıtılan "Creago" bir reklamdır, kullanılmaz.
+- Hareket: hiçbir şey sabit hızda gitmez; ease-in/ease-out kullanılır. Zıplama ya da fırlamadan önce hafif geri çekilme (anticipation), gövde durduktan sonra parçalar (kol, tabela, file, anten) biraz daha hareket eder (follow-through). Yardımcılar: `araclar/hareket.py`.
+- Işık: ekranda gözün gideceği tek bir en parlak odak noktası olur; her yer eşit aydınlatılmaz (vinyet, odağın arkasında ışık havuzu, kontrast). `sahneler.py` bunu her sahneye otomatik uygular.
+- Ses: her önemli harekete uygun, telifsiz (kodla sentezlenen) ses efekti eklenir: `araclar/sahne_sesleri.py`. Sahnelerin ses olayları `sahneler.ses_olaylari` ile bültene karışır.
+- Yönetmen notu: her videoda kodlamadan önce hareket, ışık, kamera ve ses kararları yazılır (`yonetim.md`, şablon `animasyon/YONETMEN_NOTU.md`). Bülten aracı dosya yoksa uyarı verir.
+- Kamera yavaş ve yumuşak yakınlaşır; müziğin vuruşuna göre zıplamaz (yukarıdaki kural).
+
 ## Hesap güvenliği
 - Sadece Meta'nın resmi Instagram API'sini kullan. Tarayıcı otomasyonu, otomatik takip/beğeni/yorum botu veya şifre isteyen üçüncü taraf araç önerme ve kullanma.
 - Günde 1-3 paylaşım, aralarında en az birkaç saat.

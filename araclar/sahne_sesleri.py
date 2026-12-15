@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""
+sahne_sesleri.py - Animasyon sahneleri için kodla sentezlenmiş ses efektleri (telifsiz, kredi harcamaz).
+
+Atahan'ın kuralı (15 Aralık 2026): "Sesi olmayan hareketin ağırlığı yoktur." Her önemli hareketin kendi sesi olur.
+Hepsi numpy ile üretilir; kimseye ait değildir. bulten_ritim.py bu sesleri sahnelerin ses olaylarına göre karıştırır.
+
+Her ses: fonksiyon(rng, sure) -> float32 dizi (-1..1 civarı, mono, ORNEK Hz). SURELI olanlar süreyi alır.
+
+Ses adları:
+  tink       madeni para yere düşüp sekme
+  kagit      banknotun hışırtısı
+  motor      yarış arabası geçişi (Doppler: ses yaklaşırken yükselir, geçince düşer)
+  jet        uçak geçişi (gürültü + ince ton)
+  adim       yumuşak ayak sesi
+  kapi       kapının kapanması (gümleme + tık)
+  damga      damga basma (ağır vuruş + kısa gürültü)
+  ruzgar     rüzgar (süpürülen gürültü, yavaş dalgalanma)       [süreli]
+  yagmur     yağmur (yüksek frekanslı gürültü + damlalar)       [süreli]
+  sek        top sekmesi
+  sut        topa vuruş
+  file       file hışırtısı / potadan geçiş (swish)
+  ping       bildirim sesi (iki ton)
+  pop        yumuşak balon sesi
+  bip        uyarı bip'i
+  korna      tren kornası
+  tikirti    tren ritmi (raylarda tıkırtı)                      [süreli]
+  gurleme    roket gürültüsü (alçak, yükselen)                  [süreli]
+  alkis      alkış / kalabalık                                  [süreli]
+  pat        konfeti patlaması
+  cizik      çizgi çizme (kısa süpürme)
+  yukari     yükselen kısa ton (zam oku, artış)
+  asagi      alçalan kısa ton (düşüş)
+"""
+import math
+
+import numpy as np
+
+import muzik_uret
+
+SR = muzik_uret.ORNEK
+
+
+def _t(n):
+    return np.arange(n) / SR
+
+
+def _gur(rng, n):
+    return rng.standard_normal(n)
+
+
+def _yuksek(x, kesim):
+    return x - muzik_uret.alcak_gecir(x, kesim)
+
+
+def _bant(x, alt, ust):
+    return muzik_uret.alcak_gecir(_yuksek(x, alt), ust)
+
+
+def tink(rng, sure=0.3):
+    n = int(sure * SR)
+    t = _t(n)
+    f0 = rng.uniform(2800, 3600)
+    s = (np.sin(2 * np.pi * f0 * t) * 0.5 + np.sin(2 * np.pi * f0 * 1.51 * t) * 0.3 +
+         np.sin(2 * np.pi * f0 * 2.3 * t) * 0.15)
+    return s * np.exp(-t * 22) * 0.4
+
+
+def kagit(rng, sure=0.18):
+    n = int(sure * SR)
+    t = _t(n)
+    return _bant(_gur(rng, n), 1500, 7000) * np.exp(-t * 18) * 0.25
+
+
+def motor(rng, sure=1.2):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    # Doppler: ton yaklaşırken yüksek, uzaklaşırken alçak
+    f = 260 * (1.45 - 0.9 * (1 / (1 + np.exp(-10 * (t - 0.5)))))
+    faz = 2 * np.pi * np.cumsum(f) / SR
+    s = (np.sin(faz) + 0.5 * np.sin(2 * faz) + 0.3 * np.sin(3 * faz) +
+         0.25 * np.sign(np.sin(faz * 0.5)) * 0.3)
+    s += _bant(_gur(rng, n), 800, 3500) * 0.25
+    zarf = np.sin(np.pi * t) ** 1.5
+    return muzik_uret.alcak_gecir(s, 2600) * zarf * 0.42
+
+
+def jet(rng, sure=2.4):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    g = _bant(_gur(rng, n), 300, 4500)
+    ton = np.sin(2 * np.pi * np.cumsum(500 + 900 * np.sin(np.pi * t)) / SR) * 0.08
+    return (g * 0.55 + ton) * np.sin(np.pi * t) ** 2 * 0.5
+
+
+def adim(rng, sure=0.12):
+    n = int(sure * SR)
+    t = _t(n)
+    return (np.sin(2 * np.pi * (110 - 40 * t * 8) * t) * 0.6 + _bant(_gur(rng, n), 200, 1200) * 0.35) * \
+        np.exp(-t * 38) * 0.5
+
+
+def kapi(rng, sure=0.5):
+    n = int(sure * SR)
+    t = _t(n)
+    gum = np.sin(2 * np.pi * (85 - 35 * np.minimum(t * 6, 1)) * t) * np.exp(-t * 9)
+    tik_ = _bant(_gur(rng, n), 800, 5000) * np.exp(-t * 80) * 0.4
+    return (gum * 0.9 + tik_) * 0.7
+
+
+def damga(rng, sure=0.55):
+    n = int(sure * SR)
+    t = _t(n)
+    alt = np.sin(2 * np.pi * (60 + 90 * np.exp(-t * 30)) * t) * np.exp(-t * 7)
+    g = _bant(_gur(rng, n), 400, 4000) * np.exp(-t * 45)
+    return (alt * 0.95 + g * 0.45) * 0.75
+
+
+def ruzgar(rng, sure=3.0):
+    n = int(sure * SR)
+    t = np.linspace(0, sure, n)
+    g = _bant(_gur(rng, n), 150, 2500)
+    lfo = 0.65 + 0.35 * np.sin(2 * np.pi * 0.35 * t + rng.uniform(0, 6)) * np.sin(2 * np.pi * 0.13 * t + 1)
+    gir = np.minimum(1, t / 0.5) * np.minimum(1, (sure - t) / 0.5)
+    return g * lfo * gir * 0.45
+
+
+def yagmur(rng, sure=3.0):
+    n = int(sure * SR)
+    t = np.linspace(0, sure, n)
+    g = _bant(_gur(rng, n), 2500, 9000) * 0.3
+    damla = np.zeros(n)
+    for _ in range(int(sure * 40)):
+        i = rng.integers(0, n - 300)
+        k = np.arange(300) / SR
+        damla[i:i + 300] += np.sin(2 * np.pi * rng.uniform(1500, 3500) * k) * np.exp(-k * 120) * 0.18
+    gir = np.minimum(1, t / 0.4) * np.minimum(1, (sure - t) / 0.4)
+    return (g + damla) * gir * 0.6
+
+
+def sek(rng, sure=0.18):
+    n = int(sure * SR)
+    t = _t(n)
+    return np.sin(2 * np.pi * (200 - 700 * t) * t) * np.exp(-t * 28) * 0.7
+
+
+def sut(rng, sure=0.2):
+    n = int(sure * SR)
+    t = _t(n)
+    return (np.sin(2 * np.pi * (140 - 300 * t) * t) * 0.8 + _bant(_gur(rng, n), 500, 3000) * 0.4) * \
+        np.exp(-t * 26) * 0.65
+
+
+def file(rng, sure=0.35):
+    n = int(sure * SR)
+    t = _t(n)
+    return _bant(_gur(rng, n), 1800, 8000) * np.sin(np.pi * np.minimum(1, t / sure)) ** 2 * 0.35
+
+
+def ping(rng, sure=0.5):
+    n = int(sure * SR)
+    t = _t(n)
+    a = np.sin(2 * np.pi * 880 * t) * np.exp(-t * 11)
+    b = np.sin(2 * np.pi * 1320 * np.maximum(t - 0.09, 0)) * np.exp(-np.maximum(t - 0.09, 0) * 9) * (t > 0.09)
+    return (a * 0.5 + b * 0.45) * 0.5
+
+
+def pop(rng, sure=0.12):
+    n = int(sure * SR)
+    t = _t(n)
+    return np.sin(2 * np.pi * (420 + 900 * t) * t) * np.exp(-t * 38) * 0.5
+
+
+def bip(rng, sure=0.1):
+    n = int(sure * SR)
+    t = _t(n)
+    return np.sin(2 * np.pi * 1000 * t) * np.minimum(1, t * 200) * np.minimum(1, (sure - t) * 200) * 0.3
+
+
+def korna(rng, sure=0.9):
+    n = int(sure * SR)
+    t = _t(n)
+    s = sum(np.sign(np.sin(2 * np.pi * f * t)) * 0.2 + np.sin(2 * np.pi * f * t) * 0.5 for f in (311, 392))
+    zarf = np.minimum(1, t / 0.05) * np.minimum(1, (sure - t) / 0.2)
+    return muzik_uret.alcak_gecir(s, 1500) * zarf * 0.4
+
+
+def tikirti(rng, sure=3.0):
+    n = int(sure * SR)
+    out = np.zeros(n)
+    adim_ = int(SR * 0.14)
+    for i, bas in enumerate(range(0, n - 2000, adim_)):
+        k = np.arange(1400) / SR
+        sert = 1.0 if i % 4 in (0, 2) else 0.6
+        out[bas:bas + 1400] += (_bant(_gur(rng, 1400), 300, 3000) * np.exp(-k * 70) * 0.5 +
+                                np.sin(2 * np.pi * 95 * k) * np.exp(-k * 50) * 0.5) * sert
+    t = np.linspace(0, 1, n)
+    return out * np.sin(np.pi * t) ** 0.8 * 0.5
+
+
+def gurleme(rng, sure=3.0):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    g = muzik_uret.alcak_gecir(_gur(rng, n), 450 + 900 * t)
+    alt = np.sin(2 * np.pi * np.cumsum(50 + 40 * t) / SR) * 0.4
+    return (g * 1.1 + alt) * np.minimum(1, t * 6) * (0.4 + 0.6 * t) * np.minimum(1, (1 - t) * 8 + 0.2) * 0.6
+
+
+def alkis(rng, sure=2.0):
+    n = int(sure * SR)
+    out = np.zeros(n)
+    t = np.linspace(0, 1, n)
+    for _ in range(int(sure * 160)):
+        i = rng.integers(0, n - 900)
+        k = np.arange(900) / SR
+        out[i:i + 900] += _bant(_gur(rng, 900), 1200, 5000) * np.exp(-k * 160) * rng.uniform(0.2, 0.6)
+    zarf = np.minimum(1, t * 8) * np.minimum(1, (1 - t) * 4)
+    return out * zarf * 0.55
+
+
+def pat(rng, sure=0.14):
+    n = int(sure * SR)
+    t = _t(n)
+    return (_bant(_gur(rng, n), 600, 6000) * np.exp(-t * 50) * 0.5 + np.sin(2 * np.pi * 260 * t) * np.exp(-t * 60) * 0.3)
+
+
+def cizik(rng, sure=0.3):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    return _bant(_gur(rng, n), 900, 6000) * np.sin(np.pi * t) * 0.28
+
+
+def yukari(rng, sure=0.45):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    f = 400 * (1 + 2.2 * t ** 1.5)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t) ** 0.7 * 0.35
+
+
+def asagi(rng, sure=0.5):
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    f = 900 * (1 - 0.65 * t)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t) ** 0.7 * 0.35
+
+
+# ad -> (fonksiyon, süreli_mi)
+SESLER = {
+    "tink": (tink, False), "kagit": (kagit, False), "motor": (motor, True), "jet": (jet, True),
+    "adim": (adim, False), "kapi": (kapi, False), "damga": (damga, False), "ruzgar": (ruzgar, True),
+    "yagmur": (yagmur, True), "sek": (sek, False), "sut": (sut, False), "file": (file, False),
+    "ping": (ping, False), "pop": (pop, False), "bip": (bip, False), "korna": (korna, False),
+    "tikirti": (tikirti, True), "gurleme": (gurleme, True), "alkis": (alkis, True), "pat": (pat, False),
+    "cizik": (cizik, False), "yukari": (yukari, False), "asagi": (asagi, False),
+}
+
+
+def uret(ad, rng, sure=None):
+    """Bir ses efekti üretir. Süreli seslerde sure verilirse o uzunlukta olur."""
+    f, sureli = SESLER[ad]
+    s = f(rng, sure) if (sureli and sure) else f(rng)
+    return np.asarray(s, dtype=np.float64)
