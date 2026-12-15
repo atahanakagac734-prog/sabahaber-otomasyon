@@ -4,3 +4,5 @@
 - 2026-12-15 15:43 | YouTube SabaHaber | YouTube Short | video id 0jwerEnFgNk | Warren Buffett'ın vasiyeti ortaya çıktı: çalışanlarına milyonlarca dolar bıraktı
 - 2026-12-15 17:41 | @sabahabertr | Reel | medya id 18136461961793818 | Warren Buffett'ın vasiyeti ortaya çıktı: çalışanlarına milyonlarca dolar bıraktı
 - 2026-12-15 17:42 | @sabahabertr | Story | medya id 18027363278948117 | Warren Buffett'ın vasiyeti ortaya çıktı: çalışanlarına milyonlarca dolar bıraktı
+- 2026-12-15 18:19 | @sabahabertr | Reel | medya id 17982735876156248 | Kerem Aktürkoğlu Fenerbahçe'den gidiyor mu? Kesinleşmemiş söylentiler dolaşıyor,
+- 2026-12-15 18:19 | @sabahabertr | Story | medya id 18162773836513381 | Kerem Aktürkoğlu Fenerbahçe'den gidiyor mu? Kesinleşmemiş söylentiler dolaşıyor,
