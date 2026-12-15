@@ -35,3 +35,8 @@ def ciz(tv, lt, sure, yazi, r):
         y = 300 - 260 * f
         tv.elips((x - 16, y - 10, x + 8, y + 10), fill=a((255, 255, 255), 1 - f))
         tv.cizgi([(x + 6, y), (x + 6, y - 50), (x + 26, y - 38)], 5, fill=a((255, 255, 255), 1 - f))
+
+
+def SES(sure):
+    """Kalabalık sesi ve uçan notalarda pop (15 Aralık 2026: eski kütüphane sahnelerine ses eklendi)."""
+    return [(0.0, "alkis", 0.35, sure)] + [(0.4 + k * 0.5, "pop", 0.25) for k in range(int(sure / 0.5))]

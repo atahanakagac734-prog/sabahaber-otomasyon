@@ -32,3 +32,8 @@ def ciz(tv, lt, sure, yazi, r):
     tv.poli([(x - 30, y - 40), (x - 60, y + 5), (x - 30, y)], fill=(220, 38, 38, 255))
     tv.poli([(x + 30, y - 40), (x + 60, y + 5), (x + 30, y)], fill=(220, 38, 38, 255))
     tv.elips((x - 14, y - 120, x + 14, y - 92), fill=(80, 180, 255, 255))
+
+
+def SES(sure):
+    """Fırlatma gürültüsü."""
+    return [(0.2, "gurleme", 0.6, max(1.0, sure - 0.2))]

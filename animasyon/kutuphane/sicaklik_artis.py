@@ -26,3 +26,8 @@ def ciz(tv, lt, sure, yazi, r):
     tv.dik((715, 420 - 300 * q, 745, 430), 15, fill=(220, 38, 38, 255))
     if yazi and q > 0.8:
         tv.yazi((850, 160), yazi[:6], 56, a((255, 255, 255), e((q - 0.8) / 0.2)))
+
+
+def SES(sure):
+    """Güneş yükselirken yükselen ton, termometrede ping."""
+    return [(0.1, "yukari", 0.45), (1.2, "ping", 0.3)]
