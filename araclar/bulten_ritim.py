@@ -22,7 +22,8 @@ haber.json'da her habere isteğe bağlı:
                                                      altında farklı yazı tipi ve renkte, en fazla 70 karakter)
 
 Kullanım:
-  python3 araclar/bulten_ritim.py <haber.json> [--tarih-serbest] [--piyasa-yok]
+  python3 araclar/bulten_ritim.py <haber.json> [--tarih-serbest] [--piyasa-yok] [--sessiz]
+Seslendirme otomatik eklenir (araclar/seslendirme.py); --sessiz sadece müzik + efekt yapar.
 Çıktı (haber.json ile aynı klasöre): video.mp4, kapak.jpg, kontrol için kare-giris.png, kare-1.png ...
 kare-son.png ve hepsini yan yana gösteren kare-ritim.jpg.
 Rutin bültenin videosu bu araçla yapılır (Atahan'ın seçimi, 14 Aralık 2026); hata verirse yedek olarak
@@ -49,6 +50,10 @@ import haber_video as hv  # noqa: E402  (doğrulama, piyasa, temalar, arka plan 
 import muzik_uret  # noqa: E402
 import hareket  # noqa: E402
 import sahne_sesleri  # noqa: E402  (konu efektleri: tıngırtı, motor, adım, alkış ...)
+try:
+    import seslendirme  # noqa: E402  (sadece Gemini TTS; olmazsa sessiz)
+except Exception:  # noqa: BLE001
+    seslendirme = None
 import sahneler  # noqa: E402  (konuyu anlatan animasyonlar, Atahan'ın isteği 15 Aralık 2026)
 
 W, H, FPS = 1080, 1920, 30
@@ -144,7 +149,7 @@ def zil(sure=1.4):
     return s * np.exp(-t * 3.2) * 0.35
 
 
-def ses_yap(yol, sure, tohum, olaylar):
+def ses_yap(yol, sure, tohum, olaylar, konusma=None):
     """Müzik + efektler; büyük vuruşlarda müzik kısa süre kısılır (ducking)."""
     st, bilgi = muzik_uret.uret(sure, tohum)
     if st.ndim == 1:
@@ -179,7 +184,21 @@ def ses_yap(yol, sure, tohum, olaylar):
             e = np.linspace(0.45, 1, d)
             son = min(n, bas + d)
             duck[bas:son] = np.minimum(duck[bas:son], e[: son - bas])
-    karisim = st * duck[:, None] + fx[:, None] * 0.8
+    if konusma:
+        # Seslendirme: konuşurken müzik ve efektler kısılır (ducking), konuşma önde durur.
+        ko = np.zeros(n)
+        for bas_sn, yol_w, _ in konusma.values():
+            a = seslendirme.oku(yol_w)
+            bas = int(bas_sn * SR)
+            son = min(n, bas + len(a))
+            if bas < n:
+                ko[bas:son] += a[: son - bas]
+                g = np.ones(n)
+                g[max(0, bas - int(0.1 * SR)):son + int(0.25 * SR)] = 0.38
+                duck = np.minimum(duck, g)
+        karisim = st * duck[:, None] + fx[:, None] * 0.8 * np.minimum(1.0, duck[:, None] * 1.4) + ko[:, None] * 1.0
+    else:
+        karisim = st * duck[:, None] + fx[:, None] * 0.8
     tepe = np.max(np.abs(karisim)) or 1
     karisim = karisim / max(1.0, tepe / 0.95)
     muzik_uret.yaz(yol, karisim)
@@ -354,16 +373,47 @@ def main():
     vur = 60.0 / tempo
     haberler = b["haberler"]
     n = len(haberler)
-    GIRIS = 8 * vur            # 2 ölçü
-    HABER = 12 * vur           # 3 ölçü
-    SON = 6 * vur
-    sure = GIRIS + n * HABER + SON
-    bolum_bas = [GIRIS + i * HABER for i in range(n)]
-    son_bas = GIRIS + n * HABER
-
     yil, ay, gun = (int(x) for x in b["tarih"].split("-"))
     etiket = f"{gun} {hv.AYLAR[ay - 1]} · {hv.TUR_ADLARI[b['tur']]}"
-    kanca = b.get("kanca") or f"{n} haber, {int(sure)} saniye"
+    kanca = b.get("kanca") or f"{n} haber, {n * 8} saniye"
+
+    # --- seslendirme (Atahan'ın isteği, 15 Aralık 2026): Gemini, olmazsa sessiz (yedek ses yok). Bülten asla durmaz.
+    anlatim = None
+    if "--sessiz" not in sys.argv:
+        try:
+            import seslendirme
+            anlatim = seslendirme.seslendir_bulten(b, os.path.join(cikti, "ses-parcalari"))
+        except Exception as e:  # noqa: BLE001
+            print(f"UYARI: seslendirme kullanılamadı, sessiz devam: {type(e).__name__}: {e}", file=sys.stderr)
+            anlatim = None
+
+    def bolum_vurus(sn, taban):
+        """Anlatım sığsın diye bölüm uzunluğu: tabandan başlayıp 4 vuruşluk (1 ölçü) adımlarla uzar."""
+        v = taban
+        while v * vur < sn:
+            v += 4
+        return v
+
+    GIRIS_V, SON_V = 8, 6
+    HABER_V = [12] * n
+    konusma = {}      # ad -> (başlangıç sn, wav yolu, süre)
+    if anlatim:
+        def hizla(ad, bos_sn):
+            yol, sn = anlatim[ad]
+            hiz = min(seslendirme.HIZ_ENFAZLA, max(1.0, sn / bos_sn))
+            return yol, seslendirme.hizlandir(yol, hiz)
+        # Sadece kanca okunur (Atahan, 15 Aralık 2026): 2. vuruşta (~1 sn) başlar, gerekirse en fazla %25 hızlanır
+        if "kanca" in anlatim:
+            yol, sn = hizla("kanca", GIRIS_V * vur - 2 * vur - 0.15)
+            GIRIS_V = bolum_vurus(2 * vur + sn + 0.1, 8)
+            konusma["kanca"] = [2 * vur, yol, sn]
+
+    GIRIS = GIRIS_V * vur
+    HABER_S = [v * vur for v in HABER_V]
+    SON = SON_V * vur
+    sure = GIRIS + sum(HABER_S) + SON
+    bolum_bas = [GIRIS + sum(HABER_S[:i]) for i in range(n)]
+    son_bas = GIRIS + sum(HABER_S)
 
     # --- sabit katmanlar
     zemin = degrade_zemin(tema, r)
@@ -434,6 +484,16 @@ def main():
         return len(satirlar), j
 
     olaylar = []  # (zaman, tür, hacim)
+    konusma_mutlak = {}
+    if konusma:
+        for ad, (gec, y, d) in konusma.items():
+            if ad == "kanca":
+                bas = gec
+            elif ad == "kapanis":
+                bas = son_bas + gec
+            else:
+                bas = bolum_bas[int(ad[5:])] + gec
+            konusma_mutlak[ad] = (bas, y, d)
     # Ses olayları
     olaylar.append((0.02, "vurus", 1.0))
     for j in range(len(kanca.split())):
@@ -448,7 +508,7 @@ def main():
             olaylar.append((t0 + 6 * vur, "vurus", 0.9))
         if sahneler.liste(h):
             olaylar.append((t0 + 4 * vur - 0.15, "whoosh", 0.5))
-            for o in sahneler.ses_olaylari(h, HABER - 4 * vur):   # her önemli harekete uygun efekt
+            for o in sahneler.ses_olaylari(h, HABER_S[i] - 4 * vur):   # her önemli harekete uygun efekt
                 olaylar.append((t0 + 4 * vur + o[0],) + tuple(o[1:]))
         elif len(fotolar[i]) == 2:
             olaylar.append((t0 + 6 * vur - 0.15, "whoosh", 0.5))
@@ -492,7 +552,7 @@ def main():
         # ---- haberler
         for i, h in enumerate(haberler):
             t0 = bolum_bas[i]
-            if t0 <= t < t0 + HABER:
+            if t0 <= t < t0 + HABER_S[i]:
                 lt = t - t0
                 fl = fotolar[i]
                 # sahne varsa: ilk 4 vuruş fotoğraf, sonra renkli zemin üstünde büyük animasyon
@@ -501,7 +561,7 @@ def main():
                 ikinci = len(fl) == 2 and lt >= 6 * vur and not sahne_var
                 if fl and not sahne_anı:
                     foto = fl[1] if ikinci else fl[0]
-                    yerel = (lt - 6 * vur) / (6 * vur) if ikinci else lt / (4 * vur if sahne_var else (6 * vur if len(fl) == 2 else HABER))
+                    yerel = (lt - 6 * vur) / (6 * vur) if ikinci else lt / (4 * vur if sahne_var else (6 * vur if len(fl) == 2 else HABER_S[i]))
                     punch = 0  # vuruşta zıplayan zoom kaldırıldı (Atahan, 15 Aralık 2026)
                     kare = foto_kare(foto, yerel, punch, 1 if i % 2 else -1).convert("RGBA")
                 else:
@@ -516,7 +576,7 @@ def main():
                         y_yazi += 52 * len(hv.satirla(h["kisi"], 40)[:2]) + 10
                     y_yazi += len(hv.satirla(h["detaylar"][0], 34)) * 64 + 10
                     olc = max(0.55, min(1.0, (1360 - y_yazi) / sahneler.BH))
-                    sk = sahneler.ciz(h, lt - 4 * vur, HABER - 4 * vur, olc)
+                    sk = sahneler.ciz(h, lt - 4 * vur, HABER_S[i] - 4 * vur, olc)
                     if sk is not None:
                         kare.alpha_composite(sk, (60 + (960 - sk.width) // 2, 1360 - sk.height))
                 # ışık süzmesi bölüm başında
@@ -611,7 +671,8 @@ def main():
 
     # --- ses
     gecici = os.path.join(is_klasoru, "ses.wav")
-    bilgi = ses_yap(gecici, sure, muzik_tohum, olaylar)
+    bilgi = ses_yap(gecici, sure, muzik_tohum, olaylar,
+                    {k: (bas + 0.0, y, d) for k, (bas, y, d) in konusma_mutlak.items()} if konusma else None)
 
     # --- görüntü
     video = os.path.join(cikti, "video.mp4")
@@ -621,7 +682,7 @@ def main():
              "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", video]
     ff = subprocess.Popen(komut, stdin=subprocess.PIPE)
     toplam = int(sure * FPS)
-    kontrol_zaman = [GIRIS - 0.3] + [bb + HABER - 0.4 for bb in bolum_bas] + [sure - 0.2]
+    kontrol_zaman = [GIRIS - 0.3] + [bb + hs - 0.4 for bb, hs in zip(bolum_bas, HABER_S)] + [sure - 0.2]
     kontrol_ad = ["kare-giris.png"] + [f"kare-{i + 1}.png" for i in range(n)] + ["kare-son.png"]
     kontrol = []
     for fi in range(toplam):

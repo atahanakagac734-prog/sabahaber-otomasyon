@@ -139,6 +139,12 @@ Videoyu üretmeden önce bülten klasörüne `yonetim.md` yaz (şablon: `animasy
 
 - **Animasyon kontrolü (paylaşmadan önce):** `haber.json`'da en az bir `"sahne"` olduğunu ve `yonetim.md` dosyasının yazıldığını doğrula; videoyu ürettikten sonra çıktıda sahne uyarısı olmamalı ve `kare-*.png` içinde animasyon görünmeli. Hiçbir haberde sahne yoksa nedenini günlüğe yaz ("animasyon yok: katalogda uyan sahne yok"); bu yalnızca gerçekten hiçbir haber katalogdaki sahnelere uymuyorsa ve yeni sahne de kodlanamadıysa kabul edilir.
 
+## 5c. Seslendirme (Atahan'ın isteği ve kararı, 15 Aralık 2026)
+`bulten_ritim.py` Gemini TTS ile **sadece haber.json'daki `kanca`yı** seslendirir (`araclar/seslendirme.py`, ayrı komut gerekmez); amaç videonun açılışında dikkat çekmektir. Haber başlıkları, cümleler ve kapanış okunmaz; kancadan sonra video müzik ve efektlerle sessiz devam eder. Ses **Charon**; değiştirmek için `seslendirme.py` başındaki `SES_ADI` (ya da `TTS_SES` ortam değişkeni; Puck canlı ve şakacı). `GEMINI_API_KEY` bulut ortamında ortam değişkeni olarak durur: asla yazdırma, loglama ya da dosyaya koyma.
+- Kanca ilk 1-2 saniyede başlar, kısa kalır (kanca zaten en fazla 50 karakter); okunacak şekilde yaz: isimler ve rakamlar doğru okunsun, istersen habere değil `haber.json`'a `"kanca"` yeter. `%`, `₺`, `TL` ve `3-1` türü ifadeler otomatik düzeltilir. Süre uzamaz.
+- **Gemini limiti dolarsa ya da cevap vermezse (Atahan'ın kararı):** edge-tts, Piper ya da başka bir yedek ses KULLANILMAZ. Araç o bülteni sadece müzik ve efektle yapar ve "Seslendirme yok" yazar; günlüğe "seslendirme yok: <neden>" yaz ve bülteni normal paylaş. Kredi harcayan ses aracı kullanılmaz (Gemini ücretsiz katmandır).
+- `--sessiz` bayrağıyla bilerek sessiz video da yapılabilir (rutin akışta kullanma).
+
 ## 6. Paylaşım
 - `MOD=deneme` ise paylaşma; 7. adıma geç.
 - Değilse tek bir kez çalıştır:
