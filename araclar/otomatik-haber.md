@@ -14,7 +14,7 @@ Bugünün tarihi (Türkiye saati) **2026-12-16 ise** aşağıdaki "3-4 haber" ku
 - Her bülten (08:30, 13:30, 19:30) **tek, en güçlü haberle** çıkar. `haber.json` ve `rapor.json`'da tam 1 haber olur (araçlar 16 Aralık'ta tam 1 haber ister).
 - Haber seçimi "büyük oyna" kuralının en sıkı hali: o bültenin en çok kaydırmayı durduracak, en çok paylaşılacak, doğrulanmış tek haberi. Güçlü haber yoksa bülten atlanır (doldurmak yok); doğrulama kuralları aynen geçerli.
 - Kanca merak sorusu olur, sesli okunur (Gemini); haberin cevabı videoda görünür. Video 12-20 sn. Habere en uygun konu animasyonu (`sahne`) zorunlu, yönetmen notu yazılır (adım 5a).
-- Açıklama, kaynak ve metin kontrolü her zamanki gibi. Piyasa şeridi, Story ve YouTube aynen devam eder.
+- Açıklama, kaynak ve metin kontrolü her zamanki gibi. Piyasa şeridi, Story ve YouTube aynen devam eder (YouTube Instagram'a bağlı değildir, 6b).
 - Günlüğe (`instagram/otomatik-gunluk.md`) satırın başına **"[TEK HABER]"** yaz; ertesi gün izlenmeleri eski formatla karşılaştırmak için hangi bültenin tek haber olduğu böyle bilinir.
 
 ## 2. Bülten: 3-4 haber
@@ -163,18 +163,20 @@ Videoyu üretmeden önce bülten klasörüne `yonetim.md` yaz (şablon: `animasy
 - Değilse tek bir kez çalıştır:
   `python3 araclar/ig_yukle.py yukle --hesap sabahabertr --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --otomatik --rapor videolar/otomatik/<klasör>/rapor.json --saat <SAAT> --story`
 - `--story` ile Reel paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (Atahan'ın isteği). Story paylaşılamazsa araç uyarı yazar; tekrar deneme, günlüğe "story yok" yaz.
-- Araç bir kontrolde durursa tekrar deneme, kontrolleri atlatmaya çalışma, dosyaları kontrolden geçsin diye değiştirme.
+- Araç bir kontrolde durursa ya da Instagram hata verirse (ör. `API access blocked`) tekrar deneme, kontrolleri atlatmaya çalışma, dosyaları kontrolden geçsin diye değiştirme; günlüğe nedenini yaz ve **6b'ye (YouTube) geç**: YouTube Instagram'a bağlı değildir.
 
-## 6b. YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026)
-- Sadece 6. adımda Instagram Reel'i paylaşıldıysa, hemen ardından aynı videoyu YouTube'a Shorts olarak bir kez yükle:
+## 6b. YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026; 16 Aralık 2026'da genişletildi: "bundan sonra insta olmasa bile yt at")
+- **Instagram'a bağlı değildir.** 6. adımın sonucu ne olursa olsun (Reel paylaşıldı, `API access blocked` gibi bir hata verdi, ya da Instagram anahtar kontrolü başarısız oldu) video üretildiyse hemen ardından YouTube'a Shorts olarak bir kez yükle:
   `python3 araclar/yt_yukle.py yukle --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --haber videolar/otomatik/<klasör>/haber.json --otomatik`
-- Araç kendisi de kontrol eder: son 3 saatte Instagram'a otomatik Reel gitmemişse, bu bülten zaten yüklendiyse ya da bugün 3 yükleme yapıldıysa yüklemez. Başlık `kanca | bülten adı` olur, açıklama `aciklama.txt`'nin aynısıdır.
+- **Instagram kontrolü hata verirse bülten durmaz** (Atahan'ın kararı, 16 Aralık 2026): haber seçimi, doğrulama, metin kontrolü, video üretimi aynen yapılır; Instagram adımı (6) atlanır, günlüğe "paylaşılmadı: <Instagram hatası>" yazılır ve 6b'ye geçilir. Instagram düzelince ikisi birden kendiliğinden çalışır (6 sonra 6b).
+- Araç kendisi de kontrol eder: `instagram/otomatik.txt` ACIK olmalı, bu bülten zaten yüklenmemiş olmalı (Instagram Reel'i varsa ondan sonra yükleme yok; Reel yoksa son YouTube yüklemesinden en az 2 saat geçmiş), bugün 3 yükleme yapılmamış olmalı, açıklamada `Kaynak` satırı ve yasak ifade olmamalı. Başlık `kanca | bülten adı` olur, açıklama `aciklama.txt`'nin aynısıdır.
 - Çıktıda "YOUTUBE AYARLI DEĞİL" yazarsa günlüğe "youtube yok: ayarlı değil" yaz ve devam et. Başka bir hata olursa tekrar deneme, günlüğe "youtube yok: <hata>" yaz. YouTube'un başarısız olması Instagram paylaşımını geri almaz.
+- Yükleme sonrası proje sohbetine linkli kısa bildirim at (notify açık): Instagram Reel/Story ve YouTube Shorts linkleri.
 - `MOD=deneme` ise YouTube'a da yükleme.
 
 ## 7. Günlük
 `instagram/otomatik-gunluk.md` dosyasının sonuna ekle:
-`- <tarih saat> | <TUR> | <MOD> | <paylaşıldı: medya id / paylaşılmadı: neden> | <youtube: video id / youtube yok: neden> | <haber başlıkları> `
+`- <tarih saat> | <TUR> | <MOD> | <paylaşıldı: medya id / paylaşılmadı: neden (Instagram hatası dahil)> | <youtube: video id / youtube yok: neden> | <haber başlıkları> `
 
 Kesin yasaklar: `.env.local` dosyasını okuma, `instagram/otomatik.txt` dosyasını değiştirme, `araclar/` içindeki dosyaları değiştirme, @sabahabertr ve SabaHaber YouTube kanalı dışında hesap kullanma, her platforma birden fazla paylaşım yapma.
 

@@ -129,10 +129,10 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
 - Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den (video ya da fotoğraf), temsili görüntü olarak işaretlenir. Kişi haberinde Commons'tan serbest lisanslı kişi fotoğrafı kullanılabilir; o zaman videoda "Temsili görüntü" yerine atıf satırı yazar (`foto_atif`).
 
 ## YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026)
-- Rutin bülten Reel'i Instagram'a paylaşıldıktan hemen sonra aynı video SabaHaber YouTube kanalına Shorts olarak yüklenir: `python3 araclar/yt_yukle.py yukle ... --otomatik` (talimat: `araclar/otomatik-haber.md` 6b). Onay sorulmaz; araç sadece Instagram'a o bülten gittiyse, aynı bülten daha önce yüklenmediyse ve günde en fazla 3 kez (08:30, 13:30, 19:30 bültenleri) yükler.
+- Rutin bülten videosu üretildikten sonra YouTube'a Shorts olarak yüklenir; **Instagram paylaşımı başarısız ya da engelli olsa bile (ör. "API access blocked") yüklenir** (Atahan'ın kararı, 16 Aralık 2026: "bundan sonra insta olmasa bile yt at"). Instagram kontrolü hata verirse bülten durmaz: haber seçilir, video üretilir, YouTube'a yüklenir, Instagram adımı atlanır ve günlüğe yazılır. Instagram düzelince ikisi birden çalışır (önce Instagram, sonra YouTube). Aynı bülten iki kez yüklenmez: `python3 araclar/yt_yukle.py yukle ... --otomatik` (talimat: `araclar/otomatik-haber.md` 6b).
 - Sadece Google'ın resmi YouTube Data API'si kullanılır (ücretsiz). Paylaşım yapılacak tek YouTube kanalı SabaHaber'dir; kişisel kanallar kullanılmaz.
 - Anahtarlar: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (laptopta `.env.local`, bulutta ortam değişkenleri). `YT_REFRESH_TOKEN` laptopta bir kez `py araclar\yt_yukle.py yetki` ile alınır. Durum: `python3 araclar/yt_yukle.py kontrol`. Anahtarlar yoksa araç "YOUTUBE AYARLI DEĞİL" yazar ve Instagram akışı aynen devam eder.
-- Yüklemeler `instagram/log.md`'ye "YouTube Short otomatik" olarak yazılır.
+- Yüklemeler `instagram/log.md`'ye "YouTube Short otomatik" olarak yazılır. Yükleme sonrası proje sohbetine linkli bildirim atılır (Instagram ve YouTube için aynı kural).
 - Elle haberler şimdilik YouTube'a gitmez (Atahan isterse ayrıca eklenir).
 
 ## Konuya özel animasyonlar (Atahan'ın isteği, 15 Aralık 2026)

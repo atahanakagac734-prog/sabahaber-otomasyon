@@ -15,9 +15,10 @@ Rutin bülten (Atahan'ın isteği, 14 Aralık 2026): Instagram Reel'i --otomatik
 aynı video YouTube Shorts olarak da yüklenir. --otomatik modda EVET sorulmaz ama şu kontroller geçmeden
 hiçbir şey yüklenmez:
   - instagram/otomatik.txt ilk satırı ACIK olmalı.
-  - log.md'de son 3 saat içinde bir "Reel otomatik" kaydı olmalı (yani Instagram'daki bütün kontroller
-    geçmiş ve Reel paylaşılmış olmalı). Instagram'a gitmeyen bülten YouTube'a da gitmez.
-  - O Reel'den sonra YouTube'a otomatik yükleme yapılmamış olmalı (aynı bülten iki kez gitmez).
+  - Instagram şartı yok (Atahan'ın kararı, 16 Aralık 2026): Instagram paylaşımı başarısız ya da engelli olsa
+    bile YouTube'a yüklenir. Instagram Reel'i son 3 saatte paylaşıldıysa, o Reel'den sonra YouTube'a
+    yükleme yapılmamış olmalı; Reel yoksa son YouTube yüklemesinin üstünden en az 2 saat geçmiş olmalı
+    (aynı bülten iki kez gitmez).
   - Günde en fazla 3 otomatik YouTube yüklemesi (08:30, 13:30, 19:30 bültenleri).
   - Açıklamada "Kaynak" satırı olmalı, yasak ifade olmamalı.
 YouTube ayarlı değilse (anahtarlar yoksa) araç "YOUTUBE AYARLI DEĞİL" yazar ve hata vermeden çıkar;
@@ -60,6 +61,7 @@ KAPSAMLAR = "https://www.googleapis.com/auth/youtube.upload https://www.googleap
 KATEGORI_HABER = "25"  # YouTube "Haberler ve Politika" kategorisi
 OTOMATIK_GUNLUK_EN_FAZLA = 3
 REEL_SONRASI_EN_COK_SAAT = 3
+YOUTUBE_ARALIK_SAAT = 2
 YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
 LOG_TUR_OTOMATIK = "YouTube Short otomatik"
 
@@ -275,13 +277,19 @@ def otomatik_kontrol(aciklama, simdi=None):
         if f.readline().strip().upper() != "ACIK":
             hata("Otomatik paylaşım kapalı (instagram/otomatik.txt içinde ACIK yazmıyor).")
     reeller = [z for z in log_zamanlari("Reel otomatik") if z <= simdi]
-    if not reeller or simdi - max(reeller) > datetime.timedelta(hours=REEL_SONRASI_EN_COK_SAAT):
-        hata(f"Son {REEL_SONRASI_EN_COK_SAAT} saatte Instagram'a otomatik Reel paylaşılmamış; "
-             "Instagram'a gitmeyen bülten YouTube'a da yüklenmez.")
-    son_reel = max(reeller)
     yt = log_zamanlari(LOG_TUR_OTOMATIK)
-    if any(z >= son_reel for z in yt):
-        hata("Bu bülten YouTube'a zaten yüklenmiş.")
+    son_reel = max(reeller) if reeller else None
+    if son_reel and simdi - son_reel <= datetime.timedelta(hours=REEL_SONRASI_EN_COK_SAAT):
+        # Instagram Reel'i paylaşılmış: aynı bülten iki kez gitmesin.
+        if any(z >= son_reel for z in yt):
+            hata("Bu bülten YouTube'a zaten yüklenmiş.")
+        instagram_notu = "Instagram Reel'i paylaşılmış"
+    else:
+        # Atahan'ın kararı (16 Aralık 2026): Instagram paylaşımı olmasa da (API engeli vb.) YouTube'a yüklenir.
+        # Aynı bülten iki kez gitmesin diye son yüklemeden en az 2 saat geçmiş olmalı (bültenler en az 5 saat arayla).
+        if yt and simdi - max(yt) < datetime.timedelta(hours=YOUTUBE_ARALIK_SAAT):
+            hata(f"Son {YOUTUBE_ARALIK_SAAT} saatte YouTube'a otomatik yükleme yapılmış; aynı bülten tekrar yüklenmez.")
+        instagram_notu = "Instagram paylaşımı yok, YouTube'a yine de yükleniyor"
     if len([z for z in yt if z.date() == simdi.date()]) >= OTOMATIK_GUNLUK_EN_FAZLA:
         hata("Bugünkü otomatik YouTube yükleme sınırı doldu.")
     if "Kaynak" not in aciklama:
@@ -290,7 +298,7 @@ def otomatik_kontrol(aciklama, simdi=None):
     for ifade in YASAK_IFADELER:
         if ifade in kucuk:
             hata(f"Açıklamada yasak ifade var: {ifade}")
-    print("YouTube otomatik kontrolleri geçti (Instagram Reel'i paylaşılmış, bülten daha önce yüklenmemiş).")
+    print(f"YouTube otomatik kontrolleri geçti ({instagram_notu}, bülten daha önce yüklenmemiş).")
 
 
 def temizle(metin):
