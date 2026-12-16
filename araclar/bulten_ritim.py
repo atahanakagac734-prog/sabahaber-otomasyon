@@ -527,12 +527,6 @@ def main():
                 x = (s * 220 + t * 260) % (W + 1100) - 600
                 d.polygon([(x, 0), (x + 40, 0), (x + 40 + 600, H), (x + 600, H)], fill=V + (14,))
             ust_serit(kare, etiket, 0.15, t)
-            # logo çarpması
-            p = t / (vur * 1.2)
-            if p < 1.6:
-                bl = metin_resmi("SabaHaber", font("siyah", 150))
-                yapistir(kare, bl, (W - bl.width) / 2, 760, olcek=1 + 0.8 * (1 - zipla(p)),
-                         alfa=min(1, p * 3) * (1 - yumusak((p - 1.2) / 0.4)))
             # kanca kelime kelime (2. vuruştan itibaren)
             if t > 2 * vur:
                 etk = metin_resmi(f"BUGÜN {n} HABER", font("kalin", 40), (20, 20, 20), golge=False)
