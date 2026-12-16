@@ -7,7 +7,7 @@ ffmpeg ile birleştirilir. Müzik muzik_uret.py'den gelir; ses efektleri (whoosh
 zil) burada sentezlenir, kimseye ait değildir.
 
 Farkları:
-  - Logo girişi: flaş + renk kayması (glitch) + vuruş sesi.
+  - Açılışta logo çarpması, flaş, glitch ya da giriş sesi yok: sesli kanca 0.3. saniyede direkt başlar (Atahan, 16 Aralık 2026).
   - Kanca ve başlık kelime kelime, vuruşa oturarak "pop" efektiyle gelir (her kelimede hafif tık).
   - Haberler arası "whip pan" geçişi: hareket bulanıklığıyla kayma + whoosh.
   - Fotoğraf sürekli yavaş yakınlaşır, ışık süzmesi geçer. Vuruşta zıplayan zoom yok (Atahan'ın kuralı, 15 Aralık 2026).
@@ -395,6 +395,7 @@ def main():
         return v
 
     GIRIS_V, SON_V = 8, 6
+    HOOK_BAS = 0.3    # sesli kanca videonun 0.3. saniyesinde başlar (Atahan, 16 Aralık 2026); giriş sesi/logo yok
     HABER_V = [12] * n
     konusma = {}      # ad -> (başlangıç sn, wav yolu, süre)
     if anlatim:
@@ -402,11 +403,11 @@ def main():
             yol, sn = anlatim[ad]
             hiz = min(seslendirme.HIZ_ENFAZLA, max(1.0, sn / bos_sn))
             return yol, seslendirme.hizlandir(yol, hiz)
-        # Sadece kanca okunur (Atahan, 15 Aralık 2026): 2. vuruşta (~1 sn) başlar, gerekirse en fazla %25 hızlanır
+        # Sadece kanca okunur (Atahan, 15 Aralık 2026): 0.3. saniyede başlar (16 Aralık 2026), gerekirse en fazla %25 hızlanır
         if "kanca" in anlatim:
-            yol, sn = hizla("kanca", GIRIS_V * vur - 2 * vur - 0.15)
-            GIRIS_V = bolum_vurus(2 * vur + sn + 0.1, 8)
-            konusma["kanca"] = [2 * vur, yol, sn]
+            yol, sn = hizla("kanca", GIRIS_V * vur - HOOK_BAS - 0.15)
+            GIRIS_V = bolum_vurus(HOOK_BAS + sn + 0.1, 8)
+            konusma["kanca"] = [HOOK_BAS, yol, sn]
 
     GIRIS = GIRIS_V * vur
     HABER_S = [v * vur for v in HABER_V]
@@ -495,9 +496,8 @@ def main():
                 bas = bolum_bas[int(ad[5:])] + gec
             konusma_mutlak[ad] = (bas, y, d)
     # Ses olayları
-    olaylar.append((0.02, "vurus", 1.0))
     for j in range(len(kanca.split())):
-        olaylar.append((2 * vur + j * vur / 2, "tik", 0.8))
+        olaylar.append((HOOK_BAS + j * vur / 2, "tik", 0.8))
     olaylar.append((GIRIS - 0.05, "yukselen", 0.6))
     for i, h in enumerate(haberler):
         t0 = bolum_bas[i]
@@ -526,21 +526,16 @@ def main():
             for s in range(-4, 12):
                 x = (s * 220 + t * 260) % (W + 1100) - 600
                 d.polygon([(x, 0), (x + 40, 0), (x + 40 + 600, H), (x + 600, H)], fill=V + (14,))
-            ust_serit(kare, etiket, 0.15, t)
-            # kanca kelime kelime (2. vuruştan itibaren)
-            if t > 2 * vur:
+            ust_serit(kare, etiket, 0.0, t)
+            # kanca kelime kelime (0.3. saniyeden itibaren, sesle birlikte)
+            if t > HOOK_BAS:
                 etk = metin_resmi(f"BUGÜN {n} HABER", font("kalin", 40), (20, 20, 20), golge=False)
                 kutu = Image.new("RGBA", (etk.width + 40, 70), V + (255,))
                 kutu.alpha_composite(etk, (20, 35 - etk.height // 2))
-                a = yumusak((t - 2 * vur) / 0.3)
+                a = yumusak((t - HOOK_BAS) / 0.2)
                 yapistir(kare, kutu, 60 - 300 * (1 - a), 500, alfa=a)
-                kelime_kelime(kare, kanca, font("siyah", 100), 60, 600, t, 2 * vur + 0.05, vur / 2, 118)
+                kelime_kelime(kare, kanca, font("siyah", 100), 60, 600, t, HOOK_BAS, vur / 2, 118)
             alt_parcalar(kare, t)
-            # flaş ve glitch
-            if t < 0.25:
-                kare = rgb_kayma(kare, 30 * (1 - t / 0.25))
-                beyaz = Image.new("RGBA", (W, H), (255, 255, 255, int(255 * (1 - t / 0.25))))
-                kare.alpha_composite(beyaz)
             return kare
 
         # ---- haberler
