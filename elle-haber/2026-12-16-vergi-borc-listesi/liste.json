@@ -1,0 +1,21 @@
+{
+  "tarih": "2026-12-16",
+  "kanca": "Devlete en çok vergi borcu olan şirket hangisi?",
+  "vurgulu": ["vergi", "borcu"],
+  "serit": "EKONOMİ",
+  "birim": 1000000000,
+  "birim_yazi": "1 altın = 1 milyar TL",
+  "kaynak": "Kaynak: Gelir İdaresi Başkanlığı",
+  "kalemler": [
+    {"ad": "Yüceler Orman Ürünleri", "deger": 21405609115},
+    {"ad": "Avrasya Sigara ve Tütüncülük", "deger": 10489918573},
+    {"ad": "Bayburt Global Yapı", "deger": 6968421626},
+    {"ad": "Eryılmazlar Metal", "deger": 6750226936},
+    {"ad": "BHG Demir Çelik", "deger": 5139672746},
+    {"ad": "Yurtpet Akaryakıt", "deger": 5057393662},
+    {"ad": "Turktab Tütün Mamulleri", "deger": 4721723977},
+    {"ad": "Yılsan Metal", "deger": 4576791100},
+    {"ad": "Kudret Alüminyum", "deger": 4046272927},
+    {"ad": "Muscle Cars Otomotiv", "deger": 3757461069}
+  ]
+}

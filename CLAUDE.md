@@ -154,3 +154,9 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
 - Paylaşmadan önce metin kontrolü: `python3 araclar/metin_kontrol.py <klasör>/aciklama.txt --post <klasör>/post.json --duzelt`. `HATA` varsa metni düzelt ve tekrar çalıştır; geçmeden paylaşma.
 - Story: Reel paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`--story`); Reel yerine istisnai olarak tek fotoğraf atılırsa Story için `story.jpg` kullanılır (resmi API, `media_type=STORIES`; elle iş akışında `ig_yukle.py story --hesap sabahabertr --gorsel <klasör>/story.jpg` EVET ister). Bülten Story'siyle karıştırılmaz.
 - Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.
+
+## Liste haberleri ve video temposu (Atahan'ın kuralı, 16 Aralık 2026; "bundan sonrası")
+- Haberde liste varsa ilk 10 kalem gösterilir (tek kalem değil). Her kalemin yanında değerle orantılı altın jeton (1 jeton = sabit birim, ekranda yazılı) düşer; araç: `araclar/liste_video.py` (şablon: `elle-haber/2026-12-16-vergi-borc-listesi/liste.json`).
+- Animasyonu istediğin kadar kullan, her karede tek animasyon düşünme; gözün gideceği tek yer (1. kalem) en parlak olur, diğerleri sönükleşir.
+- Geçişler kısa (0.15 sn), ses efektleri kısa (uzun whoosh/zil/vuruş yok); video üretimi hızlı olmalı (ffmpeg `veryfast`).
+- Yeni animasyon üretmekten ve kütüphaneye eklemekten çekinme.

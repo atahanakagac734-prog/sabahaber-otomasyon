@@ -1,0 +1,15 @@
+{
+  "tur": "aksam",
+  "tarih": "2026-12-16",
+  "kanca": "Devlete en çok vergi borcu olan şirket hangisi?",
+  "haberler": [
+    {
+      "kategori": "EKONOMİ",
+      "baslik": "Vergi borç listesi açıklandı: zirvede 21,4 milyar TL",
+      "detaylar": ["En yüksek borç Yüceler Orman Ürünleri'nde: 21,4 milyar TL."],
+      "kaynaklar": ["Gelir İdaresi Başkanlığı", "Milli Gazete", "GZT"],
+      "sahne": "vergi_hesap",
+      "arka_plan": ["arka-1a.mp4", "arka-1b.jpg"]
+    }
+  ]
+}

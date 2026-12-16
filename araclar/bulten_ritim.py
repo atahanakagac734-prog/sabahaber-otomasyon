@@ -101,7 +101,7 @@ def _gurultu(n, rng):
     return rng.standard_normal(n)
 
 
-def whoosh(rng, sure=0.45):
+def whoosh(rng, sure=0.25):
     n = int(sure * SR)
     t = np.linspace(0, 1, n)
     g = _gurultu(n, rng)
@@ -118,7 +118,7 @@ def whoosh(rng, sure=0.45):
     return cikis * zarf * 0.9
 
 
-def vurus(rng, sure=0.9):
+def vurus(rng, sure=0.45):
     n = int(sure * SR)
     t = np.arange(n) / SR
     alt = np.sin(2 * np.pi * (38 * t + 110 * (1 - np.exp(-t * 18)) / 18)) * np.exp(-t * 4.5)
@@ -133,7 +133,7 @@ def tik(rng):
     return (np.sin(2 * np.pi * 2400 * t) * 0.5 + _gurultu(n, rng) * 0.25) * np.exp(-t * 160) * 0.35
 
 
-def yukselen(rng, sure=1.2):
+def yukselen(rng, sure=0.5):
     n = int(sure * SR)
     t = np.linspace(0, 1, n)
     g = _gurultu(n, rng)
@@ -142,7 +142,7 @@ def yukselen(rng, sure=1.2):
     return (g * 0.35 + ton) * t ** 2.2
 
 
-def zil(sure=1.4):
+def zil(sure=0.6):
     n = int(sure * SR)
     t = np.arange(n) / SR
     s = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((1318.5, 0.5), (1975.5, 0.3), (2637, 0.15)))
@@ -318,7 +318,7 @@ def hareket_bulaniklik(kare, kayma):
     """Yatay kayma + hareket bulanıklığı (whip pan)."""
     a = np.asarray(kare.convert("RGB"))
     out = np.zeros_like(a, dtype=np.uint16)
-    adim = 7
+    adim = 4
     for i in range(adim):
         out += np.roll(a, int(kayma + (i - adim // 2) * 22), axis=1)
     return Image.fromarray((out // adim).astype(np.uint8)).convert("RGBA")
@@ -667,7 +667,7 @@ def main():
     video = os.path.join(cikti, "video.mp4")
     komut = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
              "-r", str(FPS), "-i", "-", "-i", gecici, "-map", "0:v", "-map", "1:a",
-             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
              "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", video]
     ff = subprocess.Popen(komut, stdin=subprocess.PIPE)
     toplam = int(sure * FPS)
