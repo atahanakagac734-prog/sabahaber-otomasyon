@@ -5,3 +5,6 @@
 - 2026-12-15 17:41 | @sabahabertr | Reel | medya id 18136461961793818 | Warren Buffett'ın vasiyeti ortaya çıktı: çalışanlarına milyonlarca dolar bıraktı
 - 2026-12-15 17:42 | @sabahabertr | Story | medya id 18027363278948117 | Warren Buffett'ın vasiyeti ortaya çıktı: çalışanlarına milyonlarca dolar bıraktı
 - 2026-12-16 15:00 | YouTube SabaHaber | YouTube Short otomatik | video id UmdWG112pqY | Öğle bülteni, 16 Aralık
+- 2026-12-16 18:26 | @sabahabertr | Reel | medya id 18018149303762783 | Vergi borç listesi açıklandı: zirvede 21,4 milyar TL
+- 2026-12-16 18:27 | @sabahabertr | Story | medya id 18001113423044766 | Vergi borç listesi açıklandı: zirvede 21,4 milyar TL
+- 2026-12-16 18:28 | YouTube SabaHaber | YouTube Short | video id B8VjIS4kNMo | Vergi borç listesi açıklandı: zirvede 21,4 milyar TL
