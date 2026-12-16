@@ -7,7 +7,7 @@ ffmpeg ile birleştirilir. Müzik muzik_uret.py'den gelir; ses efektleri (whoosh
 zil) burada sentezlenir, kimseye ait değildir.
 
 Farkları:
-  - Açılışta logo çarpması, flaş, glitch ya da giriş sesi yok: sesli kanca 0.3. saniyede direkt başlar (Atahan, 16 Aralık 2026).
+  - Açılışta logo çarpması, flaş, glitch ya da giriş sesi yok: sesli kanca 0.1. saniyede direkt başlar (Atahan, 16 Aralık 2026).
   - Kanca ve başlık kelime kelime, vuruşa oturarak "pop" efektiyle gelir (her kelimede hafif tık).
   - Haberler arası "whip pan" geçişi: hareket bulanıklığıyla kayma + whoosh.
   - Fotoğraf sürekli yavaş yakınlaşır, ışık süzmesi geçer. Vuruşta zıplayan zoom yok (Atahan'ın kuralı, 15 Aralık 2026).
@@ -395,7 +395,7 @@ def main():
         return v
 
     GIRIS_V, SON_V = 8, 6
-    HOOK_BAS = 0.3    # sesli kanca videonun 0.3. saniyesinde başlar (Atahan, 16 Aralık 2026); giriş sesi/logo yok
+    HOOK_BAS = 0.1    # sesli kanca videonun 0.1. saniyesinde başlar (Atahan, 16 Aralık 2026); giriş sesi/logo yok
     HABER_V = [12] * n
     konusma = {}      # ad -> (başlangıç sn, wav yolu, süre)
     if anlatim:
@@ -403,7 +403,7 @@ def main():
             yol, sn = anlatim[ad]
             hiz = min(seslendirme.HIZ_ENFAZLA, max(1.0, sn / bos_sn))
             return yol, seslendirme.hizlandir(yol, hiz)
-        # Sadece kanca okunur (Atahan, 15 Aralık 2026): 0.3. saniyede başlar (16 Aralık 2026), gerekirse en fazla %25 hızlanır
+        # Sadece kanca okunur (Atahan, 15 Aralık 2026): 0.1. saniyede başlar (16 Aralık 2026), gerekirse en fazla %25 hızlanır
         if "kanca" in anlatim:
             yol, sn = hizla("kanca", GIRIS_V * vur - HOOK_BAS - 0.15)
             GIRIS_V = bolum_vurus(HOOK_BAS + sn + 0.1, 8)
@@ -527,7 +527,7 @@ def main():
                 x = (s * 220 + t * 260) % (W + 1100) - 600
                 d.polygon([(x, 0), (x + 40, 0), (x + 40 + 600, H), (x + 600, H)], fill=V + (14,))
             ust_serit(kare, etiket, 0.0, t)
-            # kanca kelime kelime (0.3. saniyeden itibaren, sesle birlikte)
+            # kanca kelime kelime (0.1. saniyeden itibaren, sesle birlikte)
             if t > HOOK_BAS:
                 etk = metin_resmi(f"BUGÜN {n} HABER", font("kalin", 40), (20, 20, 20), golge=False)
                 kutu = Image.new("RGBA", (etk.width + 40, 70), V + (255,))
