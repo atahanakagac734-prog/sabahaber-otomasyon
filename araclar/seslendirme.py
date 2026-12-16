@@ -35,8 +35,10 @@ SES_ADI = "Charon"            # <- tek değişken: Puck / Charon / Kore / Fenrir
 HIZ_ENFAZLA = 1.25            # sığmayan metin en fazla bu kadar hızlandırılır
 GEMINI_MODELLER = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview",
                    "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]   # biri dolarsa sıradakine geçilir
-YONERGE = ("Say as a calm, confident Turkish TV news anchor, clear and steady pace, "
-           "no added words, read exactly this text: ")
+HIZ_TABAN = 1.15              # kanca her zaman en az bu kadar hızlı okunur (Atahan, 16 Aralık 2026: "daha hızlı konuşsun")
+YONERGE = ("Say in Turkish like an excited, high-energy news presenter. Start with a high, punchy, "
+           "enthusiastic tone right from the first word, then keep a fast, lively, upbeat pace. "
+           "No added words, read exactly this text: ")
 SR = 44100
 ONBELLEK = os.path.join(os.environ.get("TMPDIR", "/tmp"), "sabahaber-tts-onbellek")
 
@@ -151,7 +153,7 @@ def oku(yol):
 def _uret_tek(metin, ses, durum):
     """Bir parça için (önbellekli) ham ses. durum: {'model': i}; model dolarsa sıradaki Gemini modeline geçilir."""
     os.makedirs(ONBELLEK, exist_ok=True)
-    kimlik = hashlib.sha1(f"{ses}|{metin}".encode()).hexdigest()[:16]
+    kimlik = hashlib.sha1(f"{ses}|{YONERGE}|{metin}".encode()).hexdigest()[:16]
     onb = os.path.join(ONBELLEK, f"gemini-{kimlik}.ham")
     if os.path.isfile(onb):
         return open(onb, "rb").read()
