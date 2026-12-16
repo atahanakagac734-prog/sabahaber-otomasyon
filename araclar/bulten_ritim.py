@@ -401,7 +401,7 @@ def main():
     if anlatim:
         def hizla(ad, bos_sn):
             yol, sn = anlatim[ad]
-            hiz = min(seslendirme.HIZ_ENFAZLA, max(1.0, sn / bos_sn))
+            hiz = min(seslendirme.HIZ_ENFAZLA, max(seslendirme.HIZ_TABAN, sn / bos_sn))
             return yol, seslendirme.hizlandir(yol, hiz)
         # Sadece kanca okunur (Atahan, 15 Aralık 2026): 0.1. saniyede başlar (16 Aralık 2026), gerekirse en fazla %25 hızlanır
         if "kanca" in anlatim:
