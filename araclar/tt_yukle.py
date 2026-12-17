@@ -46,7 +46,7 @@ OTOMATIK_ARALIK_SAAT = 2
 YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
 
 GERI_DONUS = "https://atahanakagac734-prog.github.io/sabahaber-otomasyon/callback/"
-KAPSAMLAR = "user.info.basic,video.publish,video.upload"
+KAPSAMLAR = "user.info.basic,video.publish"
 YETKI_URL = "https://www.tiktok.com/v2/auth/authorize/"
 API = "https://open.tiktokapis.com/v2"
 PORT = 3000
