@@ -586,6 +586,8 @@ def main():
                 a = yumusak((t - HOOK_BAS) / 0.2)
                 yapistir(kare, kutu, 60 - 300 * (1 - a), 500, alfa=a)
                 kelime_kelime(kare, kanca, font("siyah", 100), 60, 600, t, HOOK_BAS, vur / 2, 118)
+            if haberler[0].get("tl_gorseli"):   # bazen ₺ banknot ve madeni para (yazı alanının üstünde, sağda)
+                kare.alpha_composite(sahneler.tl_gorseli(t))
             if ILK_PARA:   # para efekti ilk kareden görünür (kanca yazısının altında)
                 y_k = 600 + len(kelime_satirlari(kanca, font("siyah", 100), 960)) * 118 + 40
                 olc = max(0.5, min(1.0, (1360 - y_k) / sahneler.BH))
@@ -616,6 +618,8 @@ def main():
                 kare.alpha_composite(karart)
                 if h.get("para_haberi") or para_haberi(h):
                     kare.alpha_composite(sahneler.para_yagmuru(t))   # tüm sahnelerde bolca para (Atahan, 17 Aralık 2026)
+                if h.get("tl_gorseli"):
+                    kare.alpha_composite(sahneler.tl_gorseli(lt))
                 # konuyu anlatan animasyon: başlık ve cümlenin altındaki boş alana, yazının altında kalır
                 if sahne_anı:
                     # sahne yazının bittiği yerden 1360'a kadar olan alana sığdırılır, yazıyla çakışmaz
