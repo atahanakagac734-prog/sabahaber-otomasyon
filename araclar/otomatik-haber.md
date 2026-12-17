@@ -174,9 +174,18 @@ Videoyu üretmeden önce bülten klasörüne `yonetim.md` yaz (şablon: `animasy
 - Yükleme sonrası proje sohbetine linkli kısa bildirim at (notify açık): Instagram Reel/Story ve YouTube Shorts linkleri.
 - `MOD=deneme` ise YouTube'a da yükleme.
 
+## 6c. TikTok (Atahan'ın isteği, 17 Aralık 2026)
+- **Instagram ve YouTube'a bağlı değildir.** Video üretildiyse 6b'nin hemen ardından bir kez TikTok'a yükle:
+  `python3 araclar/tt_yukle.py yukle --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --otomatik`
+- Araç kendisi kontrol eder: `instagram/otomatik.txt` ACIK, son TikTok yüklemesinden en az 2 saat, günde en fazla 3, açıklamada `Kaynak` satırı ve yasak ifade yok. Gizlilik, hesabın izin verdiği en açık seviyedir; TikTok denetimi geçene kadar bu `SELF_ONLY` (sadece hesap sahibi görür) olur, bu hata değildir.
+- Çıktıda "TIKTOK AYARLI DEĞİL" yazarsa günlüğe "tiktok yok: ayarlı değil" yaz ve devam et. Başka bir hata olursa tekrar deneme, günlüğe "tiktok yok: <hata>" yaz. TikTok'un başarısız olması Instagram ve YouTube'u geri almaz.
+- Anahtarlar bulut ortam değişkenlerinden okunur: `TT_CLIENT_KEY`, `TT_CLIENT_SECRET`, `TT_REFRESH_TOKEN`. Asla yazdırma.
+- Yükleme sonrası proje sohbetine kısa bildirim at (notify açık): TikTok'a gönderildi, gizlilik seviyesi.
+- `MOD=deneme` ise TikTok'a da yükleme.
+
 ## 7. Günlük
 `instagram/otomatik-gunluk.md` dosyasının sonuna ekle:
-`- <tarih saat> | <TUR> | <MOD> | <paylaşıldı: medya id / paylaşılmadı: neden (Instagram hatası dahil)> | <youtube: video id / youtube yok: neden> | <haber başlıkları> `
+`- <tarih saat> | <TUR> | <MOD> | <paylaşıldı: medya id / paylaşılmadı: neden (Instagram hatası dahil)> | <youtube: video id / youtube yok: neden> | <tiktok: publish id / tiktok yok: neden> | <haber başlıkları> `
 
 Kesin yasaklar: `.env.local` dosyasını okuma, `instagram/otomatik.txt` dosyasını değiştirme, `araclar/` içindeki dosyaları değiştirme, @sabahabertr ve SabaHaber YouTube kanalı dışında hesap kullanma, her platforma birden fazla paylaşım yapma.
 

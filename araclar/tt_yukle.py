@@ -14,13 +14,17 @@ Kullanım:
   py araclar\\tt_yukle.py yetki      (sadece izin alıp refresh token kaydeder)
   python3 araclar/tt_yukle.py kontrol
   python3 araclar/tt_yukle.py yukle --video <klasor>/video.mp4 --aciklama-dosyasi <klasor>/aciklama.txt \\
-      [--gizlilik SELF_ONLY|PUBLIC_TO_EVERYONE|...] [--taslak]
+      [--gizlilik SELF_ONLY|PUBLIC_TO_EVERYONE|...] [--taslak] [--otomatik]
 
-Bu sürüm elle onaylıdır: "yukle" paylaşmadan önce özeti gösterir ve EVET bekler. Otomatik (onaysız) mod
-bilerek eklenmedi; Atahan'ın onayıyla, TikTok denetimi geçtikten sonra eklenecek.
+"yukle" varsayılan olarak paylaşmadan önce özeti gösterir ve EVET bekler. --otomatik (rutin bülten, bulutta;
+Atahan'ın isteği, 17 Aralık 2026) EVET sormaz ama şu kontroller geçmeden yüklemez: instagram/otomatik.txt ilk
+satırı ACIK, son yüklemenin üstünden en az 2 saat, günde en fazla 3 yükleme, açıklamada "Kaynak" satırı ve yasak
+ifade yok. Gizlilik: hesabın izin verdiği en açık seviye (denetimden önce TikTok bunu zaten SELF_ONLY yapar).
+Anahtarlar yoksa "TIKTOK AYARLI DEĞİL" yazıp hatasız çıkar; Instagram ve YouTube akışı etkilenmez.
 Denetimden geçmemiş uygulamada TikTok tüm paylaşımları zorunlu olarak SELF_ONLY (sadece ben) yapar.
 """
 import argparse
+import datetime
 import html
 import http.server
 import json
@@ -34,12 +38,69 @@ import urllib.request
 KLASOR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV_DOSYASI = os.path.join(KLASOR, ".env.local")
 VIDEO_KLASOR = os.path.join(KLASOR, "videolar")
+LOG_DOSYASI = os.path.join(KLASOR, "instagram", "log.md")
+OTOMATIK_ANAHTAR = os.path.join(KLASOR, "instagram", "otomatik.txt")
+LOG_TUR_OTOMATIK = "TikTok otomatik"
+OTOMATIK_GUNLUK_EN_FAZLA = 3
+OTOMATIK_ARALIK_SAAT = 2
+YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
 
 GERI_DONUS = "https://atahanakagac734-prog.github.io/sabahaber-otomasyon/callback/"
 KAPSAMLAR = "user.info.basic,video.publish,video.upload"
 YETKI_URL = "https://www.tiktok.com/v2/auth/authorize/"
 API = "https://open.tiktokapis.com/v2"
 PORT = 3000
+
+
+def hata(mesaj):
+    print("HATA: " + mesaj)
+    sys.exit(1)
+
+
+def log_yaz(publish_id, aciklama, tur):
+    os.makedirs(os.path.dirname(LOG_DOSYASI), exist_ok=True)
+    zaman = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    ilk_satir = (aciklama.splitlines() or [""])[0][:80]
+    with open(LOG_DOSYASI, "a", encoding="utf-8") as f:
+        f.write(f"- {zaman} | TikTok SabaHaber | {tur} | publish id {publish_id} | {ilk_satir}\n")
+
+
+def log_zamanlari(etiket):
+    zamanlar = []
+    if os.path.exists(LOG_DOSYASI):
+        with open(LOG_DOSYASI, encoding="utf-8") as f:
+            for satir in f:
+                if f"| {etiket} |" in satir:
+                    try:
+                        zamanlar.append(datetime.datetime.strptime(satir[2:18], "%Y-%m-%d %H:%M"))
+                    except ValueError:
+                        pass
+    return zamanlar
+
+
+def otomatik_kontrol(aciklama):
+    simdi = datetime.datetime.now()
+    if not os.path.exists(OTOMATIK_ANAHTAR):
+        hata("Otomatik paylaşım kapalı (instagram/otomatik.txt yok).")
+    with open(OTOMATIK_ANAHTAR, encoding="utf-8-sig") as f:
+        if f.readline().strip().upper() != "ACIK":
+            hata("Otomatik paylaşım kapalı (instagram/otomatik.txt içinde ACIK yazmıyor).")
+    onceki = log_zamanlari(LOG_TUR_OTOMATIK)
+    if onceki and simdi - max(onceki) < datetime.timedelta(hours=OTOMATIK_ARALIK_SAAT):
+        hata(f"Son {OTOMATIK_ARALIK_SAAT} saatte TikTok'a otomatik yükleme yapılmış; aynı bülten tekrar yüklenmez.")
+    if len([z for z in onceki if z.date() == simdi.date()]) >= OTOMATIK_GUNLUK_EN_FAZLA:
+        hata("Bugünkü otomatik TikTok yükleme sınırı doldu.")
+    if "Kaynak" not in aciklama:
+        hata("Açıklamada 'Kaynak' satırı yok.")
+    kucuk = aciklama.lower()
+    for ifade in YASAK_IFADELER:
+        if ifade in kucuk:
+            hata(f"Açıklamada yasak ifade var: {ifade}")
+    print("TikTok otomatik kontrolleri geçti.")
+
+
+def ayarli_mi(env):
+    return all(env.get(k) for k in ("TT_CLIENT_KEY", "TT_CLIENT_SECRET", "TT_REFRESH_TOKEN"))
 
 
 def env_oku():
@@ -216,17 +277,33 @@ def komut_yetki(_):
 
 def komut_yukle(a):
     env = env_oku()
+    if a.otomatik and not ayarli_mi(env):
+        print("TIKTOK AYARLI DEĞİL: anahtarlar yok, TikTok'a yükleme yapılmadı.")
+        return
+    if not os.path.isfile(a.video):
+        hata("--video bir .mp4 dosyası olmalı.")
+    baslik = aciklama_oku(a.aciklama_dosyasi)
+    if not baslik:
+        hata("Açıklama boş.")
+    if a.otomatik:
+        otomatik_kontrol(baslik)
     t = erisim_anahtari(env)
     b = yaratici_bilgisi(t)
-    baslik = aciklama_oku(a.aciklama_dosyasi)
     secenekler = b.get("privacy_level_options", [])
     gizlilik = a.gizlilik
-    if not a.taslak and gizlilik not in secenekler:
-        sys.exit(f"Bu hesap için izin verilen gizlilik seviyeleri: {secenekler}")
+    if a.otomatik:
+        # Hesabın izin verdiği en açık seviye (denetimden önce yalnızca SELF_ONLY gelir).
+        sira = ["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR", "SELF_ONLY"]
+        gizlilik = next((x for x in sira if x in secenekler), None)
+        if not gizlilik and not a.taslak:
+            hata("Hesap hiçbir gizlilik seviyesi sunmuyor.")
+    elif not a.taslak and gizlilik not in secenekler:
+        hata(f"Bu hesap için izin verilen gizlilik seviyeleri: {secenekler}")
     print(f"Hesap: {b.get('creator_nickname')}\nVideo: {a.video}\nGizlilik: {'TASLAK' if a.taslak else gizlilik}\nBaşlık: {baslik[:200]}")
-    if input("Paylaşmak için EVET yaz: ").strip() != "EVET":
-        sys.exit("İptal edildi.")
+    if not a.otomatik and input("Paylaşmak için EVET yaz: ").strip() != "EVET":
+        hata("İptal edildi.")
     pid = video_yukle(t, a.video, baslik, gizlilik, a.taslak)
+    log_yaz(pid, baslik, LOG_TUR_OTOMATIK if a.otomatik else "TikTok")
     print("Gönderildi. publish_id:", pid)
     print("Durum:", durum(t, pid).get("status"))
 
@@ -329,6 +406,7 @@ def main():
     y.add_argument("--aciklama-dosyasi", required=True)
     y.add_argument("--gizlilik", default="SELF_ONLY")
     y.add_argument("--taslak", action="store_true")
+    y.add_argument("--otomatik", action="store_true", help="Rutin bülten: EVET sormaz, otomatik kontrolleri yapar")
     y.set_defaults(f=komut_yukle)
     a = p.parse_args()
     try:
