@@ -77,7 +77,123 @@ def ekle(hedef, ses, bas):
     hedef[bas:son] += ses[:son - bas]
 
 
-def uret(sure, tohum):
+# --- Haber tonuna uygun sakin müzik stilleri (Atahan'ın kuralı, 17 Aralık 2026: "aksiyon filmi değil, haber")
+# "ritimli" eski davullu müzik (nadiren, hafif haberlerde); diğerleri davulsuz/sakin.
+STILLER = {
+    "piyano": [72, 76, 80, 84],     # yavaş piyano benzeri arpej + yumuşak pad
+    "pad":    [60, 64, 68, 72],     # geniş, ılık pad + seyrek çan notaları
+    "nabiz":  [84, 88, 92, 96],     # çok kısık nabız vuruşu + pad, hafif merak/gerilim
+    "ritimli": [112, 116, 120, 124, 126, 128],
+}
+STIL_AGIRLIK = [("piyano", 3), ("pad", 3), ("nabiz", 2), ("ritimli", 1)]
+
+
+def stil_sec(tohum, istenen=None):
+    """Tohumdan (stil, tempo) döndürür; bulten_ritim.py vuruş süresini buradan alır."""
+    r = random.Random(f"stil-{tohum}")
+    secilen = r.choice([a for a, w in STIL_AGIRLIK for _ in range(w)])   # istenen olsa da çekilir: tempo tutarlı kalır
+    stil = istenen if istenen in STILLER else secilen
+    if stil == "ritimli":
+        return stil, random.Random(tohum).choice(STILLER["ritimli"])  # eski davranışla aynı tempo
+    return stil, r.choice(STILLER[stil])
+
+
+def _cal(f, n, parlak=1.0):
+    """Piyano/çan benzeri tınlama: temel + yumuşak harmonikler, hızlı atak, uzun sönüm."""
+    t = np.arange(n) / ORNEK
+    s = np.sin(2 * np.pi * f * t) + 0.35 * parlak * np.sin(4 * np.pi * f * t) * np.exp(-t * 6) \
+        + 0.12 * parlak * np.sin(6 * np.pi * f * t) * np.exp(-t * 9)
+    return s * zarf(n, 0.004, 0.9)
+
+
+def uret_sakin(sure, tohum, stil, tempo):
+    r = random.Random(f"sakin-{tohum}")
+    kok = 45 + r.randrange(0, 10)
+    dizi = r.choice(DIZILER)
+    arpej = r.choice(ARPEJLER)
+    vurus = 60.0 / tempo
+    n = int(sure * ORNEK)
+    pad = np.zeros(n)
+    nota_k = np.zeros(n)
+    bas_k = np.zeros(n)
+    olcu = 4 * vurus
+    for o in range(int(sure / olcu) + 1):
+        aralik, tur = dizi[o % len(dizi)]
+        notalar = akor_notalari(kok + aralik, tur)
+        bas = int(o * olcu * ORNEK)
+        uz = int(olcu * ORNEK * 1.15)
+        p = np.zeros(uz)
+        for nota in notalar[:3]:
+            f = frekans(nota + 12)
+            p += np.sin(2 * np.pi * f * np.arange(uz) / ORNEK) + 0.5 * testere(f * 1.004, uz) * 0.3
+        e = np.minimum(1, np.arange(uz) / (0.9 * ORNEK)) * np.minimum(1, (uz - np.arange(uz)) / (0.9 * ORNEK))
+        ekle(pad, p * e * 0.05, bas)
+        f_bas = frekans(kok + aralik - 12)
+        bn = int(olcu * ORNEK * 0.95)
+        ekle(bas_k, np.sin(2 * np.pi * f_bas * np.arange(bn) / ORNEK) * zarf(bn, 0.05, 2.5) * 0.16, bas)
+        if stil == "piyano":
+            adim = vurus / 2
+            for s_ in range(8):
+                if r.random() < 0.12:
+                    continue  # bazı notalar atlanır: mekanik durmasın
+                nota = notalar[arpej[s_ % len(arpej)] % len(notalar)] + 12
+                ln = int(adim * 3 * ORNEK)
+                ekle(nota_k, _cal(frekans(nota), ln) * 0.10, bas + int(s_ * adim * ORNEK))
+        elif stil == "pad":
+            for _ in range(2):
+                nota = notalar[r.randrange(0, 4)] + 24
+                ln = int(2.2 * ORNEK)
+                ekle(nota_k, _cal(frekans(nota), ln, 1.4) * 0.07, bas + int(r.uniform(0.3, 3.0) * vurus * ORNEK))
+        elif stil == "nabiz":
+            for b in range(4):
+                if b % 2 == 0:
+                    kn = int(0.3 * ORNEK)
+                    tk = np.arange(kn) / ORNEK
+                    atim = np.sin(2 * np.pi * (46 * tk + 40 * (1 - np.exp(-tk * 25)) / 25)) * np.exp(-tk * 11)
+                    ekle(nota_k, atim * (0.32 if b == 0 else 0.2), bas + int(b * vurus * ORNEK))
+            nota = notalar[r.randrange(1, 4)] + 24
+            ekle(nota_k, _cal(frekans(nota), int(2 * ORNEK)) * 0.06, bas + int(r.choice([1, 3]) * vurus * ORNEK))
+    pad = alcak_gecir(pad, 1500)
+    bas_k = alcak_gecir(bas_k, 500)
+    nota_k = alcak_gecir(nota_k, 4200)
+    karisim = pad + bas_k + nota_k
+    sol = karisim + nota_k * 0.25
+    sag = karisim - nota_k * 0.25
+    st = np.stack([sol, sag], axis=1)
+    st /= max(1e-9, np.abs(st).max()) / 0.8
+    gir, cik = int(1.0 * ORNEK), int(1.8 * ORNEK)
+    st[:gir] *= np.linspace(0, 1, gir)[:, None]
+    st[-cik:] *= np.linspace(1, 0, cik)[:, None]
+    return st, {"tempo": tempo, "kok": kok, "dizi": DIZILER.index(dizi), "stil": stil}
+
+
+def sessizlik_uygula(st, araliklar, gecis=0.18):
+    """Müziği verilen (bas_sn, bit_sn) aralıklarında yumuşakça susturur (heyecan için kısa sessizlik)."""
+    n = st.shape[0]
+    g = np.ones(n)
+    k = int(gecis * ORNEK)
+    for bas, bit in araliklar:
+        b, e = int(bas * ORNEK), int(bit * ORNEK)
+        if b >= n or e <= b:
+            continue
+        g[max(0, b - k):b] = np.minimum(g[max(0, b - k):b], np.linspace(1, 0, b - max(0, b - k)))
+        g[b:min(n, e)] = 0
+    return st * g[:, None]
+
+
+def uret(sure, tohum, stil=None, sessizlik=()):
+    """stil verilmezse eski davullu müzik (elle haber ve yedek akış için). stil: bkz. STILLER."""
+    if stil and stil != "ritimli":
+        _, tempo = stil_sec(tohum, stil)
+        st, bilgi = uret_sakin(sure, tohum, stil, tempo)
+    else:
+        st, bilgi = _uret_ritimli(sure, tohum)
+    if sessizlik:
+        st = sessizlik_uygula(st, sessizlik)
+    return st, bilgi
+
+
+def _uret_ritimli(sure, tohum):
     r = random.Random(tohum)
     tempo = r.choice([112, 116, 120, 124, 126, 128])
     kok = 45 + r.randrange(0, 10)            # A2 ... F#3 civarı

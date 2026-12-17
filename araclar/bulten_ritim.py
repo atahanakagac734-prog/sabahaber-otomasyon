@@ -58,6 +58,9 @@ import sahneler  # noqa: E402  (konuyu anlatan animasyonlar, Atahan'ın isteği 
 
 W, H, FPS = 1080, 1920, 30
 SR = muzik_uret.ORNEK
+OKUMA_HIZI = 3.0      # kelime/sn (rahat okuma hızı; Atahan, 17 Aralık 2026)
+OKUMA_BEKLEME = 1.5   # cümle okunduktan sonra ekranda kalma süresi (sn)
+PARA_SAHNELERI = {"para", "kumbara", "maas_zarfi", "altin_kulce", "vergi_hesap"}   # ilk kareden görünen para efektleri
 FONTLAR = {
     "siyah": ["/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", "C:/Windows/Fonts/ariblk.ttf",
               "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
@@ -149,9 +152,9 @@ def zil(sure=1.4):
     return s * np.exp(-t * 3.2) * 0.35
 
 
-def ses_yap(yol, sure, tohum, olaylar, konusma=None):
+def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
     """Müzik + efektler; büyük vuruşlarda müzik kısa süre kısılır (ducking)."""
-    st, bilgi = muzik_uret.uret(sure, tohum)
+    st, bilgi = muzik_uret.uret(sure, tohum, stil, sessizlik)
     if st.ndim == 1:
         st = np.stack([st, st], axis=1)
     st = st.astype(np.float64) * 0.75
@@ -369,9 +372,12 @@ def main():
     # Tempo önce belirlenir, görüntü vuruşlara oturur.
     muzik_tohum = f"{b['tarih']}-{b['tur']}"
     # muzik_uret.uret ilk olarak tempoyu seçer; aynı tohumla aynı tempo bulunur
-    tempo = random.Random(muzik_tohum).choice([112, 116, 120, 124, 126, 128])
-    vur = 60.0 / tempo
     haberler = b["haberler"]
+    # Müzik stili (Atahan, 17 Aralık 2026: hep aynı basit/aksiyon müziği olmasın, haber tonuna uygun sakin müzik).
+    # Haber ekle `"muzik": "piyano|pad|nabiz|ritimli"` ile istenebilir; yoksa tohumdan seçilir.
+    stil, tempo = muzik_uret.stil_sec(muzik_tohum, b.get("muzik") or haberler[0].get("muzik"))
+    # Sakin stillerde yazı zamanlaması müzik tempoyundan bağımsız, sabit 0.5 sn'lik birimdir; sadece ritimli stil vuruşa oturur.
+    vur = 60.0 / tempo if stil == "ritimli" else 0.5
     n = len(haberler)
     yil, ay, gun = (int(x) for x in b["tarih"].split("-"))
     etiket = f"{gun} {hv.AYLAR[ay - 1]} · {hv.TUR_ADLARI[b['tur']]}"
@@ -396,7 +402,31 @@ def main():
 
     GIRIS_V, SON_V = 8, 6
     HOOK_BAS = 0.1    # sesli kanca videonun 0.1. saniyesinde başlar (Atahan, 16 Aralık 2026); giriş sesi/logo yok
-    HABER_V = [12] * n
+    # Haber bölümü süresi okuma hızına göre (Atahan, 17 Aralık 2026: "3 saniyelik yazıya 10 saniye verme, ama video da
+    # kısa kalmasın; yazıyı uzat"). Cümle çıkınca okunması için kelime / OKUMA_HIZI sn + HOLD sn beklenir.
+    def haber_vurus(h):
+        if h.get("vurgu") and not sahneler.liste(h):
+            bit = 6 * vur + 0.35 + 3.5
+        else:
+            kelime = len(h["detaylar"][0].split()) if h.get("detaylar") else 0
+            bit = 5 * vur + 0.4 + kelime / OKUMA_HIZI + OKUMA_BEKLEME
+        v = 12
+        while v * vur < bit and v < 40:
+            v += 4
+        return v
+    HABER_V = [haber_vurus(h) for h in haberler]
+    # Para haberi: ilk sahne para efektiyse (altın jeton, banknot, maaş zarfı...) animasyon ilk kareden başlar,
+    # fotoğraf aşaması yoktur; izleyici ilk saniyede paradan bahsedildiğini anlar (Atahan, 17 Aralık 2026).
+    def para_haberi(h):
+        ss = sahneler.liste(h)
+        return bool(ss) and ss[0] in PARA_SAHNELERI
+    for i, h in enumerate(haberler, 1):
+        if h.get("para_haberi") and not para_haberi(h):
+            hv.hata(f"{i}. haber para haberi ama ilk sahne para efekti değil: 'sahne' listesinin başına "
+                    f"{', '.join(sorted(PARA_SAHNELERI))} sahnelerinden biri konmalı.")
+    SB = [0.0 if para_haberi(h) else 4 * vur for h in haberler]   # animasyonun bölüm içinde başladığı an (sn)
+    # Tekli/ilk haber para haberiyse animasyon videonun 0. saniyesinde, kanca ekranında başlar ve bölümde kesintisiz sürer.
+    ILK_PARA = para_haberi(haberler[0])
     konusma = {}      # ad -> (başlangıç sn, wav yolu, süre)
     if anlatim:
         def hizla(ad, bos_sn):
@@ -410,9 +440,14 @@ def main():
             konusma["kanca"] = [HOOK_BAS, yol, sn]
 
     GIRIS = GIRIS_V * vur
+    SOFS = GIRIS if ILK_PARA else 0.0   # ilk haberin sahne saati bu kadar öncesinden başlar
     HABER_S = [v * vur for v in HABER_V]
     SON = SON_V * vur
     sure = GIRIS + sum(HABER_S) + SON
+    if n == 1 and sure < 18:
+        print(f"UYARI: video {sure:.1f} sn, tekli haber için hedef ~20 sn. Boşluk doldurmak için süre uzatılmaz: "
+              f"haberin cümlesini (detaylar[0], en fazla 130 karakter) daha bilgilendirici yaz, sonra yeniden üret.", file=sys.stderr)
+    print(f"Süre planı: giriş {GIRIS:.1f} + haber {sum(HABER_S):.1f} + kapanış {SON:.1f} = {sure:.1f} sn (müzik stili: {stil})")
     bolum_bas = [GIRIS + sum(HABER_S[:i]) for i in range(n)]
     son_bas = GIRIS + sum(HABER_S)
 
@@ -507,11 +542,21 @@ def main():
         if h.get("vurgu") and not sahneler.liste(h):
             olaylar.append((t0 + 6 * vur, "vurus", 0.9))
         if sahneler.liste(h):
-            olaylar.append((t0 + 4 * vur - 0.15, "whoosh", 0.5))
-            for o in sahneler.ses_olaylari(h, HABER_S[i] - 4 * vur):   # her önemli harekete uygun efekt
-                olaylar.append((t0 + 4 * vur + o[0],) + tuple(o[1:]))
+            if SB[i] > 0:
+                olaylar.append((t0 + SB[i] - 0.15, "whoosh", 0.5))
+            if i == 0 and ILK_PARA:
+                for o in sahneler.ses_olaylari(h, HABER_S[0] + GIRIS):   # sahne 0. saniyeden başlar
+                    olaylar.append((o[0],) + tuple(o[1:]))
+            else:
+                for o in sahneler.ses_olaylari(h, HABER_S[i] - SB[i]):   # her önemli harekete uygun efekt
+                    olaylar.append((t0 + SB[i] + o[0],) + tuple(o[1:]))
         elif len(fotolar[i]) == 2:
             olaylar.append((t0 + 6 * vur - 0.15, "whoosh", 0.5))
+    # Kısa sessizlik (heyecan için): cümle ya da büyük rakam çıkmadan hemen önce müzik ~0.8 sn susar.
+    sessizlik = []
+    for i, h in enumerate(haberler):
+        an = bolum_bas[i] + (6 * vur if (h.get("vurgu") and not sahneler.liste(h)) else 5 * vur)
+        sessizlik.append((an - 0.85, an))
     olaylar.append((son_bas - 0.2, "whoosh", 1.0))
     olaylar.append((son_bas + 1 * vur, "vurus", 1.0))
     olaylar.append((son_bas + 2 * vur, "zil", 0.8))
@@ -535,6 +580,12 @@ def main():
                 a = yumusak((t - HOOK_BAS) / 0.2)
                 yapistir(kare, kutu, 60 - 300 * (1 - a), 500, alfa=a)
                 kelime_kelime(kare, kanca, font("siyah", 100), 60, 600, t, HOOK_BAS, vur / 2, 118)
+            if ILK_PARA:   # para efekti ilk kareden görünür (kanca yazısının altında)
+                y_k = 600 + len(kelime_satirlari(kanca, font("siyah", 100), 960)) * 118 + 40
+                olc = max(0.5, min(1.0, (1360 - y_k) / sahneler.BH))
+                sk = sahneler.ciz(haberler[0], t, HABER_S[0] + GIRIS, olc)
+                if sk is not None:
+                    kare.alpha_composite(sk, (60 + (960 - sk.width) // 2, 1360 - sk.height))
             alt_parcalar(kare, t)
             return kare
 
@@ -546,11 +597,11 @@ def main():
                 fl = fotolar[i]
                 # sahne varsa: ilk 4 vuruş fotoğraf, sonra renkli zemin üstünde büyük animasyon
                 sahne_var = bool(sahneler.liste(h))
-                sahne_anı = sahne_var and lt >= 4 * vur
+                sahne_anı = sahne_var and lt >= SB[i]
                 ikinci = len(fl) == 2 and lt >= 6 * vur and not sahne_var
                 if fl and not sahne_anı:
                     foto = fl[1] if ikinci else fl[0]
-                    yerel = (lt - 6 * vur) / (6 * vur) if ikinci else lt / (4 * vur if sahne_var else (6 * vur if len(fl) == 2 else HABER_S[i]))
+                    yerel = min(1.0, (lt - 6 * vur) / max(0.01, HABER_S[i] - 6 * vur)) if ikinci else lt / (SB[i] if sahne_var else (6 * vur if len(fl) == 2 else HABER_S[i]))
                     punch = 0  # vuruşta zıplayan zoom kaldırıldı (Atahan, 15 Aralık 2026)
                     kare = foto_kare(foto, yerel, punch, 1 if i % 2 else -1).convert("RGBA")
                 else:
@@ -565,7 +616,7 @@ def main():
                         y_yazi += 52 * len(hv.satirla(h["kisi"], 40)[:2]) + 10
                     y_yazi += len(hv.satirla(h["detaylar"][0], 34)) * 64 + 10
                     olc = max(0.55, min(1.0, (1360 - y_yazi) / sahneler.BH))
-                    sk = sahneler.ciz(h, lt - 4 * vur, HABER_S[i] - 4 * vur, olc)
+                    sk = sahneler.ciz(h, lt - SB[i] + (SOFS if i == 0 else 0.0), HABER_S[i] - SB[i] + (SOFS if i == 0 else 0.0), olc)
                     if sk is not None:
                         kare.alpha_composite(sk, (60 + (960 - sk.width) // 2, 1360 - sk.height))
                 # ışık süzmesi bölüm başında
@@ -660,7 +711,7 @@ def main():
 
     # --- ses
     gecici = os.path.join(is_klasoru, "ses.wav")
-    bilgi = ses_yap(gecici, sure, muzik_tohum, olaylar,
+    bilgi = ses_yap(gecici, sure, muzik_tohum, olaylar, stil, sessizlik,
                     {k: (bas + 0.0, y, d) for k, (bas, y, d) in konusma_mutlak.items()} if konusma else None)
 
     # --- görüntü

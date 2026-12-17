@@ -25,7 +25,7 @@ Bülten dosyası şöyle olmalı:
     {
       "kategori": "SPOR",                 (GÜNDEM, EKONOMİ, SPOR, HAVA DURUMU, DÜNYA, BİLİM, EĞİTİM...)
       "baslik": "Kısa, somut başlık",     (en fazla 60 karakter)
-      "detaylar": ["Tek kısa cümle"],    (1 cümle, en fazla 120 karakter; videoda sadece ilk cümle
+      "detaylar": ["Tek kısa cümle"],    (1 cümle, en fazla 130 karakter; videoda sadece ilk cümle
                                            görünür, ek detay açıklamaya yazılır)
       "kaynaklar": ["AA", "TRT Spor", "NTV"],           (videoda yazacak kaynak adları)
       "arka_plan": ["arka-1a.mp4", "arka-1b.jpg"]   (isteğe bağlı, 1-2 dosya ya da tek dosya adı:
@@ -158,8 +158,8 @@ def dogrula(b, tarih_kontrol=True):
         if not (1 <= len(h["detaylar"]) <= 2):
             hata(f"{i}. haberde 1-2 detay cümlesi olmalı.")
         for d in h["detaylar"]:
-            if not (10 <= len(d) <= 120):
-                hata(f"{i}. haberin detayı 10-120 karakter olmalı: {d}")
+            if not (10 <= len(d) <= 130):
+                hata(f"{i}. haberin detayı 10-130 karakter olmalı: {d}")
         if len(satirla(h["baslik"], BASLIK_GEN)) > 3:
             hata(f"{i}. haberin başlığı 3 satırı geçiyor, kısalt.")
         if len(satirla(h["detaylar"][0], DETAY_GEN)) > 4:
