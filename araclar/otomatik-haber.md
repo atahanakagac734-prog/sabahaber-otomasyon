@@ -135,6 +135,7 @@ Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesin
 - Haber kanallarının, TV'lerin, ajansların veya sitelerin kendi görüntülerini ve fotoğraflarını **asla** indirme veya kullanma. Görsel sadece aşağıdaki iki araçla alınır; Higgsfield gibi kredi harcayan üretim araçları **asla** kullanılmaz.
 - Her haber için konuyu genel olarak anlatan, İngilizce kısa bir arama yaz (ör. maç için "football stadium night", sel için "heavy rain street", kar için "snowfall city") ve önce video dene:
   `python3 araclar/gorsel_bul.py "<arama>" videolar/otomatik/<klasör>/arka-<sıra>a.mp4  (ikinci görüntü için arka-<sıra>b.mp4)`
+- **Arka plan hep stok görüntü (Atahan, 17 Aralık 2026):** düz renkli zemin ya da sadece kendi animasyonumuzla yetinme. Önce konuyla ilgili stok video ara; araç videoyu karartıp arka planda oynatır. Uygun video yoksa ya da konu soyutsa stok fotoğraf kullan. Açılışta çapraz şerit yok. Lisans: sadece Pexels/Pixabay/Openverse gibi ücretsiz kullanıma izin veren kaynaklar.
 - Video bulunamazsa ya da ikinci görüntü için fotoğraf da kullanılabilir (Pixabay/Pexels/Openverse, kodla hareketlendirilir):
   `python3 araclar/foto_bul.py "<arama>" videolar/otomatik/<klasör>/arka-<sıra>b.jpg`
 - **Kişi haberi** (ör. adı geçen bir sporcu, sanatçı): kişinin gerçek fotoğrafı sadece Wikimedia Commons'tan, serbest lisansla alınır:

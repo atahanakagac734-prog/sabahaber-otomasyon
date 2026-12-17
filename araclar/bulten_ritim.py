@@ -283,8 +283,38 @@ def foto_hazirla(yol):
     return Image.fromarray(a)
 
 
-def foto_kare(foto, ilerleme, punch, kayma):
+class VideoArka:
+    """Konuyla ilgili stok video arka plan (Pexels/Pixabay, gorsel_bul.py): kareler ffmpeg ile çıkarılır,
+    karartılarak çalınır, süre bitince ileri-geri döner (Atahan, 17 Aralık 2026: önce stok video, olmazsa stok foto)."""
+    SURE = 8
+
+    def __init__(self, yol, klasor):
+        self.klasor = klasor
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", yol, "-t", str(self.SURE), "-an",
+                        "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                        "-q:v", "4", os.path.join(klasor, "f%04d.jpg")], check=False)
+        self.n = len([f for f in os.listdir(klasor) if f.startswith("f") and f.endswith(".jpg")])
+        self.onbellek = {}
+
+    def var_mi(self):
+        return self.n >= 10
+
+    def kare(self, t):
+        d = 2 * (self.n - 1)
+        k = int(t * FPS) % d if d > 0 else 0
+        k = k if k < self.n else d - k
+        if k not in self.onbellek:
+            if len(self.onbellek) > 40:
+                self.onbellek.clear()
+            im = Image.open(os.path.join(self.klasor, f"f{k + 1:04d}.jpg")).convert("RGB")
+            self.onbellek[k] = Image.fromarray((np.asarray(im).astype(np.int16) * 0.62).clip(0, 255).astype(np.uint8))
+        return self.onbellek[k]
+
+
+def foto_kare(foto, ilerleme, punch, kayma, t=0.0):
     """ilerleme 0..1 boyunca yavaş zoom + kayma; punch vuruş anında ekstra zoom."""
+    if isinstance(foto, VideoArka):
+        return foto.kare(t)
     z = 1.0 + 0.12 * hareket.ease_in_out(min(1.0, max(0.0, ilerleme))) + punch   # sabit hız değil, ease in-out
     w, h = W * 1.25 / z, H * 1.25 / z
     w, h = min(w, foto.width), min(h, foto.height)
@@ -460,7 +490,13 @@ def main():
     for i, h in enumerate(haberler):
         hazir = []
         for k, p in enumerate(hv.arka_planlar(h, cikti)[:2]):
-            if not hv.foto_mu(p):  # telifsiz video (gorsel_bul.py): ortasından bir kare durağan görsel olur
+            if not hv.foto_mu(p):  # stok video: kareleri çıkarılıp video olarak çalınır; çıkmazsa tek kare durağan görsel
+                kl = os.path.join(is_klasoru, f"vid{i}-{k}")
+                os.makedirs(kl, exist_ok=True)
+                va = VideoArka(p, kl)
+                if va.var_mi():
+                    hazir.append(va)
+                    continue
                 kare_yol = os.path.join(is_klasoru, f"v{i}-{k}.jpg")
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", p, "-frames:v", "1",
                                 "-q:v", "2", kare_yol], check=False)
@@ -566,7 +602,7 @@ def main():
         """Para haberinde (fotoğraf aşaması olmadığı için) karartılmış stok fotoğrafı zeminin altına karıştırır (Atahan, 17 Aralık 2026)."""
         if not (PARA_HABER_VAR and fotolar and fotolar[0]):
             return kare
-        foto = foto_kare(fotolar[0][0], min(1.0, t / 20.0), 0, 1).convert("RGBA")
+        foto = foto_kare(fotolar[0][0], min(1.0, t / 20.0), 0, 1, t).convert("RGBA")
         return Image.blend(kare, foto, 0.5)
 
     def kare_ciz(t):
@@ -611,7 +647,7 @@ def main():
                     foto = fl[1] if ikinci else fl[0]
                     yerel = min(1.0, (lt - 6 * vur) / max(0.01, HABER_S[i] - 6 * vur)) if ikinci else lt / (SB[i] if sahne_var else (6 * vur if len(fl) == 2 else HABER_S[i]))
                     punch = 0  # vuruşta zıplayan zoom kaldırıldı (Atahan, 15 Aralık 2026)
-                    kare = foto_kare(foto, yerel, punch, 1 if i % 2 else -1).convert("RGBA")
+                    kare = foto_kare(foto, yerel, punch, 1 if i % 2 else -1, t).convert("RGBA")
                 else:
                     kx = int(60 * math.sin(t * 0.8))
                     kare = para_zemini(zemin.crop((100 + kx, 100, 100 + kx + W, 100 + H)).convert("RGBA"), t)
