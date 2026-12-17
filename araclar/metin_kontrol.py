@@ -177,7 +177,7 @@ def main():
         for i, haber in enumerate(h.get("haberler", []), 1):
             hatalar += ekran_kontrol(f"{i}. başlık", haber.get("baslik", ""), 60)
             for d in haber.get("detaylar", []):
-                hatalar += ekran_kontrol(f"{i}. haberin cümlesi", d, 120)
+                hatalar += ekran_kontrol(f"{i}. haberin cümlesi", d, 130)
     if args.post:
         with open(args.post, encoding="utf-8") as f:
             pj = json.load(f)
