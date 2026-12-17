@@ -427,6 +427,7 @@ def main():
     SB = [0.0 if para_haberi(h) else 4 * vur for h in haberler]   # animasyonun bölüm içinde başladığı an (sn)
     # Tekli/ilk haber para haberiyse animasyon videonun 0. saniyesinde, kanca ekranında başlar ve bölümde kesintisiz sürer.
     ILK_PARA = para_haberi(haberler[0])
+    PARA_HABER_VAR = any(h.get("para_haberi") or para_haberi(h) for h in haberler)
     konusma = {}      # ad -> (başlangıç sn, wav yolu, süre)
     if anlatim:
         def hizla(ad, bos_sn):
@@ -571,6 +572,8 @@ def main():
             for s in range(-4, 12):
                 x = (s * 220 + t * 260) % (W + 1100) - 600
                 d.polygon([(x, 0), (x + 40, 0), (x + 40 + 600, H), (x + 600, H)], fill=V + (14,))
+            if PARA_HABER_VAR:   # para yağmuru yazının altında kalır
+                kare.alpha_composite(sahneler.para_yagmuru(t))
             ust_serit(kare, etiket, 0.0, t)
             # kanca kelime kelime (0.1. saniyeden itibaren, sesle birlikte)
             if t > HOOK_BAS:
@@ -608,6 +611,8 @@ def main():
                     kx = int(60 * math.sin(t * 0.8))
                     kare = zemin.crop((100 + kx, 100, 100 + kx + W, 100 + H)).convert("RGBA")
                 kare.alpha_composite(karart)
+                if h.get("para_haberi") or para_haberi(h):
+                    kare.alpha_composite(sahneler.para_yagmuru(t))   # tüm sahnelerde bolca para (Atahan, 17 Aralık 2026)
                 # konuyu anlatan animasyon: başlık ve cümlenin altındaki boş alana, yazının altında kalır
                 if sahne_anı:
                     # sahne yazının bittiği yerden 1360'a kadar olan alana sığdırılır, yazıyla çakışmaz

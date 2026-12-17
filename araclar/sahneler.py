@@ -179,6 +179,45 @@ def para(tv, lt, sure, v, r):
             _banknot(tv, x, y, aci * dt, alfa)
 
 
+def para_yagmuru(t, W=1080, H=1920, adet=26, alfa=0.8):
+    """Para haberinde tüm karelere biner: ekranın tamamında sürekli süzülen altın jeton ve banknotlar
+    (Atahan, 17 Aralık 2026: 'sadece ilk sahne değil, diğer sahnelerde de bayağı para olsun').
+    Rastgele değerler sabit tohumdan gelir, kareler arasında titreme olmaz. RGBA katman döner."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    rr = random.Random(23)
+    f = _font(30)
+    for i in range(adet):
+        x = rr.uniform(30, W - 30)
+        faz = rr.uniform(0, 8)
+        per = rr.uniform(4.5, 7.5)
+        boy = rr.uniform(24, 40)
+        don = rr.uniform(3, 7) * rr.choice([-1, 1])
+        sal = rr.uniform(10, 40)
+        u = ((t + faz) % per) / per
+        y = -90 + (H + 180) * (u ** 1.25)               # hafif hızlanarak düşer (ease-in)
+        cx = x + sal * math.sin(t * 1.3 + i)
+        ya = min(1.0, u / 0.08, (1 - u) / 0.08) * alfa  # üstte ve altta yumuşak belirir/kaybolur
+        if ya <= 0:
+            continue
+        aci = (t + faz) * don
+        if i % 3:   # jeton
+            w = max(4, abs(math.cos(aci)) * boy)
+            d.ellipse((cx - w, y - boy, cx + w, y + boy), fill=_a(KOYU_ALTIN, ya))
+            w2 = max(3, w - boy * 0.14)
+            d.ellipse((cx - w2, y - boy * 0.86, cx + w2, y + boy * 0.86), fill=_a(ALTIN, ya))
+            if w > boy * 0.55:
+                d.text((cx, y), "$", font=f, fill=_a(KOYU_ALTIN, ya), anchor="mm")
+        else:       # banknot
+            ca, sa = math.cos(aci * 0.35), math.sin(aci * 0.35)
+            k = [(-70, -34), (70, -34), (70, 34), (-70, 34)]
+            pts = [(cx + (px * ca - py * sa) * boy / 36, y + (px * sa + py * ca) * boy / 36) for px, py in k]
+            d.polygon(pts, fill=_a(YESIL, ya), outline=_a((200, 235, 200), ya))
+            r = boy * 0.5
+            d.ellipse((cx - r, y - r, cx + r, y + r), outline=_a((200, 235, 200), ya), width=3)
+    return im
+
+
 def _f1(tv, x, y, govde, s=1.0):
     # yandan görünen yarış arabası (sağa doğru)
     tv.poli([(x - 170 * s, y - 20 * s), (x - 150 * s, y - 62 * s), (x - 120 * s, y - 62 * s),
