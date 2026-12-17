@@ -8,3 +8,9 @@
 - 2026-12-17 13:30 | @sabahabertr | Reel otomatik | medya id 18075795509789763 | Öğle bülteni, 17 Aralık
 - 2026-12-17 13:31 | @sabahabertr | Story otomatik | medya id 18419783503090306 | Öğle bülteni, 17 Aralık
 - 2026-12-17 13:31 | YouTube SabaHaber | YouTube Short otomatik | video id 2XBrxCiZlgQ | Öğle bülteni, 17 Aralık
+- 2026-12-17 21:40 | @sabahabertr | Reel | medya id 18113142848277230 | Elle haber, 17 Aralık
+- 2026-12-17 21:41 | @sabahabertr | Story | medya id 18110868314198295 | Elle haber, 17 Aralık
+- 2026-12-17 21:41 | YouTube SabaHaber | YouTube Short | video id jyVyceD5i9U | Elle haber, 17 Aralık
+- 2026-12-17 22:18 | @sabahabertr | Reel | medya id 18131583895906286 | Elle haber, 17 Aralık
+- 2026-12-17 22:19 | @sabahabertr | Story | medya id 18476126395189139 | Elle haber, 17 Aralık
+- 2026-12-17 22:19 | YouTube SabaHaber | YouTube Short | video id LHob4jIlRoU | Elle haber, 17 Aralık

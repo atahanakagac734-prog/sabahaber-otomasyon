@@ -54,6 +54,7 @@ def okunus(metin):
     m = re.sub(r"\bkm/s(?:aat)?\b", "kilometre", m)
     m = re.sub(r"\bTL\b", "lira", m)
     m = re.sub(r"(\d+)-(\d+)", r"\1, \2", m)          # skor: 3-1 -> "3, 1"
+    m = re.sub(r"\babonman(ı|ın|ına|ını|a|lar)\b", r"abonman'\1", m, flags=re.I)   # TTS "abonamın" diye okuyordu
     m = re.sub(r"\s+", " ", m).strip()
     return m
 
