@@ -1,0 +1,25 @@
+{
+  "tur": "aksam",
+  "tarih": "2026-12-17",
+  "kanca": "İstanbul'da öğrenci abonmanı kaç liraya düştü?",
+  "muzik": "piyano",
+  "haberler": [
+    {
+      "kategori": "ULAŞIM",
+      "baslik": "Öğrenci abonmanı 200 liraya düşüyor",
+      "detaylar": [
+        "İBB Meclisi oy birliğiyle onayladı: öğrenci abonmanı 1 Ocak 2027'den itibaren 653 yerine 200 lira."
+      ],
+      "kaynaklar": [
+        "AA",
+        "NTV"
+      ],
+      "para_haberi": true,
+      "sahne": [
+        "para",
+        "konfeti"
+      ],
+      "sahne_yazi": "200 TL"
+    }
+  ]
+}
