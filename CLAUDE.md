@@ -104,8 +104,11 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
 - Her çalışma `instagram\otomatik-gunluk.md` ve `instagram\otomatik-calisma.log` dosyalarına yazılır; paylaşımlar `instagram\log.md`'ye "Reel otomatik" olarak kaydedilir.
 - Otomatik akış `.env.local`, `instagram\otomatik.txt` ve `araclar\` dosyalarını değiştirmez, bir kontrolde durursa tekrar denemez.
 
-## Tek haber denemesi (Atahan'ın kararı, 15 Aralık 2026; SADECE 16 Aralık 2026)
-- Yarınki (16 Aralık 2026) üç bülten (08:30, 13:30, 19:30) tek güçlü haberle çıkar: kanca soru, 12-20 sn, habere uygun animasyon, sesli kanca. Sebep: izleyici videoyu ortalama 2-6 sn izliyor. Tarihe bağlıdır: 17 Aralık'tan itibaren eski format (3-4 haber) kendiliğinden döner; araçlar (`haber_video.py`, `ig_yukle.py`) sadece o gün tam 1 haber ister. Günlükte "[TEK HABER]" etiketi; sonuçlar ertesi gün eski formatla karşılaştırılır. Ayrıntı: `araclar/otomatik-haber.md` 2-0.
+## Tekli haber modu (Atahan'ın kararı, 17 Aralık 2026; GEÇİCİ, Atahan değiştirene kadar)
+- Atahan ikinci bir komut verene kadar rutin bültenlerin (08:30, 13:30, 19:30) her biri 3-4 haber yerine **tek haberlik** Reel olur, ortalama ~20 sn (kanca soru, sesli kanca, habere uygun animasyon). Sebep: tekli kısa videolar daha çok izlenme ve izlenme süresi alıyor; büyük rakam ve "kim ne kadar" merakı olan haberler iyi, maç sonucu ve hava haberleri zayıf.
+- Süresiz kural değil, geri alınabilir: anahtar `instagram/tek-haber.txt` (ilk satırı `ACIK` ise tekli, başka bir şey yazıyorsa ya da dosya yoksa eski 3-4 haberli format). Araçlar (`haber_video.py`, `ig_yukle.py`) bu dosyaya bakar. Dosyayı sadece Atahan'ın isteğiyle değiştir. (16 Aralık denemesi aynı modun ilk günüydü.)
+- "İşe yarar" haber/mini rehber (Atahan'ın isteği, 17 Aralık 2026: "çok izleniyor"): günlük hayatta işe yarayan içerik (ör. VPN rehberi, fatura/abonelik/telefon ipucu, resmi bir başvuruyu nasıl yaparsın) arada serpiştirilir. "Arada" = günde yaklaşık 3 videodan 1'i; her gün zorunlu değil, uygun ve doğrulanmış içerik yoksa yapılmaz, doldurmak için uydurulmaz. Doğruluk ve kaynak kuralları aynen geçer: rehberdeki her adım güvenilir kaynakta (resmi kurum, AA, TRT, BBC vb.) yazmalı, `Kaynak:` satırı şart, sağlık/yatırım tavsiyesi ve hukuka aykırı yöntem (ör. engeli aşma hilesi) yok. Günlükte `[ISE YARAR]` etiketi.
+- Günlükte `[TEK HABER]` etiketi; sonuçlar eski formatla karşılaştırılır. Ayrıntı: `araclar/otomatik-haber.md` 2-0.
 
 ## Bulutta çalışma (13 Aralık 2026'dan itibaren)
 - Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (08:30 sabah özeti, 13:30 öğle bülteni, 19:30 akşam bülteni, Türkiye saati). Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa öğle bülteni atlanır. Talimat: `araclar/otomatik-haber.md`.

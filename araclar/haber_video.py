@@ -119,9 +119,21 @@ def satirla(metin, genislik):
     return textwrap.wrap(metin, width=genislik, break_long_words=False) or [metin]
 
 
-# Atahan'ın denemesi (15 Aralık 2026): SADECE bu tarihlerin bültenleri tek güçlü haberle yapılır.
-# Tarihe bağlı olduğu için 17 Aralık'tan itibaren eski format (3-4 haber) kendiliğinden geri gelir.
+# Tek haber modu (Atahan, 17 Aralık 2026): `instagram/tek-haber.txt` ilk satırı ACIK ise
+# her bülten tam 1 haberlidir; Atahan ikinci komutu verene kadar sürer. Dosya silinir ya da ilk satırı
+# değişirse eski format (3-4 haber) geri gelir. (16 Aralık denemesi de bu moda dahildir.)
 TEK_HABER_GUNLERI = {"2026-12-16"}
+
+
+def tek_haber_modu(tarih=None):
+    if tarih in TEK_HABER_GUNLERI:
+        return True
+    try:
+        yol = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "instagram", "tek-haber.txt")
+        with open(yol, encoding="utf-8") as f:
+            return f.readline().strip().upper() == "ACIK"
+    except OSError:
+        return False
 
 
 def dogrula(b, tarih_kontrol=True):
@@ -132,9 +144,9 @@ def dogrula(b, tarih_kontrol=True):
         hata("tur 'sabah', 'ogle' ya da 'aksam' olmalı.")
     if tarih_kontrol and b["tarih"] != datetime.date.today().isoformat():
         hata(f"tarih bugünün tarihi değil: {b['tarih']} (bugün {datetime.date.today().isoformat()}).")
-    if b["tarih"] in TEK_HABER_GUNLERI:
+    if tek_haber_modu(b["tarih"]):
         if len(b["haberler"]) != 1:
-            hata(f"{b['tarih']} tek haber günü: bültende tam 1 haber olmalı.")
+            hata(f"{b['tarih']} tek haber modu açık: bültende tam 1 haber olmalı.")
     elif not (3 <= len(b["haberler"]) <= 4):
         hata("Bültende 3-4 haber olmalı.")
     for i, h in enumerate(b["haberler"], 1):

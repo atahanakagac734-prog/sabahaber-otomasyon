@@ -9,15 +9,16 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 - Klasör: `videolar/otomatik/<YYYY-AA-GG>-<TUR>/` (yoksa oluştur). Tüm dosyaları buraya yaz.
 - `instagram/otomatik-gunluk.md` dosyasının son 10 satırını oku; bir önceki bültende verilen haberi, yeni bir gelişme yoksa tekrar verme.
 
-## 2-0. TEK HABER GÜNÜ: 16 Aralık 2026 (Atahan'ın denemesi, sadece o gün)
-Bugünün tarihi (Türkiye saati) **2026-12-16 ise** aşağıdaki "3-4 haber" kuralı yerine şu geçerlidir; **başka bir tarihte bu bölümü yok say, eski format aynen sürer** (17 Aralık'tan itibaren kendiliğinden eski hale döner, elle geri almaya gerek yok):
-- Her bülten (08:30, 13:30, 19:30) **tek, en güçlü haberle** çıkar. `haber.json` ve `rapor.json`'da tam 1 haber olur (araçlar 16 Aralık'ta tam 1 haber ister).
-- Haber seçimi "büyük oyna" kuralının en sıkı hali: o bültenin en çok kaydırmayı durduracak, en çok paylaşılacak, doğrulanmış tek haberi. Güçlü haber yoksa bülten atlanır (doldurmak yok); doğrulama kuralları aynen geçerli.
-- Kanca merak sorusu olur, sesli okunur (Gemini); haberin cevabı videoda görünür. Video 12-20 sn. Habere en uygun konu animasyonu (`sahne`) zorunlu, yönetmen notu yazılır (adım 5a).
-- Açıklama, kaynak ve metin kontrolü her zamanki gibi. Piyasa şeridi, Story ve YouTube aynen devam eder (YouTube Instagram'a bağlı değildir, 6b).
-- Günlüğe (`instagram/otomatik-gunluk.md`) satırın başına **"[TEK HABER]"** yaz; ertesi gün izlenmeleri eski formatla karşılaştırmak için hangi bültenin tek haber olduğu böyle bilinir.
+## 2-0. TEKLİ HABER MODU (Atahan'ın kararı, 17 Aralık 2026; geçici, Atahan değiştirene kadar)
+`instagram/tek-haber.txt` dosyasının ilk satırı **ACIK** ise aşağıdaki "3-4 haber" kuralı yerine şu geçerlidir. Dosya yoksa ya da başka bir şey yazıyorsa bu bölümü yok say, eski format aynen sürer. Dosyayı sadece Atahan'ın isteğiyle değiştir. (Eskiden 16 Aralık'a bağlıydı; artık süresiz değil ama Atahan kapatana kadar açık.)
+- Her bülten (08:30, 13:30, 19:30) **tek, en güçlü haberle** çıkar. `haber.json` ve `rapor.json`'da tam 1 haber olur (araçlar tam 1 haber ister). Video ortalama **~20 sn** (en fazla ~25).
+- Haber seçimi "büyük oyna" kuralının en sıkı hali: o bültenin en çok kaydırmayı durduracak, en çok paylaşılacak, doğrulanmış tek haberi. Verilerden: büyük rakam ve "kim ne kadar" merakı olan haberler iyi izleniyor; maç sonucu ve hava haberleri zayıf, bunlar ancak başka güçlü haber yoksa ve gerçekten büyükse seçilir. Güçlü haber yoksa bülten atlanır (doldurmak yok); doğrulama kuralları aynen geçerli.
+- **İşe yarar haber / mini rehber (arada):** günlük hayatta işe yarayan içerik (VPN nasıl kullanılır, faturada/abonelikte şu ayarı yap, e-Devlet'te şu başvuru nasıl yapılır gibi) çok izleniyor. Günde yaklaşık 3 videodan 1'i bu tarzda olsun; her gün zorunlu değil. Yapılacak günde o günün üç bülteninden birini (genelde öğle) bu türe ayır; uygun ve doğrulanmış içerik yoksa normal haber yap, doldurmak için uydurma. Kurallar: adımlar ve bilgiler güvenilir kaynakta (resmi kurum, AA, TRT, BBC, `guvenilir-kaynaklar.md` listesi) yazmalı ve `Kaynak:` satırı açıklamaya girmeli; tek haber olarak `haber.json`'a yazılır (kanca "…nasıl yapılır?" gibi cevabı videoda olan soru, 3-4 kısa adım ekranda); sağlık/ilaç tavsiyesi, yatırım yorumu, güvenlik açığı sömürme ve engel aşma hileleri yok; kimseye ait olmayan rakam uydurulmaz. Günlükte `[ISE YARAR]` etiketi.
+- Kanca merak sorusu olur, sesli okunur (Gemini); haberin cevabı videoda görünür. Habere en uygun konu animasyonu (`sahne`) zorunlu, yönetmen notu yazılır (adım 5a).
+- Açıklama, kaynak ve metin kontrolü her zamanki gibi. Piyasa şeridi, Story ve YouTube aynen devam eder (YouTube Instagram'a bağlı değildir, 6b). Video her zaman kodla üretilir; kredi harcayan araç (Higgsfield vb.) yasak.
+- Günlüğe (`instagram/otomatik-gunluk.md`) satırın başına **"[TEK HABER]"** (işe yarar ise ayrıca **"[ISE YARAR]"**) yaz; izlenmeleri eski formatla karşılaştırmak için.
 
-## 2. Bülten: 3-4 haber
+## 2. Bülten: 3-4 haber (tekli mod kapalıyken; açıkken 2-0 geçerli)
 Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan (ör. spor) en fazla 2 haber**. `rapor.json`'da her haberin `kategori` alanı da olsun.
 - **Akşam bülteni (TUR=aksam):** günün ilgi çekici gündem, spor, ekonomi, hava durumu, dünya, bilim ve kültür haberleri. Spor haberi zorunlu değil.
 - **Sabah bülteni (TUR=sabah):** bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar), ekonomi ve dünyadan bir haber.

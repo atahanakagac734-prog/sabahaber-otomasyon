@@ -1,0 +1,2 @@
+ACIK
+# Tek haber modu (Atahan, 17 Aralik 2026). Ikinci komuta kadar acik; kapatmak icin ilk satiri KAPALI yap ya da dosyayi sil.
