@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SabaHaber TikTok authorization</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px">
+<h1>SabaHaber authorization</h1>
+<p id="msg">Reading result...</p>
+<pre id="out" style="white-space:pre-wrap;word-break:break-all;background:#eee;padding:12px"></pre>
+<script>
+var q=new URLSearchParams(location.search);
+var c=q.get("code"),e=q.get("error_description")||q.get("error");
+document.getElementById("msg").textContent=c?"Authorization successful. Copy the line below into the SabaHaber tool, then close this page.":(e?"Authorization failed: "+e:"No authorization data on this page.");
+if(c)document.getElementById("out").textContent=c;
+</script>
+</body></html>
