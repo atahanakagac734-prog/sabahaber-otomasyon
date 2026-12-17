@@ -272,10 +272,16 @@ def otomatik_kontrol(args, aciklama):
 
     haberler = rapor.get("haberler") or []
     # Tek haber denemesi (Atahan, 15 Aralık 2026): sadece 16 Aralık 2026'da bülten tek haberdir.
-    tek_gun = time.strftime("%Y-%m-%d") in {"2026-12-16"}
+    # 17 Aralık 2026'dan itibaren instagram/tek-haber.txt ilk satırı ACIK ise tek haber modu açıktır.
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "instagram", "tek-haber.txt"), encoding="utf-8") as _f:
+            _acik = _f.readline().strip().upper() == "ACIK"
+    except OSError:
+        _acik = False
+    tek_gun = _acik or time.strftime("%Y-%m-%d") in {"2026-12-16"}
     if tek_gun:
         if len(haberler) != 1:
-            hata("16 Aralık 2026 tek haber günü: rapor.json'da tam 1 haber olmalı.")
+            hata("Tek haber modu açık: rapor.json'da tam 1 haber olmalı.")
     elif not (3 <= len(haberler) <= 4):
         hata("rapor.json'da 3-4 haber olmalı.")
     konular = [str(h.get("kategori", "")).strip().lower() for h in haberler]
