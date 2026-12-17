@@ -1,1 +1,2 @@
 - 2026-12-17 21:4x | elle haber | İstanbul öğrenci abonmanı 653 -> 200 lira (AA, NTV) | Instagram Reel 18113142848277230, Story 18110868314198295 | YouTube https://youtube.com/shorts/jyVyceD5i9U | Charon sesi, konfeti sahnesi kütüphaneye eklendi
+- 2026-12-17 22:1x | elle haber | 2027 trafik cezaları yüzde 27,83 (Sabah, TGRT, Milli Gazete; GİB tebliği) | Instagram Reel 18131583895906286, Story 18476126395189139 | YouTube https://youtube.com/shorts/LHob4jIlRoU | para haberinde karartılmış stok fotoğraf zemin
