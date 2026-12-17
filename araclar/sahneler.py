@@ -124,7 +124,7 @@ def _para(tv, cx, cy, r, aci, alfa=1.0):
     w2 = max(2, w - r * 0.12)
     tv.elips((cx - w2, cy - r * 0.88, cx + w2, cy + r * 0.88), fill=_a(ALTIN, alfa))
     if w > r * 0.5:
-        tv.yazi((cx, cy), "$", int(r * 1.1), _a(KOYU_ALTIN, alfa))
+        tv.yazi((cx, cy), "₺", int(r * 1.1), _a(KOYU_ALTIN, alfa))
 
 
 def _banknot(tv, cx, cy, aci, alfa=1.0):
@@ -179,7 +179,7 @@ def para(tv, lt, sure, v, r):
             _banknot(tv, x, y, aci * dt, alfa)
 
 
-def para_yagmuru(t, W=1080, H=1920, adet=26, alfa=0.8):
+def para_yagmuru(t, W=1080, H=1920, adet=9, alfa=0.55):
     """Para haberinde tüm karelere biner: ekranın tamamında sürekli süzülen altın jeton ve banknotlar
     (Atahan, 17 Aralık 2026: 'sadece ilk sahne değil, diğer sahnelerde de bayağı para olsun').
     Rastgele değerler sabit tohumdan gelir, kareler arasında titreme olmaz. RGBA katman döner."""
@@ -207,7 +207,7 @@ def para_yagmuru(t, W=1080, H=1920, adet=26, alfa=0.8):
             w2 = max(3, w - boy * 0.14)
             d.ellipse((cx - w2, y - boy * 0.86, cx + w2, y + boy * 0.86), fill=_a(ALTIN, ya))
             if w > boy * 0.55:
-                d.text((cx, y), "$", font=f, fill=_a(KOYU_ALTIN, ya), anchor="mm")
+                d.text((cx, y), "₺", font=f, fill=_a(KOYU_ALTIN, ya), anchor="mm")
         else:       # banknot
             ca, sa = math.cos(aci * 0.35), math.sin(aci * 0.35)
             k = [(-70, -34), (70, -34), (70, 34), (-70, 34)]
@@ -215,6 +215,40 @@ def para_yagmuru(t, W=1080, H=1920, adet=26, alfa=0.8):
             d.polygon(pts, fill=_a(YESIL, ya), outline=_a((200, 235, 200), ya))
             r = boy * 0.5
             d.ellipse((cx - r, y - r, cx + r, y + r), outline=_a((200, 235, 200), ya), width=3)
+            d.text((cx, y), "₺", font=f, fill=_a((200, 235, 200), ya), anchor="mm")
+    return im
+
+
+def tl_gorseli(t, W=1080, H=1920, baslangic=0.6):
+    """Türk lirası görseli (Atahan, 17 Aralık 2026: 'bazen Türk lirası görselleri görmek istiyorum'):
+    sağ üstte hafifçe sallanan ₺ banknotu ve yanında ₺ madeni para. Sadece haber.json'da "tl_gorseli": true
+    olan (para haberlerinin bir kısmında) çizilir; yazı alanına (y 560 sonrası) girmez. RGBA katman döner."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    a = min(1.0, max(0.0, (t - baslangic) / 0.5))
+    if a <= 0:
+        return im
+    a = _e(a)
+    d = ImageDraw.Draw(im)
+    f_b, f_k = _font(84), _font(40)
+    cx, cy = 790 + 14 * math.sin(t * 1.1), 430 - 40 * (1 - a) + 8 * math.sin(t * 1.7)
+    ac = math.radians(-8 + 3 * math.sin(t * 0.9))
+    ca, sa = math.cos(ac), math.sin(ac)
+    def tp(x, y):
+        return (cx + x * ca - y * sa, cy + x * sa + y * ca)
+    d.polygon([tp(-150, -80), tp(150, -80), tp(150, 80), tp(-150, 80)], fill=_a((46, 128, 84), a * 0.95),
+              outline=_a((205, 238, 210), a))
+    d.polygon([tp(-136, -66), tp(136, -66), tp(136, 66), tp(-136, 66)], outline=_a((150, 210, 165), a * 0.8), width=3)
+    x0, y0 = tp(0, 0)
+    d.ellipse((x0 - 52, y0 - 52, x0 + 52, y0 + 52), outline=_a((205, 238, 210), a), width=4)
+    d.text((x0, y0), "₺", font=f_b, fill=_a((235, 250, 238), a), anchor="mm")
+    d.text(tp(-108, -50), "100", font=f_k, fill=_a((205, 238, 210), a * 0.9), anchor="mm")
+    d.text(tp(108, 50), "100", font=f_k, fill=_a((205, 238, 210), a * 0.9), anchor="mm")
+    mx, my = 930 + 6 * math.sin(t * 1.4 + 1), 565 + 6 * math.sin(t * 1.2)
+    w = max(10, abs(math.cos(t * 2.2)) * 62)
+    d.ellipse((mx - w, my - 62, mx + w, my + 62), fill=_a(KOYU_ALTIN, a))
+    if w > 34:
+        d.ellipse((mx - w + 8, my - 54, mx + w - 8, my + 54), fill=_a(ALTIN, a))
+        d.text((mx, my), "₺", font=_font(64), fill=_a(KOYU_ALTIN, a), anchor="mm")
     return im
 
 

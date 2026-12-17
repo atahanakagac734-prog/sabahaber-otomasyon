@@ -37,6 +37,7 @@ Kullanım: `haber.json`'da habere `"sahne": "<ad>"` ya da iki sahne için `"sahn
 - **Ulaşım:** otobüs/toplu taşıma `otobus`, vapur/feribot `vapur`, tren/metro `tren`, uçuş/bilet `ucak`, yol kapanması `yol_kapali`
 - **Eğitim:** sınav takvimi `sinav`, mezuniyet/tercih/burs `mezuniyet`, okul tatili `okul_tatil`
 - **Kültür:** konser/albüm `konser`, film/dizi `sinema`, gala/ödül töreni `kirmizi_hali`
+- **Güzel haber / müjde / kutlama:** `konfeti` (yanına `havai_fisek` ya da konuya uyan sahne)
 - **Tarih/son gün/tatil:** `takvim`; **yılbaşı/bayram kutlaması:** `havai_fisek`
 
 ## Sahneler
@@ -105,6 +106,7 @@ Kullanım: `haber.json`'da habere `"sahne": "<ad>"` ya da iki sahne için `"sahn
 | `elektrik_kesintisi` | Tavandan sarkan ampul sallanır, birkaç kez titreyip söner; arkadaki şehir silüetinin pencereleri bloktan bloğa kararır, sonda turuncu uyarı etiketinde kesinti bilgisi (yazı) belirir | planlı elektrik kesintisi duyurusu (ilçe, saat), bakım çalışması, elektrik arızası duyurusu | deprem/sel sonrası kesinti (afet sahnesi gerekir), elektrik zammı (zam_etiketi), sabotaj iddiası | etikette: '09:00-17:00', 'KADIKÖY' (en fazla 12); yoksa KESİNTİ |
 | `takvim` | Duvar takvimi sallanarak asılır, yaprakları birer birer kopup dönerek uçar, son sayfada kaynaktaki tarih belirir ve kırmızı kalemle daire içine alınır, yanında saat tik-taklar | son başvuru günü, yürürlüğe girme tarihi, resmi tatil ve bayram tatili, ödeme tarihi, saat uygulaması değişikliği, yılbaşı geri sayımı | tarih kaynakta yoksa (uydurma tarih yazılmaz), sınav takvimi (sinav daha uygun) | kaynaktaki gün: '31' ya da '31 ARA' (en fazla 6); yoksa '!' gösterilir |
 | `havai_fisek` | Gece şehir silüeti üstünde fişekler iz bırakarak yükselir, tepede yavaşlayıp renkli küreler halinde patlar, kıvılcımlar yerçekimiyle aşağı süzülüp parıldayarak söner; patlamalar şehir pencerelerine yansır | yılbaşı kutlaması, Cumhuriyet Bayramı ve resmi kutlamalar, şampiyonluk kutlaması, festival açılışı | patlama, saldırı ya da yangın haberleri, havai fişek kazaları | gökyüzünde: '2027', 'İYİ YILLAR' (en fazla 10) |
+| `konfeti` | Alt köşelerdeki iki konfeti topu geri tepip renkli kağıt şeritleri havaya fırlatır; şeritler sürtünmeyle yavaşlayıp dönerek süzülür, arkada gökyüzünde küçük havai fişekler patlar, ortada kısa bir kutlama yazısı belirir | güzel haber ve kutlama: indirim, ücretsiz hizmet, müjde, başarı, şampiyonluk, açılış (para ya da ulaşım sahnesiyle birlikte olabilir) | acı, kaza, kayıp, tartışmalı ya da siyasi haberler; zam ve olumsuz fiyat haberleri | ortada: 'MÜJDE', '200 TL', 'KUTLAMA' (en fazla 8) |
 
 ## Habere özel tam videolar (`ozel/`)
 
