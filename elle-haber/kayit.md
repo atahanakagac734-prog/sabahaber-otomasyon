@@ -1,2 +1,3 @@
 - 2026-12-17 21:4x | elle haber | İstanbul öğrenci abonmanı 653 -> 200 lira (AA, NTV) | Instagram Reel 18113142848277230, Story 18110868314198295 | YouTube https://youtube.com/shorts/jyVyceD5i9U | Charon sesi, konfeti sahnesi kütüphaneye eklendi
 - 2026-12-17 22:1x | elle haber | 2027 trafik cezaları yüzde 27,83 (Sabah, TGRT, Milli Gazete; GİB tebliği) | Instagram Reel 18131583895906286, Story 18476126395189139 | YouTube https://youtube.com/shorts/LHob4jIlRoU | para haberinde karartılmış stok fotoğraf zemin
+- 2026-12-18 16:3x | elle haber | Beyti kebabı TasteAtlas 2026-2027 birincisi 4,61 puan (Hürriyet, Habertürk, Dünya, Sözcü) | Instagram Reel 18142652737709179, Story 17886225093630606 | YouTube https://youtube.com/shorts/6UMTZDS98zs | madalya sahnesi, piyano müzik
