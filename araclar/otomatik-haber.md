@@ -128,12 +128,12 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
 
 **Güçlü kanca formülü (Atahan, 18 Aralık 2026: "Senden artık daha güzel hooklar bekliyorum. Bu hooklar yeterince iyi değil."):** Önceki kurallar kancayı çeşitlendirdi ama hâlâ zayıf kalıyor. Nedenleri: (1) kanca genel kalıyor ("büyük indirim", "yeni düzenleme", "kaç lira olacak?"); kimse somut bir şey duymadığı için durmuyor. (2) "Rakamı sakla" kuralı yüzünden kancada merak boşluğu var ama bağ ya da bahis yok: izleyici neden umursayacağını bilmiyor. (3) Çelişki, karşıtlık ve izleyicinin cebi nadiren kullanılıyor; çoğu kanca "konu + soru" şablonu. (4) Sesli okunan kanca 2-3 saniye sürer; ilk 3 kelimede asıl vurucu şey yoksa kaydırılır. (5) Günlükte kanca kaydı tutulmadığı için tekrar kontrolü fiilen çalışmıyor. Yeni kural:
   1. **Kanca testi (5 soru, en az 4'üne evet):** (a) Somut bir rakam, isim ya da yer var mı? Genel sıfat ("büyük", "yeni", "önemli") tek başına yetmez. (b) İzleyici kendini ya da cebini görüyor mu? (c) Bir boşluk ya da çelişki var mı (cevabı videoda olan eksik parça ya da "A ama B")? (d) En vurucu sözcük ilk 3 kelimede mi? (e) Sesli okununca 2-3 saniye, en fazla 50 karakter mi?
-  2. **Rakam kuralı değişti (3. madde yerine geçer):** rakam artık saklanmaz. İki yoldan biri seçilir: **ya** rakam/isim açık söylenir ve sonucu ya da nedeni videoya bırakılır ("23 maçta 1 gol."), **ya** konu söylenir ve rakam bırakılır (eski usul, sadece rakam çok büyük ve kendi başına cevapsa). Zam kancası (`Z`) kendi kuralıyla aynen kalır.
+  2. **Rakam kuralı değişmedi (Atahan, 18 Aralık 2026: "iptal"):** eski 3. madde geçerli: tanınan isim ve birim (milyar dolar, yüzde, km/saat) kancada söylenir, **rakamın kendisi saklanır** ve videonun ilk haberinde görünür. Güçlü kanca rakamı vermeden somutluk, çelişki, cebe etki ve boşlukla kurulur ("23 maçta kaç gol?" yerine "Kerem'in golleri ortada. Ayrılık mı geliyor?"). Zam kancası (`Z`) kendi kuralıyla aynen kalır.
   3. **Yeni kalıplar (A-F'ye eklenir; yine art arda aynı kalıp yok):**
-     - **G. Çelişki / karşıtlık:** iki gerçeği yan yana koy. "23 maçta 1 gol. Kerem'in sonu mu?" → kaynağa göre "ayrılık iddiası". "Okulu bırakan 443 bin kişi geri döndü."
-     - **H. Somut rakam + beklenmedik ayrıntı:** "Buffett'ın asistanına 3 milyon dolar kaldı." (kim, ne kadar, kime; kaynakta yazan tam rakam).
-     - **I. Cebe etki (izleyicinin parası/günü):** "Kart borcun varsa 48 aya kadar taksit geliyor." İzleyiciye "sen/senin" ile ya da doğrudan etkiyle seslen; etkisi kaynakta kesin olmalı.
-     - **J. Tarih / geri sayım:** "1 Ocak'ta market poşeti 1,30 TL." Tarih ya da kalan süre kaynakta kesin yazıyorsa kullan; uydurma aciliyet yok.
+     - **G. Çelişki / karşıtlık:** iki gerçeği yan yana koy, rakamı söyleme. "Kerem'in gol sayısı ortada. Yine de ayrılık iddiası var." (iddia kelimesi korunur). "Okulu bırakanlar geri döndü."
+     - **H. Somut isim + beklenmedik ayrıntı:** "Buffett'ın asistanına ne kaldı?" yerine ayrıntıyı ver, tutarı sakla: "Buffett'ın asistanı da vasiyette." (kim, nerede; tutar videoda).
+     - **I. Cebe etki (izleyicinin parası/günü):** "Kart borcun varsa taksit geliyor." İzleyiciye "sen/senin" ile ya da doğrudan etkiyle seslen; vade/tutar videoya kalır; etkisi kaynakta kesin olmalı.
+     - **J. Tarih / geri sayım:** "1 Ocak'ta market poşeti değişiyor." Tarih ya da kalan süre kaynakta kesin yazıyorsa kullan, tutarı saklı tut; uydurma aciliyet yok.
      - **K. Merak boşluğu cümlesi:** yarım bırakılmış somut cümle: "Ferrari'nin patronu istifa etti. Sebebi?" Boşluk kandırmaca olmaz: videonun ilk haberinde cevap görünür; cevap "açıklanmadı" ise kanca bunu vaat etmez.
   4. **Yasaklı zayıf kalıplar:** "… açıklandı", "büyük indirim", "yeni düzenleme", "dikkat!", "önemli gelişme", "bakın neler oldu", "kimse bilmiyor", "inanılmaz". Soru ile biten kanca sadece kaynaktaki somut bir şeye sorulur, en fazla 4 kancada 1.
   5. **Tek seferde en az 5 kanca yaz** (en az 4 farklı kalıp harfi), her birine 1. maddedeki testi uygula, en yüksek puanlıyı seç. Eşitlikte somut rakam/ismi olan kazanır. Seçilmeyen kancaları da günlüğe yaz (`Aday: ...`), ne işe yaradığı sonradan karşılaştırılsın.
@@ -142,15 +142,15 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
   **Eski ve yeni kanca örnekleri (son haberler; eski = o gün kullanılan ya da kuraldaki örnek kalıp):**
   | Haber | Eski | Yeni (kalıp) |
   |---|---|---|
-  | Buffett vasiyeti | Buffett arkasında kaç milyar dolar bıraktı? | Buffett'ın asistanına 3 milyon dolar kaldı. (H) |
-  | Kerem Aktürkoğlu | Kerem Aktürkoğlu 23 maçta kaç gol attı? | 23 maçta 1 gol. Ayrılık iddiası var. (G) |
+  | Buffett vasiyeti | Buffett arkasında kaç milyar dolar bıraktı? | Buffett'ın asistanı da vasiyette. (H) |
+  | Kerem Aktürkoğlu | Kerem Aktürkoğlu 23 maçta kaç gol attı? | Kerem'in golleri ortada. Ayrılık iddiası var. (G) |
   | Trafik cezaları 2027 | 2027'de kırmızı ışık cezası kaç lira olacak? | 2027'de kırmızı ışık cebinden ne alacak? (I) |
   | İstanbul öğrenci abonmanı | İstanbul'da öğrenci abonmanına büyük indirim | İstanbullu öğrenciye abonmanda indirim var! (A, müjde) |
-  | BDDK kart borcu | Kredi kartı borcuna yeni düzenleme | Kart borcun varsa 48 aya kadar taksit geliyor. (I) |
-  | Öğrenci affı | Öğrenci affı kaç kişiyi okula döndürdü? | Okulu bırakan 443 bin kişi geri döndü. (G) |
+  | BDDK kart borcu | Kredi kartı borcuna yeni düzenleme | Kart borcun varsa taksit geliyor. (I) |
+  | Öğrenci affı | Öğrenci affı kaç kişiyi okula döndürdü? | Okulu bırakanlar geri döndü. (G) |
   | Ferrari istifa | Ferrari'de 4 yıl sonra kim ayrıldı? | Ferrari'nin patronu istifa etti. Sebebi? (K) |
-  | Market poşeti | Market poşeti yeni yılda ne kadar olacak? | 1 Ocak'ta market poşeti 1,30 TL. (J, kesin tarih ve tutar kaynakta olmalı) |
-  | Elektrikli otomobil | Elektrikli otomobil sayısı arttı | Yollarda 515 binden fazla elektrikli araç var. (H) |
+  | Market poşeti | Market poşeti yeni yılda ne kadar olacak? | 1 Ocak'ta market poşeti değişiyor. (J, kesin tarih kaynakta olmalı) |
+  | Elektrikli otomobil | Elektrikli otomobil sayısı arttı | Elektrikli araçlar yollarda hızla çoğalıyor. (H) |
   | Yelkenci Artun Şenol | Milli yelkenci dünya birincisi oldu | Gençlerde dünya birincisi bir Türk: Artun Şenol. (H) |
   Not: tablodaki "eski" sütun, günlüğe kanca yazılmadığı için kural örneklerinden ve haber.json'lardan yeniden kurulmuştur; "yeni" kancalar yayından önce yukarıdaki testten ve kaynak kontrolünden geçirilir.
 
