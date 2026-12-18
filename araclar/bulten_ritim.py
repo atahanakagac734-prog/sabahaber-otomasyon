@@ -556,11 +556,8 @@ def main():
                     olaylar.append((t0 + SB[i] + o[0],) + tuple(o[1:]))
         elif len(fotolar[i]) == 2:
             olaylar.append((t0 + 6 * vur - 0.15, "whoosh", 0.5))
-    # Kısa sessizlik (heyecan için): cümle ya da büyük rakam çıkmadan hemen önce müzik ~0.8 sn susar.
+    # Müzik susturma (gerginlik sessizliği) kaldırıldı (Atahan, 18 Aralık 2026: "hiç becerememişsin"); müzik kesintisiz çalar.
     sessizlik = []
-    for i, h in enumerate(haberler):
-        an = bolum_bas[i] + (6 * vur if (h.get("vurgu") and not sahneler.liste(h)) else 5 * vur)
-        sessizlik.append((an - 0.85, an))
     olaylar.append((son_bas - 0.2, "whoosh", 1.0))
     olaylar.append((son_bas + 1 * vur, "vurus", 1.0))
     olaylar.append((son_bas + 2 * vur, "zil", 0.8))
