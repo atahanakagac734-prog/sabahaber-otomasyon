@@ -59,7 +59,7 @@ import sahneler  # noqa: E402  (konuyu anlatan animasyonlar, Atahan'ın isteği 
 W, H, FPS = 1080, 1920, 30
 SR = muzik_uret.ORNEK
 OKUMA_HIZI = 3.0      # kelime/sn (rahat okuma hızı; Atahan, 17 Aralık 2026)
-OKUMA_BEKLEME = 1.5   # cümle okunduktan sonra ekranda kalma süresi (sn)
+OKUMA_ORAN_UST = 0.90  # cümle ekranda okuma süresinin en çok %90'ı kadar kalır (%10-25 kısa; Atahan, 18 Aralık 2026)
 PARA_SAHNELERI = {"para", "kumbara", "maas_zarfi", "altin_kulce", "vergi_hesap"}   # ilk kareden görünen para efektleri
 FONTLAR = {
     "siyah": ["/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", "C:/Windows/Fonts/ariblk.ttf",
@@ -402,18 +402,21 @@ def main():
 
     GIRIS_V, SON_V = 8, 6
     HOOK_BAS = 0.1    # sesli kanca videonun 0.1. saniyesinde başlar (Atahan, 16 Aralık 2026); giriş sesi/logo yok
-    # Haber bölümü süresi okuma hızına göre (Atahan, 17 Aralık 2026: "3 saniyelik yazıya 10 saniye verme, ama video da
-    # kısa kalmasın; yazıyı uzat"). Cümle çıkınca okunması için kelime / OKUMA_HIZI sn + HOLD sn beklenir.
+    # Haber bölümü süresi (Atahan, 18 Aralık 2026): ekrandaki yazı kendi okuma süresinden %10-25 KISA kalır
+    # (okuma süresi = kelime / OKUMA_HIZI); bekleme eklenmez, süre doldurmak için yazı bekletilmez.
+    # Toplam video ortalaması (~20 sn) okuma süresinden bağımsızdır; süre gerekiyorsa yazı/slayt eklenir.
     def haber_vurus(h):
         if h.get("vurgu") and not sahneler.liste(h):
             bit = 6 * vur + 0.35 + 3.5
-        else:
-            kelime = len(h["detaylar"][0].split()) if h.get("detaylar") else 0
-            bit = 5 * vur + 0.4 + kelime / OKUMA_HIZI + OKUMA_BEKLEME
-        v = 12
-        while v * vur < bit and v < 40:
-            v += 4
-        return v
+            v = 12
+            while v * vur < bit and v < 40:
+                v += 4
+            return v
+        kelime = len(h["detaylar"][0].split()) if h.get("detaylar") else 0
+        giris = 5 * vur + 0.4                     # cümle çıkmadan önceki kısım
+        ust = giris + OKUMA_ORAN_UST * kelime / OKUMA_HIZI
+        v = int(ust / vur + 1e-9)                 # yarım saniyelik adımlarla aşağı yuvarla: asla okuma süresini aşmaz
+        return max(12 if sahneler.liste(h) else 8, min(v, 40))   # sahne varsa animasyon en az 6 sn görünsün
     HABER_V = [haber_vurus(h) for h in haberler]
     # Para haberi: ilk sahne para efektiyse (altın jeton, banknot, maaş zarfı...) animasyon ilk kareden başlar,
     # fotoğraf aşaması yoktur; izleyici ilk saniyede paradan bahsedildiğini anlar (Atahan, 17 Aralık 2026).
@@ -446,8 +449,8 @@ def main():
     SON = SON_V * vur
     sure = GIRIS + sum(HABER_S) + SON
     if n == 1 and sure < 18:
-        print(f"UYARI: video {sure:.1f} sn, tekli haber için hedef ~20 sn. Boşluk doldurmak için süre uzatılmaz: "
-              f"haberin cümlesini (detaylar[0], en fazla 130 karakter) daha bilgilendirici yaz, sonra yeniden üret.", file=sys.stderr)
+        print(f"UYARI: video {sure:.1f} sn, tekli haber için hedef ~20 sn. Yazıyı bekleterek süre doldurulmaz: "
+              f"cümleyi (detaylar[0], en fazla 130 karakter) daha bilgilendirici yaz ya da slayt/sahne ekle, sonra yeniden üret.", file=sys.stderr)
     print(f"Süre planı: giriş {GIRIS:.1f} + haber {sum(HABER_S):.1f} + kapanış {SON:.1f} = {sure:.1f} sn (müzik stili: {stil})")
     bolum_bas = [GIRIS + sum(HABER_S[:i]) for i in range(n)]
     son_bas = GIRIS + sum(HABER_S)
