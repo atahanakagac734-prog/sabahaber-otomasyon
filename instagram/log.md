@@ -20,3 +20,6 @@
 - 2026-12-18 13:31 | @sabahabertr | Reel otomatik | medya id 18007915710001207 | Öğle bülteni, 18 Aralık
 - 2026-12-18 13:31 | @sabahabertr | Story otomatik | medya id 18167380351500803 | Öğle bülteni, 18 Aralık
 - 2026-12-18 13:35 | YouTube SabaHaber | YouTube Short otomatik | video id Qa1Mxu_-RjQ | Öğle bülteni, 18 Aralık
+- 2026-12-18 18:22 | @sabahabertr | Reel | medya id 18142652737709179 | Beyti kebabı, TasteAtlas listesinde dünyanın en iyi yemeği seçildi.
+- 2026-12-18 18:23 | @sabahabertr | Story | medya id 17886225093630606 | Beyti kebabı, TasteAtlas listesinde dünyanın en iyi yemeği seçildi.
+- 2026-12-18 18:23 | YouTube SabaHaber | YouTube Short | video id 6UMTZDS98zs | Beyti kebabı, TasteAtlas listesinde dünyanın en iyi yemeği seçildi.
