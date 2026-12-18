@@ -59,7 +59,7 @@ import sahneler  # noqa: E402  (konuyu anlatan animasyonlar, Atahan'ın isteği 
 W, H, FPS = 1080, 1920, 30
 SR = muzik_uret.ORNEK
 OKUMA_HIZI = 3.0      # kelime/sn (rahat okuma hızı; Atahan, 17 Aralık 2026)
-OKUMA_ORAN_UST = 0.90  # cümle ekranda okuma süresinin en çok %90'ı kadar kalır (%10-25 kısa; Atahan, 18 Aralık 2026)
+OKUMA_ORAN_UST = 0.75  # cümle ekranda okuma süresinin en çok %90'ı kadar kalır (%10-25 kısa; Atahan, 18 Aralık 2026)
 PARA_SAHNELERI = {"para", "kumbara", "maas_zarfi", "altin_kulce", "vergi_hesap"}   # ilk kareden görünen para efektleri
 FONTLAR = {
     "siyah": ["/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", "C:/Windows/Fonts/ariblk.ttf",
@@ -400,7 +400,7 @@ def main():
             v += 4
         return v
 
-    GIRIS_V, SON_V = 8, 6
+    GIRIS_V, SON_V = 8, 2   # kapanış (takip) ekranı en fazla ~1 sn (Atahan, 18 Aralık 2026)
     HOOK_BAS = 0.1    # sesli kanca videonun 0.1. saniyesinde başlar (Atahan, 16 Aralık 2026); giriş sesi/logo yok
     # Haber bölümü süresi (Atahan, 18 Aralık 2026): ekrandaki yazı kendi okuma süresinden %10-25 KISA kalır
     # (okuma süresi = kelime / OKUMA_HIZI); bekleme eklenmez, süre doldurmak için yazı bekletilmez.
@@ -413,10 +413,10 @@ def main():
                 v += 4
             return v
         kelime = len(h["detaylar"][0].split()) if h.get("detaylar") else 0
-        giris = 5 * vur + 0.4                     # cümle çıkmadan önceki kısım
+        giris = 4 * vur + 0.4                     # cümle çıkmadan önceki kısım
         ust = giris + OKUMA_ORAN_UST * kelime / OKUMA_HIZI
         v = int(ust / vur + 1e-9)                 # yarım saniyelik adımlarla aşağı yuvarla: asla okuma süresini aşmaz
-        return max(12 if sahneler.liste(h) else 8, min(v, 40))   # sahne varsa animasyon en az 6 sn görünsün
+        return max(10 if sahneler.liste(h) else 6, min(v, 40))   # sahne varsa animasyon en az 6 sn görünsün
     HABER_V = [haber_vurus(h) for h in haberler]
     # Para haberi: ilk sahne para efektiyse (altın jeton, banknot, maaş zarfı...) animasyon ilk kareden başlar,
     # fotoğraf aşaması yoktur; izleyici ilk saniyede paradan bahsedildiğini anlar (Atahan, 17 Aralık 2026).
@@ -669,7 +669,7 @@ def main():
                             kare = Image.fromarray(np.roll(np.asarray(kare), s, axis=0))
                 else:
                     f_d = font("normal", 48)
-                    a = yumusak((t - (t0 + 5 * vur)) / 0.4)
+                    a = yumusak((t - (t0 + 4 * vur)) / 0.3)
                     satirlar = hv.satirla(h["detaylar"][0], 34)
                     for si, st in enumerate(satirlar):
                         yapistir(kare, metin_resmi(st, f_d), 60 - 60 * (1 - a), y2 + si * 64, alfa=a)
@@ -688,17 +688,17 @@ def main():
         if lt < 1.2:
             kare.alpha_composite(isik_suzmesi(lt / 1.2, V))
         ust_serit(kare, etiket, son_bas, t)
-        p = (lt - vur) / 0.35
+        p = (lt - 0.05) / 0.2
         if p > 0:
             yapistir(kare, metin_resmi("Takip et", font("siyah", 140)), 60, 620,
                      olcek=1 + 0.5 * (1 - zipla(p)), alfa=yumusak(p * 2))
-        p2 = (lt - 1.5 * vur) / 0.35
+        p2 = (lt - 0.25) / 0.2
         if p2 > 0:
             hesap = metin_resmi("@sabahabertr", font("siyah", 76), golge=False)
             kutu = Image.new("RGBA", (hesap.width + 50, 110), V + (255,))
             kutu.alpha_composite(hesap, (25, 55 - hesap.height // 2 + 4))
             yapistir(kare, kutu, 60 - 400 * (1 - yumusak(p2)), 810)
-        p3 = (lt - 2.5 * vur) / 0.4
+        p3 = (lt - 0.45) / 0.2
         if p3 > 0:
             yapistir(kare, metin_resmi("08:30 · 13:30 · 19:30", font("kalin", 48), I2), 60, 960,
                      alfa=yumusak(p3))
