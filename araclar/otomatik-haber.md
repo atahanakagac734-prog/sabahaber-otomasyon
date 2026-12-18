@@ -18,7 +18,7 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
   - Haber parayla ilgiliyse (maaş, zam, vergi, kur, altın, servet, büyük tutar) habere `"para_haberi": true` yaz ve `"sahne"` listesinin ilk elemanı `para`, `maas_zarfi`, `kumbara`, `altin_kulce` ya da `vergi_hesap` olsun. Para animasyonu ilk saniyeden görünür; sadece `telefon` ya da `kurul` yetmez. Araç ilk sahne para değilse hata verir. Para haberinde araç tüm karelere ayrıca altın jeton/banknot yağmuru ekler (kendiliğinden, bir şey yazmana gerek yok).
   - `haber.json` köküne tona göre `"muzik"` yaz: `pad` (ciddi/üzücü), `nabiz` (merak, büyük rakam), `piyano` (günlük hayat, işe yarar rehber), `ritimli` sadece hafif haberde. Yazmazsan araç sakin bir stili kendisi seçer. Aksiyon filmi havası yok; sessizlik anlarını araç koyar.
   - Ekrandaki cümleyi (`detaylar[0]`, en fazla 130 karakter) bilgilendirici yaz (kim, ne kadar, ne zaman, etkisi); başlık kısa kalır. Bölüm süresi okuma hızına göre otomatik hesaplanır (3 kelime/sn + 1,5 sn). Araç "~20 sn hedef" uyarısı verirse süreyi uzatma, cümleyi zenginleştirip yeniden üret.
-- Kanca merak sorusu olur, sesli okunur (Gemini); haberin cevabı videoda görünür. Habere en uygun konu animasyonu (`sahne`) zorunlu, yönetmen notu yazılır (adım 5a).
+- Kanca çeşitli kalıplarda olur (soru sadece ara sıra; bkz. "Kanca çeşitliliği"), sesli okunur (Gemini); haberin cevabı videoda görünür. Habere en uygun konu animasyonu (`sahne`) zorunlu, yönetmen notu yazılır (adım 5a).
 - Açıklama, kaynak ve metin kontrolü her zamanki gibi. Piyasa şeridi, Story ve YouTube aynen devam eder (YouTube Instagram'a bağlı değildir, 6b). Video her zaman kodla üretilir; kredi harcayan araç (Higgsfield vb.) yasak.
 - Günlüğe (`instagram/otomatik-gunluk.md`) satırın başına **"[TEK HABER]"** (işe yarar ise ayrıca **"[ISE YARAR]"**) yaz; izlenmeleri eski formatla karşılaştırmak için.
 
@@ -89,16 +89,31 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
   - Hava uyarısında nerede, ne zaman, ne kadar şiddetli ve günlük hayata etkisi (ör. "saatte 60-75 km rüzgar, deniz ulaşımında aksama olabilir") yazılır. Bu rakam ve etki kaynakta (ya da MGM'nin kendi sayfasında) yazmıyorsa uydurma; o haberi seçme ya da rakamı veren ikinci bir güvenilir kaynak bul.
   - Bir haberin en önemli sorusunun cevabı kaynakta yoksa o haber bu bülten için zayıftır; daha ilginç ve eksiksiz bir aday ara.
 
-`kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). **Kanca her zaman ilk haber hakkındadır** (cevap birkaç saniye sonra gelsin) ve cevabı vermez. Doğru olmalı; "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
+`kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). **Kanca her zaman ilk haber hakkındadır** (cevap birkaç saniye sonra gelsin) ve haberin asıl cevabını vermez. Doğru olmalı; "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
 
 **Kanca nasıl yazılır (Atahan'ın kuralı, 15 Aralık 2026: "Warren Buffett'ın vasiyeti açıklandı" yerine "Warren Buffett vefat edince arkasında kaç milyar dolar bıraktı?"):**
   1. Önce haberde izleyiciyi durduracak tek şeyi bul: büyük para ya da rakam, tanınan isim, beklenmedik sonuç, izleyicinin kendi hayatı (maaş, fiyat, tatil).
-  2. O şeyi cevabı videoda olan bir soruya ya da yarım bilgiye çevir: "kaç milyar dolar?", "kim ayrıldı?", "hangi illerde?", "ne kadar zam?". Düz duyuru yazma ("... açıklandı", "... toplandı", "... oldu").
+  2. O şeyi aşağıdaki kalıplardan birine çevir (soru sadece biri; kalıp seçimi için "Kanca çeşitliliği" bölümüne bak). Soru seçersen cevabı videoda olan soru olsun: "kaç milyar dolar?", "kim ayrıldı?", "hangi illerde?", "ne kadar zam?". Düz duyuru yazma ("... açıklandı", "... toplandı", "... oldu").
   3. Tanınan ismi ve büyük rakamın birimini (milyar dolar, yüzde, km/saat) kancada kullan, rakamın kendisini sakla.
   4. Kısa tut: mümkünse 4-7 kelime, en fazla 50 karakter; tek fikir.
   5. En az 3 kanca yaz, her biri için "Bunu görsem kaydırmayı bırakır mıydım?" diye sor, en güçlüsünü seç.
   6. Kancanın vaat ettiğini video vermeli: soru sorduysan cevap (rakam, isim) ilk haberde ekranda görünmeli. Abartılı ya da yanıltıcı kanca izleyiciyi ilk saniyede tutsa da güveni ve izlenme süresini düşürür.
   Örnekler: "Buffett arkasında kaç milyar dolar bıraktı?", "Ferrari'de 4 yıl sonra kim ayrıldı?", "EuroLeague'e kaç takım katılıyor?", "Hangi illerde okullar tatil?"
+
+**Kanca çeşitliliği (Atahan'ın kuralı, 17 Aralık 2026: "her kancayı aynı şekilde yapıyordun, sıkıcı olmaya başladı, hep sadece cevabı soran kancalar kullanıyorsun"):** kanca hep soru olmaz. Kalıplar:
+  - **A. Müjde/doğrudan haber cümlesi:** "Öğrenci abonmanına zam yok!", "Asgari ücrete ara zam kapıda." (sadece kaynakta kesinse; değilse "gündemde" gibi dürüst ifade).
+  - **B. Rakam vurgusu:** büyük sayı ya da oran öne çıkar: "3 milyar dolarlık vasiyet.", "Yüzde 25 indirim geliyor."
+  - **C. Kısa ünlem/tespit:** "Faturalar hafifliyor!", "Bu hafta hava tersine dönüyor."
+  - **D. Kişiye seslenen:** izleyicinin cebi/günlük hayatı: "Maaşını ilgilendiriyor.", "Bu aboneliği hâlâ ödüyorsan dikkat."
+  - **E. Hikaye başlangıcı:** "Her şey bir imzayla başladı…" (sonu videoda gelir).
+  - **F. Soru:** "Kaç milyar dolar bıraktı?" Sadece ara sıra, yaklaşık 4 kancada 1.
+  **Çok iyi haber = direkt müjde (Atahan'ın kuralı, 17 Aralık 2026: "bundan sonra çok iyi haberlerde kanca yerine direkt müjde kullan"):** halkın cebine/günlük hayatına doğrudan olumlu etki eden, kaynakta kesin yazan haberlerde (indirim, zam yerine düşüş ya da zam yapılmaması, ödeme/destek, ücretsiz hizmet, kazanç) merak kancası yazılmaz; kanca doğrudan müjde cümlesi (kalıp A) olur: "Öğrenci abonmanına zam yok!" Müjde haberin sonucunu açıkça söyler, kaynakta kesin değilse (planlanıyor, iddia, gündemde) müjde değil dürüst ifade kullanılır. Abartı yok; tekrar kuralı yine geçerli ama müjde haberinde müjde önceliklidir.
+  Kurallar:
+  1. **Tekrar yok:** kancayı seçmeden önce `instagram/otomatik-gunluk.md`'deki son 5 kanca ve kalıp harflerine bak. Art arda iki videoda aynı kalıp kullanılmaz; son 3 kancada soru (F) varsa bu sefer F seçilmez. Aynı açılış kelimesiyle de başlama ("Kaç…", "Kim…" peş peşe olmasın).
+  2. **Ton haberi izler:** ciddi/üzücü haberde müjde ya da ünlem yok, sakin A/B/D kullan; eğlenceli ve olumlu haberde C/E olur. Abartı, clickbait ve yanıltma yok ("şok", "inanılmaz", "son dakika" yasak kalır); kanca ne vaat ediyorsa video onu verir. Müjde/ünlem sadece kaynakta kesin yazan gelişmede.
+  3. **Kısa sessizlik** istersen kancayı iki parçaya böl ("Yüzde 25. İndirim geliyor."); araç noktada doğal duraklar. Uzunluk sınırı aynı (50 karakter).
+  4. En az 3 kanca farklı kalıplarla yaz (en az 3 farklı harf), en güçlüsünü ve tekrar etmeyeni seç.
+  5. Günlüğe `Kanca: "<metin>" [kalıp: A-F]` satırı yaz; bir sonraki bülten buna bakar.
 
 **Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026: "Warren Buffett kim? Ben unuttum. Bir insandan bahsederken onun en çok neyle tanındığını belirteceksin"):** haberde adı geçen her kişi için `haber.json`'da o habere `"kisi"` alanı yaz: kişinin **en çok neyle tanındığı**, kısa (en fazla 70 karakter), kaynakta ya da güvenilir bir kaynakta yazan bilgiyle (ör. "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı", "Ferrari'nin F1 takım patronu", "Real Madrid'in milli futbolcusu"). Videoda başlığın altında farklı yazı tipi ve renkte görünür. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır. Emin olmadığın unvanı yazma.
 
