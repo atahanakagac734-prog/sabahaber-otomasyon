@@ -280,13 +280,15 @@ def otomatik_kontrol(args, aciklama):
         _acik = False
     tek_gun = _acik or time.strftime("%Y-%m-%d") in {"2026-12-16"}
     if tek_gun:
-        if len(haberler) != 1:
-            hata("Tek haber modu açık: rapor.json'da tam 1 haber olmalı.")
+        # İşe yarar rehberde adımlar ayrı slayt olabilir (Atahan, 18 Aralık 2026): 3-4 kayıt, hepsi "İŞE YARAR".
+        rehber = all(str(h.get("kategori", "")).strip().upper() == "İŞE YARAR" for h in haberler)
+        if not (len(haberler) == 1 or (rehber and 3 <= len(haberler) <= 4)):
+            hata("Tek haber modu açık: rapor.json'da tam 1 haber (işe yarar rehberde 3-4 slayt) olmalı.")
     elif not (3 <= len(haberler) <= 4):
         hata("rapor.json'da 3-4 haber olmalı.")
     konular = [str(h.get("kategori", "")).strip().lower() for h in haberler]
     for konu in set(konular):
-        if konu and konular.count(konu) > 2:
+        if konu and konu != "işe yarar" and konular.count(konu) > 2:
             hata(f"Bültende aynı konudan ({konu}) 2'den fazla haber var.")
     for i, h in enumerate(haberler, 1):
         alanlar, kokenler = set(), set()

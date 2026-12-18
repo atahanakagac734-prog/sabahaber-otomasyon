@@ -145,8 +145,10 @@ def dogrula(b, tarih_kontrol=True):
     if tarih_kontrol and b["tarih"] != datetime.date.today().isoformat():
         hata(f"tarih bugünün tarihi değil: {b['tarih']} (bugün {datetime.date.today().isoformat()}).")
     if tek_haber_modu(b["tarih"]):
-        if len(b["haberler"]) != 1:
-            hata(f"{b['tarih']} tek haber modu açık: bültende tam 1 haber olmalı.")
+        # İşe yarar mini rehber (Atahan, 18 Aralık 2026): adımlar ayrı slayt olabilir, 3-4 slayt, hepsi "İŞE YARAR".
+        rehber = all(str(h.get("kategori", "")).strip().upper() == "İŞE YARAR" for h in b["haberler"])
+        if not (len(b["haberler"]) == 1 or (rehber and 3 <= len(b["haberler"]) <= 4)):
+            hata(f"{b['tarih']} tek haber modu açık: bültende tam 1 haber (işe yarar rehberde 3-4 slayt) olmalı.")
     elif not (3 <= len(b["haberler"]) <= 4):
         hata("Bültende 3-4 haber olmalı.")
     for i, h in enumerate(b["haberler"], 1):
