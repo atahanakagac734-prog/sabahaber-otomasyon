@@ -26,3 +26,9 @@
 - 2026-12-18 23:33 | @sabahabertr | Reel | medya id 18043395731895779 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | @sabahabertr | Story | medya id 17888472597523241 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | YouTube SabaHaber | YouTube Short | video id HOmOxQSVuRM | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
+- 2026-12-19 19:31 | @sabahabertr | Reel otomatik | medya id 18155164813856809 | Akşam bülteni, 19 Aralık
+- 2026-12-19 19:32 | @sabahabertr | Story otomatik | medya id 18115439531273783 | Akşam bülteni, 19 Aralık
+- 2026-12-19 19:32 | YouTube SabaHaber | YouTube Short otomatik | video id JD4tGrtdKBs | Akşam bülteni, 19 Aralık
+- 2026-12-19 19:30 | Reel otomatik (@sabahabertr) | medya id 18155164813856809 | Kiracı rehberi: kentsel dönüşüm riskine karşı 3 adım [ISE YARAR]
+- 2026-12-19 19:30 | Story otomatik (@sabahabertr) | medya id 18115439531273783
+- 2026-12-19 19:35 | YouTube Short otomatik | https://youtube.com/shorts/JD4tGrtdKBs | Kiracı rehberi
