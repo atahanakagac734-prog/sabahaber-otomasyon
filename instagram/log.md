@@ -26,3 +26,5 @@
 - 2026-12-18 23:33 | @sabahabertr | Reel | medya id 18043395731895779 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | @sabahabertr | Story | medya id 17888472597523241 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | YouTube SabaHaber | YouTube Short | video id HOmOxQSVuRM | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
+- 2026-12-19 08:30 | YouTube SabaHaber | YouTube Short otomatik | video id Pik7bfqOOx4 | Sabah bülteni, 19 Aralık
+- 2026-12-19 08:2x | YouTube Short otomatik | https://youtube.com/shorts/Pik7bfqOOx4 | Kart borcu 48 ay vadede ne olur? [ISE YARAR] (Instagram: rapor kontrolü durdu, paylaşılmadı)
