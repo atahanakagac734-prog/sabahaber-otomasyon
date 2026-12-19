@@ -26,3 +26,6 @@
 - 2026-12-18 23:33 | @sabahabertr | Reel | medya id 18043395731895779 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | @sabahabertr | Story | medya id 17888472597523241 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | YouTube SabaHaber | YouTube Short | video id HOmOxQSVuRM | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
+- 2026-12-19 13:30 | @sabahabertr | Reel otomatik | medya id 17907024387675007 | Öğle bülteni, 19 Aralık
+- 2026-12-19 13:31 | @sabahabertr | Story otomatik | medya id 18151862101573728 | Öğle bülteni, 19 Aralık
+- 2026-12-19 13:32 | YouTube SabaHaber | YouTube Short otomatik | video id qmeK-sExxKs | Öğle bülteni, 19 Aralık
