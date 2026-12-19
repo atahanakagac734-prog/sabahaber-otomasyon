@@ -87,6 +87,11 @@ OTOMATIK_EN_AZ_ARA_SAAT = 4
 YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
 
 
+def _tr_kucuk(metin):
+    """Türkçe harflere duyarlı küçük harf: İ -> i, I -> ı (Python lower() İ'yi bozar)."""
+    return str(metin).strip().replace("İ", "i").replace("I", "ı").lower()
+
+
 def hata(mesaj):
     print("HATA: " + mesaj)
     sys.exit(1)
@@ -281,12 +286,12 @@ def otomatik_kontrol(args, aciklama):
     tek_gun = _acik or time.strftime("%Y-%m-%d") in {"2026-12-16"}
     if tek_gun:
         # İşe yarar rehberde adımlar ayrı slayt olabilir (Atahan, 18 Aralık 2026): 3-4 kayıt, hepsi "İŞE YARAR".
-        rehber = all(str(h.get("kategori", "")).strip().upper() == "İŞE YARAR" for h in haberler)
+        rehber = all(_tr_kucuk(h.get("kategori", "")) == "işe yarar" for h in haberler)
         if not (len(haberler) == 1 or (rehber and 3 <= len(haberler) <= 4)):
             hata("Tek haber modu açık: rapor.json'da tam 1 haber (işe yarar rehberde 3-4 slayt) olmalı.")
     elif not (3 <= len(haberler) <= 4):
         hata("rapor.json'da 3-4 haber olmalı.")
-    konular = [str(h.get("kategori", "")).strip().lower() for h in haberler]
+    konular = [_tr_kucuk(h.get("kategori", "")) for h in haberler]
     for konu in set(konular):
         if konu and konu != "işe yarar" and konular.count(konu) > 2:
             hata(f"Bültende aynı konudan ({konu}) 2'den fazla haber var.")
