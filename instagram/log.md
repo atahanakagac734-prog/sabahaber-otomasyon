@@ -26,3 +26,9 @@
 - 2026-12-18 23:33 | @sabahabertr | Reel | medya id 18043395731895779 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | @sabahabertr | Story | medya id 17888472597523241 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | YouTube SabaHaber | YouTube Short | video id HOmOxQSVuRM | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
+- 2026-12-20 14:27 | @sabahabertr | Reel | medya id 18356358343280906 | Elle haber, 20 Aralık
+- 2026-12-20 14:29 | @sabahabertr | Story | medya id 18137775880839469 | Elle haber, 20 Aralık
+- 2026-12-20 14:29 | YouTube SabaHaber | YouTube Short | video id VcXCl_uhzIc | Elle haber, 20 Aralık
+- 2026-12-20 14:3x | @sabahabertr | Reel | medya id 18356358343280906 | Elle haber, 20 Aralık: kira zammı tavanı %31,13
+- 2026-12-20 14:3x | @sabahabertr | Story | medya id 18137775880839469 | Elle haber, 20 Aralık: kira zammı tavanı %31,13
+- 2026-12-20 14:3x | YouTube SabaHaber | YouTube Short | video id VcXCl_uhzIc | Elle haber, 20 Aralık: kira zammı tavanı %31,13
