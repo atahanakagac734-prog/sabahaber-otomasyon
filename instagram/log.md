@@ -26,3 +26,8 @@
 - 2026-12-18 23:33 | @sabahabertr | Reel | medya id 18043395731895779 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | @sabahabertr | Story | medya id 17888472597523241 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
 - 2026-12-18 23:34 | YouTube SabaHaber | YouTube Short | video id HOmOxQSVuRM | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
+- 2026-12-20 13:31 | @sabahabertr | Reel otomatik | medya id 17903466957396382 | Öğle bülteni, 20 Aralık: Buzlu yolda sürüş rehberi
+- 2026-12-20 13:32 | @sabahabertr | Story otomatik | medya id 18159370807532193 | Öğle bülteni, 20 Aralık: Buzlu yolda sürüş rehberi
+- 2026-12-20 13:37 | YouTube SabaHaber | YouTube Short otomatik | video id nn8PrHzeEpY | Öğle bülteni, 20 Aralık: Buzlu yolda sürüş rehberi
+- 2026-12-20 13:40 | Reel otomatik | medya id 17903466957396382 | Story 18159370807532193 | Buzlu yolda sürüş rehberi
+- 2026-12-20 13:45 | YouTube Short otomatik | https://youtube.com/shorts/nn8PrHzeEpY | Buzlu yolda sürüş rehberi
