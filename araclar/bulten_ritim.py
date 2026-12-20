@@ -597,7 +597,7 @@ def main():
             ust_serit(kare, etiket, 0.0, t)
             # kanca kelime kelime (0.1. saniyeden itibaren, sesle birlikte)
             if t > HOOK_BAS:
-                etk = metin_resmi(f"BUGÜN {n} HABER", font("kalin", 40), (20, 20, 20), golge=False)
+                etk = metin_resmi(("TEK HABER" if b.get("slayt_serbest") else f"BUGÜN {n} HABER"), font("kalin", 40), (20, 20, 20), golge=False)
                 kutu = Image.new("RGBA", (etk.width + 40, 70), V + (255,))
                 kutu.alpha_composite(etk, (20, 35 - etk.height // 2))
                 a = yumusak((t - HOOK_BAS) / 0.2)
