@@ -19,7 +19,9 @@ Kullanım:
 "yukle" varsayılan olarak paylaşmadan önce özeti gösterir ve EVET bekler. --otomatik (rutin bülten, bulutta;
 Atahan'ın isteği, 17 Aralık 2026) EVET sormaz ama şu kontroller geçmeden yüklemez: instagram/otomatik.txt ilk
 satırı ACIK, son yüklemenin üstünden en az 2 saat, günde en fazla 3 yükleme, açıklamada "Kaynak" satırı ve yasak
-ifade yok. Gizlilik: hesabın izin verdiği en açık seviye (denetimden önce TikTok bunu zaten SELF_ONLY yapar).
+ifade yok. Varsayılan olarak video TikTok TASLAKLARINA gider (video.upload, denetim gerekmez; Atahan telefonda
+yayınlar). TikTok denetimi geçince TT_DIREKT=1 ortam değişkeniyle doğrudan paylaşıma (video.publish) geçilir;
+gizlilik hesabın izin verdiği en açık seviyedir.
 Anahtarlar yoksa "TIKTOK AYARLI DEĞİL" yazıp hatasız çıkar; Instagram ve YouTube akışı etkilenmez.
 Denetimden geçmemiş uygulamada TikTok tüm paylaşımları zorunlu olarak SELF_ONLY (sadece ben) yapar.
 """
@@ -46,7 +48,7 @@ OTOMATIK_ARALIK_SAAT = 2
 YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
 
 GERI_DONUS = "https://atahanakagac734-prog.github.io/sabahaber-otomasyon/callback/"
-KAPSAMLAR = "user.info.basic,video.publish"
+KAPSAMLAR = "user.info.basic,video.publish,video.upload"
 YETKI_URL = "https://www.tiktok.com/v2/auth/authorize/"
 API = "https://open.tiktokapis.com/v2"
 PORT = 3000
@@ -113,7 +115,7 @@ def env_oku():
                 if satir and not satir.startswith("#") and "=" in satir:
                     k, v = satir.split("=", 1)
                     veri[k.strip()] = v.strip().strip('"')
-    for k in ("TT_CLIENT_KEY", "TT_CLIENT_SECRET", "TT_REFRESH_TOKEN"):
+    for k in ("TT_CLIENT_KEY", "TT_CLIENT_SECRET", "TT_REFRESH_TOKEN", "TT_DIREKT"):
         if os.environ.get(k):
             veri[k] = os.environ[k]
     return veri
@@ -291,7 +293,9 @@ def komut_yukle(a):
     b = yaratici_bilgisi(t)
     secenekler = b.get("privacy_level_options", [])
     gizlilik = a.gizlilik
-    if a.otomatik:
+    if a.otomatik and env.get("TT_DIREKT") != "1":
+        a.taslak = True
+    elif a.otomatik:
         # Hesabın izin verdiği en açık seviye (denetimden önce yalnızca SELF_ONLY gelir).
         sira = ["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR", "SELF_ONLY"]
         gizlilik = next((x for x in sira if x in secenekler), None)
@@ -303,7 +307,7 @@ def komut_yukle(a):
     if not a.otomatik and input("Paylaşmak için EVET yaz: ").strip() != "EVET":
         hata("İptal edildi.")
     pid = video_yukle(t, a.video, baslik, gizlilik, a.taslak)
-    log_yaz(pid, baslik, LOG_TUR_OTOMATIK if a.otomatik else "TikTok")
+    log_yaz(pid + (" (taslak)" if a.taslak else ""), baslik, LOG_TUR_OTOMATIK if a.otomatik else "TikTok")
     print("Gönderildi. publish_id:", pid)
     print("Durum:", durum(t, pid).get("status"))
 
