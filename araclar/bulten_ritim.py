@@ -157,7 +157,7 @@ def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
     st, bilgi = muzik_uret.uret(sure, tohum, stil, sessizlik)
     if st.ndim == 1:
         st = np.stack([st, st], axis=1)
-    st = st.astype(np.float64) * 0.75
+    st = st.astype(np.float64) * (0.68 if konusma else 0.75)   # seslendirme varsa müzik biraz kısık (Atahan, 20 Aralık 2026), ama sıfır değil
     n = st.shape[0]
     fx = np.zeros(n)
     duck = np.ones(n)
@@ -197,7 +197,7 @@ def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
             if bas < n:
                 ko[bas:son] += a[: son - bas]
                 g = np.ones(n)
-                g[max(0, bas - int(0.1 * SR)):son + int(0.25 * SR)] = 0.38
+                g[max(0, bas - int(0.1 * SR)):son + int(0.25 * SR)] = 0.32
                 duck = np.minimum(duck, g)
         karisim = st * duck[:, None] + fx[:, None] * 0.8 * np.minimum(1.0, duck[:, None] * 1.4) + ko[:, None] * 1.0
     else:

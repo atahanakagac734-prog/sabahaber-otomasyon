@@ -214,7 +214,7 @@ def seslendir_bulten(b, klasor, ses=None):
 
 
 # Tam seslendirme (TEK SEFERLİK DENEME, Atahan, 20 Aralık 2026): kanca + haber metni + kapanış okunur.
-HIZ_GOVDE = 1.2   # tam seslendirmede haber ve kapanış sesi bu kadar hızlandırılır (Atahan, 20 Aralık 2026: hızı arttır)
+HIZ_GOVDE = 1.08  # tam seslendirmede haber ve kapanış sesi bu kadar hızlandırılır (Atahan, 20 Aralık 2026: 1.2 fazla hızlıydı, ilk hâl yavaştı; hızlı ama 1.2'den çok daha az)
 YONERGE_GOVDE = ("Say in Turkish like a clear, confident news presenter: steady medium-fast pace, "
                  "natural pauses at full stops, no added words, read exactly this text: ")
 
