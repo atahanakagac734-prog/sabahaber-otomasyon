@@ -81,11 +81,11 @@ def _pcm_to_wav(pcm, hz=24000):
     return bio.getvalue()
 
 
-def _gemini(metin, ses, model, deneme=2):
+def _gemini(metin, ses, model, deneme=2, yonerge=None):
     anahtar = os.environ.get("GEMINI_API_KEY")
     if not anahtar:
         raise RuntimeError("GEMINI_API_KEY yok")
-    govde = {"contents": [{"parts": [{"text": YONERGE + metin}]}],
+    govde = {"contents": [{"parts": [{"text": (yonerge or YONERGE) + metin}]}],
              "generationConfig": {"responseModalities": ["AUDIO"],
                                   "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": ses}}}}}
     veri = json.dumps(govde).encode()
@@ -151,17 +151,17 @@ def oku(yol):
     return a
 
 
-def _uret_tek(metin, ses, durum):
+def _uret_tek(metin, ses, durum, yonerge=None):
     """Bir parça için (önbellekli) ham ses. durum: {'model': i}; model dolarsa sıradaki Gemini modeline geçilir."""
     os.makedirs(ONBELLEK, exist_ok=True)
-    kimlik = hashlib.sha1(f"{ses}|{YONERGE}|{metin}".encode()).hexdigest()[:16]
+    kimlik = hashlib.sha1(f"{ses}|{yonerge or YONERGE}|{metin}".encode()).hexdigest()[:16]
     onb = os.path.join(ONBELLEK, f"gemini-{kimlik}.ham")
     if os.path.isfile(onb):
         return open(onb, "rb").read()
     while durum["model"] < len(GEMINI_MODELLER):
         model = GEMINI_MODELLER[durum["model"]]
         try:
-            ham = _gemini(metin, ses, model)
+            ham = _gemini(metin, ses, model, yonerge=yonerge)
             open(onb, "wb").write(ham)
             return ham
         except RuntimeError as e:
@@ -172,7 +172,7 @@ def _uret_tek(metin, ses, durum):
     raise RuntimeError("Gemini cevap vermedi ya da günlük limit doldu")
 
 
-def parcalari_uret(parcalar, klasor, ses=None):
+def parcalari_uret(parcalar, klasor, ses=None, yonergeler=None):
     """parcalar: {ad: metin}. Hepsi Gemini ile üretilir; biri bile olmazsa None döner (sessiz video).
     Dönüş: {ad: (wav_yolu, saniye)} ya da None."""
     ses = ses or os.environ.get("TTS_SES") or SES_ADI
@@ -181,7 +181,7 @@ def parcalari_uret(parcalar, klasor, ses=None):
     sonuc = {}
     try:
         for ad, metin in parcalar.items():
-            ham = _uret_tek(metin, ses, durum)
+            ham = _uret_tek(metin, ses, durum, (yonergeler or {}).get(ad))
             yol = os.path.join(klasor, f"ses-{ad}.wav")
             sonuc[ad] = (yol, _wav_yap(ham, yol))
         print(f"Seslendirme: Gemini ({ses}), {len(sonuc)} parça.")
@@ -209,6 +209,25 @@ def seslendir_bulten(b, klasor, ses=None):
     if not b.get("kanca"):
         return None
     return parcalari_uret({"kanca": okunus(b["kanca"])}, klasor, ses)
+
+
+# Tam seslendirme (TEK SEFERLİK DENEME, Atahan, 20 Aralık 2026): kanca + haber metni + kapanış okunur.
+YONERGE_GOVDE = ("Say in Turkish like a clear, confident news presenter: steady medium-fast pace, "
+                 "natural pauses at full stops, no added words, read exactly this text: ")
+
+
+def seslendir_tam(b, klasor, ses=None):
+    """Kanca (eski yönerge, heyecanlı), her haberin başlık+cümlesi ve kapanış baştan sona okunur.
+    Dönüş: {"kanca", "haber0".., "kapanis": (wav, sn)} ya da None (sessiz). Rutin bülten bunu çağırmaz."""
+    parcalar, yon = {}, {}
+    if b.get("kanca"):
+        parcalar["kanca"] = okunus(b["kanca"])
+    for i, h in enumerate(b["haberler"]):
+        parcalar[f"haber{i}"] = haber_metni(h)
+        yon[f"haber{i}"] = YONERGE_GOVDE
+    parcalar["kapanis"] = "SabaHaber'i takip et."
+    yon["kapanis"] = YONERGE_GOVDE
+    return parcalari_uret(parcalar, klasor, ses, yon)
 
 
 # ---------------------------------------------------------------- komut satırı

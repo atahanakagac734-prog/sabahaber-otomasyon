@@ -364,6 +364,7 @@ def main():
         if sh:
             hv.hata(sh)
 
+    TAM_SES = "--tam-ses" in sys.argv   # tek seferlik deneme: kanca + haber + kapanış seslendirilir
     tohum = f"{b['tarih']}-{b['tur']}-ritim"
     r = random.Random(tohum)
     tema = r.choice(hv.TEMALAR)
@@ -388,7 +389,10 @@ def main():
     if "--sessiz" not in sys.argv:
         try:
             import seslendirme
-            anlatim = seslendirme.seslendir_bulten(b, os.path.join(cikti, "ses-parcalari"))
+            if TAM_SES:   # tek seferlik deneme: baştan sona seslendirme
+                anlatim = seslendirme.seslendir_tam(b, os.path.join(cikti, "ses-parcalari"))
+            else:
+                anlatim = seslendirme.seslendir_bulten(b, os.path.join(cikti, "ses-parcalari"))
         except Exception as e:  # noqa: BLE001
             print(f"UYARI: seslendirme kullanılamadı, sessiz devam: {type(e).__name__}: {e}", file=sys.stderr)
             anlatim = None
@@ -442,6 +446,19 @@ def main():
             yol, sn = hizla("kanca", GIRIS_V * vur - HOOK_BAS - 0.15)
             GIRIS_V = bolum_vurus(HOOK_BAS + sn + 0.1, 8)
             konusma["kanca"] = [HOOK_BAS, yol, sn]
+        # Tam seslendirme (deneme): haber metni bölüm başında okunur, bölüm sese sığacak kadar uzar;
+        # kapanış "SabaHaber'i takip et." da okunur. Hız artırılmaz (doğal okuma).
+        for i in range(n):
+            ad = f"haber{i}"
+            if ad in anlatim:
+                yol, sn = anlatim[ad]
+                HABER_V[i] = max(HABER_V[i], bolum_vurus(0.4 + sn + 0.4, 6))
+                konusma[ad] = [0.4, yol, sn]
+        if "kapanis" in anlatim:
+            yol, sn = anlatim["kapanis"]
+            while SON_V * vur < 0.15 + sn + 0.15:
+                SON_V += 1
+            konusma["kapanis"] = [0.15, yol, sn]
 
     GIRIS = GIRIS_V * vur
     SOFS = GIRIS if ILK_PARA else 0.0   # ilk haberin sahne saati bu kadar öncesinden başlar
