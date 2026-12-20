@@ -13,3 +13,16 @@ Atahan'ın isteğiyle yapılan deneme niteliğindeki kural değişiklikleri. Ger
 | `araclar/haftalik-rapor.md` | Yorum adımına `[GENC]` videoların izlenmesini medyanla kıyaslayan "GENÇ VİDEOLAR:" satırı | Satır yoktu |
 
 Geri alma: üç dosyadaki yukarıdaki eklemeleri sil (sadece ekleme yapıldı, mevcut metin değişmedi) ve bu kaydın durumunu "Geri alındı" yap. `git revert <bu değişikliğin commit'i>` de aynısını yapar.
+
+## 2026-12-20: Voiceover ve müzik dengesi, serbest slayt/animasyon (DENEME, F1 füzesi videosu)
+- **Neden:** Atahan: "voiceover'ı fazla hızlandırmışsın, çok daha az kıs ama yine de hızlı olsun; müzik çok az daha kısık, voiceover öne çıksın ama müzik sıfır olmasın; sadece başlıkları oku".
+- **Durum:** PR'da, Atahan onayına bağlı.
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `araclar/seslendirme.py` | `seslendir_tam` (kanca + başlık + kapanış), `HIZ_GOVDE = 1.08`, "F1"/"DELTAV" okunuşu | Sadece kanca okunurdu |
+| `araclar/bulten_ritim.py` | `--tam-ses`; seslendirme varken müzik taban 0.68 (eskiden 0.75), konuşurken 0.32 (eskiden 0.38); tam seslendirmede slayt süresi sese göre | Müzik 0.75 / 0.38 |
+| `araclar/haber_video.py` | `"slayt_serbest": true` ile 1-8 slayt | Tek haber modunda tam 1 slayt |
+| `animasyon/kutuphane/` | Yeni sahneler `hibrit_motor`, `ucus_testi` | Yoktu |
+
+Geri alma: `HIZ_GOVDE`, müzik katsayıları ve `--tam-ses` bayrağı tek yerden eski değerlere döner; `git revert <commit>`.

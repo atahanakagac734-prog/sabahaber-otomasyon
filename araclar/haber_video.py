@@ -144,7 +144,12 @@ def dogrula(b, tarih_kontrol=True):
         hata("tur 'sabah', 'ogle' ya da 'aksam' olmalı.")
     if tarih_kontrol and b["tarih"] != datetime.date.today().isoformat():
         hata(f"tarih bugünün tarihi değil: {b['tarih']} (bugün {datetime.date.today().isoformat()}).")
-    if tek_haber_modu(b["tarih"]):
+    if b.get("slayt_serbest"):
+        # Atahan, 20 Aralık 2026: hook, bilgilendirme ve takip et slaytları dışında istenen sayıda slayt ve animasyon.
+        # Tek bir haberin slaytları; hepsi aynı haberin kaynağına dayanmalı.
+        if not (1 <= len(b["haberler"]) <= 8):
+            hata("slayt_serbest: 1-8 slayt olmalı.")
+    elif tek_haber_modu(b["tarih"]):
         # İşe yarar mini rehber (Atahan, 18 Aralık 2026): adımlar ayrı slayt olabilir, 3-4 slayt, hepsi "İŞE YARAR".
         rehber = all(str(h.get("kategori", "")).strip().upper() == "İŞE YARAR" for h in b["haberler"])
         if not (len(b["haberler"]) == 1 or (rehber and 3 <= len(b["haberler"]) <= 4)):

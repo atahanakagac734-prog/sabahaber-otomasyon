@@ -157,7 +157,7 @@ def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
     st, bilgi = muzik_uret.uret(sure, tohum, stil, sessizlik)
     if st.ndim == 1:
         st = np.stack([st, st], axis=1)
-    st = st.astype(np.float64) * 0.75
+    st = st.astype(np.float64) * (0.68 if konusma else 0.75)   # seslendirme varsa müzik biraz kısık (Atahan, 20 Aralık 2026), ama sıfır değil
     n = st.shape[0]
     fx = np.zeros(n)
     duck = np.ones(n)
@@ -197,7 +197,7 @@ def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
             if bas < n:
                 ko[bas:son] += a[: son - bas]
                 g = np.ones(n)
-                g[max(0, bas - int(0.1 * SR)):son + int(0.25 * SR)] = 0.38
+                g[max(0, bas - int(0.1 * SR)):son + int(0.25 * SR)] = 0.32
                 duck = np.minimum(duck, g)
         karisim = st * duck[:, None] + fx[:, None] * 0.8 * np.minimum(1.0, duck[:, None] * 1.4) + ko[:, None] * 1.0
     else:
@@ -364,6 +364,7 @@ def main():
         if sh:
             hv.hata(sh)
 
+    TAM_SES = "--tam-ses" in sys.argv   # tek seferlik deneme: kanca + haber + kapanış seslendirilir
     tohum = f"{b['tarih']}-{b['tur']}-ritim"
     r = random.Random(tohum)
     tema = r.choice(hv.TEMALAR)
@@ -388,7 +389,10 @@ def main():
     if "--sessiz" not in sys.argv:
         try:
             import seslendirme
-            anlatim = seslendirme.seslendir_bulten(b, os.path.join(cikti, "ses-parcalari"))
+            if TAM_SES:   # tek seferlik deneme: baştan sona seslendirme
+                anlatim = seslendirme.seslendir_tam(b, os.path.join(cikti, "ses-parcalari"))
+            else:
+                anlatim = seslendirme.seslendir_bulten(b, os.path.join(cikti, "ses-parcalari"))
         except Exception as e:  # noqa: BLE001
             print(f"UYARI: seslendirme kullanılamadı, sessiz devam: {type(e).__name__}: {e}", file=sys.stderr)
             anlatim = None
@@ -442,6 +446,24 @@ def main():
             yol, sn = hizla("kanca", GIRIS_V * vur - HOOK_BAS - 0.15)
             GIRIS_V = bolum_vurus(HOOK_BAS + sn + 0.1, 8)
             konusma["kanca"] = [HOOK_BAS, yol, sn]
+        # Tam seslendirme (deneme): haber başlığı bölüm başında okunur ve hızlandırılır (HIZ_GOVDE); bölüm sese sığacak
+        # kadar (yarım saniyelik adımlarla) uzar, sahne varsa en az 5 sn görünür. Kapanış da okunur.
+        if TAM_SES:
+            if "kanca" in anlatim:
+                GIRIS_V = max(4, math.ceil((HOOK_BAS + konusma["kanca"][2] + 0.3) / vur - 1e-9))
+            for i in range(n):
+                ad = f"haber{i}"
+                if ad in anlatim:
+                    yol, _ = anlatim[ad]
+                    sn = seslendirme.hizlandir(yol, seslendirme.HIZ_GOVDE)
+                    asgari = 10 if sahneler.liste(haberler[i]) else 6
+                    HABER_V[i] = max(asgari, math.ceil((0.3 + sn + 0.3) / vur - 1e-9))
+                    konusma[ad] = [0.3, yol, sn]
+            if "kapanis" in anlatim:
+                yol, _ = anlatim["kapanis"]
+                sn = seslendirme.hizlandir(yol, seslendirme.HIZ_GOVDE)
+                SON_V = max(SON_V, math.ceil((0.1 + sn + 0.1) / vur - 1e-9))
+                konusma["kapanis"] = [0.1, yol, sn]
 
     GIRIS = GIRIS_V * vur
     SOFS = GIRIS if ILK_PARA else 0.0   # ilk haberin sahne saati bu kadar öncesinden başlar
@@ -580,7 +602,7 @@ def main():
             ust_serit(kare, etiket, 0.0, t)
             # kanca kelime kelime (0.1. saniyeden itibaren, sesle birlikte)
             if t > HOOK_BAS:
-                etk = metin_resmi(f"BUGÜN {n} HABER", font("kalin", 40), (20, 20, 20), golge=False)
+                etk = metin_resmi(("TEK HABER" if b.get("slayt_serbest") else f"BUGÜN {n} HABER"), font("kalin", 40), (20, 20, 20), golge=False)
                 kutu = Image.new("RGBA", (etk.width + 40, 70), V + (255,))
                 kutu.alpha_composite(etk, (20, 35 - etk.height // 2))
                 a = yumusak((t - HOOK_BAS) / 0.2)
