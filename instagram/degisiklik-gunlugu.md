@@ -26,3 +26,13 @@ Geri alma: üç dosyadaki yukarıdaki eklemeleri sil (sadece ekleme yapıldı, m
 | `animasyon/kutuphane/` | Yeni sahneler `hibrit_motor`, `ucus_testi` | Yoktu |
 
 Geri alma: `HIZ_GOVDE`, müzik katsayıları ve `--tam-ses` bayrağı tek yerden eski değerlere döner; `git revert <commit>`.
+
+## 2026-12-20: Serbest deneme günü (21 Aralık 2026, TEK GÜN)
+- **Neden:** Atahan videoların neden izlenmediğini sordu, analiz sonrası "yarın nasıl yapman gerektiğini düşünüyorsan öyle yap" dedi.
+- **Durum:** PR'da, Atahan onayına bağlı.
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `CLAUDE.md` | Yeni bölüm "Serbest deneme günü" | Bölüm yoktu |
+
+Geri alma: bölümü sil; 22 Aralık'ta kendiliğinden biter.
