@@ -22,6 +22,11 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 - Açıklama, kaynak ve metin kontrolü her zamanki gibi. Piyasa şeridi, Story ve YouTube aynen devam eder (YouTube Instagram'a bağlı değildir, 6b). Video her zaman kodla üretilir; kredi harcayan araç (Higgsfield vb.) yasak.
 - Günlüğe (`instagram/otomatik-gunluk.md`) satırın başına **"[TEK HABER]"** (işe yarar ise ayrıca **"[ISE YARAR]"**) yaz; izlenmeleri eski formatla karşılaştırmak için.
 
+## Gençlere dönük günlük video (Atahan, 20 Aralık 2026; DENEME; CLAUDE.md "Gençlere dönük günlük video")
+- Her gün üç bültenden **en az biri 15-25 yaş kitlesine dönük** olur: öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular. Diğer bültenler genel kitleye kalır; her videoyu gençlere çevirme.
+- Günlüğün son satırlarına bak: o gün `[GENC]` yoksa sıradaki bülten bunu telafi eder (akşam bülteni kesin). `[ISE YARAR]` ile aynı video olabilir (iki etiket yaz) ama iki günlük şart ayrı ayrı sağlanır.
+- Doğrulama, kaynak, `Kaynak:` satırı, yasak konular ve siyaset kuralları aynen geçer; doğrulanmış içerik yoksa uydurma, nedenini günlüğe yaz. Günlükte `[GENC]` etiketi.
+
 ## Günlük geri bildirim (Atahan, 18 Aralık 2026; CLAUDE.md "Günlük geri bildirim kuralları")
 Atahan her gün videolar için not veriyor; bu bölüm geçerli kalıcı kurallardır ve yukarıdaki maddelerle çelişirse bu bölüm kazanır.
 1. **İşe yarar bilgi her gün en az 1 video** (yukarıdaki "İşe yarar haber" maddesi; günlükte `[ISE YARAR]`).

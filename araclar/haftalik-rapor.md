@@ -18,6 +18,7 @@ Rapor dosyasını oku ve en sondaki `{{YORUM}}` yerine 3-5 maddelik Türkçe bir
 - En iyi ve en zayıf Reel'ler arasındaki farkı bul: tür (sabah/öğle/akşam bülteni, elle haber), konu (ilk satırdan ve haber başlıklarından), uzunluk. Gün ve saate **en son** bak.
 - Erişim yüksek ama takip yoksa bunun video değil profil sorunu olduğunu söyle.
 - Her bulguyu kanıtıyla (sayı ve n) yaz ve ne kadar emin olduğunu söyle. Az veriyle örüntü uydurma; "bu kadar veriyle söylenemez" demek daha doğru.
+- **Genç kitle denemesi (20 Aralık 2026):** `instagram/otomatik-gunluk.md` içinde `[GENC]` etiketli videoları bul, her birinin izlenmesini hesabın medyanıyla kıyasla ve yorumda "GENÇ VİDEOLAR:" satırı yaz (kaç video, medyanın kaç katı, n; n azsa "bu kadar veriyle söylenemez"). Etiketli video yoksa satıra "etiketli video yok" yaz.
 - Sonunda tek satır: **DAHA ÇOK:** ... ve **DAHA AZ:** ...
 - Rakam uydurma, sadece rapordaki sayıları kullan. Em dash (—) ve abartılı kelime yok. Skill'lerin İngilizce araçlarını (`hookscore.py`, `humanize.py`) çalıştırma: Türkçe metni bozuyorlar.
 - Raporda "Eksik veri" bölümü varsa yorumun ilk maddesi o olsun (hangi izin eksik, Atahan'ın ne yapması gerekiyor).
