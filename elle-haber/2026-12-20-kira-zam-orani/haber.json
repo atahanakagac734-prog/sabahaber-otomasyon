@@ -1,0 +1,64 @@
+{
+  "tur": "aksam",
+  "tarih": "2026-12-20",
+  "kanca": "50 bin TL kira en fazla kaça çıkabilir?",
+  "muzik": "piyano",
+  "haberler": [
+    {
+      "kategori": "İŞE YARAR",
+      "baslik": "Aralık'ta kira zammı tavanı %31,13",
+      "detaylar": [
+        "Aralık'ta sözleşmesi yenilenen konut kiralarında zam en fazla yüzde 31,13 olabilir. Kasım'daki sınır yüzde 31,23'tü."
+      ],
+      "kaynaklar": [
+        "TÜİK",
+        "Dünya",
+        "Milliyet"
+      ],
+      "para_haberi": true,
+      "sahne": [
+        "maas_zarfi"
+      ],
+      "arka_plan": [
+        "arka-1a.jpg"
+      ]
+    },
+    {
+      "kategori": "İŞE YARAR",
+      "baslik": "Hesap: kira x 1,3113",
+      "detaylar": [
+        "Örnek: 25.000 TL kira en fazla 32.782,50 TL, 50.000 TL kira en fazla 65.565 TL olabilir."
+      ],
+      "kaynaklar": [
+        "TÜİK",
+        "Dünya",
+        "Milliyet"
+      ],
+      "sahne": [
+        "kira_ev"
+      ],
+      "sahne_yazi": "%31,13",
+      "arka_plan": [
+        "arka-1a.jpg"
+      ]
+    },
+    {
+      "kategori": "İŞE YARAR",
+      "baslik": "Üstü olmaz, altı olur",
+      "detaylar": [
+        "80.000 TL kira en fazla 104.904 TL olabilir. Taraflar daha düşük bir oranda anlaşabilir ama yüzde 31,13'ü aşamaz."
+      ],
+      "kaynaklar": [
+        "TÜİK",
+        "Dünya",
+        "Milliyet"
+      ],
+      "sahne": [
+        "kumbara"
+      ],
+      "arka_plan": [
+        "arka-1a.jpg"
+      ]
+    }
+  ]
+}
