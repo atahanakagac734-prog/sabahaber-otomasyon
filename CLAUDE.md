@@ -185,3 +185,9 @@ Atahan artık her gün videolar hakkında not verecek; notlar buraya ve `araclar
 - Paylaşmadan önce metin kontrolü: `python3 araclar/metin_kontrol.py <klasör>/aciklama.txt --post <klasör>/post.json --duzelt`. `HATA` varsa metni düzelt ve tekrar çalıştır; geçmeden paylaşma.
 - Story: Reel paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`--story`); Reel yerine istisnai olarak tek fotoğraf atılırsa Story için `story.jpg` kullanılır (resmi API, `media_type=STORIES`; elle iş akışında `ig_yukle.py story --hesap sabahabertr --gorsel <klasör>/story.jpg` EVET ister). Bülten Story'siyle karıştırılmaz.
 - Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.
+
+## Atahan'ın notları (20 Aralık 2026, F1 füzesi denemesinden sonra; kalıcı)
+- **Önce göster, sonra paylaş:** yeni bir deneme (yeni müzik, yeni seslendirme biçimi, yeni format) ilk kez yapılıyorsa video önce Atahan'a gönderilir, onayından sonra paylaşılır. Elle haberde "onay beklemeden paylaş" kuralı denemeleri kapsamaz; Atahan sohbette açıkça "onay beklemeden" demediyse sor.
+- **Tam seslendirme denemesinde slaytlarda sadece başlık okunur** (`bulten_ritim.py --tam-ses`); alttaki kısa bilgi cümlesi okunmaz. Kanca da okunur.
+- **Kişiyi izleyici tanımaz:** başlıkta ve seslendirmede kısaltma kullanma ("SSB Başkanı" yerine "Savunma Sanayii Başkanı Haluk Görgün"), adın altında `kisi` satırı yaz; sadece kaynakta doğrulanmış unvan (Atahan'ın "Türk Silahlı Kuvvetleri Başkanı" örneği genel bir örnekti; unvan kaynakta ne yazıyorsa o).
+- **Okuma hataları:** İngilizce/kısaltma kelimeler `seslendirme.okunus` içinde düzeltilir (F1 -> "Ef bir", DELTAV -> "Delta Ve"); yeni hatalı okunan kelime çıkarsa oraya eklenir.

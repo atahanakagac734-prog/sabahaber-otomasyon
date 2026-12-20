@@ -55,6 +55,8 @@ def okunus(metin):
     m = re.sub(r"\bTL\b", "lira", m)
     m = re.sub(r"(\d+)-(\d+)", r"\1, \2", m)          # skor: 3-1 -> "3, 1"
     m = re.sub(r"\babonman(ı|ın|ına|ını|a|lar)\b", r"abonman'\1", m, flags=re.I)   # TTS "abonamın" diye okuyordu
+    m = re.sub(r"\bF1\b", "Ef bir", m)
+    m = re.sub(r"\bDELTAV\b", "Delta Ve", m)
     m = re.sub(r"\s+", " ", m).strip()
     return m
 
@@ -223,7 +225,8 @@ def seslendir_tam(b, klasor, ses=None):
     if b.get("kanca"):
         parcalar["kanca"] = okunus(b["kanca"])
     for i, h in enumerate(b["haberler"]):
-        parcalar[f"haber{i}"] = haber_metni(h)
+        # Atahan, 20 Aralık 2026: slaytlarda sadece başlık okunur, alttaki kısa bilgi cümlesi okunmaz
+        parcalar[f"haber{i}"] = okunus(h.get("seslendirme") or h["baslik"])
         yon[f"haber{i}"] = YONERGE_GOVDE
     parcalar["kapanis"] = "SabaHaber'i takip et."
     yon["kapanis"] = YONERGE_GOVDE
