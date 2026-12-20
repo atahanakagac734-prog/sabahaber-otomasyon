@@ -79,10 +79,22 @@ def ekle(hedef, ses, bas):
 
 # --- Haber tonuna uygun sakin müzik stilleri (Atahan'ın kuralı, 17 Aralık 2026: "aksiyon filmi değil, haber")
 # "ritimli" eski davullu müzik (nadiren, hafif haberlerde); diğerleri davulsuz/sakin.
+# ENERJI (Atahan, 20 Aralık 2026: "soundtrackların çok basitleşti, biraz daha ritmik ve heyecanlı olsun ama abartma"):
+# 0 = eski sakin müzik, 1 = ölçülü ritim (yumuşak vuruş, sekizlik bas nabzı, hafif hi-hat/shaker, ölçü sonu yükseliş).
+# Geri almak için sadece ENERJI = 0 yapmak yeter (tempolar da eski değerlere döner).
+ENERJI = 1
+_TEMPO_ESKI = {
+    "piyano": [72, 76, 80, 84],
+    "pad":    [60, 64, 68, 72],
+    "nabiz":  [84, 88, 92, 96],
+}
+_TEMPO_YENI = {
+    "piyano": [88, 92, 96, 100],
+    "pad":    [80, 84, 88, 92],
+    "nabiz":  [96, 100, 104, 108],
+}
 STILLER = {
-    "piyano": [72, 76, 80, 84],     # yavaş piyano benzeri arpej + yumuşak pad
-    "pad":    [60, 64, 68, 72],     # geniş, ılık pad + seyrek çan notaları
-    "nabiz":  [84, 88, 92, 96],     # çok kısık nabız vuruşu + pad, hafif merak/gerilim
+    **(_TEMPO_YENI if ENERJI else _TEMPO_ESKI),   # piyano: arpej + pad, pad: geniş pad + çan, nabiz: kısık nabız + pad
     "ritimli": [112, 116, 120, 124, 126, 128],
 }
 STIL_AGIRLIK = [("piyano", 3), ("pad", 3), ("nabiz", 2), ("ritimli", 1)]
@@ -106,6 +118,19 @@ def _cal(f, n, parlak=1.0):
     return s * zarf(n, 0.004, 0.9)
 
 
+def _kick():
+    """Kısık, yuvarlak kick (eski ritimli stilden çok daha yumuşak)."""
+    kn = int(0.28 * ORNEK)
+    tk = np.arange(kn) / ORNEK
+    return np.sin(2 * np.pi * (48 * tk + 70 * (1 - np.exp(-tk * 30)) / 30)) * np.exp(-tk * 12)
+
+
+def _hat(r):
+    hn = int(0.04 * ORNEK)
+    g = np.random.default_rng(r.randrange(1 << 30)).standard_normal(hn)
+    return (g - alcak_gecir(g, 6000)) * np.exp(-np.arange(hn) / (0.010 * ORNEK))
+
+
 def uret_sakin(sure, tohum, stil, tempo):
     r = random.Random(f"sakin-{tohum}")
     kok = 45 + r.randrange(0, 10)
@@ -116,6 +141,7 @@ def uret_sakin(sure, tohum, stil, tempo):
     pad = np.zeros(n)
     nota_k = np.zeros(n)
     bas_k = np.zeros(n)
+    davul_k = np.zeros(n)
     olcu = 4 * vurus
     for o in range(int(sure / olcu) + 1):
         aralik, tur = dizi[o % len(dizi)]
@@ -130,7 +156,32 @@ def uret_sakin(sure, tohum, stil, tempo):
         ekle(pad, p * e * 0.05, bas)
         f_bas = frekans(kok + aralik - 12)
         bn = int(olcu * ORNEK * 0.95)
-        ekle(bas_k, np.sin(2 * np.pi * f_bas * np.arange(bn) / ORNEK) * zarf(bn, 0.05, 2.5) * 0.16, bas)
+        if ENERJI:
+            # Bas uzun tek nota yerine sekizlik nabız (vuruş başı güçlü, aradakiler hafif); yumuşak, sinüs + hafif harmonik
+            sek = vurus / 2
+            for s_ in range(8):
+                ln = int(sek * 0.85 * ORNEK)
+                oktav = 12 if s_ % 4 == 3 else 0   # her ölçüde bir kez oktav zıplaması: hareket ama telaş yok
+                fb = frekans(kok + aralik - 12 + oktav)
+                tb = np.arange(ln) / ORNEK
+                ton = (np.sin(2 * np.pi * fb * tb) + 0.25 * np.sin(4 * np.pi * fb * tb)) * zarf(ln, 0.008, 0.22)
+                ekle(bas_k, ton * (0.20 if s_ % 2 == 0 else 0.12), bas + int(s_ * sek * ORNEK))
+        else:
+            ekle(bas_k, np.sin(2 * np.pi * f_bas * np.arange(bn) / ORNEK) * zarf(bn, 0.05, 2.5) * 0.16, bas)
+        if ENERJI:
+            # Yumuşak vuruş: 1. ve 3. vuruşta kısık kick (4. ölçüde 4. vuruşa hafif ekstra), 2-4'te çok hafif shaker/hi-hat
+            for b_ in range(4):
+                if b_ % 2 == 0 and stil != "nabiz":
+                    ekle(davul_k, _kick() * (0.55 if b_ == 0 else 0.4), bas + int(b_ * vurus * ORNEK))
+                elif stil != "nabiz" or b_ == 3:
+                    ekle(davul_k, _kick() * 0.18, bas + int((b_ + 0.0) * vurus * ORNEK))
+                for k in range(2):
+                    ekle(davul_k, _hat(r) * (0.07 if k == 0 else 0.12), bas + int((b_ + k * 0.5) * vurus * ORNEK))
+            if o % 4 == 3:   # 4 ölçüde bir ölçü sonu: kısa yükselen filtreli gürültü, merak/heyecan için
+                yk = int(vurus * 2 * ORNEK)
+                yn = np.random.default_rng(o).standard_normal(yk)
+                yn = (yn - alcak_gecir(yn, 1800)) * np.linspace(0, 1, yk) ** 2
+                ekle(davul_k, yn * 0.07, bas + int(2 * vurus * ORNEK))
         if stil == "piyano":
             adim = vurus / 2
             for s_ in range(8):
@@ -156,10 +207,13 @@ def uret_sakin(sure, tohum, stil, tempo):
     pad = alcak_gecir(pad, 1500)
     bas_k = alcak_gecir(bas_k, 500)
     nota_k = alcak_gecir(nota_k, 4200)
-    karisim = pad + bas_k + nota_k
+    davul_k = alcak_gecir(davul_k, 5000)
+    karisim = pad + bas_k + nota_k + davul_k * 0.5
     sol = karisim + nota_k * 0.25
     sag = karisim - nota_k * 0.25
     st = np.stack([sol, sag], axis=1)
+    if ENERJI:   # vuruş tepeleri genel sesi bastırmasın: yumuşak sınırlama, sonra normalleştirme
+        st = np.tanh(st / (4.0 * max(1e-9, np.sqrt((st ** 2).mean()))))
     st /= max(1e-9, np.abs(st).max()) / 0.8
     gir, cik = int(1.0 * ORNEK), int(1.8 * ORNEK)
     st[:gir] *= np.linspace(0, 1, gir)[:, None]
