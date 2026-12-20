@@ -32,3 +32,6 @@
 - 2026-12-20 16:14 | @sabahabertr | Reel | medya id 18007125467796472 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
 - 2026-12-20 16:16 | @sabahabertr | Story | medya id 17919381834573563 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
 - 2026-12-20 16:16 | YouTube SabaHaber | YouTube Short | video id 8k5xXfzxttI | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
+- 2026-12-20 19:18 | @sabahabertr | Reel | medya id 18031264277957056 | Asgari ücret için geri sayım başladı: yeni tutar 31 Aralık'a kadar belli olacak.
+- 2026-12-20 19:19 | @sabahabertr | Story | medya id 17950351296367970 | Asgari ücret için geri sayım başladı: yeni tutar 31 Aralık'a kadar belli olacak.
+- 2026-12-20 19:19 | YouTube SabaHaber | YouTube Short | video id qmIszbf2yvU | Asgari ücret için geri sayım başladı: yeni tutar 31 Aralık'a kadar belli olacak.

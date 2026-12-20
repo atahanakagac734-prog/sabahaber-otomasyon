@@ -1,0 +1,61 @@
+{
+  "tur": "aksam",
+  "tarih": "2026-12-20",
+  "kanca": "Asgari ücret için geri sayım başladı!",
+  "muzik": "piyano",
+  "haberler": [
+    {
+      "kategori": "EKONOMİ",
+      "baslik": "Yeni asgari ücret 31 Aralık'a kadar belli olacak",
+      "seslendirme": "Yeni asgari ücret, 31 Aralık'a kadar belli olacak.",
+      "detaylar": [
+        "Üçüncü toplantı yeni haftada. Yeni ücret 1 Ocak 2027'de yürürlüğe girecek."
+      ],
+      "kaynaklar": [
+        "TRT Haber"
+      ],
+      "para_haberi": true,
+      "sahne": [
+        "maas_zarfi"
+      ],
+      "arka_plan": [
+        "arka-1a.jpg"
+      ]
+    },
+    {
+      "kategori": "EKONOMİ",
+      "baslik": "Komisyonda 15 kişi oy çokluğuyla karar veriyor",
+      "detaylar": [
+        "Beşer işçi, işveren ve hükümet temsilcisi karar verir. En fazla 4 toplantı öngörülüyor."
+      ],
+      "kaynaklar": [
+        "TRT Haber"
+      ],
+      "sahne": [
+        "kurul"
+      ],
+      "sahne_yazi": "KOMİSYON",
+      "arka_plan": [
+        "arka-2a.jpg"
+      ]
+    },
+    {
+      "kategori": "EKONOMİ",
+      "baslik": "Şu an asgari ücret net 28 bin 75 lira",
+      "detaylar": [
+        "Bugün geçerli net tutar 28.075,50 lira. 2026'da yüzde 27 artışla belirlenmişti."
+      ],
+      "kaynaklar": [
+        "TRT Haber"
+      ],
+      "sahne": [
+        "takvim"
+      ],
+      "sahne_yazi": "31 ARA",
+      "arka_plan": [
+        "arka-3a.jpg"
+      ]
+    }
+  ],
+  "slayt_serbest": true
+}
