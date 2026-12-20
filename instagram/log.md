@@ -32,3 +32,6 @@
 - 2026-12-20 16:14 | @sabahabertr | Reel | medya id 18007125467796472 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
 - 2026-12-20 16:16 | @sabahabertr | Story | medya id 17919381834573563 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
 - 2026-12-20 16:16 | YouTube SabaHaber | YouTube Short | video id 8k5xXfzxttI | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
+- 2026-12-20 19:31 | @sabahabertr | Reel otomatik | medya id 17990151302896150 | Akşam bülteni, 20 Aralık
+- 2026-12-20 19:32 | @sabahabertr | Story otomatik | medya id 18023790029954069 | Akşam bülteni, 20 Aralık
+- 2026-12-20 19:34 | YouTube SabaHaber | YouTube Short otomatik | video id PgN9gcj73u8 | Akşam bülteni, 20 Aralık
