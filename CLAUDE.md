@@ -134,6 +134,12 @@ Atahan artık her gün videolar hakkında not verecek; notlar buraya ve `araclar
 - Doğruluk, kaynak, siyaset ve yasak konu kuralları aynen geçer; konu "büyük oyna" ve "işe yarar" kurallarıyla çelişmez. Genç videosu aynı zamanda işe yarar video olabilir (günlükte iki etiket); ama o gün en az 1 `[ISE YARAR]` ve en az 1 `[GENC]` bulunmalıdır. Uygun ve doğrulanmış içerik bulunamazsa uydurulmaz, nedeni günlüğe yazılır.
 - Günlükte `[GENC]` etiketi. Haftalık raporda `[GENC]` videoların izlenmesi hesabın medyanıyla kıyaslanır (`araclar/haftalik-rapor.md`).
 
+## Serbest deneme günü (Atahan'ın izni, 20 Aralık 2026; TEK GÜN, DENEME)
+- Atahan 20 Aralık 2026 akşamı: "Yarınki videoları nasıl yapman gerektiğini düşünüyorsan öyle yap, yarın bir deneme günü, bakalım işe yarayacak mı." Atahan "yarın tarihi 20 Aralık" yazdı ama o gün Pazar 20 Aralık'tı; yarın **21 Aralık 2026** sayılır (yanlışsa Atahan düzeltir).
+- Sadece 21 Aralık 2026'da, rutin bültenlerde (08:30, 13:30, 19:30) video biçimi, kanca, süre, sahne, müzik ve seslendirme kararlarını Claude kendi analizine göre verir (analiz: bu videoların izlenmesi ilk 2-4 sn'de düşüyor; ilk karede rakam + kim için, dar ve kalabalık kitle, paylaştıran haber, açıklamanın ilk satırında haber). Bu gün için biçim kuralları (slayt sayısı, süre, tek haber modu, müzik/ses ayrıntıları) esnetilebilir.
+- Esnemeyen kurallar aynen geçer: doğruluk ve kaynak, siyaset ve yasak konular, hesap güvenliği, günlük sınırlar, gizli bilgiler, kredi harcayan araç yok, kodla üretim, metin kontrolü (`HATA` varsa paylaşılmaz). Günde 1-3 paylaşım.
+- Günlükte her videoya `[SERBEST]` etiketi ve ne denendiği, nedeni yazılır; sonuç ertesi gün izlenme verisiyle kıyaslanır. 22 Aralık'tan itibaren eski kurallar geçerli, Atahan başka bir şey demedikçe.
+
 ## Tempo ve kapanış (Atahan, 18 Aralık 2026)
 - Slaytlar hızlı geçer (yazı okuma süresinin en çok %75'i kadar, cümle erken gelir); kapanış "Takip et" ekranı en fazla ~1 sn sürer. Aracın sabitleri: `OKUMA_ORAN_UST`, `SON_V`.
 
