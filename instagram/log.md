@@ -32,3 +32,11 @@
 - 2026-12-20 16:14 | @sabahabertr | Reel | medya id 18007125467796472 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
 - 2026-12-20 16:16 | @sabahabertr | Story | medya id 17919381834573563 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
 - 2026-12-20 16:16 | YouTube SabaHaber | YouTube Short | video id 8k5xXfzxttI | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
+- 2026-12-21 08:31 | @sabahabertr | Reel otomatik | medya id 18098432561278939 | Sabah bülteni, 21 Aralık
+- 2026-12-21 08:31 | @sabahabertr | Story otomatik | medya id 17972752443229666 | Sabah bülteni, 21 Aralık
+- 2026-12-21 08:32 | YouTube SabaHaber | YouTube Short otomatik | video id 31gtLHkh2hA | Sabah bülteni, 21 Aralık
+
+## 2026-12-21 08:30 Reel otomatik (sabah)
+- Asgari ücret komisyonu bu hafta 3. kez toplanıyor (kaynak: TRT Haber). Instagram Reel 18098432561278939, Story 17972752443229666.
+## 2026-12-21 08:30 YouTube Short otomatik
+- https://youtube.com/shorts/31gtLHkh2hA
