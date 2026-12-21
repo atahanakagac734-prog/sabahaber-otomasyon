@@ -32,3 +32,9 @@
 - 2026-12-20 16:14 | @sabahabertr | Reel | medya id 18007125467796472 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
 - 2026-12-20 16:16 | @sabahabertr | Story | medya id 17919381834573563 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
 - 2026-12-20 16:16 | YouTube SabaHaber | YouTube Short | video id 8k5xXfzxttI | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
+- 2026-12-21 13:30 | @sabahabertr | Reel otomatik | medya id 18019322307002523 | Öğle bülteni, 21 Aralık
+- 2026-12-21 13:31 | @sabahabertr | Story otomatik | medya id 17984818431138656 | Öğle bülteni, 21 Aralık
+- 2026-12-21 13:31 | YouTube SabaHaber | YouTube Short otomatik | video id gAb3HAalcLA | Öğle bülteni, 21 Aralık
+- 2026-12-21 13:35 | @sabahabertr | Reel | medya id 18019322307002523 | Trafik sigortası teminatı artıyor, ek prim yok!
+- 2026-12-21 13:35 | @sabahabertr | Story | medya id 17984818431138656 | Trafik sigortası teminatı artıyor, ek prim yok!
+- 2026-12-21 13:36 | YouTube SabaHaber | YouTube Short | video id gAb3HAalcLA | Trafik sigortası teminatı artıyor, ek prim yok!
