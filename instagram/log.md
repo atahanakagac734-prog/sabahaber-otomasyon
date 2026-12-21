@@ -35,3 +35,6 @@
 - 2026-12-21 13:30 | @sabahabertr | Reel otomatik | medya id 18019322307002523 | Öğle bülteni, 21 Aralık
 - 2026-12-21 13:31 | @sabahabertr | Story otomatik | medya id 17984818431138656 | Öğle bülteni, 21 Aralık
 - 2026-12-21 13:31 | YouTube SabaHaber | YouTube Short otomatik | video id gAb3HAalcLA | Öğle bülteni, 21 Aralık
+- 2026-12-21 22:43 | @sabahabertr | Reel | medya id 18106896647454917 | SabaHaber'e hoş geldin! Günde 3 kez kısa haber videoları.
+- 2026-12-21 22:44 | @sabahabertr | Story | medya id 18103104212668176 | SabaHaber'e hoş geldin! Günde 3 kez kısa haber videoları.
+- 2026-12-21 22:45 | YouTube SabaHaber | YouTube Short | video id p78FkLjeptg | SabaHaber'e hoş geldin! Günde 3 kez kısa haber videoları.
