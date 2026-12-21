@@ -16,7 +16,7 @@ Geri alma: üç dosyadaki yukarıdaki eklemeleri sil (sadece ekleme yapıldı, m
 
 ## 2026-12-20: Voiceover ve müzik dengesi, serbest slayt/animasyon (DENEME, F1 füzesi videosu)
 - **Neden:** Atahan: "voiceover'ı fazla hızlandırmışsın, çok daha az kıs ama yine de hızlı olsun; müzik çok az daha kısık, voiceover öne çıksın ama müzik sıfır olmasın; sadece başlıkları oku".
-- **Durum:** PR'da, Atahan onayına bağlı.
+- **Durum:** 21 Aralık 2026'da Atahan "bugünkü denemen bitti normale dön" dedi; CLAUDE.md bölümü kaldırıldı, 22 Aralık'tan itibaren eski kurallar geçerli.
 
 | Dosya | Değişiklik | Eski hâli |
 |---|---|---|
@@ -29,7 +29,7 @@ Geri alma: `HIZ_GOVDE`, müzik katsayıları ve `--tam-ses` bayrağı tek yerden
 
 ## 2026-12-20: Serbest deneme günü (21 Aralık 2026, TEK GÜN)
 - **Neden:** Atahan videoların neden izlenmediğini sordu, analiz sonrası "yarın nasıl yapman gerektiğini düşünüyorsan öyle yap" dedi.
-- **Durum:** PR'da, Atahan onayına bağlı.
+- **Durum:** 21 Aralık 2026'da Atahan "bugünkü denemen bitti normale dön" dedi; CLAUDE.md bölümü kaldırıldı, 22 Aralık'tan itibaren eski kurallar geçerli.
 
 | Dosya | Değişiklik | Eski hâli |
 |---|---|---|
