@@ -35,6 +35,3 @@
 - 2026-12-21 13:30 | @sabahabertr | Reel otomatik | medya id 18019322307002523 | Öğle bülteni, 21 Aralık
 - 2026-12-21 13:31 | @sabahabertr | Story otomatik | medya id 17984818431138656 | Öğle bülteni, 21 Aralık
 - 2026-12-21 13:31 | YouTube SabaHaber | YouTube Short otomatik | video id gAb3HAalcLA | Öğle bülteni, 21 Aralık
-- 2026-12-21 13:35 | @sabahabertr | Reel | medya id 18019322307002523 | Trafik sigortası teminatı artıyor, ek prim yok!
-- 2026-12-21 13:35 | @sabahabertr | Story | medya id 17984818431138656 | Trafik sigortası teminatı artıyor, ek prim yok!
-- 2026-12-21 13:36 | YouTube SabaHaber | YouTube Short | video id gAb3HAalcLA | Trafik sigortası teminatı artıyor, ek prim yok!
