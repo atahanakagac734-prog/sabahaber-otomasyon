@@ -41,3 +41,6 @@
 - 2026-12-22 08:32 | @sabahabertr | Reel otomatik | medya id 17996257112862227 | Sabah bülteni, 22 Aralık
 - 2026-12-22 08:34 | @sabahabertr | Story otomatik | medya id 18001069013838308 | Sabah bülteni, 22 Aralık
 - 2026-12-22 08:34 | YouTube SabaHaber | YouTube Short otomatik | video id USlwrA2C6lU | Sabah bülteni, 22 Aralık
+- 2026-12-22 13:31 | @sabahabertr | Reel otomatik | medya id 18109449101367311 | Öğle bülteni, 22 Aralık
+- 2026-12-22 13:31 | @sabahabertr | Story otomatik | medya id 18238497913329533 | Öğle bülteni, 22 Aralık
+- 2026-12-22 13:32 | YouTube SabaHaber | YouTube Short otomatik | video id wt3TI-o8v48 | Öğle bülteni, 22 Aralık
