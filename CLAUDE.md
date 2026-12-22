@@ -188,6 +188,12 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - Yüklemeler `instagram/log.md`'ye "YouTube Short otomatik" olarak yazılır. Yükleme sonrası proje sohbetine linkli bildirim atılır (Instagram ve YouTube için aynı kural).
 - Elle haberler şimdilik YouTube'a gitmez (Atahan isterse ayrıca eklenir).
 
+## TikTok (Atahan'ın isteği, 17 Aralık 2026)
+- Rutin bülten videosu YouTube'dan sonra TikTok'a da yüklenir (`python3 araclar/tt_yukle.py yukle ... --otomatik`, talimat: `araclar/otomatik-haber.md` 6c). Instagram ve YouTube başarısız olsa da yüklenir, ayarlı değilse sessizce atlanır.
+- Sadece TikTok'un resmi Content Posting API'si kullanılır (ücretsiz). Paylaşım yapılacak tek TikTok hesabı SabaHaber haber hesabıdır; kişisel hesaplar kullanılmaz.
+- Anahtarlar: `TT_CLIENT_KEY`, `TT_CLIENT_SECRET`, `TT_REFRESH_TOKEN` (laptopta `.env.local`, bulutta ortam değişkenleri). Asla yazdırma. TikTok denetimi 20 Aralık 2026'da reddedildi; bu yüzden video varsayılan olarak TikTok taslaklarına yüklenir (Atahan telefonda yayınlar). Denetim geçerse `TT_DIREKT=1` ile doğrudan paylaşım açılır.
+- Elle haberler şimdilik TikTok'a gitmez.
+
 ## Konuya özel animasyonlar (Atahan'ın isteği, 15 Aralık 2026)
 - Haberi anlatan animasyonlar kullanılır (para haberinde düşüp dönen para, araba haberinde ekrandan geçen araba, toplantı haberinde yuvarlak masa ve düşünce baloncuğu). Ritme göre büyüyüp küçülen (zıplayan) arka plan yakınlaştırması kullanılmaz.
 - Araçlar ve hangi animasyona hangisinin yaradığı: `animasyon/BENIOKU.md`. Ana araç Remotion (`animasyon/remotion/`, skill'leri `.claude/skills/remotion-*`), Python tarafında pycairo, cairosvg, rlottie-python (`animasyon/requirements.txt`).
