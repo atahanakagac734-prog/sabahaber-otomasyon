@@ -145,6 +145,9 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - Haber seçimine gündemden başlanır: o gün Türkiye'de en çok konuşulan, birçok kaynağın birden verdiği, her yaştan insanı ilgilendiren konular (`haber_topla.py` çıktısının "Olay" listesi, kaynak sayısına göre). Yasak konular (siyaset, ölüm, şiddet, dava/soruşturma vb.) elendikten sonra kalanların en güçlüsü seçilir.
 - Günün 3 videosundan en az 2'si geniş kitleye gündem haberidir. Gençlere dönük video günde en fazla 1'dir.
 - Her video, konuyu bilmeyen 50 yaşındaki birinin de anlayacağı dille yazılır: kısaltma ve jargon açılır ya da kullanılmaz. Sadece küçük bir grubun anlayacağı ya da umursayacağı konu seçilmez.
+- **Önce Türkiye, sonra dünya (Atahan, 22 Aralık 2026):** "Olabildiğince Türkiye'den yapmaya çalış. Çok ilgi çekici bir başlık bulamazsan dünya çapında araştır." Sadece Türkiye'den haber yapmak zorunlu değil.
+- **Siyaset yasağı yurt dışı haberlerini kapsamaz:** dış ülkelerin siyaset dışı haberleri (ekonomi, kültür, bilim, teknoloji, spor vb.) serbesttir.
+- **Ekonomi yönü (Atahan'ın örneği: Hürmüz Boğazı'nda petrol tankerlerinde patlama, "ekonomik değil mi"):** asıl önemi petrol, akaryakıt, ticaret ya da fiyatlar olan bir olay, ölü ve yaralı yoksa ekonomi haberi olarak verilebilir. Sadece doğrulanmış bilgi; kimin yaptığı, siyasi açıklamalar, savaş yorumu, patlamanın şiddet görüntüsü gibi canlandırılması ve fiyat tahmini yok.
 - Ayrıntı: `araclar/otomatik-haber.md` "Gündem önce".
 
 ## Gençlere dönük günlük video (Atahan'ın kuralı, 20 Aralık 2026; DENEME)

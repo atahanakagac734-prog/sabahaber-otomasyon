@@ -29,6 +29,8 @@ Haber seçimi her bültende bu sırayla yapılır; aşağıdaki gençlik ve işe
 3. Adayları üç soruyla tart: Bugün insanlar bunu konuşuyor mu? Cebine ya da günlük hayatına dokunuyor mu ya da herkesin bildiği bir isim/marka mı? 17 yaşındaki de 50 yaşındaki de ilk cümlede anlar mı? Üçüne en çok "evet" diyen seçilir.
 4. "Olay" listesinde uygun haber yoksa tek kaynak bölümünden, o da yoksa normal kurallardan devam et.
 5. Günlüğe `Gündem adayları: <haber> (<kaynak sayısı>), ... | seçilen: ... | neden` yaz. Gündemin ilk sıradaki izinli konusunu seçmediysen nedenini de yaz.
+- **Önce Türkiye, sonra dünya (Atahan, 22 Aralık 2026):** adaylar önce Türkiye haberlerinden seçilir. Çok ilgi çekici bir Türkiye başlığı yoksa dünya çapında araştır (AA Dünya, TRT Haber Dünya, BBC Türkçe, DW Türkçe ve `guvenilir-kaynaklar.md` "Dünya"). Dış ülkelerin siyaset dışı haberleri (ekonomi, kültür, bilim, teknoloji, spor) serbesttir.
+- **Ekonomi yönü:** asıl önemi petrol, akaryakıt, ticaret ya da fiyatlar olan bir olay (ör. Hürmüz Boğazı'nda petrol tankerlerinde patlama), ölü ve yaralı yoksa "şiddet/savaş" diye elenmez; sadece doğrulanmış ekonomik yönü verilir. Kimin yaptığı, siyasi açıklama, savaş yorumu, şiddet canlandırması ve fiyat tahmini yok. Ekonomik yön bunlar olmadan anlatılamıyorsa haber hassastır ve seçilmez.
 - Günün en az 2 videosu geniş kitleye gündem haberidir; işe yarar video da mümkünse gündemden seçilir (fatura, maaş, zam, başvuru gibi).
 - Kısaltma ve jargon kanca, başlık ve seslendirmede kullanılmaz ya da açılır.
 
@@ -72,7 +74,7 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
 
 Şu konuları **seçme**:
 - Son dakika gelişmeleri, sonucu henüz belli olmayan olaylar, iddia ve söylentiler.
-- **Siyasi haberlerin hiçbiri** (Atahan'ın kuralı): cumhurbaşkanı, bakan, milletvekili, parti, Meclis, seçim, miting, diplomasi ve liderler zirvesi haberleri, Türkiye'den ya da dünyadan. Tarafsız ya da resmi açıklama olsa bile seçme. Resmi kurumların siyasetle ilgisi olmayan duyuruları (hava uyarısı, okul takvimi, ulaşım) olabilir.
+- **Siyasi haberlerin hiçbiri** (Atahan'ın kuralı): cumhurbaşkanı, bakan, milletvekili, parti, Meclis, seçim, miting, diplomasi ve liderler zirvesi haberleri, Türkiye'den ya da dünyadan. Yabancı ülkeden olmak tek başına siyaset değildir: dış ekonomi, kültür, bilim ve spor haberleri serbesttir (22 Aralık 2026). Tarafsız ya da resmi açıklama olsa bile seçme. Resmi kurumların siyasetle ilgisi olmayan duyuruları (hava uyarısı, okul takvimi, ulaşım) olabilir.
 - Soruşturma, dava ve gözaltı haberleri, adı verilen kişilerin suçlandığı haberler.
 - Ölüm, yaralanma, şiddet, terör, savaş ve çocuk içeren olaylar.
 - Sağlık iddiaları, ilaç veya tedavi önerileri.

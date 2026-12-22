@@ -2,6 +2,10 @@
 
 Atahan'ın isteğiyle yapılan deneme niteliğindeki kural değişiklikleri. Geri almak için "Eski hâli" sütunundaki duruma dön.
 
+## 2026-12-22: Dış haberler ve ekonomi yönü
+- **Neden:** Atahan: "patlama ekonomik değil mi", "Olabildiğince Türkiye'den yapmaya çalış. Çok ilgi çekici bir başlık bulamazsan dünya çapında araştır."
+- `CLAUDE.md`, `araclar/otomatik-haber.md`: önce Türkiye sonra dünya; dış ülkelerin siyaset dışı haberleri serbest; ölü/yaralı olmayan olayın ekonomi yönü verilebilir. Geri alma: `git revert`.
+
 ## 2026-12-22: Gündem önce, gençlik videosu en fazla 1
 - **Neden:** Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gündemden uzak kalmışsın."
 
