@@ -47,3 +47,6 @@
 - 2026-12-22 18:24 | @sabahabertr | Reel | medya id 18180647512492728 | Gündem için günde 1 dakika yeter!
 - 2026-12-22 18:25 | @sabahabertr | Story | medya id 18068899712797136 | Gündem için günde 1 dakika yeter!
 - 2026-12-22 18:25 | YouTube SabaHaber | YouTube Short | video id X8lkvgMkQTc | Gündem için günde 1 dakika yeter!
+- 2026-12-22 19:31 | @sabahabertr | Reel otomatik | medya id 17908663074678255 | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
+- 2026-12-22 19:32 | @sabahabertr | Story otomatik | medya id 18127536049959149 | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
+- 2026-12-22 19:32 | YouTube SabaHaber | YouTube Short otomatik | video id S8OpC5mpJUE | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
