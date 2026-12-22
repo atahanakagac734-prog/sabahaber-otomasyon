@@ -22,9 +22,19 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 - Açıklama, kaynak ve metin kontrolü her zamanki gibi. Piyasa şeridi, Story ve YouTube aynen devam eder (YouTube Instagram'a bağlı değildir, 6b). Video her zaman kodla üretilir; kredi harcayan araç (Higgsfield vb.) yasak.
 - Günlüğe (`instagram/otomatik-gunluk.md`) satırın başına **"[TEK HABER]"** (işe yarar ise ayrıca **"[ISE YARAR]"**) yaz; izlenmeleri eski formatla karşılaştırmak için.
 
+## Gündem önce (Atahan, 22 Aralık 2026: "gündemden uzak kalmışsın"; CLAUDE.md "Gündem önce")
+Haber seçimi her bültende bu sırayla yapılır; aşağıdaki gençlik ve işe yarar maddeleriyle çelişirse bu bölüm kazanır.
+1. Önce gündemi oku: `python3 araclar/haber_topla.py --saat 14`. "Olay" listesi kaynak sayısına göre sıralıdır; çok kaynakta geçen konu gündemdir.
+2. Listeyi yukarıdan aşağı gez, yasak konuları (siyaset, ölüm, şiddet, dava/soruşturma, sonucu belli olmayan olaylar) ele, kalanlardan en az 3 aday yaz. Büyük gündem konusunun izin verilen bir yüzü varsa onu al (ör. asgari ücrette açıklanan rakam ya da resmi takvim; siyasetçi sözü ve pazarlık iddiası değil).
+3. Adayları üç soruyla tart: Bugün insanlar bunu konuşuyor mu? Cebine ya da günlük hayatına dokunuyor mu ya da herkesin bildiği bir isim/marka mı? 17 yaşındaki de 50 yaşındaki de ilk cümlede anlar mı? Üçüne en çok "evet" diyen seçilir.
+4. "Olay" listesinde uygun haber yoksa tek kaynak bölümünden, o da yoksa normal kurallardan devam et.
+5. Günlüğe `Gündem adayları: <haber> (<kaynak sayısı>), ... | seçilen: ... | neden` yaz. Gündemin ilk sıradaki izinli konusunu seçmediysen nedenini de yaz.
+- Günün en az 2 videosu geniş kitleye gündem haberidir; işe yarar video da mümkünse gündemden seçilir (fatura, maaş, zam, başvuru gibi).
+- Kısaltma ve jargon kanca, başlık ve seslendirmede kullanılmaz ya da açılır.
+
 ## Gençlere dönük günlük video (Atahan, 20 Aralık 2026; DENEME; CLAUDE.md "Gençlere dönük günlük video")
-- Her gün üç bültenden **en az biri 15-25 yaş kitlesine dönük** olur: öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular. Diğer bültenler genel kitleye kalır; her videoyu gençlere çevirme.
-- Günlüğün son satırlarına bak: o gün `[GENC]` yoksa sıradaki bülten bunu telafi eder (akşam bülteni kesin). `[ISE YARAR]` ile aynı video olabilir (iki etiket yaz) ama iki günlük şart ayrı ayrı sağlanır.
+- Her gün üç bültenden **en fazla biri 15-25 yaş kitlesine dönük** olur (hedef 1; konu herkesin anlayacağı ve ilgi duyacağı gibi değilse atla): öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular. Diğer bültenler genel kitleye kalır; her videoyu gençlere çevirme.
+- Günlüğün son satırlarına bak: o gün `[GENC]` varsa bu bültende gençlik konusu seçme. Yoksa telafi zorunlu değil; sadece gündemde güçlü ve herkesin anlayacağı bir gençlik konusu varsa seç. `[ISE YARAR]` ile aynı video olabilir (iki etiket yaz).
 - Doğrulama, kaynak, `Kaynak:` satırı, yasak konular ve siyaset kuralları aynen geçer; doğrulanmış içerik yoksa uydurma, nedenini günlüğe yaz. Günlükte `[GENC]` etiketi.
 
 ## Günlük geri bildirim (Atahan, 18 Aralık 2026; CLAUDE.md "Günlük geri bildirim kuralları")
@@ -44,7 +54,7 @@ Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan 
 - **Sabah bülteni (TUR=sabah):** bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar), ekonomi ve dünyadan bir haber.
 - **Öğle bülteni (TUR=ogle, 13:30; Atahan'ın isteği, 14 Aralık 2026):** sabahtan bu yana çıkan ilgi çekici haberler: spor (transfer, teknik direktör, rekor; maç haberi sadece büyük maçlarda), dünya, bilim, teknoloji, kültür-sanat ve günün hayatı etkileyen duyuruları. Sabah bülteninde verilen haberleri yeni bir gelişme yoksa tekrar verme. Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa bu bülteni atla (aşağıdaki "3 uygun haber" kuralı); doldurmak için sıkıcı haber seçme, uydurma yok.
 - **Kaynak listesi:** haber ararken ve doğrularken önce `araclar/guvenilir-kaynaklar.md` dosyasındaki siteleri ve adresleri kullan (konu başlıklarına göre RSS adresleri, A/B/C seviyeleri). Listede olmayan siteyi kaynak yazma; arama yaparak yeni site bulmaya çalışma. Transfer söylentisi ve tek kaynaklı iddialar için o dosyadaki uyarıya uy.
-- Haber bulmak için `python3 araclar/haber_topla.py --saat 14` çalıştır. Çıktının iki bölümü var: birden çok kaynakta geçen olaylar ve **tek güvenilir kaynaktan haberler** (AA, TRT Haber, BBC Türkçe, DW Türkçe; ikinci kaynak gerekmez). İkisinden de seçebilirsin; çok kaynakta geçmesi bir haberi daha iyi yapmaz. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
+- Haber bulmak için `python3 araclar/haber_topla.py --saat 14` çalıştır. Çıktının iki bölümü var: birden çok kaynakta geçen olaylar ve **tek güvenilir kaynaktan haberler** (AA, TRT Haber, BBC Türkçe, DW Türkçe; ikinci kaynak gerekmez). İkisinden de seçebilirsin; çok kaynakta geçmesi konunun gündemde olduğunu gösterir ("Gündem önce"), ama doğrulama ve yasak konu kurallarının yerine geçmez. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
 
 **İlgi çekicilik: büyük oyna (Atahan'ın kuralı, 14 ve 15 Aralık 2026: "çok ilgi çekecek haberler seç, büyük oynayalım, para kazanmamız lazım"):** hesabın büyümesi için her haber insanların konuşacağı, paylaşacağı, "bunu duydun mu?" diyeceği haber olmalı. Önce ilgi çekici olanı seç, sonra doğrula; sıkıcı ama kolay doğrulanan haberi, ilginç haberin yerine koyma. Her aday için üç soru sor ve en az ikisine "evet" diyemiyorsan ele:
   1. Kaydırmayı durdurur mu? (büyük rakam, tanınan isim, beklenmedik sonuç)

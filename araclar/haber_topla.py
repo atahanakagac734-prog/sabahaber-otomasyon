@@ -162,7 +162,7 @@ def main():
     tekler.sort(key=lambda h: h["zaman"] or sinir, reverse=True)
 
     print(f"{len(haberler)} haber okundu, {len(sonuc)} olay en az {args.en_az} kaynakta geçiyor.\n")
-    for i, (sayi, g) in enumerate(sonuc[:10], 1):
+    for i, (sayi, g) in enumerate(sonuc[:30], 1):
         print(f"### Olay {i} ({sayi} kaynak)")
         gorulen = set()
         for h in g["haberler"]:
