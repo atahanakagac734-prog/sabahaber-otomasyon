@@ -55,3 +55,7 @@
 - 2026-12-22 21:17 | TikTok SabaHaber | TikTok | publish id 6b2abebac97acf3c10c8e63b (buffer) | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
 - 2026-12-22 21:18 | @sabahabertr | Reel | medya id 18082597889775987 | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
 - 2026-12-22 21:19 | @sabahabertr | Story | medya id 17971695897248807 | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
+- 2026-12-22 21:35 | YouTube SabaHaber | YouTube Short | video id kCqk-e1eHS8 | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
+- 2026-12-22 21:35 | TikTok SabaHaber | TikTok | publish id 6b2ac2f3d6281654a145e6da (buffer) | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
+- 2026-12-22 21:36 | @sabahabertr | Reel | medya id 18104965049551415 | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
+- 2026-12-22 21:36 | @sabahabertr | Story | medya id 18131935453677310 | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
