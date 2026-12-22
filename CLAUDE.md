@@ -8,6 +8,7 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - ElevenLabs gibi ücretli servislerde kredi harcamadan önce karakter sayısını ve harcanacak krediyi göster, onay bekle.
 - Vercel'e veya başka bir yere deploy etmeden önce sor.
 - Yeni bir paket veya program kurmadan önce sor.
+- PR birleştirme (Atahan, 22 Aralık 2026, karar kartında "Bundan sonra hep sormadan birleştir"): Claude'un bu depoda kendi açtığı PR'lar, çakışma ve hata yoksa Atahan'a sorulmadan birleştirilir. Başkasının PR'ı birleştirilmez. Bu izin yukarıdaki diğer onay kurallarını değiştirmez.
 
 ## Gizli bilgiler
 - Token ve şifreler sadece `.env.local` dosyasında (ve `.gitignore`'da) ve Vercel ortam değişkenlerinde durur.
