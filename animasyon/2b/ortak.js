@@ -36,7 +36,7 @@ function piyasa(t){const m=window.PIYASA;if(!m)return;x.save();x.fillStyle='#0B1
  const w=x.measureText(m).width;for(let u=250-(t*95)%w;u<1020;u+=w)x.fillText(m,u,1477);x.restore();x.save();x.fillStyle=MER;x.fillRect(60,1450,170,52);x.fillStyle=KREM;x.font=F(900,32);x.textAlign='center';x.textBaseline='middle';x.fillText('PİYASA',145,1477);x.restore()}
 window.render=t=>{const S=SAHNE,n=S.yazi.length;let i=0;while(i<n&&t>=S.kes[i+1])i++;const l=t-S.kes[i],sn=S.kes[i+1]-S.kes[i];x.globalAlpha=1;x.clearRect(0,0,W,H);
  x.save();x.beginPath();x.rect(0,0,W,PAN);x.clip();S.ciz(Math.min(t,S.kes[n]+.4));x.restore();x.globalAlpha=1;x.fillStyle=LAC;x.fillRect(0,PAN,W,H-PAN);x.fillStyle=MER;x.fillRect(0,PAN,W,9);
- if(i<n){yazi(i,l,sn);x.globalAlpha=1;x.font=F(500,30);x.fillStyle='rgba(251,241,220,.72)';x.textAlign='left';x.textBaseline='alphabetic';x.fillText('Kaynak: '+S.kaynak+'  ·  Temsili çizim',62,window.PIYASA?1431:1470);piyasa(t)}else{son(l);piyasa(t)}serit();
+ if(i<n){yazi(i,l,sn);x.globalAlpha=1;x.font=F(500,30);x.fillStyle='rgba(251,241,220,.72)';x.textAlign='left';x.textBaseline='alphabetic';if(S.altlik){S.altlik(t);x.globalAlpha=1}else x.fillText('Kaynak: '+S.kaynak+'  ·  Temsili çizim',62,window.PIYASA?1431:1470);piyasa(t)}else{son(l);piyasa(t)}serit();
  const g=Math.floor(t*10);x.globalCompositeOperation='overlay';x.fillStyle=x.createPattern(gren,'repeat');x.save();const ox=rnd(g)*256,oy=rnd(g+9)*256;x.translate(-ox,-oy);x.fillRect(0,0,W+256,H+256);x.restore();x.globalCompositeOperation='source-over';
  return c.toDataURL('image/jpeg',.95).split(',')[1]};
 // yazı sığma denetimi: uret.py çağırır

@@ -23,6 +23,7 @@ var SAHNE={kategori:'EKONOMİ',kaynak:'AA',
        {b:'Başlık en fazla iki satır',v:['iki'],a:'Alt cümle, en fazla iki satır.'}],   // bölüm sayısı kadar
  kapanis(l){ /* isteğe bağlı: kapanış ekranının sağ altına büyük bir çizim */ }};
 ```
+- `altlik(t)` (isteğe bağlı, sadece tanıtım gibi haber olmayan videoda): kaynak satırının yerine kendi alt satırını çizer. Haber videosunda kullanılmaz, kaynak satırı kalır.
 - `bek` ve `bn`: başlığın `bn` numaralı kelimesinden sonrasını `bek` saniye geciktirir (cevap, çizimdeki olayla aynı anda gelsin).
 - Araç satır sayısını, taşmayı, seslendirmenin üst üste binmesini denetler ve `HATA` ile durur.
 

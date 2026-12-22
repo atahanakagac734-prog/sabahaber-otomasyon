@@ -1,0 +1,11 @@
+{"muzik":"ritimli","tohum":"tanitim-2b","kapak_sn":2.3,
+"seslendirme":[
+{"ad":"kanca","bas":0.1,"metin":"Gündem için, günde bir dakika yeter!","heyecan":true},
+{"ad":"uc","bas":3.4,"metin":"Sabah, öğle, akşam: üç kısa haber.","heyecan":false},
+{"ad":"suz","bas":8.9,"metin":"Haberi çay gibi süzüyoruz.","heyecan":false},
+{"ad":"kaynak","bas":13.2,"metin":"Kaynağı, her videoda yazıyor.","heyecan":false},
+{"ad":"kapanis","bas":17.05,"metin":"SabaHaber'i takip et.","heyecan":false}],
+"sesler":[[0.0,"kagit",0.7],[0.2,"flap",0.5],[0.45,"kagit",0.7],[0.7,"flap",0.5],[0.95,"kagit",0.8],[1.2,"flap",0.55],[1.4,"kagit",0.8],[1.6,"flap",0.6],[1.8,"kagit",0.8],[1.95,"kagit",0.7],
+[2.35,"yukari",0.3],[2.68,"pat",1.0],[2.7,"vurus",0.9],[2.75,"whoosh",0.7],[3.3,"tiktak",0.4,1.0],[4.0,"zil",0.4],[4.05,"pop",0.5],[4.85,"whoosh",0.5],[4.9,"tikirti",0.35,0.9],[5.8,"pop",0.5],[5.8,"zil",0.35],[6.55,"whoosh",0.5],[6.6,"tikirti",0.35,0.9],[7.45,"pop",0.5],[7.45,"zil",0.35],
+[8.1,"yukari",0.3],[8.45,"whoosh",0.7],[9.5,"sut",0.6],[9.55,"dalga",0.35,2.3],[9.97,"pop",0.45],[10.3,"tink",0.45],[10.63,"pop",0.5],[10.95,"tink",0.45],[11.29,"pop",0.55],[11.62,"tink",0.45],[11.98,"flap",0.6],[12.12,"kagit",0.8],[12.2,"flap",0.5],[12.65,"whoosh",0.6],
+[13.4,"pop",0.5],[13.9,"ping",0.5],[14.25,"sek",0.6],[14.72,"ping",0.5],[15.45,"sek",0.6],[15.92,"ping",0.5],[16.95,"whoosh",0.6],[17.25,"vurus",0.5],[17.4,"tink",0.6]]}
