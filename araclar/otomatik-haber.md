@@ -190,6 +190,15 @@ Araç görünmez karakterleri ve em dash/kıvrık tırnakları kendisi düzeltir
 ```
 Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesinde tek kaynak olabilir. `koken`, `hassas_konu`, `siyasi` ve `celiski` alanlarını dürüst doldur. Emin değilsen o haberi çıkar. Yükleme aracı bu raporu kontrol eder ve kurala uymayan bir haber varsa hiç paylaşmaz.
 
+## 5-0. VİDEO BİÇİMİ: 2B (Atahan'ın kuralı, 22 Aralık 2026: "bundan sonra videoları Opus 5.6 kullanarak 2D şeklinde yap")
+**5, 5a, 5b ve 5c bölümlerinin yerine bu bölüm uygulanır.** Görev metninde Pixabay görüntüsü, `haber_video.py` ya da Ritim formatı geçse de 2B geçerlidir. Eski bölümler sadece aşağıdaki yedek durum içindir.
+1. `haber.json`, `aciklama.txt`, `rapor.json` ve metin kontrolü 4. adımdaki gibi hazırlanır (`sahne`, `arka_plan`, `vurgu`, `para_haberi`, `muzik` alanları gerekmez). Ekrandaki kanca `haber.json`'daki `kanca` ile aynı olur.
+2. `animasyon/2b/BENIOKU.md`'yi oku ve adımlarını uygula: bülten klasörüne `yonetim.md`, `sahne.js`, `video.json` yaz. Haberde ~4-5 bölüm, toplam ~20 sn. Para haberinde para ilk kareden çizimde görünür. Kişi adı geçiyorsa alt cümlede kim olduğu yazar.
+3. `python3 animasyon/2b/uret.py videolar/otomatik/<klasör> --kare ...` ile karelere bak, düzelt; sonra `python3 animasyon/2b/uret.py videolar/otomatik/<klasör>` ile videoyu üret. `--piyasa-yok` kullanma. Çıktıda `piyasa şeridi YOK` yazarsa 1 dakika sonra bir kez daha üret, yine yoksa öyle paylaş ve günlüğe yaz.
+4. `kontrol.jpg` ve `kapak.jpg`'yi Read ile aç: çizim haberi doğru anlatıyor mu, yazılar okunaklı mı, yazım hatası var mı, `sahne.js`'teki her rakam ve isim kaynakta var mı?
+5. Paylaşım saatini kaçırma: saat paylaşımdan 5 dakika öncesine geldiyse ya da araç iki düzeltmeden sonra hâlâ hata veriyorsa yedek olarak 5, 5a, 5b, 5c bölümleriyle eski biçimi üret ve günlüğe "2B olmadı: <neden>" yaz.
+6. Günlük satırına `[2B]` etiketi ekle. `sahne.js`, `video.json` ve `yonetim.md`'yi `animasyon/kutuphane/ozel/<kısa_ad>_2b/` klasörüne kopyala ve `KATALOG.md`'ye satır ekle (8. adımdaki kayıt bunları da alır).
+
 ## 5. Arka plan görüntüsü (Pixabay video ya da telifsiz fotoğraf)
 - Haber kanallarının, TV'lerin, ajansların veya sitelerin kendi görüntülerini ve fotoğraflarını **asla** indirme veya kullanma. Görsel sadece aşağıdaki iki araçla alınır; Higgsfield gibi kredi harcayan üretim araçları **asla** kullanılmaz.
 - Her haber için konuyu genel olarak anlatan, İngilizce kısa bir arama yaz (ör. maç için "football stadium night", sel için "heavy rain street", kar için "snowfall city") ve önce video dene:
