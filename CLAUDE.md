@@ -188,10 +188,12 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - Yüklemeler `instagram/log.md`'ye "YouTube Short otomatik" olarak yazılır. Yükleme sonrası proje sohbetine linkli bildirim atılır (Instagram ve YouTube için aynı kural).
 - Elle haberler şimdilik YouTube'a gitmez (Atahan isterse ayrıca eklenir).
 
-## TikTok (Atahan'ın isteği, 17 Aralık 2026)
-- Rutin bülten videosu YouTube'dan sonra TikTok'a da yüklenir (`python3 araclar/tt_yukle.py yukle ... --otomatik`, talimat: `araclar/otomatik-haber.md` 6c). Instagram ve YouTube başarısız olsa da yüklenir, ayarlı değilse sessizce atlanır.
-- Sadece TikTok'un resmi Content Posting API'si kullanılır (ücretsiz). Paylaşım yapılacak tek TikTok hesabı SabaHaber haber hesabıdır; kişisel hesaplar kullanılmaz.
-- Anahtarlar: `TT_CLIENT_KEY`, `TT_CLIENT_SECRET`, `TT_REFRESH_TOKEN` (laptopta `.env.local`, bulutta ortam değişkenleri). Asla yazdırma. TikTok denetimi 20 Aralık 2026'da reddedildi; bu yüzden video varsayılan olarak TikTok taslaklarına yüklenir (Atahan telefonda yayınlar). Denetim geçerse `TT_DIREKT=1` ile doğrudan paylaşım açılır.
+## TikTok (Atahan'ın isteği, 17 Aralık 2026; Buffer kararı 22 Aralık 2026)
+- Rutin bülten videosu YouTube'dan sonra Buffer üzerinden TikTok'a yayınlanır (`python3 araclar/buffer_yukle.py yukle ... --otomatik`, talimat: `araclar/otomatik-haber.md` 6c). Instagram ve YouTube başarısız olsa da yayınlanır, ayarlı değilse sessizce atlanır.
+- Sadece Buffer'ın resmi API'si kullanılır (ücretsiz plan; ücretli plana Atahan'a sormadan geçilmez). Tek TikTok hesabı SabaHaber haber hesabıdır; kişisel hesaplar kullanılmaz.
+- Anahtar: `BUFFER_API_KEY` (bulutta ortam değişkeni, laptopta `.env.local`). Asla yazdırma.
+- Açma anahtarı `instagram/tiktok.txt` (ilk satır `ACIK`). İlk deneme videosu başarılı olunca açılır; sadece Atahan'ın isteğiyle değiştir.
+- Kendi TikTok uygulamamız (`araclar/tt_yukle.py`) denetimden geçmediği için bültende kullanılmıyor.
 - Elle haberler şimdilik TikTok'a gitmez.
 
 ## Konuya özel animasyonlar (Atahan'ın isteği, 15 Aralık 2026)

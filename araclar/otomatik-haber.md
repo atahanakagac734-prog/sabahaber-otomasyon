@@ -259,13 +259,13 @@ Videoyu üretmeden önce bülten klasörüne `yonetim.md` yaz (şablon: `animasy
 - Yükleme sonrası proje sohbetine linkli kısa bildirim at (notify açık): Instagram Reel/Story ve YouTube Shorts linkleri.
 - `MOD=deneme` ise YouTube'a da yükleme.
 
-## 6c. TikTok (Atahan'ın isteği, 17 Aralık 2026)
-- **Instagram ve YouTube'a bağlı değildir.** Video üretildiyse 6b'nin hemen ardından bir kez TikTok'a yükle:
-  `python3 araclar/tt_yukle.py yukle --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --otomatik`
-- Araç kendisi kontrol eder: `instagram/otomatik.txt` ACIK, son TikTok yüklemesinden en az 2 saat, günde en fazla 3, açıklamada `Kaynak` satırı ve yasak ifade yok. Varsayılan olarak video TikTok **taslaklarına** gider (denetim gerekmez); Atahan telefonda yayınlar, bu hata değildir. TikTok denetimi geçince `TT_DIREKT=1` ortam değişkeni eklenirse doğrudan paylaşıma geçer.
-- Çıktıda "TIKTOK AYARLI DEĞİL" yazarsa günlüğe "tiktok yok: ayarlı değil" yaz ve devam et. Başka bir hata olursa tekrar deneme, günlüğe "tiktok yok: <hata>" yaz. TikTok'un başarısız olması Instagram ve YouTube'u geri almaz.
-- Anahtarlar bulut ortam değişkenlerinden okunur: `TT_CLIENT_KEY`, `TT_CLIENT_SECRET`, `TT_REFRESH_TOKEN`. Asla yazdırma.
-- Yükleme sonrası proje sohbetine kısa bildirim at (notify açık): TikTok'a gönderildi, gizlilik seviyesi.
+## 6c. TikTok, Buffer üzerinden (Atahan'ın kararı, 22 Aralık 2026)
+- **Instagram ve YouTube'a bağlı değildir.** Video üretildiyse 6b'nin hemen ardından bir kez TikTok'a yayınla:
+  `python3 araclar/buffer_yukle.py yukle --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --otomatik`
+- Araç kendisi kontrol eder: `instagram/otomatik.txt` ACIK, son TikTok yüklemesinden en az 2 saat, günde en fazla 3, açıklamada `Kaynak` satırı ve yasak ifade yok. Video doğrudan yayınlanır, telefondan onay gerekmez.
+- Çıktıda "BUFFER AYARLI DEĞİL" ya da "TIKTOK BÜLTENDE KAPALI" yazarsa günlüğe "tiktok yok: <neden>" yaz ve devam et. `instagram/tiktok.txt` dosyasını sadece Atahan'ın isteğiyle değiştir. Başka bir hata olursa tekrar deneme, günlüğe "tiktok yok: <hata>" yaz. TikTok'un başarısız olması Instagram ve YouTube'u geri almaz.
+- Anahtar bulut ortam değişkeninden okunur: `BUFFER_API_KEY`. Asla yazdırma.
+- Yükleme sonrası proje sohbetine kısa bildirim at (notify açık): TikTok'a gönderildi, yayın durumu.
 - `MOD=deneme` ise TikTok'a da yükleme.
 
 ## 7. Günlük
