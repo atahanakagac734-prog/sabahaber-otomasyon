@@ -44,3 +44,6 @@
 - 2026-12-22 13:31 | @sabahabertr | Reel otomatik | medya id 18109449101367311 | Öğle bülteni, 22 Aralık
 - 2026-12-22 13:31 | @sabahabertr | Story otomatik | medya id 18238497913329533 | Öğle bülteni, 22 Aralık
 - 2026-12-22 13:32 | YouTube SabaHaber | YouTube Short otomatik | video id wt3TI-o8v48 | Öğle bülteni, 22 Aralık
+- 2026-12-22 18:24 | @sabahabertr | Reel | medya id 18180647512492728 | Gündem için günde 1 dakika yeter!
+- 2026-12-22 18:25 | @sabahabertr | Story | medya id 18068899712797136 | Gündem için günde 1 dakika yeter!
+- 2026-12-22 18:25 | YouTube SabaHaber | YouTube Short | video id X8lkvgMkQTc | Gündem için günde 1 dakika yeter!
