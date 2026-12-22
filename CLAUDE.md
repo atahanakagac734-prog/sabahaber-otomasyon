@@ -8,6 +8,7 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - ElevenLabs gibi ücretli servislerde kredi harcamadan önce karakter sayısını ve harcanacak krediyi göster, onay bekle.
 - Vercel'e veya başka bir yere deploy etmeden önce sor.
 - Yeni bir paket veya program kurmadan önce sor.
+- PR birleştirme (Atahan, 22 Aralık 2026, karar kartında "Bundan sonra hep sormadan birleştir"): Claude'un bu depoda kendi açtığı PR'lar, çakışma ve hata yoksa Atahan'a sorulmadan birleştirilir. Başkasının PR'ı birleştirilmez. Bu izin yukarıdaki diğer onay kurallarını değiştirmez.
 
 ## Gizli bilgiler
 - Token ve şifreler sadece `.env.local` dosyasında (ve `.gitignore`'da) ve Vercel ortam değişkenlerinde durur.
@@ -46,6 +47,17 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - Hashtag en fazla 5.
 - 1080 x 1920 karede yazıları x 60-1020 ve y 250-1500 arasında tut.
 - Her reel kendi görünümü ve kendi açılışıyla olsun. Eski bir videoyu yeniden kodlayıp yeni diye sunma.
+
+## Videolar Opus 5.6 ile 2B yapılır (Atahan'ın kuralı, 22 Aralık 2026)
+- Atahan, Starship 2B videosunu beğendikten sonra: "Güzel, bundan sonra videoları Opus 5.6 kullanarak 2D şeklinde yap." Rutin bültenler ve elle haberler dahil **bütün videolar** için geçerlidir ve aşağıdaki eski görünüm kurallarıyla çelişirse bu bölüm kazanır.
+- Model (Atahan, 22 Aralık 2026: "sonnet 5,6 varsayılan yaptım sen videoları opsla yap", "elle haberde opus"): varsayılan model Sonnet 5.6, ama **bütün videolar (bültenler ve elle haberler) Opus 5.6 ile yapılır**. Artık Opus için ayrıca sorulmaz.
+  - Oturum Opus değilse (zamanlanmış görevler projenin varsayılan modeliyle başlar) videonun yaratıcı işi (`yonetim.md`, `sahne.js`, `video.json`, kare kontrolü ve video üretimi) Agent aracıyla `model: "opus"` seçilen tek bir yardımcıya yaptırılır; Atahan'ın bu kuralı o yardımcı için istektir. Yardımcıya haber metni, kaynaklar, klasör yolu ve `animasyon/2b/BENIOKU.md` verilir, ön planda beklenir, paylaşım ve kontroller ana oturumda kalır.
+  - Opus yardımcısı açılamazsa video eldeki modelle 2B yapılır ve günlüğe "Opus kullanılamadı: <neden>" yazılır.
+- Biçim: haberi anlatan, kodla çizilmiş düz renkli 2B animasyon. Çatı ve adımlar: `animasyon/2b/BENIOKU.md`, araç: `python3 animasyon/2b/uret.py <klasör>`, örnek: `animasyon/kutuphane/ozel/starship_2b/`.
+- Bu biçimde **geçerli olmayan** eski kurallar: stok fotoğraf/video arka planı (para haberindeki "arka plan hep stok fotoğraf" dahil), `haber.json`'daki `sahne`, `arka_plan`, `vurgu` alanları ve `bulten_ritim.py` şablonu. Para haberi ilk kareden yine belli olur, ama çizimle.
+- **Aynen geçerli olanlar:** haber seçimi, doğrulama, siyaset ve yasak konular, kanca kuralları, kişi tanıtma, en fazla 6 parça, güvenli alan, ~20 sn ortalama, piyasa şeridi (bültende), ses efektleri, krediye dokunmama, metin kontrolü, paylaşım ve onay kuralları.
+- Ses: Charon kancayı ve başlıkları okur, alt cümleler okunmaz (Atahan'ın 20 Aralık notu ve beğendiği 2B video böyle). Gemini cevap vermezse yedek ses yok, video müzik ve efektle çıkar.
+- 2B araç hata verir ve düzeltilemezse bülten durmaz: o sefer `bulten_ritim.py` ile eski biçimde yapılır, nedeni günlüğe yazılır.
 
 ## Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026; rutin bülten ve elle haber)
 - Bir haberde bir kişiden bahsedildiğinde, adının altında farklı yazı tipi ve renkte o kişinin en çok neyle tanındığı yazılır (ör. "Warren Buffett" altında "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı"). İzleyici kişiyi tanımıyor olabilir; "Bu adam kim?" diye kaydırıp geçmesin.

@@ -45,3 +45,15 @@ Atahan: "donmuş kumbara animasyonunu sil, bir daha kullanma, yeni kumbara anima
 | `animasyon/kutuphane/kumbara.py` | Sıfırdan yeniden yazıldı: süre boyunca kesintisiz para akışı, nefes, göz kırpma, kuyruk/kulak, parıltı | 2,4. saniyeden sonra sabit kalıyordu (git geçmişinde) |
 | `animasyon/kutuphane/onizleme/kumbara.mp4/.jpg` | Yeni önizleme (100 karede donan kare yok) | Eski önizleme |
 | `animasyon/kutuphane/KATALOG.md` | `kumbara` satırı güncellendi | Eski açıklama |
+
+## 22 Aralık 2026: videolar Opus 5.6 ile 2B
+Atahan: "Güzel, bundan sonra videoları Opus 5.6 kullanarak 2D şeklinde yap."
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `CLAUDE.md` | Yeni bölüm "Videolar Opus 5.6 ile 2B yapılır" | Bölüm yoktu |
+| `araclar/otomatik-haber.md` | Yeni bölüm "5-0", 5-5c'nin yerine geçer | Ritim formatı (`bulten_ritim.py`) |
+| `animasyon/2b/` | Yeni: 2B video çatısı ve üretim aracı | Yoktu |
+| Zamanlanmış bülten görevleri (08:30, 13:30, 19:30) | Görev metnine 2B kuralı eklendi | Pixabay görüntülü eski tarz |
+
+Geri alma: iki bölümü sil, görev metinlerinden "VİDEO BİÇİMİ" paragrafını çıkar.
