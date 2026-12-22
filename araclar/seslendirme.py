@@ -24,6 +24,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -87,7 +88,7 @@ def _gemini(metin, ses, model, deneme=2, yonerge=None):
     anahtar = os.environ.get("GEMINI_API_KEY")
     if not anahtar:
         raise RuntimeError("GEMINI_API_KEY yok")
-    govde = {"contents": [{"parts": [{"text": (yonerge or YONERGE) + metin}]}],
+    govde = {"contents": [{"parts": [{"text": (YONERGE if yonerge is None else yonerge) + metin}]}],
              "generationConfig": {"responseModalities": ["AUDIO"],
                                   "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": ses}}}}}
     veri = json.dumps(govde).encode()
@@ -153,6 +154,15 @@ def oku(yol):
     return a
 
 
+def _cok_uzun(ham, metin):
+    """Yedek Gemini modelleri bazen yönergeyi de sesli okuyor (22 Aralık 2026: 3 sn'lik cümle 14 sn çıktı).
+    Ses, metnin rahat okunma süresinden belirgin uzunsa True. Rakamlar okununca uzadığı için 6 harf sayılır."""
+    with tempfile.TemporaryDirectory() as kl:
+        sure = _wav_yap(ham, os.path.join(kl, "olcu.wav"))
+    harf = sum(6 if h.isdigit() else 1 for h in metin)
+    return sure > 2.0 + harf / 8
+
+
 def _uret_tek(metin, ses, durum, yonerge=None):
     """Bir parça için (önbellekli) ham ses. durum: {'model': i}; model dolarsa sıradaki Gemini modeline geçilir."""
     os.makedirs(ONBELLEK, exist_ok=True)
@@ -164,6 +174,11 @@ def _uret_tek(metin, ses, durum, yonerge=None):
         model = GEMINI_MODELLER[durum["model"]]
         try:
             ham = _gemini(metin, ses, model, yonerge=yonerge)
+            if _cok_uzun(ham, metin):
+                print(f"Gemini TTS ({model}) yönergeyi de okudu, yönergesiz yeniden üretiliyor.", file=sys.stderr)
+                ham = _gemini(metin, ses, model, yonerge="")
+                if _cok_uzun(ham, metin):
+                    raise RuntimeError("ses metne göre çok uzun")
             open(onb, "wb").write(ham)
             return ham
         except RuntimeError as e:
