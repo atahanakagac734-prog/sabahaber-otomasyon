@@ -1,6 +1,6 @@
-// Kareleri çizer. Kullanım: node cek.js <klasör> tek 1.2,4,9.5   |   node cek.js <klasör> tum [işçi=4] [fps=30]
+// Kareleri çizer (başka sayfa için SAYFA=<yol.html>). Kullanım: node cek.js <klasör> tek 1.2,4,9.5   |   node cek.js <klasör> tum [işçi=4] [fps=30]
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-const [,,kl,mod,a='4',b='30']=process.argv,sayfa='file://'+path.join(__dirname,'sahne.html');
+const [,,kl,mod,a='4',b='30']=process.argv,sayfa='file://'+path.resolve(process.env.SAYFA||path.join(__dirname,'sahne.html'));
 const ac=async()=>{const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('HATA',e.message));p.on('console',m=>m.text().includes('GPU stall')||console.log(m.text()));
  await p.goto(sayfa);await p.evaluate(()=>Promise.all(['900 50px "Inter Display"','700 33px "Inter Display"','500 44px "Inter Display"'].map(f=>document.fonts.load(f))));return[br,p]};

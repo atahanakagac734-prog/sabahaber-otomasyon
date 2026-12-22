@@ -118,7 +118,8 @@ Bunlar bülten sahnesi değil, tek haber için yazılmış tam videolardır. Ben
 | Dosya | Ne anlatır | Kullanıldığı yer |
 |---|---|---|
 | `ozel/buffett_vasiyet.py` | Daire içinde kişi fotoğrafı, para ve banknot yağmuru, 0'dan sayan rakam sayacı, tek tek beliren 24 çalışan simgesi ve üstlerine düşen paralar, büyüyen sütun grafik, kapanış kartı | 15 Aralık 2026 Buffett vasiyeti YouTube Shorts'u (https://youtube.com/shorts/0jwerEnFgNk) |
-| `ozel/starship_yakalama/` | 3B (ham WebGL2, dış kütüphane yok) tam video: alevle inen itici, 124 m boy karşılaştırması (ölçü çizgisi + 40 katlı bina), parçaların ayrılması, kule kollarının iticiyi yakalaması, yörüngede gemi ve uydular. Kareler: `node cek.js <klasör> tum`, ses: `python3 ses.py <klasör> <çıktı.wav>`; metinler `sahne.html` içindeki `YAZI`, zamanlar `KES` | 22 Aralık 2026 Opus 5.6 denemesi (paylaşılmadı) |
+| `ozel/starship_yakalama/` | 3B (ham WebGL2, dış kütüphane yok) tam video: alevle inen itici, 124 m boy karşılaştırması (ölçü çizgisi + 40 katlı bina), parçaların ayrılması, kule kollarının iticiyi yakalaması, yörüngede gemi ve uydular. Kareler: `node cek.js <klasör> tum`, ses: `python3 ses.py <klasör> <çıktı.wav>`; metinler `sahne.html` içindeki `YAZI`, zamanlar `KES` | 22 Aralık 2026 Starship haberi (https://youtube.com/shorts/IlLzVHWQWGI) |
+| `ozel/starship_2b/` | Aynı haberin düz renkli 2B çizimi, tek kesintisiz çekim: iniş, geri sarma, dizilen 40 kat, kalkış, ayrılma, kolların tutması, sevinen insanlar, Dünya çevresinde tur. Kareler: `SAYFA=<yol>/sahne.html node ../starship_yakalama/cek.js <klasör> tum`, ses: `python3 ses.py` | 22 Aralık 2026 Opus 5.6 denemesi (paylaşılmadı) |
 
 ## Yeni sahne ekleme
 
