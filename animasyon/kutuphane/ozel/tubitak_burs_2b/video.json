@@ -1,0 +1,265 @@
+{
+ "muzik": "nabiz",
+ "tohum": "tubitak-burs-2b",
+ "kapak_sn": 1.86,
+ "seslendirme": [
+  {
+   "ad": "kanca",
+   "bas": 0.1,
+   "metin": "TÜBİTAK bursuna zam geldi!",
+   "heyecan": true
+  },
+  {
+   "ad": "lisans",
+   "bas": 2.65,
+   "metin": "Lisans bursu yedi bin beş yüz liraya çıkıyor.",
+   "heyecan": false
+  },
+  {
+   "ad": "yuksek",
+   "bas": 7.1,
+   "metin": "Yüksek lisans yirmi sekiz bin liraya çıkıyor.",
+   "heyecan": false
+  },
+  {
+   "ad": "doktora",
+   "bas": 11.0,
+   "metin": "Doktora bursu kırk bin liraya çıkıyor.",
+   "heyecan": false
+  },
+  {
+   "ad": "sonrasi",
+   "bas": 15.4,
+   "metin": "Doktora sonrası temel burs elli dört bin lira.",
+   "heyecan": false
+  },
+  {
+   "ad": "kapanis",
+   "bas": 19.2,
+   "metin": "SabaHaber'i takip et.",
+   "heyecan": false
+  }
+ ],
+ "sesler": [
+  [
+   0.18,
+   "tink",
+   0.6
+  ],
+  [
+   0.55,
+   "tink",
+   0.65
+  ],
+  [
+   0.92,
+   "tink",
+   0.7
+  ],
+  [
+   1.28,
+   "tink",
+   0.75
+  ],
+  [
+   1.5,
+   "yukari",
+   0.3
+  ],
+  [
+   1.92,
+   "kasa",
+   0.8
+  ],
+  [
+   1.95,
+   "asagi",
+   0.4
+  ],
+  [
+   2.05,
+   "motor",
+   0.4,
+   1.1
+  ],
+  [
+   2.1,
+   "whoosh",
+   0.6
+  ],
+  [
+   2.22,
+   "damga",
+   0.7
+  ],
+  [
+   3.1,
+   "kapi",
+   0.35
+  ],
+  [
+   3.65,
+   "tikirti",
+   0.55,
+   1.2
+  ],
+  [
+   4.55,
+   "tink",
+   0.7
+  ],
+  [
+   4.75,
+   "zil",
+   0.4
+  ],
+  [
+   6.5,
+   "motor",
+   0.35,
+   1.1
+  ],
+  [
+   6.5,
+   "whoosh",
+   0.55
+  ],
+  [
+   7.55,
+   "kapi",
+   0.3
+  ],
+  [
+   7.95,
+   "yukari",
+   0.25
+  ],
+  [
+   8.0,
+   "pop",
+   0.4
+  ],
+  [
+   8.21,
+   "pop",
+   0.44
+  ],
+  [
+   8.42,
+   "pop",
+   0.48000000000000004
+  ],
+  [
+   8.63,
+   "pop",
+   0.52
+  ],
+  [
+   8.84,
+   "pop",
+   0.56
+  ],
+  [
+   9.15,
+   "zil",
+   0.35
+  ],
+  [
+   10.4,
+   "motor",
+   0.35,
+   1.1
+  ],
+  [
+   10.4,
+   "whoosh",
+   0.55
+  ],
+  [
+   11.45,
+   "kapi",
+   0.3
+  ],
+  [
+   11.9,
+   "cizik",
+   0.4
+  ],
+  [
+   12.1,
+   "kagit",
+   0.8
+  ],
+  [
+   12.3,
+   "flap",
+   0.6
+  ],
+  [
+   12.7,
+   "vurus",
+   0.4
+  ],
+  [
+   13.45,
+   "sut",
+   0.4
+  ],
+  [
+   13.7,
+   "tink",
+   0.5
+  ],
+  [
+   14.8,
+   "motor",
+   0.35,
+   1.1
+  ],
+  [
+   14.8,
+   "whoosh",
+   0.55
+  ],
+  [
+   15.5,
+   "servo",
+   0.5
+  ],
+  [
+   15.85,
+   "servo",
+   0.4
+  ],
+  [
+   16.5,
+   "yukari",
+   0.4
+  ],
+  [
+   17.25,
+   "pop",
+   0.35
+  ],
+  [
+   17.45,
+   "zil",
+   0.4
+  ],
+  [
+   17.9,
+   "ping",
+   0.5
+  ],
+  [
+   19.45,
+   "whoosh",
+   0.6
+  ],
+  [
+   19.8,
+   "vurus",
+   0.5
+  ]
+ ]
+}
