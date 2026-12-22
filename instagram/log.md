@@ -50,3 +50,4 @@
 - 2026-12-22 19:31 | @sabahabertr | Reel otomatik | medya id 17908663074678255 | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
 - 2026-12-22 19:32 | @sabahabertr | Story otomatik | medya id 18127536049959149 | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
 - 2026-12-22 19:32 | YouTube SabaHaber | YouTube Short otomatik | video id S8OpC5mpJUE | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
+- 2026-12-22 21:02 | TikTok SabaHaber | TikTok | publish id 6b2abb268172c626b1a1c311 (buffer) | Gündem için günde 1 dakika yeter!
