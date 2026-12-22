@@ -51,3 +51,7 @@
 - 2026-12-22 19:32 | @sabahabertr | Story otomatik | medya id 18127536049959149 | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
 - 2026-12-22 19:32 | YouTube SabaHaber | YouTube Short otomatik | video id S8OpC5mpJUE | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
 - 2026-12-22 21:02 | TikTok SabaHaber | TikTok | publish id 6b2abb268172c626b1a1c311 (buffer) | Gündem için günde 1 dakika yeter!
+- 2026-12-22 21:17 | YouTube SabaHaber | YouTube Short | video id cp8je8alXQY | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
+- 2026-12-22 21:17 | TikTok SabaHaber | TikTok | publish id 6b2abebac97acf3c10c8e63b (buffer) | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
+- 2026-12-22 21:18 | @sabahabertr | Reel | medya id 18082597889775987 | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
+- 2026-12-22 21:19 | @sabahabertr | Story | medya id 17971695897248807 | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
