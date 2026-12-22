@@ -36,3 +36,12 @@ Geri alma: `HIZ_GOVDE`, müzik katsayıları ve `--tam-ses` bayrağı tek yerden
 | `CLAUDE.md` | Yeni bölüm "Serbest deneme günü" | Bölüm yoktu |
 
 Geri alma: bölümü sil; 22 Aralık'ta kendiliğinden biter.
+
+## 21 Aralık 2026: kumbara animasyonu yenilendi
+Atahan: "donmuş kumbara animasyonunu sil, bir daha kullanma, yeni kumbara animasyonu üret."
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `animasyon/kutuphane/kumbara.py` | Sıfırdan yeniden yazıldı: süre boyunca kesintisiz para akışı, nefes, göz kırpma, kuyruk/kulak, parıltı | 2,4. saniyeden sonra sabit kalıyordu (git geçmişinde) |
+| `animasyon/kutuphane/onizleme/kumbara.mp4/.jpg` | Yeni önizleme (100 karede donan kare yok) | Eski önizleme |
+| `animasyon/kutuphane/KATALOG.md` | `kumbara` satırı güncellendi | Eski açıklama |
