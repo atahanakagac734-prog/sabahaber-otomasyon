@@ -49,7 +49,9 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 
 ## Videolar Opus 5.6 ile 2B yapılır (Atahan'ın kuralı, 22 Aralık 2026)
 - Atahan, Starship 2B videosunu beğendikten sonra: "Güzel, bundan sonra videoları Opus 5.6 kullanarak 2D şeklinde yap." Rutin bültenler ve elle haberler dahil **bütün videolar** için geçerlidir ve aşağıdaki eski görünüm kurallarıyla çelişirse bu bölüm kazanır.
-- Model: Opus 5.6. Artık Opus için ayrıca sorulmaz.
+- Model (Atahan, 22 Aralık 2026: "sonnet 5,6 varsayılan yaptım sen videoları opsla yap", "elle haberde opus"): varsayılan model Sonnet 5.6, ama **bütün videolar (bültenler ve elle haberler) Opus 5.6 ile yapılır**. Artık Opus için ayrıca sorulmaz.
+  - Oturum Opus değilse (zamanlanmış görevler projenin varsayılan modeliyle başlar) videonun yaratıcı işi (`yonetim.md`, `sahne.js`, `video.json`, kare kontrolü ve video üretimi) Agent aracıyla `model: "opus"` seçilen tek bir yardımcıya yaptırılır; Atahan'ın bu kuralı o yardımcı için istektir. Yardımcıya haber metni, kaynaklar, klasör yolu ve `animasyon/2b/BENIOKU.md` verilir, ön planda beklenir, paylaşım ve kontroller ana oturumda kalır.
+  - Opus yardımcısı açılamazsa video eldeki modelle 2B yapılır ve günlüğe "Opus kullanılamadı: <neden>" yazılır.
 - Biçim: haberi anlatan, kodla çizilmiş düz renkli 2B animasyon. Çatı ve adımlar: `animasyon/2b/BENIOKU.md`, araç: `python3 animasyon/2b/uret.py <klasör>`, örnek: `animasyon/kutuphane/ozel/starship_2b/`.
 - Bu biçimde **geçerli olmayan** eski kurallar: stok fotoğraf/video arka planı (para haberindeki "arka plan hep stok fotoğraf" dahil), `haber.json`'daki `sahne`, `arka_plan`, `vurgu` alanları ve `bulten_ritim.py` şablonu. Para haberi ilk kareden yine belli olur, ama çizimle.
 - **Aynen geçerli olanlar:** haber seçimi, doğrulama, siyaset ve yasak konular, kanca kuralları, kişi tanıtma, en fazla 6 parça, güvenli alan, ~20 sn ortalama, piyasa şeridi (bültende), ses efektleri, krediye dokunmama, metin kontrolü, paylaşım ve onay kuralları.
