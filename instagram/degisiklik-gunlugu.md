@@ -2,6 +2,17 @@
 
 Atahan'ın isteğiyle yapılan deneme niteliğindeki kural değişiklikleri. Geri almak için "Eski hâli" sütunundaki duruma dön.
 
+## 2026-12-22: Gündem önce, gençlik videosu en fazla 1
+- **Neden:** Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gündemden uzak kalmışsın."
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `CLAUDE.md`, `araclar/otomatik-haber.md` | Yeni bölüm "Gündem önce"; günün en az 2 videosu geniş kitleye | Bölüm yoktu |
+| `CLAUDE.md`, `araclar/otomatik-haber.md` | Gençlik videosu günde en fazla 1, uygun konu yoksa atlanır | Günde en az 1, akşam telafi |
+| `araclar/haber_topla.py` | Gündem listesinde 30 olay gösterilir | 10 olay (çoğu yasak konu olunca seçenek kalmıyordu) |
+
+Geri alma: `git revert <bu değişikliğin commit'i>`.
+
 ## 2026-12-20: Gençlere dönük günlük video (DENEME)
 - **Neden:** Atahan 15-25 yaş kitlesine dönük içerik denemek istiyor. İstek: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle".
 - **Durum:** Deneme, aktif. Atahan değiştirene kadar sürer.

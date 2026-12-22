@@ -140,10 +140,17 @@ Atahan artık her gün videolar hakkında not verecek; notlar buraya ve `araclar
 - **Daha ilgi çekici haber seç.** "Büyük oyna" kuralı geçerli; öncelik büyük rakam, herkesin cebi ve şaşırtıcı gelişme. Beğenilen örnekler: kredi kartı borcu gibi herkesi ilgilendiren, rakamlı haberler.
 - **Zam haberlerinde "zam kancası" (her seferinde değil, ara sıra; art arda iki videoda kullanılmaz).** Sıra: (1) kanca olarak Charon heyecanlı, yüksek enerjili sesle yüzdeyi bağırır: "%200 zam!" (neye geldiği söylenmez); (2) hemen yükselen grafik sahnesi (`borsa_yukselis`/`grafik`/`zam_etiketi`); (3) sonra neye geldiğini gösterir: "Emekli maaşında %200 zam". Böylece izleyici zam geldiğini anlar ama neye olduğunu öğrenmek için videoda kalır; neye geldiği bu yüzden de bir kancadır. Rakam kaynakta kesin yazmalı, abartı ve yanıltma yok; "zam" değil iddia/öneriyse dürüst ifade kullan. Günlükte kanca kalıbı olarak `Z` yaz.
 
+## Gündem önce (Atahan'ın kuralı, 22 Aralık 2026; rutin bülten)
+Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iyi ama sadece gençlere yönelik ve sadece onların anlayabileceği şeyler atmaya başlamışsın. Gündemden uzak kalmışsın." Aşağıdaki gençlik ve işe yarar kurallarıyla çelişirse bu bölüm kazanır.
+- Haber seçimine gündemden başlanır: o gün Türkiye'de en çok konuşulan, birçok kaynağın birden verdiği, her yaştan insanı ilgilendiren konular (`haber_topla.py` çıktısının "Olay" listesi, kaynak sayısına göre). Yasak konular (siyaset, ölüm, şiddet, dava/soruşturma vb.) elendikten sonra kalanların en güçlüsü seçilir.
+- Günün 3 videosundan en az 2'si geniş kitleye gündem haberidir. Gençlere dönük video günde en fazla 1'dir.
+- Her video, konuyu bilmeyen 50 yaşındaki birinin de anlayacağı dille yazılır: kısaltma ve jargon açılır ya da kullanılmaz. Sadece küçük bir grubun anlayacağı ya da umursayacağı konu seçilmez.
+- Ayrıntı: `araclar/otomatik-haber.md` "Gündem önce".
+
 ## Gençlere dönük günlük video (Atahan'ın kuralı, 20 Aralık 2026; DENEME)
-- Her gün rutin bültenlerden **en az 1 video 15-25 yaş kitlesine dönük** olur (öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular). Atahan: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle". Diğer videolar genel kitleye kalır; tüm videolar bu kitleye çevrilmez.
+- Her gün rutin bültenlerden **en fazla 1 video 15-25 yaş kitlesine dönük** olur; hedef günde 1'dir ama konu geniş ilgi görmüyorsa atlanır (22 Aralık 2026, "Gündem önce"). Konular: (öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular). Atahan: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle". Diğer videolar genel kitleye kalır; tüm videolar bu kitleye çevrilmez.
 - Bu bir denemedir; geri alınabilir. Kayıt: `instagram/degisiklik-gunlugu.md`. Atahan geri almak isterse bu bölümü ve kayıttaki diğer dosya değişikliklerini eski hâline çevir.
-- Doğruluk, kaynak, siyaset ve yasak konu kuralları aynen geçer; konu "büyük oyna" ve "işe yarar" kurallarıyla çelişmez. Genç videosu aynı zamanda işe yarar video olabilir (günlükte iki etiket); ama o gün en az 1 `[ISE YARAR]` ve en az 1 `[GENC]` bulunmalıdır. Uygun ve doğrulanmış içerik bulunamazsa uydurulmaz, nedeni günlüğe yazılır.
+- Doğruluk, kaynak, siyaset ve yasak konu kuralları aynen geçer; konu "büyük oyna" ve "işe yarar" kurallarıyla çelişmez. Genç videosu aynı zamanda işe yarar video olabilir (günlükte iki etiket); o gün en az 1 `[ISE YARAR]` bulunmalıdır. Uygun ve doğrulanmış içerik bulunamazsa uydurulmaz, nedeni günlüğe yazılır.
 - Günlükte `[GENC]` etiketi. Haftalık raporda `[GENC]` videoların izlenmesi hesabın medyanıyla kıyaslanır (`araclar/haftalik-rapor.md`).
 
 ## Tempo ve kapanış (Atahan, 18 Aralık 2026)
