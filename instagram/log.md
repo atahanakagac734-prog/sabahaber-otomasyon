@@ -38,3 +38,6 @@
 - 2026-12-22 07:23 | @sabahabertr | Reel | medya id 17918583546285788 | Dev roketi havada yakaladılar!
 - 2026-12-22 07:24 | @sabahabertr | Story | medya id 18108564152551302 | Dev roketi havada yakaladılar!
 - 2026-12-22 07:24 | YouTube SabaHaber | YouTube Short | video id IlLzVHWQWGI | Dev roketi havada yakaladılar!
+- 2026-12-22 08:32 | @sabahabertr | Reel otomatik | medya id 17996257112862227 | Sabah bülteni, 22 Aralık
+- 2026-12-22 08:34 | @sabahabertr | Story otomatik | medya id 18001069013838308 | Sabah bülteni, 22 Aralık
+- 2026-12-22 08:34 | YouTube SabaHaber | YouTube Short otomatik | video id USlwrA2C6lU | Sabah bülteni, 22 Aralık

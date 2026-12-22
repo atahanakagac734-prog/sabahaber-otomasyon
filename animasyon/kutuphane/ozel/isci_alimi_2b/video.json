@@ -1,0 +1,287 @@
+{
+ "muzik": "piyano",
+ "tohum": "isci-alimi-2b",
+ "kapak_sn": 2.6,
+ "seslendirme": [
+  {
+   "ad": "kanca",
+   "bas": 0.1,
+   "metin": "İş arıyorsan, yirmi sekiz Aralık'ı kaçırma!",
+   "heyecan": true
+  },
+  {
+   "ad": "sayi",
+   "bas": 3.1,
+   "metin": "Sağlık Bakanlığı 8 bin 939 işçi alacak.",
+   "heyecan": false
+  },
+  {
+   "ad": "kadro",
+   "bas": 7.3,
+   "metin": "Yedi bin iki yüz dokuzu temizlik görevlisi.",
+   "heyecan": false
+  },
+  {
+   "ad": "basvuru",
+   "bas": 11.0,
+   "metin": "Başvuru İşkur e-şubede, son gün yirmi sekiz Aralık.",
+   "heyecan": false
+  },
+  {
+   "ad": "tek",
+   "bas": 14.7,
+   "metin": "Tek iş yeri, tek meslek seçebilirsin.",
+   "heyecan": false
+  },
+  {
+   "ad": "kapanis",
+   "bas": 18.3,
+   "metin": "SabaHaber'i takip et.",
+   "heyecan": false
+  }
+ ],
+ "sesler": [
+  [
+   0.42,
+   "kagit",
+   0.8
+  ],
+  [
+   0.72,
+   "kagit",
+   0.8
+  ],
+  [
+   0.98,
+   "kagit",
+   0.8
+  ],
+  [
+   1.2,
+   "kagit",
+   0.8
+  ],
+  [
+   1.4,
+   "kagit",
+   0.8
+  ],
+  [
+   1.6,
+   "kagit",
+   0.8
+  ],
+  [
+   0.47,
+   "flap",
+   0.4
+  ],
+  [
+   0.77,
+   "flap",
+   0.4
+  ],
+  [
+   1.03,
+   "flap",
+   0.4
+  ],
+  [
+   1.25,
+   "flap",
+   0.4
+  ],
+  [
+   1.45,
+   "flap",
+   0.4
+  ],
+  [
+   1.6500000000000001,
+   "flap",
+   0.4
+  ],
+  [
+   0.2,
+   "ruzgar",
+   0.35,
+   2.6
+  ],
+  [
+   2.0,
+   "yukari",
+   0.25
+  ],
+  [
+   2.45,
+   "kagit",
+   0.9
+  ],
+  [
+   2.62,
+   "whoosh",
+   0.6
+  ],
+  [
+   3.2,
+   "tikirti",
+   0.4,
+   1.9
+  ],
+  [
+   3.7,
+   "kapi",
+   0.5
+  ],
+  [
+   5.4,
+   "zil",
+   0.4
+  ],
+  [
+   4.2,
+   "adim",
+   0.4
+  ],
+  [
+   4.9,
+   "adim",
+   0.4
+  ],
+  [
+   5.7,
+   "adim",
+   0.35
+  ],
+  [
+   6.82,
+   "whoosh",
+   0.6
+  ],
+  [
+   7.4,
+   "tink",
+   0.5
+  ],
+  [
+   8.4,
+   "tink",
+   0.45
+  ],
+  [
+   9.1,
+   "tink",
+   0.45
+  ],
+  [
+   7.9,
+   "cizik",
+   0.3
+  ],
+  [
+   9.7,
+   "cizik",
+   0.25
+  ],
+  [
+   10.52,
+   "whoosh",
+   0.6
+  ],
+  [
+   11.5,
+   "pop",
+   0.3
+  ],
+  [
+   11.67,
+   "pop",
+   0.32999999999999996
+  ],
+  [
+   11.84,
+   "pop",
+   0.36
+  ],
+  [
+   12.01,
+   "pop",
+   0.39
+  ],
+  [
+   12.18,
+   "pop",
+   0.42
+  ],
+  [
+   12.35,
+   "pop",
+   0.44999999999999996
+  ],
+  [
+   12.52,
+   "pop",
+   0.48
+  ],
+  [
+   13.25,
+   "tik",
+   0.9
+  ],
+  [
+   13.35,
+   "ping",
+   0.5
+  ],
+  [
+   14.3,
+   "whoosh",
+   0.5
+  ],
+  [
+   15.55,
+   "tik",
+   0.9
+  ],
+  [
+   15.75,
+   "asagi",
+   0.3
+  ],
+  [
+   16.35,
+   "tik",
+   0.9
+  ],
+  [
+   16.55,
+   "asagi",
+   0.3
+  ],
+  [
+   17.1,
+   "pop",
+   0.5
+  ],
+  [
+   17.24,
+   "pop",
+   0.5
+  ],
+  [
+   17.35,
+   "zil",
+   0.35
+  ],
+  [
+   18.15,
+   "whoosh",
+   0.6
+  ],
+  [
+   18.4,
+   "vurus",
+   0.5
+  ]
+ ]
+}
