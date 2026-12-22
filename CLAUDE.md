@@ -148,7 +148,7 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - Ayrıntı: `araclar/otomatik-haber.md` "Gündem önce".
 
 ## Gençlere dönük günlük video (Atahan'ın kuralı, 20 Aralık 2026; DENEME)
-- Her gün rutin bültenlerden **en fazla 1 video 15-25 yaş kitlesine dönük** olur; hedef günde 1'dir ama konu geniş ilgi görmüyorsa atlanır (22 Aralık 2026, "Gündem önce"). Konular: (öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular). Atahan: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle". Diğer videolar genel kitleye kalır; tüm videolar bu kitleye çevrilmez.
+- Her gün rutin bültenlerden **en fazla 1 video 15-25 yaş kitlesine dönük** olur; hedef günde 1'dir ama konu geniş ilgi görmüyorsa atlanır (22 Aralık 2026, "Gündem önce"). Konular: öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi. Atahan: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle". Diğer videolar genel kitleye kalır; tüm videolar bu kitleye çevrilmez.
 - Bu bir denemedir; geri alınabilir. Kayıt: `instagram/degisiklik-gunlugu.md`. Atahan geri almak isterse bu bölümü ve kayıttaki diğer dosya değişikliklerini eski hâline çevir.
 - Doğruluk, kaynak, siyaset ve yasak konu kuralları aynen geçer; konu "büyük oyna" ve "işe yarar" kurallarıyla çelişmez. Genç videosu aynı zamanda işe yarar video olabilir (günlükte iki etiket); o gün en az 1 `[ISE YARAR]` bulunmalıdır. Uygun ve doğrulanmış içerik bulunamazsa uydurulmaz, nedeni günlüğe yazılır.
 - Günlükte `[GENC]` etiketi. Haftalık raporda `[GENC]` videoların izlenmesi hesabın medyanıyla kıyaslanır (`araclar/haftalik-rapor.md`).
