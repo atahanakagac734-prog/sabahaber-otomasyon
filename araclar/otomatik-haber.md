@@ -196,7 +196,7 @@ Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesin
 2. `animasyon/2b/BENIOKU.md`'yi oku ve adımlarını uygula: bülten klasörüne `yonetim.md`, `sahne.js`, `video.json` yaz. Haberde ~4-5 bölüm, toplam ~20 sn. Para haberinde para ilk kareden çizimde görünür. Kişi adı geçiyorsa alt cümlede kim olduğu yazar.
 3. `python3 animasyon/2b/uret.py videolar/otomatik/<klasör> --kare ...` ile karelere bak, düzelt; sonra `python3 animasyon/2b/uret.py videolar/otomatik/<klasör>` ile videoyu üret. `--piyasa-yok` kullanma. Çıktıda `piyasa şeridi YOK` yazarsa 1 dakika sonra bir kez daha üret, yine yoksa öyle paylaş ve günlüğe yaz.
 4. `kontrol.jpg` ve `kapak.jpg`'yi Read ile aç: çizim haberi doğru anlatıyor mu, yazılar okunaklı mı, yazım hatası var mı, `sahne.js`'teki her rakam ve isim kaynakta var mı?
-5. Paylaşım saatini kaçırma: saat paylaşımdan 5 dakika öncesine geldiyse ya da araç iki düzeltmeden sonra hâlâ hata veriyorsa yedek olarak 5, 5a, 5b, 5c bölümleriyle eski biçimi üret ve günlüğe "2B olmadı: <neden>" yaz.
+5. 2B çizim zaman alır; paylaşım 08:30, 13:30 ya da 19:30'dan en fazla 40 dakika geç olabilir (araç saat geçtiyse beklemeden paylaşır, izin verilen aralık 09:30, 14:30, 20:30'da biter). Bu süre dolmak üzereyse ya da araç iki düzeltmeden sonra hâlâ hata veriyorsa yedek olarak 5, 5a, 5b, 5c bölümleriyle eski biçimi üret ve günlüğe "2B olmadı: <neden>" yaz.
 6. Günlük satırına `[2B]` etiketi ekle. `sahne.js`, `video.json` ve `yonetim.md`'yi `animasyon/kutuphane/ozel/<kısa_ad>_2b/` klasörüne kopyala ve `KATALOG.md`'ye satır ekle (8. adımdaki kayıt bunları da alır).
 
 ## 5. Arka plan görüntüsü (Pixabay video ya da telifsiz fotoğraf)
