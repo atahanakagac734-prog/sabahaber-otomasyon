@@ -59,3 +59,7 @@
 - 2026-12-22 21:35 | TikTok SabaHaber | TikTok | publish id 6b2ac2f3d6281654a145e6da (buffer) | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
 - 2026-12-22 21:36 | @sabahabertr | Reel | medya id 18104965049551415 | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
 - 2026-12-22 21:36 | @sabahabertr | Story | medya id 18131935453677310 | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
+- 2026-12-23 08:30 | @sabahabertr | Reel otomatik | medya id 17966418410999584 | Sabah bülteni, 23 Aralık
+- 2026-12-23 08:31 | @sabahabertr | Story otomatik | medya id 18133886512874430 | Sabah bülteni, 23 Aralık
+- 2026-12-23 08:31 | YouTube SabaHaber | YouTube Short otomatik | video id 3maiyI-uURU | Sabah bülteni, 23 Aralık
+- 2026-12-23 08:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b2b5cbbe4cc67a486eb3e9d (buffer) | Sabah bülteni, 23 Aralık
