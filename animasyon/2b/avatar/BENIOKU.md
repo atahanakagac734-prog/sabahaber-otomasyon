@@ -1,5 +1,5 @@
 # Avatarlı bölünmüş ekran (deneme, 23 Aralık 2026)
-Üst yarıda haberi anlatan çizim, alt yarıda konuşan sunucu. Atahan onaylayana kadar rutin bültende ve paylaşımda KULLANILMAZ.
+Üst yarıda haberi anlatan çizim, alt yarıda konuşan sunucu. İlk video 23 Aralık 2026'da Atahan'ın onayıyla paylaşıldı. Rutin bültende sadece Atahan isterse kullanılır.
 
 `python3 animasyon/2b/avatar/uret.py <klasör> --cikti <klasör> [--kare 1,3.5,8]` (tam üretim yaklaşık 1 dakika). Örnek: `animasyon/kutuphane/ozel/fiyat_denetimi_avatar_2b/`.
 
