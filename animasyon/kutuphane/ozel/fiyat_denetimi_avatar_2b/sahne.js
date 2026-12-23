@@ -23,7 +23,7 @@ const URUN={sut(){po([[-34,0],[34,0],[34,-104],[0,-140],[-34,-104]],'#F4F8FA');d
  cay(){rr(-38,-92,76,92,6,'#A3262A');rr(-28,-76,56,44,4,HAR);met('ÇAY',0,-53,26,'#7A1A1E')}};
 const AD=['sut','ekmek','yag','yumurta','un','cay'];
 const etk=(px,py,k=1,f=HAR)=>{rr(px-40*k,py-20*k,80*k,40*k,7*k,f);met('₺',px,py+2*k,30*k,LAC)};
-function duvar(O,w=P){di(O-20,0,w+40,YR,YES);for(let q=0;q<w/150;q++)di(O+q*150,0,70,YR,YE2)}
+function duvar(O,w=P){di(O-80,-20,w+100,YR+20,YES);for(let q=0;q<w/150;q++)di(O+q*150,0,70,YR,YE2)}
 function lambalar(O){for(let i=0;i<3;i++){const a=O+200+i*400;ciz(a,0,a,150,6,'#4C6E70');po([[a-90,190],[a+90,190],[a+56,150],[a-56,150]],LAC);rr(a-80,188,160,10,5,'#FFF3C4')}}
 function rafli(O,w,ys){rr(O,400,w,YR-400,10,'#E4EDE6');di(O+10,410,w-20,YR-420,'#C7DBD0');for(const y of ys){di(O-6,y,w+12,24,'#F7FBF8');di(O-6,y+24,w+12,9,'#9DBBAF')}for(const a of[O-10,O+w-10])di(a,392,20,YR-392,'#5E8580')}
 // ---------- şişen fiyat etiketi (g 0..1)
@@ -119,7 +119,7 @@ function kapanis(t){const l=t-kb('s6',0)+.22;if(l<=0)return;x.save();x.beginPath
 // ---------- kamera
 const gec=[[ 's2',0],['s3',0],['s3',5],['s4',0],['s5',0]].map(q=>kb(...q)-.32);
 const kam=t=>gec.reduce((s,a)=>s+P*eio((t-a)/.52),0)+Math.sin(t*.5)*5;
-function sahne(t){const C_=kam(t),y=1.0+.012*Math.sin(t*.45);x.save();x.translate(540,600);x.scale(y,y);x.translate(-540-C_,-600);
+function sahne(t){const C_=kam(t),y=1.013+.012*Math.sin(t*.45);x.save();x.translate(540,600);x.scale(y,y);x.translate(-540-C_,-600);
  [A,B,C,Dd,Ee,Ff].forEach((f,i)=>{if(Math.abs(i*P-C_)<P-40)
   {x.save();x.beginPath();x.rect(i*P-(i?70:400),-100,P+(i>4?600:i?0:330),1200);x.clip();f(t);di(i*P-70-(i?0:330),YR,P+(i>4?600:330),200,'#4A7F78');di(i*P-70-(i?0:330),YR,P+(i>4?600:330),10,'#3B6A66');if(i)di(i*P-70,0,16,YR,'#5E8580');x.restore()}});x.restore();kapanis(t)}
 // ---------- sunucunun oyunu. baş: yaw,pit,rol,kaş,gülüş,bakışx,bakışy,çatık. el: x,y,açı, işaret,orta,yüzük,serçe,başparmak
