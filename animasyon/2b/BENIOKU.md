@@ -33,6 +33,7 @@ var SAHNE={kategori:'EKONOMİ',kaynak:'AA',
 - `muzik`: `piyano`, `pad`, `nabiz`, `ritimli`. Son videodakinden farklı seç. `kapak_sn`: kapağın alınacağı an.
 
 ## Kalite ölçüsü
+- Bilgi sırası: izleyicinin işine yarayan ya da onu ilgilendiren bilgi başa gelir, sona kalmaz (CLAUDE.md "Bilgi sırası").
 - Çizim haberin kendisini anlatır: olay ekranda olur (kol kapanır, fiyat etiketi değişir, kuyruk uzar). Ortada duran simge ve üstünde yazı yetmez.
 - Mümkünse tek kesintisiz çekim: kamera bir bölümden ötekine kayar. Kanca olayı en heyecanlı yerde keser, cevap sonra gelir.
 - Her video farklı bir dünya ve farklı renkler kullanır; Starship sahnesi kopyalanıp rengi değiştirilmez.

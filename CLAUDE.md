@@ -150,6 +150,13 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - **Ekonomi yönü (Atahan'ın örneği: Hürmüz Boğazı'nda petrol tankerlerinde patlama, "ekonomik değil mi"):** asıl önemi petrol, akaryakıt, ticaret ya da fiyatlar olan bir olay, ölü ve yaralı yoksa ekonomi haberi olarak verilebilir. Sadece doğrulanmış bilgi; kimin yaptığı, siyasi açıklamalar, savaş yorumu, patlamanın şiddet görüntüsü gibi canlandırılması ve fiyat tahmini yok.
 - Ayrıntı: `araclar/otomatik-haber.md` "Gündem önce".
 
+## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; bütün videolar)
+Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
+- Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.
+- Sıra: (1) izleyiciyi ilgilendiren sonuç ya da yapabileceği şey, (2) nasıl ya da ne kadar, (3) arka plan ve ayrıntı, (4) kapanış.
+- Haber bir işletmeyi, kurumu ya da küçük bir grubu ilgilendiriyorsa genel izleyicinin açısından anlatılır. Örnek: "Markete 2 milyon lira ceza" yerine "Şişirilmiş fiyatı şikayet edebilirsin" ile başlanır, ceza sonda gelir.
+- Sıra bitince yönetmen notuna tek satır yazılır: `Sıra: ... > ... > ...`. "Zam kancası" gibi cevabı bilerek geciktiren kalıplar serbesttir, ama cevap hemen sonraki slaytta gelir.
+
 ## Gençlere dönük günlük video (Atahan'ın kuralı, 20 Aralık 2026; DENEME)
 - Her gün rutin bültenlerden **en fazla 1 video 15-25 yaş kitlesine dönük** olur; hedef günde 1'dir ama konu geniş ilgi görmüyorsa atlanır (22 Aralık 2026, "Gündem önce"). Konular: öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi. Atahan: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle". Diğer videolar genel kitleye kalır; tüm videolar bu kitleye çevrilmez.
 - Bu bir denemedir; geri alınabilir. Kayıt: `instagram/degisiklik-gunlugu.md`. Atahan geri almak isterse bu bölümü ve kayıttaki diğer dosya değişikliklerini eski hâline çevir.

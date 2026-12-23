@@ -50,6 +50,7 @@ def main():
     v = json.load(open(os.path.join(a.klasor, "video.json"), encoding="utf-8"))
     kl = tempfile.mkdtemp(prefix="avatar-")
     try:
+        ara = {p["ad"]: p["ara"] for p in v["seslendirme"] if "ara" in p}
         par = [(p["ad"], coz(p["metin"])) for p in v["seslendirme"]]
         r = s.parcalari_uret({ad: s.okunus(" ".join(w for _, o, _ in t for w in o)) for ad, t in par}, os.path.join(kl, "ses"), None,
                              {ad: YONERGE for ad, _ in par[1:]})
@@ -69,7 +70,7 @@ def main():
             harf.append((t, hr, en))
             cumle.append({"ad": ad, "b": round(t, 3), "s": round(t + d, 3), "k": ks})
             print(f"  {ad}: {t:.2f}-{t + d:.2f}  " + "  ".join(f"{k['m']}@{k['b']:.2f}" for k in ks))
-            t += d + ARA
+            t += d + ara.get(ad, ARA)
         sure = round((t - ARA + v.get("son_bosluk", 0.35)) * 30) / 30
         veri = {"cumle": cumle, "sure": sure, "agiz": hz.agiz(harf, sure)}
         paket = os.path.join(kl, "sahne.js")
