@@ -1,0 +1,21 @@
+{
+ "muzik": "pad",
+ "tohum": "asgari-odemeler-2b",
+ "kapak_sn": 1.75,
+ "seslendirme": [
+  {"ad": "kanca", "bas": 0.1, "metin": "Asgari ücretli değilsen de, hesabın değişiyor!", "heyecan": true},
+  {"ad": "issizlik", "bas": 3.05, "metin": "En düşük işsizlik maaşı, on yedi bin lirayı geçiyor.", "heyecan": false},
+  {"ad": "staj", "bas": 7.45, "metin": "Bazı stajyerlere, on bin dokuz yüz liradan fazla.", "heyecan": false},
+  {"ad": "asker", "bas": 11.5, "metin": "Askerlik borçlanmasında bir gün, en az altı yüz kırk dört lira.", "heyecan": false},
+  {"ad": "saglik", "bas": 15.6, "metin": "Sağlık primi, ayda iki bin beş yüz lirayı geçiyor.", "heyecan": false},
+  {"ad": "kapanis", "bas": 18.85, "metin": "SabaHaber'i takip et.", "heyecan": false}
+ ],
+ "sesler": [
+  [0.0, "gurleme", 0.35, 0.5], [0.55, "vurus", 0.7], [0.86, "pat", 0.6], [1.17, "pat", 0.65], [1.48, "pat", 0.7],
+  [2.08, "vurus", 0.9], [2.12, "whoosh", 0.7], [3.3, "vurus", 0.7], [3.32, "tink", 0.6], [3.45, "tikirti", 0.4, 1.9], [4.45, "kasa", 0.5], [5.35, "zil", 0.35],
+  [6.75, "whoosh", 0.5], [8.45, "cizik", 0.5], [8.77, "cizik", 0.5], [9.1, "pop", 0.6], [9.9, "tink", 0.6], [10.0, "kasa", 0.4],
+  [11.0, "whoosh", 0.5], [12.15, "kapi", 0.6], [12.3, "kagit", 0.8], [12.9, "damga", 0.7],
+  [15.05, "whoosh", 0.5], [16.75, "bip", 0.35], [17.25, "zil", 0.4], [17.55, "bip", 0.3], [18.35, "bip", 0.25],
+  [19.3, "whoosh", 0.6]
+ ]
+}
