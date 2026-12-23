@@ -34,6 +34,13 @@ Haber seçimi her bültende bu sırayla yapılır; aşağıdaki gençlik ve işe
 - Günün en az 2 videosu geniş kitleye gündem haberidir; işe yarar video da mümkünse gündemden seçilir (fatura, maaş, zam, başvuru gibi).
 - Kısaltma ve jargon kanca, başlık ve seslendirmede kullanılmaz ya da açılır.
 
+## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; CLAUDE.md "Bilgi sırası")
+Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
+- Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.
+- Sıra: (1) izleyiciyi ilgilendiren sonuç ya da yapabileceği şey, (2) nasıl ya da ne kadar, (3) arka plan ve ayrıntı, (4) kapanış.
+- Haber bir işletmeyi, kurumu ya da küçük bir grubu ilgilendiriyorsa genel izleyicinin açısından anlatılır. Örnek: "Markete 2 milyon lira ceza" yerine "Şişirilmiş fiyatı şikayet edebilirsin" ile başlanır, ceza sonda gelir.
+- Sıra bitince yönetmen notuna tek satır yazılır: `Sıra: ... > ... > ...`. "Zam kancası" gibi cevabı bilerek geciktiren kalıplar serbesttir, ama cevap hemen sonraki slaytta gelir.
+
 ## Gençlere dönük günlük video (Atahan, 20 Aralık 2026; DENEME; CLAUDE.md "Gençlere dönük günlük video")
 - Her gün üç bültenden **en fazla biri 15-25 yaş kitlesine dönük** olur (hedef 1; konu herkesin anlayacağı ve ilgi duyacağı gibi değilse atla): öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular. Diğer bültenler genel kitleye kalır; her videoyu gençlere çevirme.
 - Günlüğün son satırlarına bak: o gün `[GENC]` varsa bu bültende gençlik konusu seçme. Yoksa telafi zorunlu değil; sadece gündemde güçlü ve herkesin anlayacağı bir gençlik konusu varsa seç. `[ISE YARAR]` ile aynı video olabilir (iki etiket yaz).
