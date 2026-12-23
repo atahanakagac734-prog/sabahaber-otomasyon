@@ -23,13 +23,17 @@ function el(px,py,r,ac,yon,s=1){x.save();x.translate(px,py);x.rotate(r);x.scale(
  for(let i=0;i<4;i++)if(ac[i]<=.45){rr(B[i]-10,-90,20,42,10,TEN,TKO,3)}
  {const o=ac[4];if(o<.5){ciz(-28,-36,6,-46,23,TKO);ciz(-28,-36,6,-46,18,TEN)}else ciz(-26,-32,-26+Math.sin(mix(.35,-1.0,o))*22,-32-Math.cos(mix(.35,-1.0,o))*22,20,TEN)}
  x.lineCap='butt';x.restore()}
-function kol(yon,cx,cy,H){const sx=cx+yon*188,sy=cy+92,[hx,hy,r,...ac]=H,L1=185,L2=170,dx=hx-sx,dy=hy-sy,d=Math.min(L1+L2-2,Math.hypot(dx,dy)),a=Math.atan2(dy,dx),b=Math.acos(cl((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1));
+// telefon tutan el: q 0 masada yatık .. 1 dik. Ekranı haberin SAHNE.telefon.ekran(t) işlevi çizer (merkez 0,0; 128 x 232)
+function telefonlu(px,py,r,q,t){x.save();x.translate(px,py);x.rotate(r*q);rr(-24,-22,48,40,16,TKO);rr(-40,-78,80,82,28,TEN);
+ x.save();x.translate(0,mix(-14,-118,q));x.scale(1,mix(.07,1,q));rr(-72,-132,144,264,24,'#0D2234');rr(-64,-116,128,232,14,'#EAF3EE');x.beginPath();x.roundRect(-64,-116,128,232,14);x.clip();SAHNE.telefon.ekran(t);x.restore();
+ x.lineCap='round';for(let i=0;i<4;i++){const y=mix(-22,-46-i*25,q);ciz(-84,y,-62,y-3,24,TKO);ciz(-84,y,-62,y-3,19,TEN)}const u=mix(-26,-60,q);ciz(46,-14,72,u,27,TKO);ciz(46,-14,72,u,22,TEN);x.lineCap='butt';x.restore()}
+function kol(yon,cx,cy,H,tel){const sx=cx+yon*188,sy=cy+92,[hx,hy,r,...ac]=H,L1=185,L2=170,dx=hx-sx,dy=hy-sy,d=Math.min(L1+L2-2,Math.hypot(dx,dy)),a=Math.atan2(dy,dx),b=Math.acos(cl((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1));
  const e=[sx+Math.cos(a+yon*-b)*L1,sy+Math.sin(a+yon*-b)*L1],e2=[sx+Math.cos(a+yon*b)*L1,sy+Math.sin(a+yon*b)*L1],E=e[1]>e2[1]?e:e2;
  const w=[E[0]+(hx-E[0])*.86,E[1]+(hy-E[1])*.86];x.lineCap=x.lineJoin='round';
  for(const[o,k,g]of[[7,CEG,88],[0,CEK,82]]){x.beginPath();x.moveTo(o?mix(sx,E[0],.55):sx-yon*6,o?mix(sy,E[1],.55)+o:sy);x.lineTo(E[0],E[1]+o);x.lineTo(w[0],w[1]+o);x.lineWidth=g;x.strokeStyle=k;x.stroke()}
  ciz(E[0]-yon*10,E[1]-26,E[0]-yon*26,E[1]+14,5,CEG);
  const u=Math.atan2(hy-E[1],hx-E[0]);x.lineCap='butt';ciz(w[0]-Math.cos(u)*4,w[1]-Math.sin(u)*4,w[0]+Math.cos(u)*22,w[1]+Math.sin(u)*22,64,KREM);
- el(hx,hy,r,ac,yon<0?-1:1,1.06)}
+ if(tel)tel(hx,hy,r);else el(hx,hy,r,ac,yon<0?-1:1,1.06)}
 // ---------- baş: boyun kökü (0,0). q: {yaw,pit,kas,gul,bak:[x,y],kirp,sac,cat}. Köşeli çene, kısa sakal, yana taranmış hacimli saç
 const SKL='#49303A';
 function bas(q,m){const{yaw=0,pit=0,kas=0,gul=0,kirp=0,sac=0,bak=[0,0],cat=0}=q,[ac,gen,dis,dil]=m,fx=yaw*34,fy=-pit*18,cn=ac*13,hx=yaw*15;
@@ -95,14 +99,15 @@ function sunucu(t){const S=SAHNE.sunucu,m=agizAl(t),e=agizAl(t-.06)[4],eg=(agizA
  grup(178,1716,0,1,()=>{rr(-46,-84,82,86,14,KREM);x.beginPath();x.arc(40,-44,22,-1.5,1.5);x.lineWidth=12;x.strokeStyle=KREM;x.stroke();di(-46,-54,82,16,CEK);x.lineCap='round';for(let i=0;i<2;i++){x.beginPath();const g=.35+.2*Math.sin(t*2+i*2);x.strokeStyle=`rgba(255,255,255,${g})`;x.lineWidth=7;x.moveTo(-18+i*28,-98);x.bezierCurveTo(-34+i*28+6*Math.sin(t*2+i),-122,-2+i*28,-136,-18+i*28+6*Math.sin(t*1.7+i),-160);x.stroke()}x.lineCap='butt'});
  // eller tutulduğu yerde sakin durur (Atahan, 23 Aralık 2026: "elleri sürekli hareket ediyor")
  const v=k=>[...durus(k,t)];
- kol(-1,cx,cy,v(S.sol));kol(1,cx,cy,v(S.sag));mikrofon(t)}
+ const T=SAHNE.telefon;let tel=null;if(T){const el_=t>=T.al&&t<T.birak;if(el_)tel=(a,b,r)=>telefonlu(a,b,r,eio((1690-b)/150),t);else{rr(T.x-72,1696,144,20,8,'#0D2234');rr(T.x-66,1696,132,5,3,'#4B6B80')}}
+ kol(-1,cx,cy,v(S.sol),tel);kol(1,cx,cy,v(S.sag));mikrofon(t)}
 // ---------- altyazı: konuşulan kelime vurgulanır
 function altyazi(t){let c_=null;for(const q of KON.cumle)if(t>=q.b-.12&&t<q.s+.2)c_=q;if(!c_)return;const k=c_.k;let i=0;while(i<k.length-1&&t>=k[i+1].b-.03)i++;
  const s=k.filter(q=>q.p==k[i].p),bas0=Math.min(...s.map(q=>q.b)),e=k[i].p==0&&c_===KON.cumle[0]?1:asma((t-bas0+.1)/.2,.8);x.save();let p=64;x.letterSpacing='-1px';x.font=F(900,p);let w=()=>s.reduce((a,q)=>a+x.measureText(q.m).width,0)+(s.length-1)*20;while(w()>880){p-=2;x.font=F(900,p)}
  const T=w();x.translate(540,BOL);x.scale(.9+.1*e,.9+.1*e);rr(-T/2-34,-52,T+68,104,26,LAC);let a=-T/2;x.textBaseline='middle';for(const q of s){const g=x.measureText(q.m).width;if(q===k[i]){const u=asma((t-q.b+.05)/.16,.7);x.save();x.translate(a+g/2,0);x.scale(mix(.85,1,u),mix(.85,1,u));rr(-g/2-10,-38,g+20,76,14,MER);x.restore()}x.fillStyle=KREM;x.fillText(q.m,a,4);a+=g+20}x.restore()}
 function ustbilgi(){serit();rr(60,342,960,46,0,LAC);di(60,342,12,46,MER);x.font=F(600,27);x.fillStyle='rgba(251,241,220,.85)';x.textBaseline='middle';x.fillText('Kaynak: '+SAHNE.kaynak+'  ·  Temsili çizim',98,362);x.textBaseline='alphabetic'}
 window.render=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W,H);x.save();x.beginPath();x.rect(0,0,W,BOL);x.clip();SAHNE.ciz(t);x.restore();x.globalAlpha=1;
- x.save();x.beginPath();x.rect(0,BOL,W,H-BOL);x.clip();sunucu(t);x.restore();x.globalAlpha=1;di(0,BOL-5,W,10,MER);altyazi(t);ustbilgi();
+ x.save();x.beginPath();x.rect(0,BOL,W,H-BOL);x.clip();sunucu(t);x.restore();x.globalAlpha=1;di(0,BOL-5,W,10,MER);if(SAHNE.ust)SAHNE.ust(t);altyazi(t);ustbilgi();
  const g=Math.floor(t*10);x.globalCompositeOperation='overlay';x.fillStyle=x.createPattern(gren,'repeat');x.save();const ox=rnd(g)*256,oy=rnd(g+9)*256;x.translate(-ox,-oy);x.fillRect(0,0,W+256,H+256);x.restore();x.globalCompositeOperation='source-over';
  return c.toDataURL('image/jpeg',.95).split(',')[1]};
 window.denetle=()=>[];

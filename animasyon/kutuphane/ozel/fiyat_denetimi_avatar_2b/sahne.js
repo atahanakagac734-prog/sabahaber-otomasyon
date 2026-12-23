@@ -44,19 +44,24 @@ function A(t){duvar(-300,1500);lambalar(-100);rafli(60,960,[600,790]);
  balon(bx,by,g,t,ger);if(fl>0&&fl<.28){x.globalAlpha=(1-fl/.28)*.8;isik(300,640,420,'255,255,255',1);x.globalAlpha=1}
  if(ger>0)for(let i=0;i<9;i++){const a=i*.698+.2,q=((t*2.3+i*.37)%1);x.globalAlpha=ger*(1-q);ciz(bx+Math.cos(a)*(R*1.02+20+q*36),by+Math.sin(a)*(R*.9+20+q*36),bx+Math.cos(a)*(R*1.02+48+q*40),by+Math.sin(a)*(R*.9+48+q*40),9,KREM)}x.globalAlpha=1}
 // ---------- 1: bildirim
-function Ff(t){const O=P;duvar(O);lambalar(O);const c1=kb('s2',6)+.15,c2=kb('s2',0)+.3,c3=kb('s2',9)+.05;
+const AC=kb('s2',4)+.08,FO=kb('s2',6)+.15,BI=kb('s2',9)+.12,VAR=BI+1.02;     // uygulama açılır, fotoğraf, gönder, bildirim binaya varır
+function ekran(t){di(-64,-116,128,250,'#BFE0E6');for(let i=0;i<6;i++)rr(-50+(i%3)*37,-88+Math.floor(i/3)*40,26,26,7,['#fff','#8FC3CF','#fff','#8FC3CF','#fff','#8FC3CF'][i]);const o=eio((t-AC)/.3),b=mix(1,.86,Math.exp(-(((t-AC)/.07)**2)));
+ grup(0,mix(36,0,o),0,o>0?1:b,()=>{const w=mix(30,64,o),h=mix(30,125,o);rr(-w,-h,2*w,2*h,mix(16,2,o),o>.02?'#EAF3EE':TUR);if(o<.6){x.globalAlpha=1-o/.6;rr(-w,-h,2*w,2*h,mix(16,2,o),TUR);met('HFA',0,1,24,'#fff');x.globalAlpha=1}});
+ if(o>.6){x.globalAlpha=(o-.6)/.4;di(-64,-116,128,31,TUR);met('HFA',0,-99,19,'#fff');di(-64,-85,128,113,'#C7DBD0');di(-64,-2,128,9,'#F7FBF8');grup(0,-2,0,.46,URUN.yag);etk(0,9,.64);const z=mix(57,45,eio((t-FO+.35)/.35));x.lineWidth=3.4;x.strokeStyle='#fff';for(const[s,u]of[[-1,-1],[1,-1],[-1,1],[1,1]]){x.beginPath();x.moveTo(s*z,-30+u*(z-14));x.lineTo(s*z,-30+u*z);x.lineTo(s*(z-14),-30+u*z);x.stroke()}
+  const f=t-FO;if(f>0&&f<.3){x.globalAlpha=1-f/.3;di(-64,-85,128,113,'#fff');x.globalAlpha=1}
+  const g=t>BI;grup(0,60,0,g?1-.1*Math.exp(-(t-BI)*8):1,()=>{rr(-54,-18,108,36,10,g?TUR:MER);met(g?'GÖNDERİLDİ':'BİLDİR',0,1,g?15:20,'#fff')});x.globalAlpha=1}}
+// gönderilen bildirim: sunucunun telefonundan çıkar, iki ekranın sınırını aşıp Bakanlığa uçar
+const bz=u=>{const v=1-u,f=(a,b,c,d)=>v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d;return[f(285,20,330,820),f(1400,1010,300,560)]};
+function gonder(t){const l=t-BI;if(l<=0||t>VAR+.02)return;
+ if(l<.45)for(let i=0;i<3;i++){const q=cl((l-i*.07)/.36);if(q>0&&q<1){x.globalAlpha=1-q;x.beginPath();x.arc(285,1415,60+150*eo(q),0,7);x.lineWidth=12*(1-q)+2;x.strokeStyle=i%2?HAR:KREM;x.stroke()}}
+ const U=q=>eio(cl((q-BI)/(VAR-BI)))*.55+.45*cl((q-BI)/(VAR-BI))**1.3,u=U(t);x.lineCap='round';for(let i=1;i<15;i++){const a=U(t-i*.028),b=U(t-i*.028-.016);if(a<=0)break;const A=bz(a),B=bz(b);x.globalAlpha=.9*(1-i/15);ciz(...A,...B,11*(1-i/17),i%2?KREM:HAR)}x.lineCap='butt';x.globalAlpha=1;
+ const p=bz(u),n=bz(Math.min(1,u+.01)),m=bz(Math.max(0,u-.01)),s=mix(.5,1.9,eo(l/.3))*mix(1,.45,ei((u-.6)/.4));grup(p[0],p[1],Math.atan2(n[1]-m[1],n[0]-m[0]),s,()=>{po([[-46,-34],[56,0],[-46,34],[-26,0]],KREM);po([[-26,0],[56,0],[-46,34]],'#C9D8E0');po([[-26,0],[56,0],[-30,12]],'#9DB4C0')})}
+function Ff(t){const O=P;duvar(O);lambalar(O);const c2=kb('s2',0)+.3;
  // bakanlık binası
  const e=eo((t-c2+.35)/.4),bx=O+820;x.save();x.beginPath();x.rect(O,0,1130,YR);x.clip();x.translate(0,(1-e)*560);po([[bx-215,600],[bx+215,600],[bx,490]],KREM);da(bx,560,22,MER);di(bx-215,600,430,74,LAC);met('TİCARET BAKANLIĞI',bx,639,38,KREM);di(bx-196,674,392,YR-674,'#E8DCC2');for(let i=0;i<5;i++)rr(bx-186+i*83,682,38,YR-690,6,KREM);rr(bx-34,800,68,130,8,'#8A5238');di(bx-225,YR-18,450,18,'#CDBE9D');x.restore();
- // telefon
- const a=eo((t-kb('s2',0)+.3)/.45),px=O+300,py=mix(1300,672,a);grup(px,py,-.04+.012*Math.sin(t*2),1,()=>{rr(-152,-272,304,620,38,'#0D2234');rr(-136,-254,272,600,26,'#EAF3EE');
-  x.save();x.beginPath();x.roundRect(-136,-254,272,600,26);x.clip();di(-136,-254,272,66,TUR);met('HFA',0,-219,40,'#fff');di(-136,-188,272,240,'#C7DBD0');di(-136,-10,272,18,'#F7FBF8');grup(0,-10,0,.98,URUN.yag);etk(0,14,1.35);
-  const od=1-eio((t-c1+.35)/.35),z=mix(96,122,od);x.lineWidth=7;x.strokeStyle='#fff';for(const[s,u]of[[-1,-1],[1,-1],[-1,1],[1,1]]){x.beginPath();x.moveTo(s*z,-68+u*(z-30));x.lineTo(s*z,-68+u*z);x.lineTo(s*(z-30),-68+u*z);x.stroke()}
-  const f=t-c1;if(f>0&&f<.3){x.globalAlpha=1-f/.3;di(-136,-188,272,240,'#fff');x.globalAlpha=1}
-  const ba=t>c3-.05?1-.08*Math.exp(-(t-c3)*9):1;grup(0,104,0,ba,()=>{rr(-112,-36,224,72,20,t>c3?TUR:MER);met(t>c3?'BİLDİRİLDİ':'BİLDİR',0,3,t>c3?34:42,'#fff')});x.restore();rr(-44,-266,88,16,8,'#0D2234')});
- // basan parmak
- const q=eio((t-c3+.45)/.38)*(1-eio((t-c3-.12)/.3));if(q>0){x.save();x.translate(px+mix(260,40,q),mix(1060,792,q));x.rotate(-.5);rr(-26,0,52,230,26,TN);rr(-16,8,32,34,14,'#F0C6A2');x.restore()}
- // giden bildirim
- const u=cl((t-c3-.05)/.45);if(u>0&&u<1){const s=eio(u),X_=mix(px+60,bx,s),Y_=mix(760,560,s)-190*Math.sin(s*3.14);for(let i=1;i<6;i++){const s2=eio(cl(u-i*.05));x.globalAlpha=.5*(1-i/6);da(mix(px+60,bx,s2),mix(760,560,s2)-190*Math.sin(s2*3.14),9,KREM)}x.globalAlpha=1;grup(X_,Y_,-.4+s*1.1,1.2,()=>{po([[-44,-6],[46,-34],[6,36],[-6,8]],KREM);po([[-6,8],[46,-34],[6,36]],'#D9E4EA')})}onay(bx,560,t-c3-.48,44);
+ // telefon: sunucunun elindeki ekranın büyütülmüş hâli
+ const a=eo((t-kb('s2',0)+.3)/.45),px=O+300,py=mix(1300,672,a);grup(px,py,-.04+.012*Math.sin(t*2),1,()=>{rr(-152,-272,304,620,38,'#0D2234');x.beginPath();x.roundRect(-136,-254,272,600,26);x.clip();x.translate(0,-10);x.scale(2.125,2.125);ekran(t)});
+ onay(bx,560,t-VAR,44);
  const h=asma((t-kb('s2',1))/.3,.8);if(h>0)grup(O+770,436,0,h,()=>{rr(-245,-36,490,72,18,HAR);met('HFA uygulaması, ücretsiz',0,3,36,LAC,800)})}
 // ---------- 2: haber ekranı ve denetçiler
 function B(t){const O=2*P;duvar(O);lambalar(O);const a=kb('s3',2),l=t-a;
@@ -111,11 +116,13 @@ const kam=t=>gec.reduce((s,a)=>s+P*eio((t-a)/.52),0)+Math.sin(t*.5)*5;
 function sahne(t){const C_=kam(t),y=1.013+.012*Math.sin(t*.45);x.save();x.translate(540,600);x.scale(y,y);x.translate(-540-C_,-600);
  [A,Ff,B,Dd,Ee].forEach((f,i)=>{if(Math.abs(i*P-C_)<P-40)
   {x.save();x.beginPath();x.rect(i*P-(i?70:400),-100,P+(i>3?600:i?0:330),1200);x.clip();f(t);di(i*P-70-(i?0:330),YR,P+(i>3?600:330),200,'#4A7F78');di(i*P-70-(i?0:330),YR,P+(i>3?600:330),10,'#3B6A66');if(i)di(i*P-70,0,16,YR,'#5E8580');x.restore()}});x.restore();kapanis(t)}
-// ---------- sunucunun oyunu (Atahan: eller sürekli oynamasın). Eller masada durur; videoda sadece iki sakin el hareketi var.
+// ---------- sunucunun oyunu (Atahan: sürekli oynamasın ama donuk da durmasın). Her cümlede tek, yerinde bir hareket; aralarda eller masada.
+// Telefonu masadan alır, uygulamayı açar, gönderir, geri bırakır.
 // baş: yaw,pit,rol,kaş,gülüş,bakışx,bakışy,çatık. el: x,y,açı, işaret,orta,yüzük,serçe,başparmak
-const YS=[438,1688,1.22,1,1,1,1,.4],YG=[642,1694,-1.22,1,1,1,1,.4],k=kb;
-var SAHNE={kategori:'EKONOMİ',kaynak:'TRT Haber, Ticaret Bakanlığı',kes:[0,KON.sure],yazi:[],ciz:sahne,sunucu:{
- bas:[[0,[0,.1,0,.7,.4,0,0,0]],[k('s1',5)-.1,[.06,.05,.02,.9,.8,0,0,0]],[k('s2',0)-.1,[-.18,.05,-.02,.3,.5,0,0,0],.5],[k('s2',5),[.12,.1,.02,.5,.5,.1,-.2,0],.5],
-  [k('s3',0)-.1,[0,0,0,.2,.3,0,0,0],.5],[k('s4',0)-.1,[-.15,.05,-.02,.4,.3,0,0,0],.5],[k('s5',0)-.1,[0,0,.01,.1,0,0,0,.6],.5],[PAT-.03,[0,.15,0,1.1,.2,0,0,0],.2],[k('s5',5)-.1,[.22,.2,.02,.9,.3,.2,-.4,0],.5],[k('s5',8),[0,0,0,.4,.3,0,0,.1],.5],[k('s6',0)-.1,[0,.08,-.02,.8,1,0,0,0],.4]],
- sol:[[0,YS]],
- sag:[[0,YG],[k('s5',5)-.3,[850,1385,.1,1,.05,.05,.05,.1],.6],[k('s5',8)-.1,YG,.6],[k('s6',0)-.2,[838,1420,.95,.05,.05,.05,.05,1],.5]]}};
+const YS=[438,1688,1.22,1,1,1,1,.4],YG=[642,1694,-1.22,1,1,1,1,.4],k=kb,AL=k('s2',0)-.12,BR=k('s3',0)+.42,AV=(x_,y_,r)=>[x_,y_,r,1,1,1,1,1],DOK=(dx,dy)=>[432+dx,1494+dy,-1.12,1,.05,.05,.05,.2],UZ=DOK(22,14);
+var SAHNE={kategori:'EKONOMİ',kaynak:'TRT Haber, Ticaret Bakanlığı',kes:[0,KON.sure],yazi:[],ciz:sahne,ust:gonder,telefon:{x:300,al:AL,birak:BR,ekran},sunucu:{
+ bas:[[0,[0,.1,0,.7,.4,0,0,0]],[k('s1',2)-.1,[.18,.2,.02,.9,.3,.2,-.4,0],.4],[k('s1',5)-.1,[0,.05,-.02,.9,.8,0,0,0]],[AL-.25,[-.4,-.35,-.05,.2,.5,-.6,.7,0],.35],[k('s2',1),[-.1,.05,-.02,.5,.7,0,0,0],.4],[AC-.35,[-.42,-.2,-.05,.3,.5,-.7,.5,0],.3],[k('s2',5)+.05,[-.05,0,-.02,.6,.6,0,0,0],.4],[k('s2',9)-.2,[-.4,-.2,-.05,.4,.6,-.7,.5,0],.3],[BI+.15,[-.3,.45,-.05,1,.9,-.5,-.8,0],.3],[BI+.6,[.12,.45,.03,1,1,.4,-.9,0],.4],
+  [k('s3',0)-.05,[-.1,0,0,.2,.4,-.2,.2,0],.4],[k('s3',3)-.1,[.2,.1,.02,.5,.3,0,0,0],.45],[k('s4',0)-.1,[-.12,.05,-.02,.3,.3,0,0,0],.5],[k('s4',2)-.1,[.1,.05,.03,.8,.4,0,0,0]],[k('s5',0)-.1,[0,0,.01,.1,0,0,0,.6],.5],[PAT-.03,[0,.15,0,1.1,.2,0,0,0],.2],[k('s5',5)-.1,[.22,.2,.02,.9,.3,.2,-.4,0],.5],[k('s5',8),[0,0,0,.4,.3,0,0,.1],.5],[k('s6',0)-.1,[0,.08,-.02,.8,1,0,0,0],.4]],
+ sol:[[0,YS],[AL-.42,[300,1700,.3,1,1,1,1,.8],.4],[AL,[285,1536,-.05,1,1,1,1,1],.5],[BI+.02,[285,1522,-.09,1,1,1,1,1],.16],[BI+.3,[285,1536,-.05,1,1,1,1,1],.35],[BR-.45,[300,1700,0,1,1,1,1,1],.45],[BR+.05,YS,.4],[k('s5',1)-.1,[322,1560,.28,1,1,1,1,1],.5],[k('s5',3)-.05,[214,1470,.05,1,1,1,1,1],.6],[PAT+.35,YS,.5]],
+ sag:[[0,YG],[k('s1',1)+.1,AV(832,1440,.42),.5],[k('s1',5)+.1,YG,.5],[AC-.5,UZ,.42],[AC-.07,DOK(0,0),.09],[AC+.06,UZ,.2],[k('s2',7)-.2,DOK(34,22),.3],[BI-.07,DOK(0,0),.09],[BI+.08,UZ,.2],[BI+.4,YG,.5],
+  [k('s3',3)-.2,AV(842,1450,.5),.5],[k('s3',5)+.5,YG,.5],[k('s4',2)-.2,[838,1400,.08,1,1,1,.05,.05],.45],[k('s4',7)-.05,YG,.5],[k('s5',1)-.1,AV(758,1560,-.28),.5],[k('s5',3)-.05,AV(866,1470,-.05),.6],[PAT+.35,[850,1385,.1,1,.05,.05,.05,.1],.6],[k('s5',8)-.1,YG,.6],[k('s6',0)-.2,[838,1420,.95,.05,.05,.05,.05,1],.5]]}};
