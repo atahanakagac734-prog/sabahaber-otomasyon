@@ -17,7 +17,7 @@ Kullanım (reel-studio klasöründe):
 
 Bülten dosyası şöyle olmalı:
 {
-  "tur": "sabah",                         (sabah, ogle ya da aksam)
+  "tur": "sabah",                         (ogle, aksam ya da gece; eski: sabah)
   "tarih": "2026-12-14",                  (bugünün tarihi olmalı)
   "kanca": "Kadıköy'deki maçta kazanan kim?",   (isteğe bağlı, en fazla 50 karakter: girişte görünen
                                            merak cümlesi; cevabı/başlığı vermez, doğru ve abartısız olur)
@@ -101,7 +101,7 @@ def hata(mesaj):
     sys.exit(1)
 
 
-TUR_ADLARI = {"sabah": "SABAH", "ogle": "ÖĞLE", "aksam": "AKŞAM"}
+TUR_ADLARI = {"sabah": "SABAH", "ogle": "ÖĞLE", "aksam": "AKŞAM", "gece": "GECE"}
 
 
 def font_bul(tur):
@@ -141,7 +141,7 @@ def dogrula(b, tarih_kontrol=True):
         if alan not in b:
             hata(f"haber.json içinde '{alan}' yok.")
     if b["tur"] not in TUR_ADLARI:
-        hata("tur 'sabah', 'ogle' ya da 'aksam' olmalı.")
+        hata("tur 'ogle', 'aksam', 'gece' ya da 'sabah' olmalı.")
     if tarih_kontrol and b["tarih"] != datetime.date.today().isoformat():
         hata(f"tarih bugünün tarihi değil: {b['tarih']} (bugün {datetime.date.today().isoformat()}).")
     if b.get("slayt_serbest"):
@@ -403,7 +403,7 @@ def main():
         f.append(yazi("Takip et", "kalin", 120, MUREKKEP, 60, 640, bas + 0.1, bit))
         kayan_kutu(60, 810, 640, 96, V, bas + 0.2, bit)
         f.append(yazi("@sabahabertr", "kalin", 72, MUREKKEP, 84, 820, bas + 0.3, bit, golge=False))
-        f.append(yazi("08:30  ·  13:30  ·  19:30", "kalin", 44, I2, 60, 960, bas + 0.4, bit))
+        f.append(yazi("12:30  ·  18:00  ·  21:30", "kalin", 44, I2, 60, 960, bas + 0.4, bit))
         kareler.append(("kare-son.png", sure - 0.3))
 
         # Arka planlar: giriş ve son hareketli degrade, haberlerde konuyla ilgili görüntüler

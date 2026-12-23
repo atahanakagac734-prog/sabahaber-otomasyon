@@ -102,7 +102,7 @@ Bir İngilizce animasyon dersindeki ilkeler kalıcı kural oldu. Hepsi kodla uyg
 - Kazalar, şiddet ve çocuklar içeren görüntüleri kullanma.
 
 ## Otomatik haber paylaşımı (@sabahabertr)
-Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay beklemeden yapılır (Atahan'ın isteği, 13 Aralık 2026; 13:30 öğle bülteni 14 Aralık 2026'da eklendi). Kurallar:
+Rutin üç bülten 12:30, 18:00 ve 21:30'da (Türkiye saati) onay beklemeden paylaşılır (onaysız paylaşım: Atahan'ın isteği, 13 Aralık 2026; prime time saatleri: 23 Aralık 2026, önceki saatler 08:30, 13:30, 19:30). Kurallar:
 - Windows Görev Zamanlayıcı 08:00 ve 19:00'da `araclar\otomatik-calistir.cmd` dosyasını çalıştırır; o da Claude'u `araclar\otomatik-haber.md` talimatıyla başlatır. Kurulum ve kaldırma: `araclar\zamanlama-kur.ps1`.
 - Açma/kapama anahtarı: `instagram\otomatik.txt`. İlk satırında `ACIK` yazıyorsa çalışır, başka bir şey yazıyorsa ya da dosya yoksa hiçbir şey paylaşılmaz. Bu dosyayı sadece Atahan'ın isteğiyle değiştir.
 - Haber AA, TRT Haber, TRT Spor, BBC (Türkçe dahil), Reuters, AP, DW, resmi kurum sitesi (`.gov.tr`) ya da TFF'de yayımlandıysa o tek kaynak yeterlidir, ikinci kaynak aranmaz (Atahan'ın kuralı, 14 Aralık 2026; `ig_yukle.py` içindeki `TEK_KAYNAK_YETERLI`). Diğer güvenilir sitelerdeki haberler en az 2 sitede ve en az 2 bağımsız kökende doğrulanır (`GUVENILIR_ALANLAR`; aynı ajansı aktaran siteler tek köken sayılır). Kaynaklar çelişirse ya da konu hassassa paylaşım yapılmaz. Bu istisna sadece rutin bülten içindir.
@@ -111,13 +111,13 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
 - Maç haberi her bültende verilmez, sadece derbi, milli maç, Türk takımlarının Avrupa kupası maçları ve final gibi büyük maçlarda verilir (Atahan'ın kuralı, 14 Aralık 2026). Transfer, istifa, rekor gibi maç dışı spor haberleri seçilebilir.
 - Siyasi haber yapılmaz (Atahan'ın kuralı): siyasetçi ziyaretleri, görüşmeleri, açıklamaları, zirveler, seçimler, partiler.
 - Seçilmeyecek diğer konular: son dakika ve sonucu belli olmayan olaylar, iddialar, soruşturma/dava/gözaltı, ölüm ve şiddet, çocuklar, sağlık iddiaları, yatırım yorumu.
-- Günde en fazla 3 otomatik paylaşım, aralarında en az 4 saat; sadece 08:00-09:30, 13:00-14:30 ve 19:00-20:30 arasında.
+- Günde en fazla 3 otomatik paylaşım, aralarında en az 2,5 saat; sadece 12:00-13:30, 17:30-19:00 ve 21:00-22:30 arasında.
 - Videolar `araclar\bulten_ritim.py` (Ritim formatı; hata verirse yedek `araclar\haber_video.py`) ile kredi harcamadan, kendi cümlelerimizle ve başkasının görüntüsü kullanılmadan yapılır.
 - Her çalışma `instagram\otomatik-gunluk.md` ve `instagram\otomatik-calisma.log` dosyalarına yazılır; paylaşımlar `instagram\log.md`'ye "Reel otomatik" olarak kaydedilir.
 - Otomatik akış `.env.local`, `instagram\otomatik.txt` ve `araclar\` dosyalarını değiştirmez, bir kontrolde durursa tekrar denemez.
 
 ## Tekli haber modu (Atahan'ın kararı, 17 Aralık 2026; GEÇİCİ, Atahan değiştirene kadar)
-- Atahan ikinci bir komut verene kadar rutin bültenlerin (08:30, 13:30, 19:30) her biri 3-4 haber yerine **tek haberlik** Reel olur, ortalama ~20 sn (çeşitli kalıpta sesli kanca, habere uygun animasyon). Sebep: tekli kısa videolar daha çok izlenme ve izlenme süresi alıyor; büyük rakam ve "kim ne kadar" merakı olan haberler iyi, maç sonucu ve hava haberleri zayıf.
+- Atahan ikinci bir komut verene kadar rutin bültenlerin (12:30, 18:00, 21:30) her biri 3-4 haber yerine **tek haberlik** Reel olur, ortalama ~20 sn (çeşitli kalıpta sesli kanca, habere uygun animasyon). Sebep: tekli kısa videolar daha çok izlenme ve izlenme süresi alıyor; büyük rakam ve "kim ne kadar" merakı olan haberler iyi, maç sonucu ve hava haberleri zayıf.
 - Süresiz kural değil, geri alınabilir: anahtar `instagram/tek-haber.txt` (ilk satırı `ACIK` ise tekli, başka bir şey yazıyorsa ya da dosya yoksa eski 3-4 haberli format). Araçlar (`haber_video.py`, `ig_yukle.py`) bu dosyaya bakar. Dosyayı sadece Atahan'ın isteğiyle değiştir. (16 Aralık denemesi aynı modun ilk günüydü.)
 - "İşe yarar" haber/mini rehber (Atahan'ın isteği, 17 Aralık 2026: "çok izleniyor"): günlük hayatta işe yarayan içerik (ör. VPN rehberi, fatura/abonelik/telefon ipucu, resmi bir başvuruyu nasıl yaparsın) arada serpiştirilir. "Arada" yerine 18 Aralık 2026'dan itibaren **her gün en az 1 işe yarar video** (aşağıdaki "Günlük geri bildirim kuralları"). Uygun ve doğrulanmış içerik yoksa uydurulmaz, ama gün o içerik aranmadan geçmez. Doğruluk ve kaynak kuralları aynen geçer: rehberdeki her adım güvenilir kaynakta (resmi kurum, AA, TRT, BBC vb.) yazmalı, `Kaynak:` satırı şart, sağlık/yatırım tavsiyesi ve hukuka aykırı yöntem (ör. engeli aşma hilesi) yok. Günlükte `[ISE YARAR]` etiketi.
 - Günlükte `[TEK HABER]` etiketi; sonuçlar eski formatla karşılaştırılır. Ayrıntı: `araclar/otomatik-haber.md` 2-0.
@@ -160,7 +160,7 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - Slaytlar hızlı geçer (yazı okuma süresinin en çok %75'i kadar, cümle erken gelir); kapanış "Takip et" ekranı en fazla ~1 sn sürer. Aracın sabitleri: `OKUMA_ORAN_UST`, `SON_V`.
 
 ## Bulutta çalışma (13 Aralık 2026'dan itibaren)
-- Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (08:30 sabah özeti, 13:30 öğle bülteni, 19:30 akşam bülteni, Türkiye saati). Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa öğle bülteni atlanır. Talimat: `araclar/otomatik-haber.md`.
+- Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (12:30 öğle bülteni, 18:00 akşam bülteni, 21:30 gece bülteni, Türkiye saati). Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa öğle bülteni atlanır. Talimat: `araclar/otomatik-haber.md`.
 - Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, GEMINI_API_KEY). Bunları asla yazdırma veya dosyaya koyma.
 - Açma/kapama anahtarı `instagram/otomatik.txt` (depoda). Sadece Atahan'ın isteğiyle değiştir.
 - Her bülten videosunun en altında kayan bir piyasa şeridi olur: dolar, euro ve gram altın satış fiyatları, video üretildiği anda çekilir (Atahan'ın kuralı, 13 Aralık 2026). Fiyat alınamazsa şerit gösterilmez; uydurma fiyat yazılmaz.
