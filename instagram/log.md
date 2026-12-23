@@ -67,3 +67,7 @@
 - 2026-12-23 13:32 | @sabahabertr | Story otomatik | medya id 18087767087358949 | Yılbaşı için rezervasyon yapacaksan ödemeden önce şunlara bak.
 - 2026-12-23 13:32 | YouTube SabaHaber | YouTube Short otomatik | video id EjcvzXI6wCo | Yılbaşı için rezervasyon yapacaksan ödemeden önce şunlara bak.
 - 2026-12-23 13:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b2ba33297ccd0c07eeb2b9c (buffer) | Yılbaşı için rezervasyon yapacaksan ödemeden önce şunlara bak.
+- 2026-12-23 19:31 | @sabahabertr | Reel otomatik | medya id 18122446703176567 | Akşam bülteni, 23 Aralık
+- 2026-12-23 19:32 | @sabahabertr | Story otomatik | medya id 17923583568540194 | Akşam bülteni, 23 Aralık
+- 2026-12-23 19:32 | YouTube SabaHaber | YouTube Short otomatik | video id wHTzh9OklLM | Akşam bülteni, 23 Aralık
+- 2026-12-23 19:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b2bf7b19861242f57509270 (buffer) | Akşam bülteni, 23 Aralık
