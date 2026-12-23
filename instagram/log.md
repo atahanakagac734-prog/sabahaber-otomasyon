@@ -73,3 +73,5 @@
 - 2026-12-23 19:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b2bf7b19861242f57509270 (buffer) | Akşam bülteni, 23 Aralık
 - 2026-12-23 22:39 | @sabahabertr | Reel | medya id 17996594322092098 | Markette fiyatı şişirilmiş ürün gördüysen şikayet edebilirsin.
 - 2026-12-23 22:40 | @sabahabertr | Story | medya id 18122319544807905 | Markette fiyatı şişirilmiş ürün gördüysen şikayet edebilirsin.
+- 2026-12-23 22:53 | YouTube SabaHaber | YouTube Short | video id JAQmCb2TKeI | Markette fiyatı şişirilmiş ürün gördüysen şikayet edebilirsin.
+- 2026-12-23 22:53 | TikTok SabaHaber | TikTok | publish id 6b2c26b12880381f190d1dfa (buffer) | Markette fiyatı şişirilmiş ürün gördüysen şikayet edebilirsin.
