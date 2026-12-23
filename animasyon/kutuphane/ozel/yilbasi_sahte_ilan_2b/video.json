@@ -1,0 +1,39 @@
+{
+  "muzik": "piyano",
+  "tohum": "yilbasi-sahte-ilan",
+  "kapak_sn": 2.3,
+  "seslendirme": [
+    {"ad": "kanca", "bas": 0.1, "metin": "Gördüğün yılbaşı ilanı sahte olabilir.", "heyecan": true},
+    {"ad": "kopya", "bas": 2.95, "metin": "Otelin adını ve fotoğrafını kopyalıyorlar.", "heyecan": false},
+    {"ad": "kapora", "bas": 7.25, "metin": "Kişisel hesaba kapora isteniyorsa, temkinli ol.", "heyecan": false},
+    {"ad": "menu", "bas": 11.45, "metin": "Menüyü ve kişi başı ücreti önceden öğren.", "heyecan": false},
+    {"ad": "iptal", "bas": 15.95, "metin": "İptal ve iade koşullarını baştan sor.", "heyecan": false},
+    {"ad": "kapanis", "bas": 20.22, "metin": "SabaHaber'i takip et.", "heyecan": false}
+  ],
+  "sesler": [
+    [1.2, "tikirti", 0.35, 0.5],
+    [2.72, "whoosh", 0.6],
+    [3.17, "pat", 0.9],
+    [3.5, "whoosh", 0.5],
+    [4.68, "deklansor", 0.9],
+    [5.0, "pop", 0.6],
+    [5.6, "whoosh", 0.4],
+    [5.96, "whoosh", 0.35],
+    [6.95, "whoosh", 0.45],
+    [8.98, "kapi", 0.9],
+    [9.0, "vurus", 0.8],
+    [9.15, "pop", 0.5],
+    [11.2, "whoosh", 0.5],
+    [12.2, "tink", 0.7],
+    [13.05, "tik", 0.7],
+    [13.55, "tik", 0.7],
+    [14.05, "tik", 0.7],
+    [15.7, "whoosh", 0.5],
+    [16.5, "kagit", 0.7],
+    [17.35, "tik", 0.7],
+    [17.75, "tik", 0.7],
+    [18.05, "whoosh", 0.45],
+    [18.7, "zil", 0.4],
+    [20.15, "whoosh", 0.6]
+  ]
+}
