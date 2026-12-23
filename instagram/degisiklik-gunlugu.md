@@ -72,3 +72,7 @@ Atahan: "Güzel, bundan sonra videoları Opus 5.6 kullanarak 2D şeklinde yap."
 | Zamanlanmış bülten görevleri (08:30, 13:30, 19:30) | Görev metnine 2B kuralı eklendi | Pixabay görüntülü eski tarz |
 
 Geri alma: iki bölümü sil, görev metinlerinden "VİDEO BİÇİMİ" paragrafını çıkar.
+
+## 23 Aralık 2026: bültenler prime time saatlerine alındı
+Atahan: "bide prime timelere geçil yapalım". 08:30, 13:30, 19:30 yerine 12:30 (öğle), 18:00 (akşam), 21:30 (gece), 24 Aralık'tan itibaren.
+Geri almak için: bu değişikliğin PR'ını geri al ve üç zamanlanmış görevin saatini ve TUR/SAAT satırını eski hâline getir (08:15 sabah, 13:15 ogle, 19:15 aksam).

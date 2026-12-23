@@ -722,7 +722,7 @@ def main():
             yapistir(kare, kutu, 60 - 400 * (1 - yumusak(p2)), 810)
         p3 = (lt - 0.45) / 0.2
         if p3 > 0:
-            yapistir(kare, metin_resmi("08:30 · 13:30 · 19:30", font("kalin", 48), I2), 60, 960,
+            yapistir(kare, metin_resmi("12:30 · 18:00 · 21:30", font("kalin", 48), I2), 60, 960,
                      alfa=yumusak(p3))
         alt_parcalar(kare, t)
         return kare
