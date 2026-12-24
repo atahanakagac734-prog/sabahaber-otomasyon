@@ -9,7 +9,7 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 - Klasör: `videolar/otomatik/<YYYY-AA-GG>-<TUR>/` (yoksa oluştur). Tüm dosyaları buraya yaz.
 - `instagram/otomatik-gunluk.md` dosyasının son 10 satırını oku; bir önceki bültende verilen haberi, yeni bir gelişme yoksa tekrar verme.
 
-**Atahan'ın istediği konu:** `instagram/istek/<YYYY-AA-GG>-<TUR>.md` dosyası varsa o bültenin haberi odur (tarama ve gündem seçimi yapılmaz); doğrulama ve diğer adımlar aynen uygulanır.
+**Atahan'ın istediği konu:** `instagram/istek/<YYYY-AA-GG>-<TUR>.md` dosyası varsa o dosyayı oku ve oradaki talimat bu dosyadan önce gelir. Dosyada `PAYLAŞMA` yazıyorsa hiçbir şey üretme ve paylaşma, günlüğe nedenini yaz ve çık.
 
 ## 2-0. TEKLİ HABER MODU (Atahan'ın kararı, 17 Aralık 2026; geçici, Atahan değiştirene kadar)
 `instagram/tek-haber.txt` dosyasının ilk satırı **ACIK** ise aşağıdaki "3-4 haber" kuralı yerine şu geçerlidir. Dosya yoksa ya da başka bir şey yazıyorsa bu bölümü yok say, eski format aynen sürer. Dosyayı sadece Atahan'ın isteğiyle değiştir. (Eskiden 16 Aralık'a bağlıydı; artık süresiz değil ama Atahan kapatana kadar açık.)

@@ -67,7 +67,7 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - 25 Aralık 2026'dan itibaren bu bölüm uygulanmaz, bültenler normal 2B'ye döner; Atahan devam isterse tarih güncellenir.
 
 ## Atahan'ın istediği bülten konusu (24 Aralık 2026 gece; SADECE o bülten)
-- 24 Aralık 2026'nın 21:30 bülteninin konusu `instagram/istek/2026-12-24-gece.md` dosyasındadır (Atahan istedi: Turabi'nin MrBeast yarışmasından ayrılması). Haber seçimi yapılmaz, o dosya uygulanır. Başka bülten ve tarihte bu bölüm yok sayılır.
+- 24 Aralık 2026'nın 21:30 bülteninin konusu `instagram/istek/2026-12-24-gece.md` dosyasındadır (Atahan istedi: Turabi'nin MrBeast yarışmasından ayrılması). **Zamanlanmış 21:30 görevi bu akşam HİÇBİR ŞEY paylaşmaz** (Atahan, 24 Aralık 20:50: "videoyu göster onaylarsam saatinde paylaş"): video üretmez, Instagram, Story, YouTube, TikTok'a yükleme yapmaz; günlüğe "gece: video onay için sohbette hazırlanıyor, görev paylaşmadı" yazıp çıkar. Videoyu sohbetteki iş parçacığı hazırlar ve Atahan'ın onayından sonra paylaşır. Başka bülten ve tarihte bu bölüm yok sayılır.
 
 ## Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026; rutin bülten ve elle haber)
 - Bir haberde bir kişiden bahsedildiğinde, adının altında farklı yazı tipi ve renkte o kişinin en çok neyle tanındığı yazılır (ör. "Warren Buffett" altında "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı"). İzleyici kişiyi tanımıyor olabilir; "Bu adam kim?" diye kaydırıp geçmesin.
