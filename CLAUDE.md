@@ -66,6 +66,9 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - Günlükte `[AVATAR]` etiketi (`[2B]` ile birlikte). Avatar aracı çalışmazsa bülten durmaz, normal 2B yapılır ve nedeni günlüğe yazılır.
 - 25 Aralık 2026'dan itibaren bu bölüm uygulanmaz, bültenler normal 2B'ye döner; Atahan devam isterse tarih güncellenir.
 
+## Atahan'ın istediği bülten konusu (24 Aralık 2026 gece; SADECE o bülten)
+- 24 Aralık 2026'nın 21:30 bülteninin konusu `instagram/istek/2026-12-24-gece.md` dosyasındadır (Atahan istedi: Turabi'nin MrBeast yarışmasından ayrılması). Haber seçimi yapılmaz, o dosya uygulanır. Başka bülten ve tarihte bu bölüm yok sayılır.
+
 ## Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026; rutin bülten ve elle haber)
 - Bir haberde bir kişiden bahsedildiğinde, adının altında farklı yazı tipi ve renkte o kişinin en çok neyle tanındığı yazılır (ör. "Warren Buffett" altında "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı"). İzleyici kişiyi tanımıyor olabilir; "Bu adam kim?" diye kaydırıp geçmesin.
 - Rutin bültende `haber.json`'daki `"kisi"` alanı (en fazla 70 karakter), elle haberde görselin/videonun başlık altı satırı. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır.
