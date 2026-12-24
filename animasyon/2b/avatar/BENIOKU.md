@@ -1,5 +1,5 @@
 # Avatarlı bölünmüş ekran (deneme, 23 Aralık 2026)
-Üst yarıda haberi anlatan çizim, alt yarıda konuşan sunucu. İlk video 23 Aralık 2026'da Atahan'ın onayıyla paylaşıldı. Avatar 24 Aralık 2026'da baştan çizildi (Atahan: "avatara özen göster, gerçekten güzel olsun"). Rutin bültende sadece Atahan isterse kullanılır (hangi günler: CLAUDE.md "Avatarlı bülten").
+Üst yarıda haberi anlatan çizim, alt yarıda konuşan sunucu. İlk video 23 Aralık 2026'da Atahan'ın onayıyla paylaşıldı. Avatar 24 Aralık 2026'da baştan çizildi (Atahan: "avatara özen göster, gerçekten güzel olsun"). Aynı gün yarı gerçekçi yüz denendi, Atahan "çok uncanny gelio, bide kolları düzelt" dedi: karakter sade çizgi film tarzında kalır (nokta göz, dudaksız ağız, düz renk), dirsek masadan kalkar. Rutin bültende sadece Atahan isterse kullanılır (hangi günler: CLAUDE.md "Avatarlı bülten").
 
 `python3 animasyon/2b/avatar/uret.py <klasör> [--cikti <klasör>] [--kare 1,3.5,8] [--piyasa-yok]` (tam üretim 2-3 dakika). Örnek: `animasyon/kutuphane/ozel/fiyat_denetimi_avatar_2b/`.
 
