@@ -59,6 +59,13 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - Ses: Charon kancayı ve başlıkları okur, alt cümleler okunmaz (Atahan'ın 20 Aralık notu ve beğendiği 2B video böyle). Gemini cevap vermezse yedek ses yok, video müzik ve efektle çıkar.
 - 2B araç hata verir ve düzeltilemezse bülten durmaz: o sefer `bulten_ritim.py` ile eski biçimde yapılır, nedeni günlüğe yazılır.
 
+## Avatarlı bülten (Atahan'ın isteği; SADECE 24 Aralık 2026)
+- Atahan, 24 Aralık 2026: "Bugünkü videoları da böyle avatarlı yap ama avatara özen göster. Gerçekten güzel olsun. Bakalım nasıl olacak."
+- **24 Aralık 2026'nın 18:00 ve 21:30 bültenleri** bölünmüş ekranla yapılır: üstte haberi anlatan 2B çizim, altta konuşan avatar. Araç `python3 animasyon/2b/avatar/uret.py <klasör>`, adımlar `animasyon/2b/avatar/BENIOKU.md` "Rutin bültende kullanım". O gün için `animasyon/2b/uret.py`'nin yerine geçer; model yine Opus 5.6.
+- Bu biçimde cümlelerin tamamı seslendirilir ("sadece kanca/başlık okunur" kuralı uygulanmaz) ve konuşulan cümle altyazı olarak görünür. Haber seçimi, doğrulama, metin kontrolü, piyasa şeridi, saatler, paylaşım ve onay kuralları aynen geçer.
+- Günlükte `[AVATAR]` etiketi (`[2B]` ile birlikte). Avatar aracı çalışmazsa bülten durmaz, normal 2B yapılır ve nedeni günlüğe yazılır.
+- 25 Aralık 2026'dan itibaren bu bölüm uygulanmaz, bültenler normal 2B'ye döner; Atahan devam isterse tarih güncellenir.
+
 ## Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026; rutin bülten ve elle haber)
 - Bir haberde bir kişiden bahsedildiğinde, adının altında farklı yazı tipi ve renkte o kişinin en çok neyle tanındığı yazılır (ör. "Warren Buffett" altında "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı"). İzleyici kişiyi tanımıyor olabilir; "Bu adam kim?" diye kaydırıp geçmesin.
 - Rutin bültende `haber.json`'daki `"kisi"` alanı (en fazla 70 karakter), elle haberde görselin/videonun başlık altı satırı. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır.

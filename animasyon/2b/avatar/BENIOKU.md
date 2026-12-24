@@ -1,7 +1,7 @@
 # Avatarlı bölünmüş ekran (deneme, 23 Aralık 2026)
-Üst yarıda haberi anlatan çizim, alt yarıda konuşan sunucu. İlk video 23 Aralık 2026'da Atahan'ın onayıyla paylaşıldı. Rutin bültende sadece Atahan isterse kullanılır.
+Üst yarıda haberi anlatan çizim, alt yarıda konuşan sunucu. İlk video 23 Aralık 2026'da Atahan'ın onayıyla paylaşıldı. Avatar 24 Aralık 2026'da baştan çizildi (Atahan: "avatara özen göster, gerçekten güzel olsun"). Rutin bültende sadece Atahan isterse kullanılır (hangi günler: CLAUDE.md "Avatarlı bülten").
 
-`python3 animasyon/2b/avatar/uret.py <klasör> --cikti <klasör> [--kare 1,3.5,8]` (tam üretim yaklaşık 1 dakika). Örnek: `animasyon/kutuphane/ozel/fiyat_denetimi_avatar_2b/`.
+`python3 animasyon/2b/avatar/uret.py <klasör> [--cikti <klasör>] [--kare 1,3.5,8] [--piyasa-yok]` (tam üretim 2-3 dakika). Örnek: `animasyon/kutuphane/ozel/fiyat_denetimi_avatar_2b/`.
 
 - `video.json`: `seslendirme` sırayla okunur, zamanlar kendiliğinden hesaplanır. `/` altyazı sayfasını böler, `{2 milyon|iki milyon}` ekranda birinciyi yazar, ikinciyi okur. `sesler` ve `kapak` anı kelimeye bağlanabilir: `"s4:3+0.1"` = s4 cümlesinin 3. kelimesi (0'dan sayılır) + 0,1 sn.
 - `sahne.js`: `SAHNE.ciz(t)` üst yarıyı çizer (görünür alan y 390..925). `kb('s4',4)` kelimenin başladığı an.
@@ -10,3 +10,20 @@
 - `SAHNE.telefon` ({x, al, birak, ekran}) sunucuya masadan telefon aldırır, `SAHNE.ust(t)` iki yarının üstüne çizer (ör. telefondan yukarı uçan bildirim).
 - `video.json`'da cümleye `"ara": 0.55` yazılırsa sonrasında o kadar beklenir.
 - `hizala.py` harflerin zamanını sesten bulur, ağız şeklini çıkarır; ek paket gerekmez. Gemini ses vermezse video üretilmez, çünkü sunucu sessiz kalamaz.
+
+## Rutin bültende kullanım
+1. Bülten klasörüne `yonetim.md`, `video.json`, `sahne.js` yaz. Cümleler tam seslendirilir, bu yüzden metin kısa olur: 5-6 cümle, toplam 45-55 kelime, ~20-24 sn. İlk cümle `haber.json`'daki `kanca` ile kelimesi kelimesine aynıdır, son cümle "SabaHaber'i takip et." olur. Sıra kuralı geçerli: izleyicinin işine yarayan bilgi başta.
+2. Üst yarıda haberi anlatan olay çizilir; görünür alan y 390..860 (altında 866-922 arasında piyasa şeridi, sonra altyazı var). Her cümlede yeni bir şey olur ve söylenen kelimeye bağlanır (`kb('s2',3)`). Örnekteki market sahnesi kopyalanmaz.
+3. Sunucu hazır jestlerle oynatılır, elle koordinat yazmak gerekmez:
+```js
+LAC='#12304A';MER='#F0522B';          // tema (const/let yazma)
+var SAHNE={kategori:'EKONOMİ',kaynak:'AA',kes:[0,KON.sure],yazi:[],ciz:sahne,
+ kiyafet:'lacivert',                   // lacivert | antrasit | yesil | turuncu: önceki avatarlı videodakinden farklı seç
+ vakit:'aksam',                        // pencere: aksam (18:00 bülteni) | gece (21:30 bülteni)
+ sunucu:oyun([[0,'dinlen','sicak'],[kb('s1',2),'anlat','saskin'],[kb('s2',0),'dinlen'],[kb('s2',3),'yukari','yukari'],[kb('s6',0),'onay','gulus']])};
+```
+   Jestler: `dinlen` (eller masada), `anlat`, `anlatSol`, `ikiEl`, `yukari` (üstteki çizimi gösterir), `yukariSol`, `bir`, `iki`, `uc` (sayar), `gogus`, `onay`. Yüzler: `sicak`, `anlat`, `ciddi`, `saskin`, `yukari`, `yukariSol`, `merak`, `gulus`.
+   Her cümlede en çok bir jest, jestler arasında `dinlen`; aynı jest art arda gelmez. Üzücü haberde `gulus` ve `onay` yok.
+4. `--kare` ile her cümleden en az bir kareye bak, düzelt, sonra tam üret. `video.mp4`, `kapak.jpg`, `kontrol.jpg` bülten klasörüne yazılır; `kapak` anında sunucunun gözü açık, kanca okunur olsun.
+5. Avatarın kendi çizimi (`avatar.js`) bültende değiştirilmez.
+6. Araç `seslendirme üretilemedi` derse (Gemini limiti) ya da iki düzeltmeden sonra hâlâ hata verirse bülten normal 2B ile yapılır (`animasyon/2b/uret.py`), nedeni günlüğe yazılır.

@@ -1,7 +1,7 @@
 // ortak.js - 2B haber videosu çatısı (Atahan, 22 Aralık 2026: "bundan sonra videoları Opus 5.6 kullanarak 2D şeklinde yap").
 // Haberin sahne.js dosyası `var SAHNE = {...}` tanımlar; buradaki yardımcılar orada doğrudan kullanılır. Kullanım: BENIOKU.md
 const W=1080,H=1920,PAN=1040,ZEM=1016;   // PAN: yazı panelinin üst kenarı, ZEM: yerin ekrandaki y'si. Çizim alanı y 350..PAN
-const c=document.getElementById('cikti'),x=c.getContext('2d');
+const c=document.getElementById('cikti');let x=c.getContext('2d');
 let LAC='#14213D',KREM='#FBF1DC',MER='#EF5B3F',HAR='#F5B83D',TUR='#2A8C8C',CEL='#E9E4DA',CGO='#BDB8B4',KOY='#2B3350';
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k,eo=v=>1-(1-cl(v))**3,ei=v=>cl(v)**3,eio=v=>{v=cl(v);return v*v*v*(v*(v*6-15)+10)};
 const asma=(v,m=1)=>{v=cl(v);const a=1.7*m;return 1+(a+1)*(v-1)**3+a*(v-1)**2},rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
