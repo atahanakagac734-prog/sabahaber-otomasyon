@@ -20,21 +20,25 @@ const yumusak=(px,f)=>{x.save();x.filter=`blur(${px}px)`;f();x.restore()};
 // kalınlığı değişen yuvarlak uçlu şekil: P=[[x,y,yarıçap]...]
 const boru=(P,f,e=0)=>{x.fillStyle=f;for(let i=0;i<P.length;i++){const[a,b,r]=P[i];x.beginPath();x.arc(a,b,r+e,0,7);x.fill();if(i){const[c,d,q]=P[i-1],u=Math.atan2(b-d,a-c),l=Math.hypot(a-c,b-d);if(l<1)continue;const v=Math.acos(cl((q-r)/l,-1,1));x.beginPath();for(const[X_,Y_,R,A]of[[c,d,q+e,u+v],[a,b,r+e,u+v],[a,b,r+e,u-v],[c,d,q+e,u-v]])x.lineTo(X_+Math.cos(A)*R,Y_+Math.sin(A)*R);x.closePath();x.fill()}}};
 // ---------- el: bilek (0,0), parmaklar yukarı. ac: [işaret, orta, yüzük, serçe, başparmak] 0 kapalı..1 açık. Açı büyüyünce (el yatınca) elin sırtı görünür
-const ELB=[-25,-8.5,8.5,24],ELU=[52,59,54,42],ELR=[11.5,12,11.5,10],ELA=[-.17,-.05,.07,.21],KN=2.6;
+const ELB=[-21,-7,7.5,21],ELU=[57,64,58,44],ELR=[8.9,9.3,8.9,7.7],ELA=[-.23,-.07,.09,.27],KN=2.3;
 const kat=(P,f=TEN)=>{boru(P,TKI,KN);boru(P,f)};
 function el(px,py,r,ac,yon,s=1){const q=eio((Math.abs(r)-.62)/.36),cv=mix(1,-1,q),sx=Math.abs(cv)<.45?(cv<0?-.45:.45):cv;x.save();x.translate(px,py);x.rotate(r);x.scale(s*yon*sx,s);
- const sp=mix(1,.5,q),av=e=>{boru([[0,14,23],[-8,-30,28],[-10,-56,26]],e?TKI:TEN,e);boru([[0,14,23],[8,-30,26],[9,-56,25]],e?TKI:TEN,e)};
- const bp=()=>{const o=ac[4],g=mix(.5,-.8,o),m=[-30+Math.sin(g)*27,-36-Math.cos(g)*30],u=g+mix(.4,.3,o);return[[-20,-20,17],[...m,12.5],[m[0]+Math.sin(u)*22,m[1]-Math.cos(u)*22,11]]};
- av(KN);const acik=ac[4]>=.5||q>=.5;if(acik)kat(bp());
- for(let i=3;i>=0;i--){const o=ac[i];if(o>.45){const g=ELA[i]*o*sp,l=ELU[i]*o,k=g*1.35,m=[ELB[i]+Math.sin(g)*l*.55,-72-Math.cos(g)*l*.55];kat([[ELB[i],-62,ELR[i]],[...m,ELR[i]],[m[0]+Math.sin(k)*l*.45,m[1]-Math.cos(k)*l*.45,ELR[i]-1]])}}
- av(0);if(acik)boru([bp()[0],bp()[1]],TEN,-1);
- for(let i=0;i<4;i++)if(ac[i]<=.45)kat([[ELB[i],-76,11.5],[ELB[i]+1,-54,11]]);
- if(!acik)kat([[-28,-32,15],[-8,-42,12.5],[12,-44,11]]);
+ const o=ac[4],iki=cl(ac[0]+ac[1]-ac[2]-ac[3]-1),sp=mix(1,.3,q);
+ const ayasi=e=>{x.beginPath();x.moveTo(-16,8);x.bezierCurveTo(-17,-8,-29,-16,-30,-40);x.lineTo(-30,-56);x.quadraticCurveTo(-29,-70,-17,-70);x.lineTo(17,-69);x.quadraticCurveTo(29,-68,29,-55);x.bezierCurveTo(29,-34,18,-12,16,8);x.quadraticCurveTo(0,18,-16,8);x.closePath();if(e){x.lineWidth=2*KN;x.lineJoin='round';x.strokeStyle=TKI;x.stroke()}x.fillStyle=TEN;x.fill()};
+ // başparmak avucun alt yanından çıkar, ucu hafif dışa kıvrılır
+ const g=mix(.2,-.98,o),m=[-27+Math.sin(g)*24,-32-Math.cos(g)*20],u=g+mix(.08,.34,o),bp=[[-17,-18,12.5],[...m,9.6],[m[0]+Math.sin(u)*25,m[1]-Math.cos(u)*25,8]],acik=o>=.5||q>=.5;
+ ayasi(1);if(acik)kat(bp);
+ for(let i=3;i>=0;i--){const v=ac[i];if(v>.45){const a=ELA[i]*v*sp+iki*(i==0?-.02:.13)*(i<2),l=ELU[i]*v,k=a*.72+(q>.5?.05:0),R=ELR[i],m1=[ELB[i]+Math.sin(a)*l*.52,-62-Math.cos(a)*l*.52];kat([[ELB[i],-58,R],[...m1,R-.3],[m1[0]+Math.sin(k)*l*.48,m1[1]-Math.cos(k)*l*.48,R-1.7]])}}
+ ayasi(0);if(acik){x.save();ayasi(0);boru([bp[0],[mix(bp[0][0],m[0],.75),mix(-18,m[1],.75),10]],TEN);x.restore()}
+ // avuç çizgisi ya da parmak kökleri: tek ince iz
+ x.lineCap='round';x.strokeStyle=TKO;x.lineWidth=2.2;if(q<.5&&ac[0]+ac[1]+ac[2]+ac[3]>3){x.beginPath();x.moveTo(-15,-50);x.quadraticCurveTo(-4,-36,-7,-16);x.stroke()}x.lineCap='butt';
+ for(let i=3;i>=0;i--)if(ac[i]<=.45)kat([[ELB[i],-69,9],[ELB[i]+.5,-49,8.6]]);
+ if(!acik)kat([[-22,-26,11.5],[-8,-37,9.6],[10,-39,8.4]]);
  x.restore()}
 // telefon tutan el: q 0 masada yatık .. 1 dik. Ekranı haberin SAHNE.telefon.ekran(t) işlevi çizer (merkez 0,0; 128 x 232)
-function telefonlu(px,py,r,q,t){x.save();x.translate(px,py);x.rotate(r*q);const v=mix(.2,1,q);boru([[0,14,23],[0,-26*v,30],[2,-56*v,mix(20,32,q)]],TEN);
+function telefonlu(px,py,r,q,t){x.save();x.translate(px,py);x.rotate(r*q);const v=mix(.2,1,q);boru([[0,12,19],[0,-22*v,27],[2,-54*v,mix(20,32,q)]],TEN);
  x.save();x.translate(0,mix(-14,-118,q));x.scale(1,mix(.3,1,q));rr(-72,-132,144,264,25,'#14233A');rr(-64,-116,128,232,14,'#EAF3EE');x.beginPath();x.roundRect(-64,-116,128,232,14);x.clip();SAHNE.telefon.ekran(t);x.restore();
- for(let i=0;i<4;i++){const y=mix(-22,-46-i*25,q);kat([[-84,y+2,11.5],[-62,y-1,11]])}const u=mix(-24,-62,q);kat([[38,-12,17],[60,(u-12)/2,13],[68,u,11.5]]);x.restore()}
+ for(let i=3;i>=0;i--){const y=mix(-22,-50-i*22,q),R=[9,10.2,10.4,10][i];kat([[-80,y+3,R],[-64+(i==0?-2:i==3?-3:0),y-1,R-1.2]])}const u=mix(-24,-74,q);kat([[36,-10,16],[63,mix(-12,-38,q),11.5],[67,u,9.2]]);x.restore()}
 // ---------- kol: dirsek masada durur, ön kol oradan kalkar; tek parça, dirsekte yumuşak kıvrılan ceket kolu
 function kol(yon,cx,cy,H,tel){const[A_,AK]=kiy(),sx=cx+yon*178,sy=cy+100,[hx,hy,r,...ac]=H;
  let ex=sx+yon*52,ey=1690;{const q=cl(1-(1690-hy)/130);ey-=q*Math.sqrt(Math.max(0,16900-(ex-hx)**2))}const l0=Math.hypot(ex-hx,ey-hy),L=232;if(l0>L){const k=L/l0;ex=hx+(ex-hx)*k;ey=hy+(ey-hy)*k}
@@ -44,7 +48,7 @@ function kol(yon,cx,cy,H,tel){const[A_,AK]=kiy(),sx=cx+yon*178,sy=cy+100,[hx,hy,
  boru(P.slice(3),AK,3);boru(P,AK);boru(P.map(([a,b,c])=>[a-3.5,b-5,c-5]),A_);boru(P.slice(0,2).map(([a,b,c])=>[a,b,c]),A_);
  // dirsek içi tek kıvrım
  {const m=P[8],n=[(a0[0]+b0[0])/2-m[0],(a0[1]+b0[1])/2-m[1]],k=Math.hypot(...n);if(k>14){x.lineCap='round';ciz(m[0]+n[0]/k*30,m[1]+n[1]/k*30,m[0]+n[0]/k*6,m[1]+n[1]/k*6,4,AK);x.lineCap='butt'}}
- if(!tel)el(hx,hy,r,ac,yon<0?-1:1,1.1);
+ if(!tel)el(hx,hy,r,ac,yon<0?-1:1,1.2);
  grup(w[0],w[1],u,1,()=>{rr(2,-29,25,58,9,KREM,'#D8CBB0',2);rr(-22,-34,32,68,9,A_);di(5,-31,4,62,AK)});if(tel)tel(hx,hy,r)}
 // ---------- baş: boyun kökü (0,0). q: {yaw,pit,kas,gul,bak:[x,y],kirp,sac,cat}. 23 Aralık'ta yayınlanan videonun yüzü (Atahan, 24 Aralık: "bu gövdeyle eski avatarın yüzünü birleştir")
 function bas(q,m){const{yaw=0,pit=0,kas=0,gul=0,kirp=0,sac=0,bak=[0,0],cat=0}=q,[ac,gen,dis,dil]=m,fx=yaw*34,fy=-pit*18,cn=ac*13,hx=yaw*15;
