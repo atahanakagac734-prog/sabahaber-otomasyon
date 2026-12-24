@@ -1,0 +1,23 @@
+{
+ "muzik": "nabiz",
+ "tohum": "kart-puan-2b",
+ "kapak_sn": 1.9,
+ "seslendirme": [
+  {"ad": "kanca", "bas": 0.1, "metin": "Kart puanın yanmasın! Bazılarında son hafta.", "heyecan": true},
+  {"ad": "kullan", "bas": 3.35, "metin": "Puanlarını tarihi geçmeden kullan.", "heyecan": false},
+  {"ad": "bak", "bas": 7.5, "metin": "Puan bakiyene ve son kullanım tarihine bak.", "heyecan": false},
+  {"ad": "yazili", "bas": 11.8, "metin": "Haksız silindiyse, önce yazılı başvur.", "heyecan": false},
+  {"ad": "heyet", "bas": 16.0, "metin": "Tüketici hakem heyetine de başvurabilirsin.", "heyecan": false},
+  {"ad": "kapanis", "bas": 19.5, "metin": "SabaHaber'i takip et.", "heyecan": false}
+ ],
+ "sesler": [
+  [0.0, "citirti", 0.6, 3.2], [2.55, "whoosh", 0.35], [3.0, "whoosh", 0.6], [3.18, "sonme", 0.9], [3.25, "dalga", 0.4, 0.8],
+  [4.0, "tink", 0.45], [4.14, "tink", 0.45], [4.28, "tink", 0.45], [4.15, "servo", 0.4], [4.95, "vurus", 0.5],
+  [5.25, "tink", 0.5], [5.45, "tink", 0.5], [5.65, "tink", 0.5], [5.77, "pop", 0.45], [6.02, "pop", 0.45], [6.15, "kasa", 0.6], [6.27, "pop", 0.45],
+  [7.2, "servo", 0.4], [7.75, "whoosh", 0.35], [8.0, "vurus", 0.45], [9.35, "whoosh", 0.35], [9.75, "bip", 0.4], [9.95, "bip", 0.35],
+  [10.35, "kagit", 0.7], [10.7, "kagit", 0.7], [11.05, "kagit", 0.7],
+  [11.5, "servo", 0.4], [12.3, "vurus", 0.45], [12.72, "whoosh", 0.5], [13.12, "pat", 0.6], [13.3, "tikirti", 0.5, 1.5], [14.77, "damga", 0.7], [15.0, "kagit", 0.8],
+  [15.75, "servo", 0.4], [16.55, "vurus", 0.45], [17.2, "tink", 0.6], [18.15, "zil", 0.4],
+  [19.45, "whoosh", 0.6]
+ ]
+}
