@@ -203,12 +203,15 @@ Atahan (okullar videosundan sonra): "Bundan sonra videolarda ilk başta ve büt�
 - Story (Atahan'ın isteği, 14 Aralık 2026): her bülten Reel'i paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`ig_yukle.py yukle ... --story`). Story paylaşılamazsa Reel geri alınmaz, tekrar denenmez. Story'ler günlük paylaşım sınırına sayılmaz.
 - Bir bültende aynı konudan en fazla 2 haber olur. Arka plan görüntüleri Pixabay'den (video ya da fotoğraf), temsili görüntü olarak işaretlenir. Kişi haberinde Commons'tan serbest lisanslı kişi fotoğrafı kullanılabilir; o zaman videoda "Temsili görüntü" yerine atıf satırı yazar (`foto_atif`).
 
+## Her video her yere (Atahan'ın kuralı, 24 Aralık 2026)
+Atahan: "HER ŞEYİ HER YERE AT BAK". Elle verilen haberler dahil paylaşılan her video Instagram Reel ve Story, YouTube Shorts ve TikTok'a gider. Sadece Instagram'a atıp bırakılmaz. Bu kural neyin ne zaman paylaşılacağını değiştirmez (onay ve deneme kuralları aynen geçer), sadece nereye gideceğini belirler.
+
 ## YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026)
 - Rutin bülten videosu üretildikten sonra YouTube'a Shorts olarak yüklenir; **Instagram paylaşımı başarısız ya da engelli olsa bile (ör. "API access blocked") yüklenir** (Atahan'ın kararı, 16 Aralık 2026: "bundan sonra insta olmasa bile yt at"). Instagram kontrolü hata verirse bülten durmaz: haber seçilir, video üretilir, YouTube'a yüklenir, Instagram adımı atlanır ve günlüğe yazılır. Instagram düzelince ikisi birden çalışır (önce Instagram, sonra YouTube). Aynı bülten iki kez yüklenmez: `python3 araclar/yt_yukle.py yukle ... --otomatik` (talimat: `araclar/otomatik-haber.md` 6b).
 - Sadece Google'ın resmi YouTube Data API'si kullanılır (ücretsiz). Paylaşım yapılacak tek YouTube kanalı SabaHaber'dir; kişisel kanallar kullanılmaz.
 - Anahtarlar: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (laptopta `.env.local`, bulutta ortam değişkenleri). `YT_REFRESH_TOKEN` laptopta bir kez `py araclar\yt_yukle.py yetki` ile alınır. Durum: `python3 araclar/yt_yukle.py kontrol`. Anahtarlar yoksa araç "YOUTUBE AYARLI DEĞİL" yazar ve Instagram akışı aynen devam eder.
 - Yüklemeler `instagram/log.md`'ye "YouTube Short otomatik" olarak yazılır. Yükleme sonrası proje sohbetine linkli bildirim atılır (Instagram ve YouTube için aynı kural).
-- Elle haberler şimdilik YouTube'a gitmez (Atahan isterse ayrıca eklenir).
+- Elle haberler de YouTube Shorts'a yüklenir (Atahan, 24 Aralık 2026: "HER ŞEYİ HER YERE AT"; aşağıda "Her video her yere").
 
 ## TikTok (Atahan'ın isteği, 17 Aralık 2026; Buffer kararı 22 Aralık 2026)
 - Rutin bülten videosu YouTube'dan sonra Buffer üzerinden TikTok'a yayınlanır (`python3 araclar/buffer_yukle.py yukle ... --otomatik`, talimat: `araclar/otomatik-haber.md` 6c). Instagram ve YouTube başarısız olsa da yayınlanır, ayarlı değilse sessizce atlanır.
@@ -216,7 +219,7 @@ Atahan (okullar videosundan sonra): "Bundan sonra videolarda ilk başta ve büt�
 - Anahtar: `BUFFER_API_KEY` (bulutta ortam değişkeni, laptopta `.env.local`). Asla yazdırma.
 - Açma anahtarı `instagram/tiktok.txt` (ilk satır `ACIK`). İlk deneme videosu başarılı olunca açılır; sadece Atahan'ın isteğiyle değiştir.
 - Kendi TikTok uygulamamız (`araclar/tt_yukle.py`) denetimden geçmediği için bültende kullanılmıyor.
-- Elle haberler şimdilik TikTok'a gitmez.
+- Elle haberler de TikTok'a gider ("Her video her yere").
 
 ## Konuya özel animasyonlar (Atahan'ın isteği, 15 Aralık 2026)
 - Haberi anlatan animasyonlar kullanılır (para haberinde düşüp dönen para, araba haberinde ekrandan geçen araba, toplantı haberinde yuvarlak masa ve düşünce baloncuğu). Ritme göre büyüyüp küçülen (zıplayan) arka plan yakınlaştırması kullanılmaz.
