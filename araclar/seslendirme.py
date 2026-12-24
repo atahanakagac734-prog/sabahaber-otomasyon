@@ -189,11 +189,37 @@ def _uret_tek(metin, ses, durum, yonerge=None):
     raise RuntimeError("Gemini cevap vermedi ya da günlük limit doldu")
 
 
+def _google_parcalari(parcalar, klasor, ses):
+    """Ana ses: Google Chirp 3 HD (araclar/google_tts.py, aylık sayaçlı). Biri bile olmazsa None
+    döner ve videonun tamamı Gemini ile üretilir (tek videoda iki ayrı ses olmasın)."""
+    sonuc = {}
+    try:
+        import google_tts
+        for ad, metin in parcalar.items():
+            kimlik = hashlib.sha1(f"{ses}|{metin}".encode()).hexdigest()[:16]
+            os.makedirs(ONBELLEK, exist_ok=True)
+            onb = os.path.join(ONBELLEK, f"google-{kimlik}.wav")
+            if not os.path.isfile(onb):
+                google_tts.seslendir(metin, onb + ".yeni", ses)
+                os.replace(onb + ".yeni", onb)
+            yol = os.path.join(klasor, f"ses-{ad}.wav")
+            with open(onb, "rb") as f:
+                sonuc[ad] = (yol, _wav_yap(f.read(), yol))
+    except Exception as e:   # noqa: BLE001 - Gemini denenecek
+        print(f"Google TTS olmadı, Gemini deneniyor: {type(e).__name__}: {e}", file=sys.stderr)
+        return None
+    print(f"Seslendirme: Google Chirp 3 HD ({ses}), {len(sonuc)} parça.")
+    return sonuc
+
+
 def parcalari_uret(parcalar, klasor, ses=None, yonergeler=None):
-    """parcalar: {ad: metin}. Hepsi Gemini ile üretilir; biri bile olmazsa None döner (sessiz video).
+    """parcalar: {ad: metin}. Önce Google Chirp 3 HD, olmazsa Gemini; ikisi de olmazsa None (sessiz video).
     Dönüş: {ad: (wav_yolu, saniye)} ya da None."""
     ses = ses or os.environ.get("TTS_SES") or SES_ADI
     os.makedirs(klasor, exist_ok=True)
+    sonuc = _google_parcalari(parcalar, klasor, ses)
+    if sonuc:
+        return sonuc
     durum = {"model": 0}
     sonuc = {}
     try:

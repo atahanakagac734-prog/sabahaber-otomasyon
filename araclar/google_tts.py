@@ -6,8 +6,8 @@ Kullanım:
   python3 araclar/google_tts.py --durum
 
 Anahtar: GOOGLE_TTS_API_KEY (bulutta ortam değişkeni, laptopta .env.local). Asla yazdırılmaz.
-Sınır: ayda AYLIK_SINIR karakter (ücretsiz katman 1.000.000). Sayaç instagram/tts-sayac.json
-dosyasındadır; bulut görevinde kalıcı olması için bu dosyanın da depoya kaydedilmesi gerekir.
+Sınır: ayda AYLIK_SINIR karakter (ücretsiz katman 1.000.000). Sayaç Supabase'de tutulur
+(SUPABASE_URL, SUPABASE_SECRET_KEY); bütün bulut işleri ve laptop aynı sayacı görür.
 """
 import base64
 import json
@@ -15,59 +15,78 @@ import os
 import sys
 import urllib.error
 import urllib.request
+import uuid
 from datetime import datetime, timezone
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAYAC = os.path.join(KOK, "instagram", "tts-sayac.json")
 AYLIK_SINIR = 900_000
 ADRES = "https://texttospeech.googleapis.com/v1/text:synthesize"
+KOVA = "reels"              # ig_yukle.py'nin kullandığı Supabase kovası
+ONEK = "tts-sayac"          # her istek için bir kayıt: tts-sayac/<yıl-ay>/<karakter>-<kimlik>
 
 
-def _anahtar():
-    a = os.environ.get("GOOGLE_TTS_API_KEY")
+def _env(ad):
+    """Ortam değişkeni, yoksa .env.local (laptop)."""
+    d = os.environ.get(ad)
     yol = os.path.join(KOK, ".env.local")
-    if not a and os.path.isfile(yol):
-        for satir in open(yol, encoding="utf-8-sig"):
-            ad, _, deger = satir.partition("=")
-            if ad.strip() == "GOOGLE_TTS_API_KEY":
-                a = deger.strip().strip("\"'")
-    if not a:
-        raise RuntimeError("GOOGLE_TTS_API_KEY yok")
-    return a.strip()
-
-
-def _oku():
-    """Sayaç dosyası bozuksa hata verir: sayamıyorsak seslendirme yapmayız."""
-    if not os.path.isfile(SAYAC):
-        return {}
-    with open(SAYAC, encoding="utf-8") as f:
-        return json.load(f)
+    if not d and os.path.isfile(yol):
+        with open(yol, encoding="utf-8-sig") as f:
+            for satir in f:
+                k, _, v = satir.partition("=")
+                if k.strip() == ad:
+                    d = v.strip().strip("\"'")
+    if not d:
+        raise RuntimeError(f"{ad} yok")
+    return d.strip()
 
 
 def _ay():
     return datetime.now(timezone.utc).strftime("%Y-%m")
 
 
+# ---------------------------------------------------------------- sayaç (Supabase: bütün işler ve laptop ortak)
+def _supabase(yontem, yol, govde=None, tur=None):
+    anahtar = _env("SUPABASE_SECRET_KEY")
+    basliklar = {"apikey": anahtar}
+    if tur:                                  # DELETE'te gövde yok; Content-Type gönderilirse 400 döner
+        basliklar["Content-Type"] = tur
+    if anahtar.startswith("eyJ"):
+        basliklar["Authorization"] = f"Bearer {anahtar}"
+    istek = urllib.request.Request(_env("SUPABASE_URL").rstrip("/") + "/storage/v1/" + yol,
+                                   data=govde, headers=basliklar, method=yontem)
+    try:
+        with urllib.request.urlopen(istek, timeout=30) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"sayaç (Supabase) HTTP {e.code}") from None
+
+
 def kullanilan():
-    return int(_oku().get(_ay(), 0))
+    """Bu ay ayrılmış toplam karakter."""
+    toplam, atla = 0, 0
+    while True:
+        govde = json.dumps({"prefix": f"{ONEK}/{_ay()}", "limit": 1000, "offset": atla}).encode()
+        liste = json.loads(_supabase("POST", f"object/list/{KOVA}", govde, "application/json"))
+        toplam += sum(int(o["name"].split("-")[0]) for o in liste)
+        if len(liste) < 1000:
+            return toplam
+        atla += 1000
 
 
 def _say(adet):
-    """İstekten ÖNCE sayar; istek başarısız olsa da sayılı kalır (temkinli taraf)."""
-    veri = _oku()
-    yeni = int(veri.get(_ay(), 0)) + adet
-    if yeni > AYLIK_SINIR:
-        raise RuntimeError(f"aylık karakter sınırı dolar ({yeni} > {AYLIK_SINIR})")
-    veri[_ay()] = yeni
-    os.makedirs(os.path.dirname(SAYAC), exist_ok=True)
-    with open(SAYAC + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(veri, f, indent=1, sort_keys=True)
-    os.replace(SAYAC + ".tmp", SAYAC)
+    """İstekten ÖNCE kayıt açar, sonra toplar: aynı anda çalışan iki iş de sınırı aşamaz.
+    Sayaca ulaşılamazsa hata verir (sayamıyorsak seslendirme yapmayız)."""
+    ad = f"{ONEK}/{_ay()}/{adet}-{uuid.uuid4().hex}.mp4"
+    _supabase("POST", f"object/{KOVA}/{ad}", b"0", "video/mp4")
+    toplam = kullanilan()
+    if toplam > AYLIK_SINIR:
+        _supabase("DELETE", f"object/{KOVA}/{ad}")
+        raise RuntimeError(f"aylık karakter sınırı dolar ({toplam} > {AYLIK_SINIR})")
 
 
 def seslendir(metin, hedef, ses="Charon", hiz=1.0):
     """metin -> 44.1 kHz mono wav dosyası. Sınır aşılacaksa istek hiç atılmaz."""
-    anahtar = _anahtar()
+    anahtar = _env("GOOGLE_TTS_API_KEY")
     _say(len(metin))
     govde = {"input": {"text": metin},
              "voice": {"languageCode": "tr-TR", "name": f"tr-TR-Chirp3-HD-{ses}"},
@@ -99,7 +118,7 @@ def main():
         sys.exit(2)
     try:
         seslendir(a[0], a[1], ses)
-    except (RuntimeError, OSError, ValueError) as e:
+    except (RuntimeError, OSError, ValueError, KeyError) as e:
         print(f"HATA: {e}", file=sys.stderr)
         sys.exit(1)
     print(f"{a[1]} ({ses}) | bu ay {kullanilan()} / {AYLIK_SINIR} karakter")
