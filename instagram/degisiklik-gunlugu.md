@@ -76,3 +76,7 @@ Geri alma: iki bölümü sil, görev metinlerinden "VİDEO BİÇİMİ" paragraf�
 ## 23 Aralık 2026: bültenler prime time saatlerine alındı
 Atahan: "bide prime timelere geçil yapalım". 08:30, 13:30, 19:30 yerine 12:30 (öğle), 18:00 (akşam), 21:30 (gece), 24 Aralık'tan itibaren.
 Geri almak için: bu değişikliğin PR'ını geri al ve üç zamanlanmış görevin saatini ve TUR/SAAT satırını eski hâline getir (08:15 sabah, 13:15 ogle, 19:15 aksam).
+
+## 24 Aralık 2026: avatarlı bülten 31 Aralık'a kadar uzatıldı
+Atahan: "Avatar'a devam edelim". 24-31 Aralık arasındaki bütün rutin bültenler avatarlı, 1 Ocak 2027'den itibaren normal 2B.
+Geri almak için: `CLAUDE.md` "Avatarlı bülten" ve `araclar/otomatik-haber.md` 5-0'daki tarihleri geri çek.
