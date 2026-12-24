@@ -164,6 +164,12 @@ Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dik
 - Haber bir işletmeyi, kurumu ya da küçük bir grubu ilgilendiriyorsa genel izleyicinin açısından anlatılır. Örnek: "Markete 2 milyon lira ceza" yerine "Şişirilmiş fiyatı şikayet edebilirsin" ile başlanır, ceza sonda gelir.
 - Sıra bitince yönetmen notuna tek satır yazılır: `Sıra: ... > ... > ...`. "Zam kancası" gibi cevabı bilerek geciktiren kalıplar serbesttir, ama cevap hemen sonraki slaytta gelir.
 
+## Konu görseli ve verilen sıra (Atahan'ın kuralı, 24 Aralık 2026; bütün videolar)
+Atahan (okullar videosundan sonra): "Bundan sonra videolarda ilk başta ve bütün video boyunca, ilk başta özellikle göze çarpacak şekilde videonun konusuyla alakalı imge olan görsel imge kullan."
+- İlk karede konuyu tek bakışta anlatan, büyük ve göze çarpan bir konu görseli olur (ör. koronavirüs haberinde dev virüs ve maskeli, kapısı kilitli okul). Küre, tabela, sunucu ya da yazı tek başına yetmez. Kapakta da aynı görsel görünür.
+- Video boyunca her sahnede konuya ait görsel imge ekranda kalır.
+- Atahan açılış sözünü ya da anlatım sırasını kendisi verdiyse aynen uygulanır: açılışa söz eklenmez ("Ama nerede?" gibi), sona saklanmasını istediği bilgi önceden söylenmez ve ima edilmez (ör. "Türkiye'de tatil kararı yok" cümlesi). Bir sakınca görülürse video üretilmeden önce bir kez ona söylenir, onun kararı uygulanır.
+
 ## Gençlere dönük günlük video (Atahan'ın kuralı, 20 Aralık 2026; DENEME)
 - Her gün rutin bültenlerden **en fazla 1 video 15-25 yaş kitlesine dönük** olur; hedef günde 1'dir ama konu geniş ilgi görmüyorsa atlanır (22 Aralık 2026, "Gündem önce"). Konular: öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi. Atahan: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle". Diğer videolar genel kitleye kalır; tüm videolar bu kitleye çevrilmez.
 - Bu bir denemedir; geri alınabilir. Kayıt: `instagram/degisiklik-gunlugu.md`. Atahan geri almak isterse bu bölümü ve kayıttaki diğer dosya değişikliklerini eski hâline çevir.
