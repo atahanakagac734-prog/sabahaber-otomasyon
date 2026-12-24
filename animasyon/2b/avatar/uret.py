@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bölünmüş ekran videosu: üstte anlatım çizimi, altta konuşan avatar (deneme, 23 Aralık 2026). Anlatım: BENIOKU.md
 
-  python3 animasyon/2b/avatar/uret.py <klasör> --cikti <klasör> [--kare 1,3.5,8]
+  python3 animasyon/2b/avatar/uret.py <klasör> [--cikti <klasör>] [--kare 1,3.5,8] [--piyasa-yok]
 """
 import argparse
 import json
@@ -15,6 +15,7 @@ import tempfile
 BU = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(BU, "..", "..", "..", "araclar"), os.path.join(BU, ".."), BU]
 import bulten_ritim  # noqa: E402
+import haber_video  # noqa: E402
 import hizala as hz  # noqa: E402
 import seslendirme as s  # noqa: E402
 from importlib import util  # noqa: E402
@@ -43,9 +44,11 @@ def coz(metin):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("klasor")
-    ap.add_argument("--cikti", required=True)
+    ap.add_argument("--cikti")
     ap.add_argument("--kare")
+    ap.add_argument("--piyasa-yok", action="store_true", help="sadece elle haberde")
     a = ap.parse_args()
+    a.cikti = a.cikti or a.klasor
     os.makedirs(a.cikti, exist_ok=True)
     v = json.load(open(os.path.join(a.klasor, "video.json"), encoding="utf-8"))
     kl = tempfile.mkdtemp(prefix="avatar-")
@@ -78,8 +81,12 @@ def main():
             f.write("var KON=" + json.dumps(veri, ensure_ascii=False) + ";\n")
             for y in (os.path.join(BU, "avatar.js"), os.path.join(a.klasor, "sahne.js")):
                 f.write(open(y, encoding="utf-8").read() + "\n")
+        piy = os.path.join(kl, "piyasa.txt")
+        metin = None if a.piyasa_yok else "Fiyatlar tam üretimde gelir     •     " if a.kare else haber_video.piyasa_getir()
+        if metin:
+            open(piy, "w", encoding="utf-8").write(metin)
         kare = os.path.join(kl, "kare")
-        if subprocess.run(["node", os.path.join(BU, "..", "cek.js"), paket, kare, a.kare or "tum", "", str(min(4, os.cpu_count() or 2))]).returncode:
+        if subprocess.run(["node", os.path.join(BU, "..", "cek.js"), paket, kare, a.kare or "tum", piy, str(min(4, os.cpu_count() or 2))]).returncode:
             u2.dur("kareler çizilemedi")
         if a.kare:
             for q in a.kare.split(","):
@@ -107,7 +114,9 @@ def main():
         f = lambda q: os.path.join(kare, f"f{min(n - 1, int(q * 30)):04d}.jpg")  # noqa: E731
         shutil.copyfile(f(an(v.get("kapak", 1.5))), os.path.join(a.cikti, "kapak.jpg"))
         u2.tablo([f(sure * (i + .5) / 18) for i in range(18)], os.path.join(a.cikti, "kontrol.jpg"))
-        print(f"Tamam: {sure:.1f} sn -> {a.cikti}")
+        if not 15 <= sure <= 26:
+            print(f"UYARI: video {sure:.1f} sn, hedef ortalama ~20 sn")
+        print(f"Tamam: {sure:.1f} sn, seslendirme var, piyasa şeridi {'var' if metin else 'YOK'} -> {a.cikti}")
     finally:
         shutil.rmtree(kl, ignore_errors=True)
 

@@ -210,7 +210,7 @@ def piyasa_getir():
     Alınamazsa ya da değerler mantıksızsa None döner (şerit gösterilmez, uydurma fiyat yazılmaz)."""
     import urllib.request
     veri, son_hata = None, None
-    for deneme in range(3):
+    for deneme in range(8):     # sunucu bazen yarım dosya veriyor (24 Aralık 2026)
         try:
             istek = urllib.request.Request(PIYASA_ADRES, headers={"User-Agent": "sabahaber-bulten/1.0"})
             with urllib.request.urlopen(istek, timeout=20) as yanit:
