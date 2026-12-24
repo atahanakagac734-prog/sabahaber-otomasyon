@@ -87,3 +87,5 @@
 - 2026-12-24 18:01 | @sabahabertr | Story otomatik | medya id 17901734616418372 | Akşam bülteni, 24 Aralık
 - 2026-12-24 18:02 | YouTube SabaHaber | YouTube Short otomatik | video id TpRpKBfBphE | Akşam bülteni, 24 Aralık
 - 2026-12-24 18:02 | TikTok SabaHaber | TikTok otomatik | publish id 6b2d33f7d256f8ae3220293c (buffer) | Akşam bülteni, 24 Aralık
+- 2026-12-24 18:24 | YouTube SabaHaber | YouTube Short | video id 5oxLaCEHCLQ | Okullar tatil! Sebep grip ve koronavirüs.
+- 2026-12-24 18:24 | TikTok SabaHaber | TikTok | publish id 6b2d391a780f48bf2a675433 (buffer) | Okullar tatil! Sebep grip ve koronavirüs.
