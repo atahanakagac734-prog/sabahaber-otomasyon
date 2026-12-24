@@ -59,12 +59,12 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - Ses: Charon kancayı ve başlıkları okur, alt cümleler okunmaz (Atahan'ın 20 Aralık notu ve beğendiği 2B video böyle). Gemini cevap vermezse yedek ses yok, video müzik ve efektle çıkar.
 - 2B araç hata verir ve düzeltilemezse bülten durmaz: o sefer `bulten_ritim.py` ile eski biçimde yapılır, nedeni günlüğe yazılır.
 
-## Avatarlı bülten (Atahan'ın isteği; SADECE 24 Aralık 2026)
-- Atahan, 24 Aralık 2026: "Bugünkü videoları da böyle avatarlı yap ama avatara özen göster. Gerçekten güzel olsun. Bakalım nasıl olacak."
-- **24 Aralık 2026'nın 18:00 ve 21:30 bültenleri** bölünmüş ekranla yapılır: üstte haberi anlatan 2B çizim, altta konuşan avatar. Araç `python3 animasyon/2b/avatar/uret.py <klasör>`, adımlar `animasyon/2b/avatar/BENIOKU.md` "Rutin bültende kullanım". O gün için `animasyon/2b/uret.py`'nin yerine geçer; model yine Opus 5.6.
+## Avatarlı bülten (Atahan'ın isteği; 31 Aralık 2026'ya kadar, o gün dahil)
+- Atahan, 24 Aralık 2026: "Bugünkü videoları da böyle avatarlı yap ama avatara özen göster. Gerçekten güzel olsun. Bakalım nasıl olacak." Aynı akşam, bir hafta daha sürsün mü sorusuna: "Avatar'a devam edelim".
+- **24-31 Aralık 2026 arasındaki bütün rutin bültenler (12:30, 18:00, 21:30)** bölünmüş ekranla yapılır: üstte haberi anlatan 2B çizim, altta konuşan avatar. Araç `python3 animasyon/2b/avatar/uret.py <klasör>`, adımlar `animasyon/2b/avatar/BENIOKU.md` "Rutin bültende kullanım". Bu tarihlerde `animasyon/2b/uret.py`'nin yerine geçer; model yine Opus 5.6.
 - Bu biçimde cümlelerin tamamı seslendirilir ("sadece kanca/başlık okunur" kuralı uygulanmaz) ve konuşulan cümle altyazı olarak görünür. Haber seçimi, doğrulama, metin kontrolü, piyasa şeridi, saatler, paylaşım ve onay kuralları aynen geçer.
 - Günlükte `[AVATAR]` etiketi (`[2B]` ile birlikte). Avatar aracı çalışmazsa bülten durmaz, normal 2B yapılır ve nedeni günlüğe yazılır.
-- 25 Aralık 2026'dan itibaren bu bölüm uygulanmaz, bültenler normal 2B'ye döner; Atahan devam isterse tarih güncellenir.
+- 1 Ocak 2027'den itibaren bu bölüm uygulanmaz, bültenler normal 2B'ye döner; Atahan devam isterse tarih güncellenir.
 
 ## Atahan'ın istediği bülten konusu (24 Aralık 2026 gece; SADECE o bülten)
 - 24 Aralık 2026'nın 21:30 bülteninin konusu `instagram/istek/2026-12-24-gece.md` dosyasındadır (Atahan istedi: Turabi'nin MrBeast yarışmasından ayrılması). **Zamanlanmış 21:30 görevi bu akşam HİÇBİR ŞEY paylaşmaz** (Atahan, 24 Aralık 20:50: "videoyu göster onaylarsam saatinde paylaş"): video üretmez, Instagram, Story, YouTube, TikTok'a yükleme yapmaz; günlüğe "gece: video onay için sohbette hazırlanıyor, görev paylaşmadı" yazıp çıkar. Videoyu sohbetteki iş parçacığı hazırlar ve Atahan'ın onayından sonra paylaşır. Başka bülten ve tarihte bu bölüm yok sayılır.
