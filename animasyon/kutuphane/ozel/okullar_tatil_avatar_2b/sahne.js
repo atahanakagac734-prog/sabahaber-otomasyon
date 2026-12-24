@@ -1,7 +1,7 @@
 // Okullar tatil! (24 Aralık 2026), avatarlı bölünmüş ekranın üst yarısı. Dev koronavirüs ve kapısı zincirli okulla açılır; virüs her sahnede kalır.
 // Bütün olaylar söylenen kelimeye bağlıdır: kb('s6',1) = "Bulgaristan'ın" kelimesinin başladığı an.
 LAC='#2B2456';KREM='#FFF5E4';MER='#E9483F';HAR='#FFC247';TUR='#1FA08F';
-const YR=838,MOR='#4A3F86',G2=kb('s2',0)-.38,G3=kb('s3',0)+.34,G4=kb('s4',0)-.34,G5=kb('s5',0)-.34,G6=kb('s6',0)-.36;
+const YR=838,MOR='#4A3F86',G2=kb('s2',0)-.38,G3=kb('s3',0)+.34,G4=kb('s4',0)-.34,G5=kb('s5',0)-.34,G6=kb('s6',0)-.36,G7=kb('tr',0)-.36;
 const kirp_=(f,g)=>{x.save();x.beginPath();f();x.clip();g();x.restore()};
 const cizgi=(m,p,o,ls=-1)=>{x.letterSpacing=ls+'px';x.font=F(900,p);const w=x.measureText(m).width;x.letterSpacing='0px';return w+(o||0)};
 // ---------- bayraklar: sol üst (0,0), w x h; dikey şeritlerle dalgalanır
@@ -10,7 +10,9 @@ const BAY={bg(w,h){di(0,0,w,h/3+1,'#FFFFFF');di(0,h/3,w,h/3+1,'#009B74');di(0,h*
  kg(w,h){di(0,0,w,h,'#E0202B');const a=w/2,b=h/2,r=h*.2;for(let i=0;i<40;i++){const u=i*.15708;po([[a+Math.cos(u-.07)*r,b+Math.sin(u-.07)*r],[a+Math.cos(u)*r*1.62,b+Math.sin(u)*r*1.62],[a+Math.cos(u+.07)*r,b+Math.sin(u+.07)*r]],'#FFE100')}da(a,b,r*1.02,'#FFE100');x.beginPath();x.arc(a,b,r*.68,0,7);x.strokeStyle='#E0202B';x.lineWidth=r*.12;x.stroke();for(const s of[-1,1])for(const k of[-.22,0,.22]){x.beginPath();x.moveTo(a-r*.5,b+s*r*.42+k*r);x.quadraticCurveTo(a,b-s*r*.35+k*r,a+r*.5,b+s*r*.42+k*r);x.lineWidth=r*.07;x.stroke()}},
  tr(w,h){di(0,0,w,h,'#E30A17');da(h*.5,h/2,h*.25,'#fff');da(h*.5625,h/2,h*.2,'#E30A17');yildiz(h*.82,h/2,h*.125,Math.PI,'#fff')},
  it(w,h){di(0,0,w/3+1,h,'#008C45');di(w/3,0,w/3+1,h,'#F4F5F0');di(w*2/3,0,w/3,h,'#CD212A')}};
-function bayrak(px,py,w,h,tip,t,don=1){const n=60;x.save();x.translate(px,py);x.scale(don,1);for(let i=0;i<n;i++){const u=i/n,dy=Math.sin(t*4.2-u*5)*h*.085*u;kirp_(()=>x.rect(u*w-.6,-h,w/n+1.2,h*3),()=>{x.translate(0,dy);BAY[tip](w,h);})}
+// kumaş bir kez ayrı tuvale çizilir; şeritlerin arasında beyaz çizgi kalmaz
+const KUM={};function kumas(tip,o){const k=tip+o.toFixed(3);if(KUM[k])return KUM[k];const c2=document.createElement('canvas');c2.width=Math.round(480*o);c2.height=480;const e=x;x=c2.getContext('2d');BAY[tip](480*o,480);x=e;return KUM[k]=c2}
+function bayrak(px,py,w,h,tip,t,don=1){const n=60;x.save();x.translate(px,py);x.scale(don,1);for(let i=0;i<n;i++){const u=i/n,dy=Math.sin(t*4.2-u*5)*h*.085*u;kirp_(()=>x.rect(u*w-.6,-h,w/n+1.2,h*3),()=>{x.drawImage(kumas(tip,w/h),0,dy,w,h);})}
  const D=u=>Math.sin(t*4.2-u*5)*h*.085*u,g=x.createLinearGradient(0,0,w,0),p=[];for(let i=0;i<=20;i++){const u=i/20,q=Math.cos(t*4.2-u*5)*u;g.addColorStop(u,q>0?`rgba(255,255,255,${.2*q})`:`rgba(30,15,70,${-.26*q})`);p.push([u*w,D(u)])}for(let i=20;i>=0;i--)p.push([i/20*w,h+D(i/20)]);po(p,g);x.restore()}
 const direk=(px,top,k='#8A83A8')=>{rr(px-6,top,12,-top,5,k);da(px,top-4,11,HAR);rr(px-26,-14,52,16,6,'#6B6390')};
 // ---------- koronavirüs: yüzü olmayan, dikenli, yavaş dönen top. R gövde yarıçapı, dikenlerle 1.42 R. k: [açık, orta, koyu, diken, diken ucu]
@@ -41,7 +43,7 @@ function okul(t,o){const D=o.duvar||'#F2B25C',C=o.cati||'#B8433C',D2=rk(D,'#4A2A
  // kapı
  const k=eo(o.kapi||0);rr(-68,-150,136,150,6,KREM);di(-58,-140,116,140,'#7A3B4A');di(-58,-140,116,140,`rgba(255,226,150,${.9*k})`);for(const s of[-1,1]){const w=58*(1-.72*k);po([[s*58,-140],[s*58-s*w,-140+k*9],[s*58-s*w,-k*-6],[s*58,0]],s<0?TUR:'#198577');da(s*58-s*w*.82,-66,5,HAR)}di(-84,-8,168,10,'#D9CFE6');zincir(o.zin||0,o.kil||0,o.kilS||0);
  // pankart
- if(o.pan>0){const h=88*o.pan,w=o.pw||292,sl=o.sal||0;kirp_(()=>x.rect(-w-30,-262,2*w+60,h+18),()=>{grup(0,-256,sl,1,()=>{rr(-w+6,6,2*w,88,8,'rgba(43,36,86,.30)');rr(-w,0,2*w,88,8,MER);di(-w,0,2*w,8,rk(MER,'#FFFFFF',.25));met(o.yazi,0,49,o.yp||68,KREM)})});if(o.pan<.98)rr(-w-8,-262+h-6,2*w+16,22,11,rk(MER,'#2B2456',.3))}}
+ if(o.pan>0){const h=88*o.pan,w=o.pw||292,sl=o.sal||0;kirp_(()=>x.rect(-w-30,-262,2*w+60,h+18),()=>{grup(0,-256,sl,1,()=>{rr(-w+6,6,2*w,88,8,'rgba(43,36,86,.30)');rr(-w,0,2*w,88,8,o.pk||MER);di(-w,0,2*w,8,rk(o.pk||MER,'#FFFFFF',.25));met(o.yazi,0,49,o.yp||68,KREM)})});if(o.pan<.98)rr(-w-8,-262+h-6,2*w+16,22,11,rk(o.pk||MER,'#2B2456',.3))}}
 // ---------- hava
 function gok(a='#8FA6E0',b='#F6CFC0'){x.fillStyle=lg(0,330,0,840,[0,a],[1,b]);x.fillRect(-1200,-400,3600,1500)}
 function tepe(o,k,y,g){x.fillStyle=k;x.beginPath();x.moveTo(-60,YR);for(let i=0;i<=14;i++)x.lineTo(-60+i*90,y-g*(.5+.5*Math.sin(i*.9+o))-(i%3)*6);x.lineTo(1260,YR);x.fill()}
@@ -136,6 +138,11 @@ function Ff(t){gok('#8FA6E0','#F6CFC0');isik(300,520,460,'255,240,205',.5);
  const h=eo((t-TA+.02)/.3);grup(kx2,YR,0,s,()=>{okul(t,{duvar:'#9CCFC4',cati:'#C8622F',zil:zl(TA),pan:h,sal:son_(t-TA-.25,11,4)*.03,yazi:'TATİL',yp:92,zin:h,kil:asma((t-TA-.15)/.25,1.2),bay:'kg',don:mix(.05,1,asma((t-KG-.02)/.3,.8))});virus(505,-128+Math.sin(t*2+1)*6,78,t,1,GRP,1)});
 
  const w1=mix(620,466,z);kart(mix(mix(445,-760,g),293,z),mix(868,470,z),w1,'VARNA, BULGARİSTAN','21-23 Aralık · grip ve Kovid',asma((t-VA+.05)/.3,.8));kart(mix(445,787,z),mix(868,470,z),mix(560,466,z),'KIRGIZİSTAN','22-31 Aralık · grip',asma((t-KG-.12)/.3,.8))}
+// ---------- Türkiye (sadece en sonda): kapısı açık, zincirsiz okul
+function Gg(t){gok('#6F9BE8','#FFE0B8');isik(400,600,470,'255,246,205',.6);tepe(4,'#B9C2EA',700,64);zemin();cam(64,.8);kar(t,24);
+ const y=kb('tr',2),h=eo((t-y+.08)/.28);
+ grup(420,YR,0,1,()=>{okul(t,{bay:'tr',bw:205,kapi:(t-kb('tr',0)+.1)/.45,pan:h,sal:son_(t-y-.2,11,4)*.03,yazi:'TATİL YOK',yp:86,pk:'#14806F'});virus(520,-120+Math.sin(t*2)*6,62,t,1,KOR,1)});
+ etiket('TÜRKİYE',420,868,asma((t-kb('tr',0)+.02)/.28,.8),LAC,KREM,58)}
 // ---------- 7: kapanış, yazı tahtası
 function kapanis(t){const l=t-kb('s7',0)+.26;if(l<=0)return;x.save();x.beginPath();x.arc(540,BOL,eio(l/.42)*1250,0,7);x.clip();di(0,0,W,BOL,'#B66A35');rr(34,352,1012,570,10,'#24584F');po([[34,922],[520,352],[760,352],[280,922]],'rgba(255,255,255,.05)');
  const e=asma((l-.14)/.3,.8);if(e>0)grup(540,650,-.015,e,()=>{met('Takip et',0,-120,176,KREM);rr(-370,6,740,132,22,MER);met('@sabahabertr',0,75,90,KREM)});
@@ -147,8 +154,8 @@ function sahne(t){
   x.save();const ox=mix(540,540,z),oy=mix(620,492.5,z),fx=mix(540,wx,eo(z*1.25)),fy=mix(620,wy,eo(z*1.25));x.translate(ox,oy);x.scale(s,s);x.translate(-fx,-fy);A(t);x.restore();if(z>.985)B(t)}
  else if(t<G3+.55){const l=t-TRP+.05,zm=1+.16*eio(l/.5);x.save();x.translate(540,600);x.scale(zm,zm);x.translate(-540,-600);B(t);x.restore();const q=eio((t-G3)/.5);if(q>0){const p=izd(35,39,33,34,172);kirp_(()=>x.arc(540+p[0],628+p[1]-46,q*900,0,7),()=>Cc(t))}}
  else if(t<G5){const k=eio((t-G4)/.55)*BOL;if(k<BOL-1){x.save();x.translate(0,-k);Cc(t);x.restore()}if(k>0)kirp_(()=>x.rect(0,BOL-k,W,BOL),()=>{x.translate(0,BOL-k);Dd(t)})}
- else{const q=t<G6?eio((t-G5)/.5)*1080:1080+eio((t-G6)/.5)*1080;[Dd,Ee,Ff].forEach((f,i)=>{const a=i*1080-q;if(Math.abs(a)<1080)kirp_(()=>x.rect(a,0,1080,BOL),()=>{x.translate(a,0);f(t)})})}
+ else{const q=t<G6?eio((t-G5)/.5)*1080:1080+(eio((t-G6)/.5)+eio((t-G7)/.5))*1080;[Dd,Ee,Ff,Gg].forEach((f,i)=>{const a=i*1080-q;if(Math.abs(a)<1080)kirp_(()=>x.rect(a,0,1080,BOL),()=>{x.translate(a,0);f(t)})})}
  kapanis(t)}
 var SAHNE={kategori:'DÜNYA',kaynak:'AA, TRT Haber, Habertürk (DSÖ raporu)',kes:[0,KON.sure],yazi:[],ciz:sahne,kiyafet:'yesil',vakit:'aksam',
  sunucu:oyun([[0,'dinlen','saskin'],[kb('s1',1)-.15,'ikiEl','saskin'],[kb('s2',0),'dinlen','anlat'],[kb('s2',4),'yukari','yukari'],[kb('s2',9),'dinlen','ciddi'],[kb('s3',0),'dinlen','anlat'],[kb('s3',4),'yukariSol','yukariSol'],[kb('s3',7),'dinlen','ciddi'],
-  [kb('s4',2),'anlat','anlat'],[kb('s5',0),'dinlen','anlat'],[kb('s5',2),'anlatSol','ciddi'],[kb('s6',0)-.1,'dinlen','merak'],[kb('s6',1),'bir','yukari'],[kb('s6',5),'dinlen','anlat'],[kb('s6',7),'iki','anlat'],[kb('s6',10),'dinlen','ciddi'],[kb('s7',0),'onay','sicak']])};
+  [kb('s4',2),'anlat','anlat'],[kb('s5',0),'dinlen','anlat'],[kb('s5',2),'anlatSol','ciddi'],[kb('s6',0)-.1,'dinlen','merak'],[kb('s6',1),'bir','yukari'],[kb('s6',5),'dinlen','anlat'],[kb('s6',7),'iki','anlat'],[kb('s6',10),'dinlen','ciddi'],[kb('tr',0),'dinlen','anlat'],[kb('tr',2)-.1,'ikiEl','anlat'],[kb('s7',0),'onay','sicak']])};

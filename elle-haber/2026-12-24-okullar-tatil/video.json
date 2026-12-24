@@ -8,7 +8,8 @@
   {"ad": "s3", "metin": "Türkiye'de Aralık başında / incelenen {93|doksan üç} örneğin / {yüzde 16'sında|yüzde on altısında} / koronavirüs çıktı."},
   {"ad": "s4", "metin": "Sağlık Bakanlığı / \"salgın yok\" diyor."},
   {"ad": "s5", "metin": "İtalya'da / hastanedeki Kovid hastası / {899'a|sekiz yüz doksan dokuza} yükseldi."},
-  {"ad": "s6", "metin": "Okullar, / Bulgaristan'ın Varna bölgesinde / grip ve Kovid, / Kırgızistan'da grip yüzünden / tatil edildi."},
+  {"ad": "s6", "metin": "Okullar, / Bulgaristan'ın Varna bölgesinde / grip ve Kovid, / Kırgızistan'da grip yüzünden / tatil edildi.", "ara": 0.45},
+  {"ad": "tr", "metin": "Türkiye'de ise / tatil yok.", "ara": 0.4},
   {"ad": "s7", "metin": "SabaHaber'i takip et."}
  ],
  "sesler": [
@@ -44,6 +45,10 @@
   ["s6:7+0.15", "flap", 0.7],
   ["s6:10", "flap", 0.6],
   ["s6:10+0.1", "vurus", 0.4],
+  ["tr:0-0.35", "whoosh", 0.5],
+  ["tr:0", "kapi", 0.45],
+  ["tr:2-0.05", "flap", 0.6],
+  ["tr:3", "pop", 0.45],
   ["s7:0-0.25", "whoosh", 0.6],
   ["s7:1", "kalem", 0.4]
  ]

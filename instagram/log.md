@@ -81,3 +81,5 @@
 - 2026-12-24 12:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b2ce6b72880381f19494b9c (buffer) | Öğle bülteni, 24 Aralık
 - 2026-12-24 16:21 | @sabahabertr | Reel | medya id 17924964540462235 | Okullar tatil! Ama nerede? Cevap videonun sonunda.
 - 2026-12-24 16:22 | @sabahabertr | Story | medya id 17963469354319688 | Okullar tatil! Ama nerede? Cevap videonun sonunda.
+- 2026-12-24 16:51 | @sabahabertr | Reel | medya id 18031560095928686 | Okullar tatil! Sebep grip ve koronavirüs.
+- 2026-12-24 16:52 | @sabahabertr | Story | medya id 18191234896423433 | Okullar tatil! Sebep grip ve koronavirüs.
