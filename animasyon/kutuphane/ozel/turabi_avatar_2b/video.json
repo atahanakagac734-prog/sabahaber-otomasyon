@@ -4,12 +4,11 @@
  "kapak": "s1:2+0.2",
  "seslendirme": [
   {"ad": "s1", "metin": "Turabi, tişörtü yüzünden yarışmayı bıraktı!", "ara": 0.35},
-  {"ad": "s2", "metin": "{MrBeast'in|Mister Bist'in} yarışmasında / {196|yüz doksan altı} ülkeden yarışmacı vardı, / ödül {5|beş} milyon dolardı."},
+  {"ad": "s2", "metin": "{MrBeast'in|Mister Bi-ist'in} yarışmasında / {196|yüz doksan altı} ülkeden yarışmacı vardı, / ödül {5|beş} milyon dolardı."},
   {"ad": "s3", "metin": "Ama tişörtünde / Türkiye yerine / {Turkey|Törki} yazıyordu."},
   {"ad": "s4", "metin": "Turabi düzeltilmesini istedi / ama anlattığına göre / karşılık bulamadı."},
-  {"ad": "s5", "metin": "O da yarışmadan / kendi isteğiyle ayrıldı."},
-  {"ad": "s6", "metin": "Ödül {500|beş yüz} milyon dolar olsa da / tişört değişmezse / gidermiş.", "ara": 0.35},
-  {"ad": "s7", "metin": "SabaHaber'i takip et."}
+  {"ad": "s5", "metin": "O da {5|beş} milyon dolarlık yarışmayı / kendi isteğiyle bıraktı.", "ara": 0.35},
+  {"ad": "s6", "metin": "SabaHaber'i takip et."}
  ],
  "sesler": [
   ["s1:0-0.1", "vurus", 0.8],
@@ -33,15 +32,11 @@
   ["s4:7", "tikirti", 0.45, 0.6],
   ["s4:7+0.1", "asagi", 0.4],
   ["s5:0-0.2", "pop", 0.5],
-  ["s5:2", "whoosh", 0.5],
-  ["s5:3", "adim", 0.4, 1.0],
-  ["s5:5", "kapi", 0.6],
-  ["s6:1", "vurus", 0.6],
-  ["s6:1+0.2", "vurus", 0.7],
-  ["s6:3", "kasa", 0.5],
-  ["s6:3+0.2", "kagit", 0.4],
-  ["s6:8", "kapi", 0.6],
-  ["s7:0-0.25", "whoosh", 0.6],
-  ["s7:1", "pop", 0.4]
+  ["s5:2", "zil", 0.4],
+  ["s5:3", "whoosh", 0.5],
+  ["s5:4", "adim", 0.4, 1.0],
+  ["s5:6", "kapi", 0.6],
+  ["s6:0-0.25", "whoosh", 0.6],
+  ["s6:1", "pop", 0.4]
  ]
 }
