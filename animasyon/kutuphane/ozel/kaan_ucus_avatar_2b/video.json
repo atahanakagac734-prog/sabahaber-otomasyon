@@ -1,0 +1,39 @@
+{
+ "muzik": "nabiz",
+ "tohum": "kaan-ucus-avatar",
+ "kapak": "s1:4+0.25",
+ "seslendirme": [
+  {"ad": "s1", "metin": "Yeni {KAAN|Kaan} ilk kez havalandı!"},
+  {"ad": "s2", "metin": "Türkiye'nin savaş uçağı {KAAN'ın|Kaan'ın} / {2028|iki bin yirmi sekiz} sonunda / Hava Kuvvetleri'ne / teslim edilmesi planlanıyor."},
+  {"ad": "s3", "metin": "Bugün Ankara'da uçan / yeni deneme uçağına / iki {F-16|ef on altı} eşlik etti."},
+  {"ad": "s4", "metin": "Testlerin {2028'e|iki bin yirmi sekize} kadar bitmesi, / {2030'lu|iki bin otuzlu} yıllarda da / yerli motorla uçması / hedefleniyor."},
+  {"ad": "s5", "metin": "İlk deneme uçağı ise / {21|yirmi bir} Şubat {2024'te|iki bin yirmi dörtte} / havalanmıştı.", "ara": 0.35},
+  {"ad": "s6", "metin": "SabaHaber'i takip et."}
+ ],
+ "sesler": [
+  ["s1:0-0.1", "jet", 0.8, 2.2],
+  ["s1:4", "whoosh", 0.7],
+  ["s2:0-0.35", "whoosh", 0.6],
+  ["s2:1", "ruzgar", 0.3, 3.0],
+  ["s2:4-0.45", "flap", 0.7],
+  ["s2:4-0.05", "flap", 0.8],
+  ["s2:5", "pat", 0.4],
+  ["s2:8", "pop", 0.5],
+  ["s3:0-0.35", "whoosh", 0.6],
+  ["s3:1", "pop", 0.35],
+  ["s3:6-0.15", "whoosh", 0.6],
+  ["s3:7", "jet", 0.4, 1.2],
+  ["s4:0-0.35", "whoosh", 0.6],
+  ["s4:1", "tik", 0.6],
+  ["s4:4", "tik", 0.6],
+  ["s4:7-0.3", "servo", 0.45, 0.8],
+  ["s4:8+0.25", "kapi", 0.6],
+  ["s4:9", "jet", 0.5, 1.2],
+  ["s5:0-0.3", "whoosh", 0.5],
+  ["s5:4-0.35", "flap", 0.6],
+  ["s5:4+0.1", "flap", 0.7],
+  ["s5:5", "vurus", 0.5],
+  ["s5:7-0.1", "deklansor", 0.5],
+  ["s6:0-0.25", "whoosh", 0.7]
+ ]
+}
