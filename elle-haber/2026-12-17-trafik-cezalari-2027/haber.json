@@ -1,0 +1,29 @@
+{
+  "tur": "aksam",
+  "tarih": "2026-12-17",
+  "kanca": "2027'de kırmızı ışık cezası kaç lira olacak?",
+  "muzik": "nabiz",
+  "haberler": [
+    {
+      "kategori": "GÜNDEM",
+      "baslik": "2027'de trafik cezaları yüzde 27,83 artıyor",
+      "detaylar": [
+        "1 Ocak 2027'den itibaren kırmızı ışık cezası yaklaşık 6.400 TL, ehliyetsiz araç kullanma 51.132 TL olacak."
+      ],
+      "kaynaklar": [
+        "Sabah",
+        "TGRT Haber",
+        "Milli Gazete"
+      ],
+      "para_haberi": true,
+      "sahne": [
+        "para",
+        "zam_etiketi"
+      ],
+      "sahne_yazi": "%27,83",
+      "arka_plan": [
+        "arka-1a.jpg"
+      ]
+    }
+  ]
+}

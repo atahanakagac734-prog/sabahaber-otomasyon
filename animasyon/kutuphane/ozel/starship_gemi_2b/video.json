@@ -1,0 +1,22 @@
+{
+  "muzik": "nabiz",
+  "tohum": "starship-gemi-2b",
+  "kapak_sn": 2.7,
+  "seslendirme": [
+    {"ad": "kanca", "bas": 0.1, "metin": "Önce roketi, şimdi de gemiyi yakaladılar!", "heyecan": true},
+    {"ad": "tur", "bas": 3.2, "metin": "Yaklaşık yirmi iki buçuk saat, Dünya'nın çevresinde uçtu.", "heyecan": false},
+    {"ad": "donus", "bas": 7.2, "metin": "Sonra Teksas'taki kuleye geri döndü.", "heyecan": false},
+    {"ad": "tut", "bas": 11.05, "metin": "Kollar kapandı, gemi havada yakalandı!", "heyecan": true},
+    {"ad": "iki", "bas": 15.1, "metin": "İki parça, ilk kez aynı görevde geri alındı.", "heyecan": false},
+    {"ad": "kapanis", "bas": 19.05, "metin": "SabaHaber'i takip et.", "heyecan": false}
+  ],
+  "sesler": [
+    [0.0, "gurleme", 0.5, 0.8], [0.62, "vurus", 0.8], [0.62, "kapi", 0.8], [1.0, "whoosh", 0.6],
+    [1.35, "gurleme", 0.6, 1.6], [2.2, "servo", 0.6], [2.85, "whoosh", 0.7],
+    [3.5, "pop", 0.4], [3.7, "tikirti", 0.35, 2.2], [6.05, "zil", 0.4],
+    [7.2, "ruzgar", 0.6, 2.6], [7.4, "gurleme", 0.6, 1.8], [8.95, "whoosh", 0.6], [9.35, "gurleme", 0.8, 2.8],
+    [11.1, "servo", 0.7], [11.6, "servo", 0.7], [12.25, "vurus", 1.2], [12.25, "kapi", 1.2], [12.3, "tink", 0.5], [12.4, "alkis", 0.8, 2.0],
+    [14.75, "whoosh", 0.5], [15.75, "pop", 0.6], [16.2, "pop", 0.6], [17.0, "yukari", 0.25],
+    [19.15, "whoosh", 0.6], [19.35, "vurus", 0.5]
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "tur": "ogle",
+  "tarih": "2026-12-20",
+  "kanca": "Türkiye 'dünyada ilk' dediği füzeyi test ediyor!",
+  "muzik": "nabiz",
+  "haberler": [
+    {
+      "kategori": "TEKNOLOJİ",
+      "baslik": "Haluk Görgün: F1 füzesi dünyada bir ilk",
+      "kisi": "Cumhurbaşkanlığı Savunma Sanayii Başkanı",
+      "seslendirme": "Savunma Sanayii Başkanı Haluk Görgün duyurdu: DELTAV'ın F1 füzesi, dünyanın ilk hibrit itkili füze sistemi.",
+      "detaylar": [
+        "Görgün'e göre DELTAV'ın taktik balistik sınıftaki F1 füzesi dünyanın ilk hibrit itkili füze sistemi."
+      ],
+      "kaynaklar": [
+        "AA"
+      ],
+      "arka_plan": [
+        "arka-1a.jpg"
+      ]
+    },
+    {
+      "kategori": "TEKNOLOJİ",
+      "baslik": "Hibrit motorlar uzaya da kapı açıyor",
+      "detaylar": [
+        "Uzaya erişim, uzay içi itki ve askeri kullanım için yol açıyor."
+      ],
+      "kaynaklar": [
+        "AA"
+      ],
+      "arka_plan": [
+        "arka-4a.jpg"
+      ],
+      "sahne": [
+        "hibrit_motor"
+      ],
+      "sahne_yazi": "HİBRİT MOTOR"
+    },
+    {
+      "kategori": "TEKNOLOJİ",
+      "baslik": "F1'in uçuşlu testleri başarıyla sürüyor",
+      "detaylar": [
+        "Menzil ve hız bilgisi paylaşılmadı."
+      ],
+      "kaynaklar": [
+        "AA"
+      ],
+      "arka_plan": [
+        "arka-2a.jpg"
+      ],
+      "sahne": [
+        "ucus_testi"
+      ]
+    }
+  ],
+  "slayt_serbest": true
+}

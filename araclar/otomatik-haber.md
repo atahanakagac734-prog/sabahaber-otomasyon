@@ -11,24 +11,59 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 
 ## 2-0. TEKLİ HABER MODU (Atahan'ın kararı, 17 Aralık 2026; geçici, Atahan değiştirene kadar)
 `instagram/tek-haber.txt` dosyasının ilk satırı **ACIK** ise aşağıdaki "3-4 haber" kuralı yerine şu geçerlidir. Dosya yoksa ya da başka bir şey yazıyorsa bu bölümü yok say, eski format aynen sürer. Dosyayı sadece Atahan'ın isteğiyle değiştir. (Eskiden 16 Aralık'a bağlıydı; artık süresiz değil ama Atahan kapatana kadar açık.)
-- Her bülten (08:30, 13:30, 19:30) **tek, en güçlü haberle** çıkar. `haber.json` ve `rapor.json`'da tam 1 haber olur (araçlar tam 1 haber ister). Video ortalama **~20 sn** (en fazla ~25).
+- Her bülten (12:30, 18:00, 21:30) **tek, en güçlü haberle** çıkar. `haber.json` ve `rapor.json`'da tam 1 haber olur (araçlar tam 1 haber ister). Video ortalama **~20 sn** (en fazla ~25).
 - Haber seçimi "büyük oyna" kuralının en sıkı hali: o bültenin en çok kaydırmayı durduracak, en çok paylaşılacak, doğrulanmış tek haberi. Verilerden: büyük rakam ve "kim ne kadar" merakı olan haberler iyi izleniyor; maç sonucu ve hava haberleri zayıf, bunlar ancak başka güçlü haber yoksa ve gerçekten büyükse seçilir. Güçlü haber yoksa bülten atlanır (doldurmak yok); doğrulama kuralları aynen geçerli.
-- **İşe yarar haber / mini rehber (arada):** günlük hayatta işe yarayan içerik (VPN nasıl kullanılır, faturada/abonelikte şu ayarı yap, e-Devlet'te şu başvuru nasıl yapılır gibi) çok izleniyor. Günde yaklaşık 3 videodan 1'i bu tarzda olsun; her gün zorunlu değil. Yapılacak günde o günün üç bülteninden birini (genelde öğle) bu türe ayır; uygun ve doğrulanmış içerik yoksa normal haber yap, doldurmak için uydurma. Kurallar: adımlar ve bilgiler güvenilir kaynakta (resmi kurum, AA, TRT, BBC, `guvenilir-kaynaklar.md` listesi) yazmalı ve `Kaynak:` satırı açıklamaya girmeli; tek haber olarak `haber.json`'a yazılır (kanca "…nasıl yapılır?" gibi cevabı videoda olan soru, 3-4 kısa adım ekranda); sağlık/ilaç tavsiyesi, yatırım yorumu, güvenlik açığı sömürme ve engel aşma hileleri yok; kimseye ait olmayan rakam uydurulmaz. Günlükte `[ISE YARAR]` etiketi.
+- **İşe yarar haber / mini rehber (arada):** günlük hayatta işe yarayan içerik (VPN nasıl kullanılır, faturada/abonelikte şu ayarı yap, e-Devlet'te şu başvuru nasıl yapılır gibi) çok izleniyor. **Her gün en az 1 video bu tarzda olsun (Atahan, 18 Aralık 2026: "her gün en az bir işe yarayan bilgi demiştik, yapmamışsın").** O günün üç bülteninden birini (genelde öğle; akşama kadar yapılmadıysa gece kesin) bu türe ayır. Günlüğün son satırlarına bak: o gün `[ISE YARAR]` yoksa bu bülten işe yararı yapmak zorundadır. Doğrulanmış içerik gerçekten bulunamazsa normal haber yap, doldurma için uydurma, ama nedenini günlüğe yaz. Kurallar: adımlar ve bilgiler güvenilir kaynakta (resmi kurum, AA, TRT, BBC, `guvenilir-kaynaklar.md` listesi) yazmalı ve `Kaynak:` satırı açıklamaya girmeli; tek haber olarak `haber.json`'a yazılır (kanca "…nasıl yapılır?" gibi cevabı videoda olan soru, 3-4 kısa adım ekranda); sağlık/ilaç tavsiyesi, yatırım yorumu, güvenlik açığı sömürme ve engel aşma hileleri yok; kimseye ait olmayan rakam uydurulmaz. Günlükte `[ISE YARAR]` etiketi.
 - **Para, müzik ve yazı süresi (Atahan'ın kuralı, 17 Aralık 2026; CLAUDE.md "Para görseli, müzik ve yazı süresi"):**
   - Haber parayla ilgiliyse (maaş, zam, vergi, kur, altın, servet, büyük tutar) habere `"para_haberi": true` yaz ve `"sahne"` listesinin ilk elemanı `para`, `maas_zarfi`, `kumbara`, `altin_kulce` ya da `vergi_hesap` olsun. Para animasyonu ilk saniyeden görünür; sadece `telefon` ya da `kurul` yetmez. Araç ilk sahne para değilse hata verir. Para haberinde araç tüm karelere ayrıca altın jeton/banknot yağmuru ekler (kendiliğinden, bir şey yazmana gerek yok).
-  - `haber.json` köküne tona göre `"muzik"` yaz: `pad` (ciddi/üzücü), `nabiz` (merak, büyük rakam), `piyano` (günlük hayat, işe yarar rehber), `ritimli` sadece hafif haberde. Yazmazsan araç sakin bir stili kendisi seçer. Aksiyon filmi havası yok; sessizlik anlarını araç koyar.
-  - Ekrandaki cümleyi (`detaylar[0]`, en fazla 130 karakter) bilgilendirici yaz (kim, ne kadar, ne zaman, etkisi); başlık kısa kalır. Bölüm süresi okuma hızına göre otomatik hesaplanır (3 kelime/sn + 1,5 sn). Araç "~20 sn hedef" uyarısı verirse süreyi uzatma, cümleyi zenginleştirip yeniden üret.
-- Kanca merak sorusu olur, sesli okunur (Gemini); haberin cevabı videoda görünür. Habere en uygun konu animasyonu (`sahne`) zorunlu, yönetmen notu yazılır (adım 5a).
+  - `haber.json` köküne tona göre `"muzik"` yaz: `pad` (ciddi/üzücü), `nabiz` (merak, büyük rakam), `piyano` (günlük hayat, işe yarar rehber), `ritimli` sadece hafif haberde. Yazmazsan araç sakin bir stili kendisi seçer. Aksiyon filmi havası yok; müzik kesintisiz çalar, gerilim sessizliği yok (Atahan, 18 Aralık 2026).
+  - Ekrandaki cümleyi (`detaylar[0]`, en fazla 130 karakter) bilgilendirici yaz (kim, ne kadar, ne zaman, etkisi); başlık kısa kalır. Her yazı kendi okuma süresinden %10-25 kısa gösterilir; toplam video ortalaması ~20 sn ayrı bir hedeftir (aşağıdaki "Günlük geri bildirim" bölümü). Araç "~20 sn hedef" uyarısı verirse yazıyı bekletme; cümleyi zenginleştirip ya da slayt ekleyip yeniden üret.
+- Kanca çeşitli kalıplarda olur (soru sadece ara sıra; bkz. "Kanca çeşitliliği"), sesli okunur (Gemini); haberin cevabı videoda görünür. Habere en uygun konu animasyonu (`sahne`) zorunlu, yönetmen notu yazılır (adım 5a).
 - Açıklama, kaynak ve metin kontrolü her zamanki gibi. Piyasa şeridi, Story ve YouTube aynen devam eder (YouTube Instagram'a bağlı değildir, 6b). Video her zaman kodla üretilir; kredi harcayan araç (Higgsfield vb.) yasak.
 - Günlüğe (`instagram/otomatik-gunluk.md`) satırın başına **"[TEK HABER]"** (işe yarar ise ayrıca **"[ISE YARAR]"**) yaz; izlenmeleri eski formatla karşılaştırmak için.
 
+## Gündem önce (Atahan, 22 Aralık 2026: "gündemden uzak kalmışsın"; CLAUDE.md "Gündem önce")
+Haber seçimi her bültende bu sırayla yapılır; aşağıdaki gençlik ve işe yarar maddeleriyle çelişirse bu bölüm kazanır.
+1. Önce gündemi oku: `python3 araclar/haber_topla.py --saat 14`. "Olay" listesi kaynak sayısına göre sıralıdır; çok kaynakta geçen konu gündemdir.
+2. Listeyi yukarıdan aşağı gez, yasak konuları (siyaset, ölüm, şiddet, dava/soruşturma, sonucu belli olmayan olaylar) ele, kalanlardan en az 3 aday yaz. Büyük gündem konusunun izin verilen bir yüzü varsa onu al (ör. asgari ücrette açıklanan rakam ya da resmi takvim; siyasetçi sözü ve pazarlık iddiası değil).
+3. Adayları üç soruyla tart: Bugün insanlar bunu konuşuyor mu? Cebine ya da günlük hayatına dokunuyor mu ya da herkesin bildiği bir isim/marka mı? 17 yaşındaki de 50 yaşındaki de ilk cümlede anlar mı? Üçüne en çok "evet" diyen seçilir.
+4. "Olay" listesinde uygun haber yoksa tek kaynak bölümünden, o da yoksa normal kurallardan devam et.
+5. Günlüğe `Gündem adayları: <haber> (<kaynak sayısı>), ... | seçilen: ... | neden` yaz. Gündemin ilk sıradaki izinli konusunu seçmediysen nedenini de yaz.
+- **Önce Türkiye, sonra dünya (Atahan, 22 Aralık 2026):** adaylar önce Türkiye haberlerinden seçilir. Çok ilgi çekici bir Türkiye başlığı yoksa dünya çapında araştır (AA Dünya, TRT Haber Dünya, BBC Türkçe, DW Türkçe ve `guvenilir-kaynaklar.md` "Dünya"). Dış ülkelerin siyaset dışı haberleri (ekonomi, kültür, bilim, teknoloji, spor) serbesttir.
+- **Ekonomi yönü:** asıl önemi petrol, akaryakıt, ticaret ya da fiyatlar olan bir olay (ör. Hürmüz Boğazı'nda petrol tankerlerinde patlama), ölü ve yaralı yoksa "şiddet/savaş" diye elenmez; sadece doğrulanmış ekonomik yönü verilir. Kimin yaptığı, siyasi açıklama, savaş yorumu, şiddet canlandırması ve fiyat tahmini yok. Ekonomik yön bunlar olmadan anlatılamıyorsa haber hassastır ve seçilmez.
+- Günün en az 2 videosu geniş kitleye gündem haberidir; işe yarar video da mümkünse gündemden seçilir (fatura, maaş, zam, başvuru gibi).
+- Kısaltma ve jargon kanca, başlık ve seslendirmede kullanılmaz ya da açılır.
+
+## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; CLAUDE.md "Bilgi sırası")
+Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
+- Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.
+- Sıra: (1) izleyiciyi ilgilendiren sonuç ya da yapabileceği şey, (2) nasıl ya da ne kadar, (3) arka plan ve ayrıntı, (4) kapanış.
+- Haber bir işletmeyi, kurumu ya da küçük bir grubu ilgilendiriyorsa genel izleyicinin açısından anlatılır. Örnek: "Markete 2 milyon lira ceza" yerine "Şişirilmiş fiyatı şikayet edebilirsin" ile başlanır, ceza sonda gelir.
+- Sıra bitince yönetmen notuna tek satır yazılır: `Sıra: ... > ... > ...`. "Zam kancası" gibi cevabı bilerek geciktiren kalıplar serbesttir, ama cevap hemen sonraki slaytta gelir.
+
+## Gençlere dönük günlük video (Atahan, 20 Aralık 2026; DENEME; CLAUDE.md "Gençlere dönük günlük video")
+- Her gün üç bültenden **en fazla biri 15-25 yaş kitlesine dönük** olur (hedef 1; konu herkesin anlayacağı ve ilgi duyacağı gibi değilse atla): öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular. Diğer bültenler genel kitleye kalır; her videoyu gençlere çevirme.
+- Günlüğün son satırlarına bak: o gün `[GENC]` varsa bu bültende gençlik konusu seçme. Yoksa telafi zorunlu değil; sadece gündemde güçlü ve herkesin anlayacağı bir gençlik konusu varsa seç. `[ISE YARAR]` ile aynı video olabilir (iki etiket yaz).
+- Doğrulama, kaynak, `Kaynak:` satırı, yasak konular ve siyaset kuralları aynen geçer; doğrulanmış içerik yoksa uydurma, nedenini günlüğe yaz. Günlükte `[GENC]` etiketi.
+
+## Günlük geri bildirim (Atahan, 18 Aralık 2026; CLAUDE.md "Günlük geri bildirim kuralları")
+Atahan her gün videolar için not veriyor; bu bölüm geçerli kalıcı kurallardır ve yukarıdaki maddelerle çelişirse bu bölüm kazanır.
+1. **İşe yarar bilgi her gün en az 1 video** (yukarıdaki "İşe yarar haber" maddesi; günlükte `[ISE YARAR]`).
+2. **Yazı süresi ve video süresi ayrıdır.**
+   - **Her slayttaki yazı kendi okuma süresinden %10-25 kısa gösterilir** (okuma süresi = kelime sayısı / 3 sn; ör. 15 sn'de okunan metin 11-13 sn). 5 sn'de okunan yazıya 20 sn verilmez; bekleme eklenmez. `bulten_ritim.py` bunu otomatik uygular.
+   - **Ortalama video süresi ~20 sn**, yazı okuma süresinden bağımsız ve tüm slaytlar dahil. Süre kısa kalırsa bekletme değil içerik ekle: daha bilgilendirici cümle, ek slayt (rakam kartı, ikinci görsel/sahne). Her videoyu zorla 20 sn yapma, ortalama günün genelinde tutulur.
+   - Üretimden sonra kontrol: yazı bölümü okuma süresinden uzunsa cümleyi uzat ya da bölümü kısalt ve yeniden üret.
+3. **Slayt sayısı serbest.** Hook, haber ve takip kapanışı şeklinde 3 parçaya bağlı değilsin; 4-5 slayt olabilir (ek rakam kartı, ikinci görsel, ikinci `sahne`). `haber.json`'da `sahne` listesine birden çok sahne yazılabilir; arka plan görseli ve renk teması (`tema`) videodan videoya değişsin, aynı görünüm tekrarlanmasın. Sade ekran kuralı aynen geçerli.
+4. **Daha ilgi çekici haber.** Aday seçerken "büyük oyna" sorularını sıkı uygula; kredi kartı borcu gibi herkesin derdi olan ve rakam içeren haberler öncelikli.
+5. **Zam kancası (ara sıra, her zam haberinde değil, art arda yok).** Kaynakta kesin zam oranı varsa: kanca = sadece oran, Charon heyecanlı bağırarak okur ("%200 zam!", kalıp `Z`); ardından yükselen grafik sahnesi (`borsa_yukselis`, `grafik`, `zam_etiketi`); sonra neye geldiğini gösteren yazı ("Emekli maaşında %200 zam"). Neye geldiği ilk saniyede söylenmez, bu da merak kancasıdır; cevap videoda görünür. Rakam uydurma, abartı yok; kesin değilse bu kalıp kullanılmaz. Günlüğe `Kanca: "..." [kalıp: Z]`.
+
 ## 2. Bülten: 3-4 haber (tekli mod kapalıyken; açıkken 2-0 geçerli)
 Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan (ör. spor) en fazla 2 haber**. `rapor.json`'da her haberin `kategori` alanı da olsun.
-- **Akşam bülteni (TUR=aksam):** günün ilgi çekici gündem, spor, ekonomi, hava durumu, dünya, bilim ve kültür haberleri. Spor haberi zorunlu değil.
-- **Sabah bülteni (TUR=sabah):** bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar), ekonomi ve dünyadan bir haber.
-- **Öğle bülteni (TUR=ogle, 13:30; Atahan'ın isteği, 14 Aralık 2026):** sabahtan bu yana çıkan ilgi çekici haberler: spor (transfer, teknik direktör, rekor; maç haberi sadece büyük maçlarda), dünya, bilim, teknoloji, kültür-sanat ve günün hayatı etkileyen duyuruları. Sabah bülteninde verilen haberleri yeni bir gelişme yoksa tekrar verme. Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa bu bülteni atla (aşağıdaki "3 uygun haber" kuralı); doldurmak için sıkıcı haber seçme, uydurma yok.
+- **Akşam bülteni (TUR=aksam, 18:00) ve gece bülteni (TUR=gece, 21:30):** günün ilgi çekici gündem, spor, ekonomi, hava durumu, dünya, bilim ve kültür haberleri. Spor haberi zorunlu değil.
+- **Saatler (Atahan, 23 Aralık 2026, prime time):** 12:30 öğle, 18:00 akşam, 21:30 gece. Sabah bülteni yok. Gece bülteni, günün önceki iki bülteninde verilen haberi yeni gelişme yoksa tekrar vermez; açıklamanın ilk satırı "Gece bülteni, <tarih>" olur.
+- **Öğle bülteni (TUR=ogle, 12:30):** bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar) ve sabahtan bu yana çıkan ilgi çekici haberler: spor (transfer, teknik direktör, rekor; maç haberi sadece büyük maçlarda), dünya, bilim, teknoloji, kültür-sanat ve günün hayatı etkileyen duyuruları. Önceki bültenlerde verilen haberleri yeni bir gelişme yoksa tekrar verme. Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa bu bülteni atla (aşağıdaki "3 uygun haber" kuralı); doldurmak için sıkıcı haber seçme, uydurma yok.
 - **Kaynak listesi:** haber ararken ve doğrularken önce `araclar/guvenilir-kaynaklar.md` dosyasındaki siteleri ve adresleri kullan (konu başlıklarına göre RSS adresleri, A/B/C seviyeleri). Listede olmayan siteyi kaynak yazma; arama yaparak yeni site bulmaya çalışma. Transfer söylentisi ve tek kaynaklı iddialar için o dosyadaki uyarıya uy.
-- Haber bulmak için `python3 araclar/haber_topla.py --saat 14` çalıştır. Çıktının iki bölümü var: birden çok kaynakta geçen olaylar ve **tek güvenilir kaynaktan haberler** (AA, TRT Haber, BBC Türkçe, DW Türkçe; ikinci kaynak gerekmez). İkisinden de seçebilirsin; çok kaynakta geçmesi bir haberi daha iyi yapmaz. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
+- Haber bulmak için `python3 araclar/haber_topla.py --saat 14` çalıştır. Çıktının iki bölümü var: birden çok kaynakta geçen olaylar ve **tek güvenilir kaynaktan haberler** (AA, TRT Haber, BBC Türkçe, DW Türkçe; ikinci kaynak gerekmez). İkisinden de seçebilirsin; çok kaynakta geçmesi konunun gündemde olduğunu gösterir ("Gündem önce"), ama doğrulama ve yasak konu kurallarının yerine geçmez. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
 
 **İlgi çekicilik: büyük oyna (Atahan'ın kuralı, 14 ve 15 Aralık 2026: "çok ilgi çekecek haberler seç, büyük oynayalım, para kazanmamız lazım"):** hesabın büyümesi için her haber insanların konuşacağı, paylaşacağı, "bunu duydun mu?" diyeceği haber olmalı. Önce ilgi çekici olanı seç, sonra doğrula; sıkıcı ama kolay doğrulanan haberi, ilginç haberin yerine koyma. Her aday için üç soru sor ve en az ikisine "evet" diyemiyorsan ele:
   1. Kaydırmayı durdurur mu? (büyük rakam, tanınan isim, beklenmedik sonuç)
@@ -42,11 +77,11 @@ Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan 
   Kurum içi toplantılar, protokol ziyaretleri, ödül törenleri, "çalışma başlatıldı" türü duyurular ve rakam yığını ekonomi haberleri seçilmez; bunlarla bülten doldurulmaz. Bu kural doğrulama kurallarını ve aşağıdaki "seçme" listesini hiç gevşetmez: uydurma, söylenti ve iddia yine seçilmez, kaynak kuralları aynen geçerli. Viral olduğu için doğrulanmamış hiçbir şey paylaşılmaz.
 
 **Maç haberleri (Atahan'ın kuralı, 14 Aralık 2026: "her haberde maç haberi paylaşma, sadece derbi falan olduğunda paylaş"):** her bültene maç haberi koyma. Maç haberi (maç öncesi, saat, yayın kanalı, skor) sadece büyük maçlarda verilir: Galatasaray, Fenerbahçe, Beşiktaş ve Trabzonspor'un birbiriyle oynadığı derbiler, milli takım maçları, Türk takımlarının Avrupa kupası maçları, final ve şampiyonluğu belirleyen maçlar. Sıradan lig maçlarını (ön izleme ya da sonuç) seçme. Maç dışındaki ilgi çekici spor haberleri (transfer, teknik direktör değişikliği, istifa, rekor, F1, NBA) bu kurala girmez, seçilebilir.
-Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıralara koy. Maç bittiyse ve sonucu güvenilir bir kaynakta (3. adımdaki kurala göre) gördüysen skoru ver. Sonucu doğrulayamıyorsan sadece kaynakta yazanı yaz; saat geçti diye "başladı" ya da "bitti" deme. Sabah bülteninde dünkü büyük maçı sonucu olmadan verme.
+Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıralara koy. Maç bittiyse ve sonucu güvenilir bir kaynakta (3. adımdaki kurala göre) gördüysen skoru ver. Sonucu doğrulayamıyorsan sadece kaynakta yazanı yaz; saat geçti diye "başladı" ya da "bitti" deme. Öğle bülteninde dünkü büyük maçı sonucu olmadan verme.
 
 Şu konuları **seçme**:
 - Son dakika gelişmeleri, sonucu henüz belli olmayan olaylar, iddia ve söylentiler.
-- **Siyasi haberlerin hiçbiri** (Atahan'ın kuralı): cumhurbaşkanı, bakan, milletvekili, parti, Meclis, seçim, miting, diplomasi ve liderler zirvesi haberleri, Türkiye'den ya da dünyadan. Tarafsız ya da resmi açıklama olsa bile seçme. Resmi kurumların siyasetle ilgisi olmayan duyuruları (hava uyarısı, okul takvimi, ulaşım) olabilir.
+- **Siyasi haberlerin hiçbiri** (Atahan'ın kuralı): cumhurbaşkanı, bakan, milletvekili, parti, Meclis, seçim, miting, diplomasi ve liderler zirvesi haberleri, Türkiye'den ya da dünyadan. Yabancı ülkeden olmak tek başına siyaset değildir: dış ekonomi, kültür, bilim ve spor haberleri serbesttir (22 Aralık 2026). Tarafsız ya da resmi açıklama olsa bile seçme. Resmi kurumların siyasetle ilgisi olmayan duyuruları (hava uyarısı, okul takvimi, ulaşım) olabilir.
 - Soruşturma, dava ve gözaltı haberleri, adı verilen kişilerin suçlandığı haberler.
 - Ölüm, yaralanma, şiddet, terör, savaş ve çocuk içeren olaylar.
 - Sağlık iddiaları, ilaç veya tedavi önerileri.
@@ -89,20 +124,63 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
   - Hava uyarısında nerede, ne zaman, ne kadar şiddetli ve günlük hayata etkisi (ör. "saatte 60-75 km rüzgar, deniz ulaşımında aksama olabilir") yazılır. Bu rakam ve etki kaynakta (ya da MGM'nin kendi sayfasında) yazmıyorsa uydurma; o haberi seçme ya da rakamı veren ikinci bir güvenilir kaynak bul.
   - Bir haberin en önemli sorusunun cevabı kaynakta yoksa o haber bu bülten için zayıftır; daha ilginç ve eksiksiz bir aday ara.
 
-`kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). **Kanca her zaman ilk haber hakkındadır** (cevap birkaç saniye sonra gelsin) ve cevabı vermez. Doğru olmalı; "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
+`kanca` (en fazla 50 karakter): girişte görünen merak cümlesi (Atahan'ın kuralı, 14 Aralık 2026: girişte haber başlıkları verilmez, izleyici orada kaydırıp geçiyor). **Kanca her zaman ilk haber hakkındadır** (cevap birkaç saniye sonra gelsin) ve haberin asıl cevabını vermez. Doğru olmalı; "şok", "son dakika", "kimse bilmiyor" gibi ifadeler yok.
 
 **Kanca nasıl yazılır (Atahan'ın kuralı, 15 Aralık 2026: "Warren Buffett'ın vasiyeti açıklandı" yerine "Warren Buffett vefat edince arkasında kaç milyar dolar bıraktı?"):**
   1. Önce haberde izleyiciyi durduracak tek şeyi bul: büyük para ya da rakam, tanınan isim, beklenmedik sonuç, izleyicinin kendi hayatı (maaş, fiyat, tatil).
-  2. O şeyi cevabı videoda olan bir soruya ya da yarım bilgiye çevir: "kaç milyar dolar?", "kim ayrıldı?", "hangi illerde?", "ne kadar zam?". Düz duyuru yazma ("... açıklandı", "... toplandı", "... oldu").
+  2. O şeyi aşağıdaki kalıplardan birine çevir (soru sadece biri; kalıp seçimi için "Kanca çeşitliliği" bölümüne bak). Soru seçersen cevabı videoda olan soru olsun: "kaç milyar dolar?", "kim ayrıldı?", "hangi illerde?", "ne kadar zam?". Düz duyuru yazma ("... açıklandı", "... toplandı", "... oldu").
   3. Tanınan ismi ve büyük rakamın birimini (milyar dolar, yüzde, km/saat) kancada kullan, rakamın kendisini sakla.
   4. Kısa tut: mümkünse 4-7 kelime, en fazla 50 karakter; tek fikir.
   5. En az 3 kanca yaz, her biri için "Bunu görsem kaydırmayı bırakır mıydım?" diye sor, en güçlüsünü seç.
   6. Kancanın vaat ettiğini video vermeli: soru sorduysan cevap (rakam, isim) ilk haberde ekranda görünmeli. Abartılı ya da yanıltıcı kanca izleyiciyi ilk saniyede tutsa da güveni ve izlenme süresini düşürür.
   Örnekler: "Buffett arkasında kaç milyar dolar bıraktı?", "Ferrari'de 4 yıl sonra kim ayrıldı?", "EuroLeague'e kaç takım katılıyor?", "Hangi illerde okullar tatil?"
 
+**Kanca çeşitliliği (Atahan'ın kuralı, 17 Aralık 2026: "her kancayı aynı şekilde yapıyordun, sıkıcı olmaya başladı, hep sadece cevabı soran kancalar kullanıyorsun"):** kanca hep soru olmaz. Kalıplar:
+  - **A. Müjde/doğrudan haber cümlesi:** "Öğrenci abonmanına zam yok!", "Asgari ücrete ara zam kapıda." (sadece kaynakta kesinse; değilse "gündemde" gibi dürüst ifade).
+  - **B. Rakam vurgusu:** büyük sayı ya da oran öne çıkar: "3 milyar dolarlık vasiyet.", "Yüzde 25 indirim geliyor."
+  - **C. Kısa ünlem/tespit:** "Faturalar hafifliyor!", "Bu hafta hava tersine dönüyor."
+  - **D. Kişiye seslenen:** izleyicinin cebi/günlük hayatı: "Maaşını ilgilendiriyor.", "Bu aboneliği hâlâ ödüyorsan dikkat."
+  - **E. Hikaye başlangıcı:** "Her şey bir imzayla başladı…" (sonu videoda gelir).
+  - **F. Soru:** "Kaç milyar dolar bıraktı?" Sadece ara sıra, yaklaşık 4 kancada 1.
+  **Çok iyi haber = direkt müjde (Atahan'ın kuralı, 17 Aralık 2026: "bundan sonra çok iyi haberlerde kanca yerine direkt müjde kullan"):** halkın cebine/günlük hayatına doğrudan olumlu etki eden, kaynakta kesin yazan haberlerde (indirim, zam yerine düşüş ya da zam yapılmaması, ödeme/destek, ücretsiz hizmet, kazanç) merak kancası yazılmaz; kanca doğrudan müjde cümlesi (kalıp A) olur: "Öğrenci abonmanına zam yok!" Müjde haberin sonucunu açıkça söyler, kaynakta kesin değilse (planlanıyor, iddia, gündemde) müjde değil dürüst ifade kullanılır. Abartı yok; tekrar kuralı yine geçerli ama müjde haberinde müjde önceliklidir.
+  Kurallar:
+  1. **Tekrar yok:** kancayı seçmeden önce `instagram/otomatik-gunluk.md`'deki son 5 kanca ve kalıp harflerine bak. Art arda iki videoda aynı kalıp kullanılmaz; son 3 kancada soru (F) varsa bu sefer F seçilmez. Aynı açılış kelimesiyle de başlama ("Kaç…", "Kim…" peş peşe olmasın).
+  2. **Ton haberi izler:** ciddi/üzücü haberde müjde ya da ünlem yok, sakin A/B/D kullan; eğlenceli ve olumlu haberde C/E olur. Abartı, clickbait ve yanıltma yok ("şok", "inanılmaz", "son dakika" yasak kalır); kanca ne vaat ediyorsa video onu verir. Müjde/ünlem sadece kaynakta kesin yazan gelişmede.
+  3. Kancayı istersen iki kısa parçaya bölebilirsin ("Yüzde 25. İndirim geliyor."). Uzunluk sınırı aynı (50 karakter).
+  4. En az 3 kanca farklı kalıplarla yaz (en az 3 farklı harf), en güçlüsünü ve tekrar etmeyeni seç.
+  5. Günlüğe `Kanca: "<metin>" [kalıp: A-F]` satırı yaz; bir sonraki bülten buna bakar.
+
+**Güçlü kanca formülü (Atahan, 18 Aralık 2026: "Senden artık daha güzel hooklar bekliyorum. Bu hooklar yeterince iyi değil."):** Önceki kurallar kancayı çeşitlendirdi ama hâlâ zayıf kalıyor. Nedenleri: (1) kanca genel kalıyor ("büyük indirim", "yeni düzenleme", "kaç lira olacak?"); kimse somut bir şey duymadığı için durmuyor. (2) "Rakamı sakla" kuralı yüzünden kancada merak boşluğu var ama bağ ya da bahis yok: izleyici neden umursayacağını bilmiyor. (3) Çelişki, karşıtlık ve izleyicinin cebi nadiren kullanılıyor; çoğu kanca "konu + soru" şablonu. (4) Sesli okunan kanca 2-3 saniye sürer; ilk 3 kelimede asıl vurucu şey yoksa kaydırılır. (5) Günlükte kanca kaydı tutulmadığı için tekrar kontrolü fiilen çalışmıyor. Yeni kural:
+  1. **Kanca testi (5 soru, en az 4'üne evet):** (a) Somut bir rakam, isim ya da yer var mı? Genel sıfat ("büyük", "yeni", "önemli") tek başına yetmez. (b) İzleyici kendini ya da cebini görüyor mu? (c) Bir boşluk ya da çelişki var mı (cevabı videoda olan eksik parça ya da "A ama B")? (d) En vurucu sözcük ilk 3 kelimede mi? (e) Sesli okununca 2-3 saniye, en fazla 50 karakter mi?
+  2. **Rakam kuralı değişmedi (Atahan, 18 Aralık 2026: "iptal"):** eski 3. madde geçerli: tanınan isim ve birim (milyar dolar, yüzde, km/saat) kancada söylenir, **rakamın kendisi saklanır** ve videonun ilk haberinde görünür. Güçlü kanca rakamı vermeden somutluk, çelişki, cebe etki ve boşlukla kurulur ("23 maçta kaç gol?" yerine "Kerem'in golleri ortada. Ayrılık mı geliyor?"). Zam kancası (`Z`) kendi kuralıyla aynen kalır.
+  3. **Yeni kalıplar (A-F'ye eklenir; yine art arda aynı kalıp yok):**
+     - **G. Çelişki / karşıtlık:** iki gerçeği yan yana koy, rakamı söyleme. "Kerem'in gol sayısı ortada. Yine de ayrılık iddiası var." (iddia kelimesi korunur). "Okulu bırakanlar geri döndü."
+     - **H. Somut isim + beklenmedik ayrıntı:** "Buffett'ın asistanına ne kaldı?" yerine ayrıntıyı ver, tutarı sakla: "Buffett'ın asistanı da vasiyette." (kim, nerede; tutar videoda).
+     - **I. Cebe etki (izleyicinin parası/günü):** "Kart borcun varsa taksit geliyor." İzleyiciye "sen/senin" ile ya da doğrudan etkiyle seslen; vade/tutar videoya kalır; etkisi kaynakta kesin olmalı.
+     - **J. Tarih / geri sayım:** "1 Ocak'ta market poşeti değişiyor." Tarih ya da kalan süre kaynakta kesin yazıyorsa kullan, tutarı saklı tut; uydurma aciliyet yok.
+     - **K. Merak boşluğu cümlesi:** yarım bırakılmış somut cümle: "Ferrari'nin patronu istifa etti. Sebebi?" Boşluk kandırmaca olmaz: videonun ilk haberinde cevap görünür; cevap "açıklanmadı" ise kanca bunu vaat etmez.
+  4. **Yasaklı zayıf kalıplar:** "… açıklandı", "büyük indirim", "yeni düzenleme", "dikkat!", "önemli gelişme", "bakın neler oldu", "kimse bilmiyor", "inanılmaz". Soru ile biten kanca sadece kaynaktaki somut bir şeye sorulur, en fazla 4 kancada 1.
+  5. **Tek seferde en az 5 kanca yaz** (en az 4 farklı kalıp harfi), her birine 1. maddedeki testi uygula, en yüksek puanlıyı seç. Eşitlikte somut rakam/ismi olan kazanır. Seçilmeyen kancaları da günlüğe yaz (`Aday: ...`), ne işe yaradığı sonradan karşılaştırılsın.
+  6. **Doğruluk sınırı değişmedi:** her rakam, isim, tarih kaynakta yazdığı gibi; iddia ise "iddia" kelimesi korunur; müjde sadece kesin gelişmede; kişiyi suçlu gösteren kanca yok. Kanca ne vaat ediyorsa video verir.
+  7. **Günlük kaydı zorunlu:** her bültende günlüğe `Kanca: "<metin>" [kalıp: A-K,Z] | Aday: "...", "..."` satırı yaz. Satır yoksa bülten eksik sayılır; bir sonraki bülten son 5 kancaya bu satırdan bakar.
+  **Eski ve yeni kanca örnekleri (son haberler; eski = o gün kullanılan ya da kuraldaki örnek kalıp):**
+  | Haber | Eski | Yeni (kalıp) |
+  |---|---|---|
+  | Buffett vasiyeti | Buffett arkasında kaç milyar dolar bıraktı? | Buffett'ın asistanı da vasiyette. (H) |
+  | Kerem Aktürkoğlu | Kerem Aktürkoğlu 23 maçta kaç gol attı? | Kerem'in golleri ortada. Ayrılık iddiası var. (G) |
+  | Trafik cezaları 2027 | 2027'de kırmızı ışık cezası kaç lira olacak? | 2027'de kırmızı ışık cebinden ne alacak? (I) |
+  | İstanbul öğrenci abonmanı | İstanbul'da öğrenci abonmanına büyük indirim | İstanbullu öğrenciye abonmanda indirim var! (A, müjde) |
+  | BDDK kart borcu | Kredi kartı borcuna yeni düzenleme | Kart borcun varsa taksit geliyor. (I) |
+  | Öğrenci affı | Öğrenci affı kaç kişiyi okula döndürdü? | Okulu bırakanlar geri döndü. (G) |
+  | Ferrari istifa | Ferrari'de 4 yıl sonra kim ayrıldı? | Ferrari'nin patronu istifa etti. Sebebi? (K) |
+  | Market poşeti | Market poşeti yeni yılda ne kadar olacak? | 1 Ocak'ta market poşeti değişiyor. (J, kesin tarih kaynakta olmalı) |
+  | Elektrikli otomobil | Elektrikli otomobil sayısı arttı | Elektrikli araçlar yollarda hızla çoğalıyor. (H) |
+  | Yelkenci Artun Şenol | Milli yelkenci dünya birincisi oldu | Gençlerde dünya birincisi bir Türk: Artun Şenol. (H) |
+  Not: tablodaki "eski" sütun, günlüğe kanca yazılmadığı için kural örneklerinden ve haber.json'lardan yeniden kurulmuştur; "yeni" kancalar yayından önce yukarıdaki testten ve kaynak kontrolünden geçirilir.
+
 **Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026: "Warren Buffett kim? Ben unuttum. Bir insandan bahsederken onun en çok neyle tanındığını belirteceksin"):** haberde adı geçen her kişi için `haber.json`'da o habere `"kisi"` alanı yaz: kişinin **en çok neyle tanındığı**, kısa (en fazla 70 karakter), kaynakta ya da güvenilir bir kaynakta yazan bilgiyle (ör. "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı", "Ferrari'nin F1 takım patronu", "Real Madrid'in milli futbolcusu"). Videoda başlığın altında farklı yazı tipi ve renkte görünür. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır. Emin olmadığın unvanı yazma.
 
-`aciklama.txt`: İlk satır bültenin adı ve tarihi ("Sabah bülteni, 14 Aralık", "Öğle bülteni, 14 Aralık" ya da "Akşam bülteni, 13 Aralık"). Sonra her haber için 2-3 cümlelik özet: ne oldu, önce nasıldı şimdi ne değişiyor, kim, kaç, ne zaman ve bunun izleyiciye etkisi (videoda yer almayan detaylar burada; sadece kaynakta yazanlar). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag, en altta tek satırda. "Son dakika", "şok", "flaş", em dash (—), link ve abartılı kelimeler yok.
+`aciklama.txt`: İlk satır bültenin adı ve tarihi ("Öğle bülteni, 24 Aralık", "Akşam bülteni, 24 Aralık" ya da "Gece bülteni, 24 Aralık"). Sonra her haber için 2-3 cümlelik özet: ne oldu, önce nasıldı şimdi ne değişiyor, kim, kaç, ne zaman ve bunun izleyiciye etkisi (videoda yer almayan detaylar burada; sadece kaynakta yazanlar). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag, en altta tek satırda. "Son dakika", "şok", "flaş", em dash (—), link ve abartılı kelimeler yok.
 
 **Metin kontrolü (ig-human + ig-caption skill'lerinin Türkçe kuralları):** `haber.json` ve `aciklama.txt` yazıldıktan sonra çalıştır:
 `python3 araclar/metin_kontrol.py videolar/otomatik/<klasör>/aciklama.txt --haber videolar/otomatik/<klasör>/haber.json --duzelt`
@@ -130,6 +208,16 @@ Araç görünmez karakterleri ve em dash/kıvrık tırnakları kendisi düzeltir
 }
 ```
 Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesinde tek kaynak olabilir. `koken`, `hassas_konu`, `siyasi` ve `celiski` alanlarını dürüst doldur. Emin değilsen o haberi çıkar. Yükleme aracı bu raporu kontrol eder ve kurala uymayan bir haber varsa hiç paylaşmaz.
+
+## 5-0. VİDEO BİÇİMİ: 2B (Atahan'ın kuralı, 22 Aralık 2026: "bundan sonra videoları Opus 5.6 kullanarak 2D şeklinde yap")
+**5, 5a, 5b ve 5c bölümlerinin yerine bu bölüm uygulanır.** **Model:** 2-4. adımlar (çizim ve üretim) Opus 5.6 ile yapılır; oturum Opus değilse CLAUDE.md "Videolar Opus 5.6 ile 2B yapılır" bölümündeki gibi Agent aracıyla `model: "opus"` yardımcısına yaptır. Görev metninde Pixabay görüntüsü, `haber_video.py` ya da Ritim formatı geçse de 2B geçerlidir. Eski bölümler sadece aşağıdaki yedek durum içindir.
+**Bugün 24 Aralık 2026 ise (sadece o gün, 18:00 ve 21:30 bültenleri; Atahan: "Bugünkü videoları da böyle avatarlı yap"):** video avatarlı bölünmüş ekranla yapılır. Aşağıdaki 2. ve 3. adımda `animasyon/2b/BENIOKU.md` yerine `animasyon/2b/avatar/BENIOKU.md` "Rutin bültende kullanım" bölümü, `animasyon/2b/uret.py` yerine `animasyon/2b/avatar/uret.py` geçer; diğer adımlar aynıdır. Günlüğe `[2B] [AVATAR]` yaz. Avatar aracı iki düzeltmeden sonra çalışmazsa normal 2B yap ve nedenini yaz. Başka bir tarihte bu paragrafı yok say.
+1. `haber.json`, `aciklama.txt`, `rapor.json` ve metin kontrolü 4. adımdaki gibi hazırlanır (`sahne`, `arka_plan`, `vurgu`, `para_haberi`, `muzik` alanları gerekmez). Ekrandaki kanca `haber.json`'daki `kanca` ile aynı olur.
+2. `animasyon/2b/BENIOKU.md`'yi oku ve adımlarını uygula: bülten klasörüne `yonetim.md`, `sahne.js`, `video.json` yaz. Haberde ~4-5 bölüm, toplam ~20 sn. Para haberinde para ilk kareden çizimde görünür. Kişi adı geçiyorsa alt cümlede kim olduğu yazar.
+3. `python3 animasyon/2b/uret.py videolar/otomatik/<klasör> --kare ...` ile karelere bak, düzelt; sonra `python3 animasyon/2b/uret.py videolar/otomatik/<klasör>` ile videoyu üret. `--piyasa-yok` kullanma. Çıktıda `piyasa şeridi YOK` yazarsa 1 dakika sonra bir kez daha üret, yine yoksa öyle paylaş ve günlüğe yaz.
+4. `kontrol.jpg` ve `kapak.jpg`'yi Read ile aç: çizim haberi doğru anlatıyor mu, yazılar okunaklı mı, yazım hatası var mı, `sahne.js`'teki her rakam ve isim kaynakta var mı?
+5. 2B çizim zaman alır; paylaşım 12:30, 18:00 ya da 21:30'dan en fazla 40 dakika geç olabilir (araç saat geçtiyse beklemeden paylaşır, izin verilen aralık 13:30, 19:00, 22:30'da biter). Bu süre dolmak üzereyse ya da araç iki düzeltmeden sonra hâlâ hata veriyorsa yedek olarak 5, 5a, 5b, 5c bölümleriyle eski biçimi üret ve günlüğe "2B olmadı: <neden>" yaz.
+6. Günlük satırına `[2B]` etiketi ekle. `sahne.js`, `video.json` ve `yonetim.md`'yi `animasyon/kutuphane/ozel/<kısa_ad>_2b/` klasörüne kopyala ve `KATALOG.md`'ye satır ekle (8. adımdaki kayıt bunları da alır).
 
 ## 5. Arka plan görüntüsü (Pixabay video ya da telifsiz fotoğraf)
 - Haber kanallarının, TV'lerin, ajansların veya sitelerin kendi görüntülerini ve fotoğraflarını **asla** indirme veya kullanma. Görsel sadece aşağıdaki iki araçla alınır; Higgsfield gibi kredi harcayan üretim araçları **asla** kullanılmaz.
@@ -179,9 +267,18 @@ Videoyu üretmeden önce bülten klasörüne `yonetim.md` yaz (şablon: `animasy
 - Yükleme sonrası proje sohbetine linkli kısa bildirim at (notify açık): Instagram Reel/Story ve YouTube Shorts linkleri.
 - `MOD=deneme` ise YouTube'a da yükleme.
 
+## 6c. TikTok, Buffer üzerinden (Atahan'ın kararı, 22 Aralık 2026)
+- **Instagram ve YouTube'a bağlı değildir.** Video üretildiyse 6b'nin hemen ardından bir kez TikTok'a yayınla:
+  `python3 araclar/buffer_yukle.py yukle --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --otomatik`
+- Araç kendisi kontrol eder: `instagram/otomatik.txt` ACIK, son TikTok yüklemesinden en az 2 saat, günde en fazla 3, açıklamada `Kaynak` satırı ve yasak ifade yok. Video doğrudan yayınlanır, telefondan onay gerekmez.
+- Çıktıda "BUFFER AYARLI DEĞİL" ya da "TIKTOK BÜLTENDE KAPALI" yazarsa günlüğe "tiktok yok: <neden>" yaz ve devam et. `instagram/tiktok.txt` dosyasını sadece Atahan'ın isteğiyle değiştir. Başka bir hata olursa tekrar deneme, günlüğe "tiktok yok: <hata>" yaz. TikTok'un başarısız olması Instagram ve YouTube'u geri almaz.
+- Anahtar bulut ortam değişkeninden okunur: `BUFFER_API_KEY`. Asla yazdırma.
+- Yükleme sonrası proje sohbetine kısa bildirim at (notify açık): TikTok'a gönderildi, yayın durumu.
+- `MOD=deneme` ise TikTok'a da yükleme.
+
 ## 7. Günlük
 `instagram/otomatik-gunluk.md` dosyasının sonuna ekle:
-`- <tarih saat> | <TUR> | <MOD> | <paylaşıldı: medya id / paylaşılmadı: neden (Instagram hatası dahil)> | <youtube: video id / youtube yok: neden> | <haber başlıkları> `
+`- <tarih saat> | <TUR> | <MOD> | <paylaşıldı: medya id / paylaşılmadı: neden (Instagram hatası dahil)> | <youtube: video id / youtube yok: neden> | <tiktok: publish id / tiktok yok: neden> | <haber başlıkları> `
 
 Kesin yasaklar: `.env.local` dosyasını okuma, `instagram/otomatik.txt` dosyasını değiştirme, `araclar/` içindeki dosyaları değiştirme, @sabahabertr ve SabaHaber YouTube kanalı dışında hesap kullanma, her platforma birden fazla paylaşım yapma.
 

@@ -179,7 +179,7 @@ def para(tv, lt, sure, v, r):
             _banknot(tv, x, y, aci * dt, alfa)
 
 
-def para_yagmuru(t, W=1080, H=1920, adet=26, alfa=0.8):
+def para_yagmuru(t, W=1080, H=1920, adet=9, alfa=0.55):
     """Para haberinde tüm karelere biner: ekranın tamamında sürekli süzülen altın jeton ve banknotlar
     (Atahan, 17 Aralık 2026: 'sadece ilk sahne değil, diğer sahnelerde de bayağı para olsun').
     Rastgele değerler sabit tohumdan gelir, kareler arasında titreme olmaz. RGBA katman döner."""
@@ -207,7 +207,7 @@ def para_yagmuru(t, W=1080, H=1920, adet=26, alfa=0.8):
             w2 = max(3, w - boy * 0.14)
             d.ellipse((cx - w2, y - boy * 0.86, cx + w2, y + boy * 0.86), fill=_a(ALTIN, ya))
             if w > boy * 0.55:
-                d.text((cx, y), "$", font=f, fill=_a(KOYU_ALTIN, ya), anchor="mm")
+                d.text((cx, y), "₺", font=f, fill=_a(KOYU_ALTIN, ya), anchor="mm")
         else:       # banknot
             ca, sa = math.cos(aci * 0.35), math.sin(aci * 0.35)
             k = [(-70, -34), (70, -34), (70, 34), (-70, 34)]
@@ -215,6 +215,7 @@ def para_yagmuru(t, W=1080, H=1920, adet=26, alfa=0.8):
             d.polygon(pts, fill=_a(YESIL, ya), outline=_a((200, 235, 200), ya))
             r = boy * 0.5
             d.ellipse((cx - r, y - r, cx + r, y + r), outline=_a((200, 235, 200), ya), width=3)
+            d.text((cx, y), "₺", font=f, fill=_a((200, 235, 200), ya), anchor="mm")
     return im
 
 

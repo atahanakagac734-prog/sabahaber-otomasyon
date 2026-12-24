@@ -98,6 +98,8 @@ def tur_bul(caption):
         return "Öğle bülteni"
     if ilk.startswith("akşam bülteni"):
         return "Akşam bülteni"
+    if ilk.startswith("gece bülteni"):
+        return "Gece bülteni"
     return "Elle haber / diğer"
 
 

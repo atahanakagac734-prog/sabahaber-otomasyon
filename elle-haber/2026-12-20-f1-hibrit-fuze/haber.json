@@ -1,0 +1,17 @@
+{
+  "tur": "ogle",
+  "tarih": "2026-12-20",
+  "kanca": "Görgün duyurdu: dünyada bir ilk!",
+  "muzik": "nabiz",
+  "haberler": [
+    {
+      "kategori": "TEKNOLOJİ",
+      "baslik": "F1 füzesi: dünyanın ilk hibrit itkili füzesi",
+      "detaylar": [
+        "SSB Başkanı Görgün: DELTAV'ın taktik balistik sınıftaki F1 füzesinin uçuşlu testleri başarıyla sürüyor."
+      ],
+      "kaynaklar": ["AA"],
+      "arka_plan": ["arka-1a.jpg"]
+    }
+  ]
+}

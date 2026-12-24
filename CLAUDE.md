@@ -8,6 +8,7 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - ElevenLabs gibi ücretli servislerde kredi harcamadan önce karakter sayısını ve harcanacak krediyi göster, onay bekle.
 - Vercel'e veya başka bir yere deploy etmeden önce sor.
 - Yeni bir paket veya program kurmadan önce sor.
+- PR birleştirme (Atahan, 22 Aralık 2026, karar kartında "Bundan sonra hep sormadan birleştir"): Claude'un bu depoda kendi açtığı PR'lar, çakışma ve hata yoksa Atahan'a sorulmadan birleştirilir. Başkasının PR'ı birleştirilmez. Bu izin yukarıdaki diğer onay kurallarını değiştirmez.
 
 ## Gizli bilgiler
 - Token ve şifreler sadece `.env.local` dosyasında (ve `.gitignore`'da) ve Vercel ortam değişkenlerinde durur.
@@ -46,6 +47,24 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 - Hashtag en fazla 5.
 - 1080 x 1920 karede yazıları x 60-1020 ve y 250-1500 arasında tut.
 - Her reel kendi görünümü ve kendi açılışıyla olsun. Eski bir videoyu yeniden kodlayıp yeni diye sunma.
+
+## Videolar Opus 5.6 ile 2B yapılır (Atahan'ın kuralı, 22 Aralık 2026)
+- Atahan, Starship 2B videosunu beğendikten sonra: "Güzel, bundan sonra videoları Opus 5.6 kullanarak 2D şeklinde yap." Rutin bültenler ve elle haberler dahil **bütün videolar** için geçerlidir ve aşağıdaki eski görünüm kurallarıyla çelişirse bu bölüm kazanır.
+- Model (Atahan, 22 Aralık 2026: "sonnet 5,6 varsayılan yaptım sen videoları opsla yap", "elle haberde opus"): varsayılan model Sonnet 5.6, ama **bütün videolar (bültenler ve elle haberler) Opus 5.6 ile yapılır**. Artık Opus için ayrıca sorulmaz.
+  - Oturum Opus değilse (zamanlanmış görevler projenin varsayılan modeliyle başlar) videonun yaratıcı işi (`yonetim.md`, `sahne.js`, `video.json`, kare kontrolü ve video üretimi) Agent aracıyla `model: "opus"` seçilen tek bir yardımcıya yaptırılır; Atahan'ın bu kuralı o yardımcı için istektir. Yardımcıya haber metni, kaynaklar, klasör yolu ve `animasyon/2b/BENIOKU.md` verilir, ön planda beklenir, paylaşım ve kontroller ana oturumda kalır.
+  - Opus yardımcısı açılamazsa video eldeki modelle 2B yapılır ve günlüğe "Opus kullanılamadı: <neden>" yazılır.
+- Biçim: haberi anlatan, kodla çizilmiş düz renkli 2B animasyon. Çatı ve adımlar: `animasyon/2b/BENIOKU.md`, araç: `python3 animasyon/2b/uret.py <klasör>`, örnek: `animasyon/kutuphane/ozel/starship_2b/`.
+- Bu biçimde **geçerli olmayan** eski kurallar: stok fotoğraf/video arka planı (para haberindeki "arka plan hep stok fotoğraf" dahil), `haber.json`'daki `sahne`, `arka_plan`, `vurgu` alanları ve `bulten_ritim.py` şablonu. Para haberi ilk kareden yine belli olur, ama çizimle.
+- **Aynen geçerli olanlar:** haber seçimi, doğrulama, siyaset ve yasak konular, kanca kuralları, kişi tanıtma, en fazla 6 parça, güvenli alan, ~20 sn ortalama, piyasa şeridi (bültende), ses efektleri, krediye dokunmama, metin kontrolü, paylaşım ve onay kuralları.
+- Ses: Charon kancayı ve başlıkları okur, alt cümleler okunmaz (Atahan'ın 20 Aralık notu ve beğendiği 2B video böyle). Gemini cevap vermezse yedek ses yok, video müzik ve efektle çıkar.
+- 2B araç hata verir ve düzeltilemezse bülten durmaz: o sefer `bulten_ritim.py` ile eski biçimde yapılır, nedeni günlüğe yazılır.
+
+## Avatarlı bülten (Atahan'ın isteği; SADECE 24 Aralık 2026)
+- Atahan, 24 Aralık 2026: "Bugünkü videoları da böyle avatarlı yap ama avatara özen göster. Gerçekten güzel olsun. Bakalım nasıl olacak."
+- **24 Aralık 2026'nın 18:00 ve 21:30 bültenleri** bölünmüş ekranla yapılır: üstte haberi anlatan 2B çizim, altta konuşan avatar. Araç `python3 animasyon/2b/avatar/uret.py <klasör>`, adımlar `animasyon/2b/avatar/BENIOKU.md` "Rutin bültende kullanım". O gün için `animasyon/2b/uret.py`'nin yerine geçer; model yine Opus 5.6.
+- Bu biçimde cümlelerin tamamı seslendirilir ("sadece kanca/başlık okunur" kuralı uygulanmaz) ve konuşulan cümle altyazı olarak görünür. Haber seçimi, doğrulama, metin kontrolü, piyasa şeridi, saatler, paylaşım ve onay kuralları aynen geçer.
+- Günlükte `[AVATAR]` etiketi (`[2B]` ile birlikte). Avatar aracı çalışmazsa bülten durmaz, normal 2B yapılır ve nedeni günlüğe yazılır.
+- 25 Aralık 2026'dan itibaren bu bölüm uygulanmaz, bültenler normal 2B'ye döner; Atahan devam isterse tarih güncellenir.
 
 ## Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026; rutin bülten ve elle haber)
 - Bir haberde bir kişiden bahsedildiğinde, adının altında farklı yazı tipi ve renkte o kişinin en çok neyle tanındığı yazılır (ör. "Warren Buffett" altında "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı"). İzleyici kişiyi tanımıyor olabilir; "Bu adam kim?" diye kaydırıp geçmesin.
@@ -90,7 +109,7 @@ Bir İngilizce animasyon dersindeki ilkeler kalıcı kural oldu. Hepsi kodla uyg
 - Kazalar, şiddet ve çocuklar içeren görüntüleri kullanma.
 
 ## Otomatik haber paylaşımı (@sabahabertr)
-Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay beklemeden yapılır (Atahan'ın isteği, 13 Aralık 2026; 13:30 öğle bülteni 14 Aralık 2026'da eklendi). Kurallar:
+Rutin üç bülten 12:30, 18:00 ve 21:30'da (Türkiye saati) onay beklemeden paylaşılır (onaysız paylaşım: Atahan'ın isteği, 13 Aralık 2026; prime time saatleri: 23 Aralık 2026, önceki saatler 08:30, 13:30, 19:30). Kurallar:
 - Windows Görev Zamanlayıcı 08:00 ve 19:00'da `araclar\otomatik-calistir.cmd` dosyasını çalıştırır; o da Claude'u `araclar\otomatik-haber.md` talimatıyla başlatır. Kurulum ve kaldırma: `araclar\zamanlama-kur.ps1`.
 - Açma/kapama anahtarı: `instagram\otomatik.txt`. İlk satırında `ACIK` yazıyorsa çalışır, başka bir şey yazıyorsa ya da dosya yoksa hiçbir şey paylaşılmaz. Bu dosyayı sadece Atahan'ın isteğiyle değiştir.
 - Haber AA, TRT Haber, TRT Spor, BBC (Türkçe dahil), Reuters, AP, DW, resmi kurum sitesi (`.gov.tr`) ya da TFF'de yayımlandıysa o tek kaynak yeterlidir, ikinci kaynak aranmaz (Atahan'ın kuralı, 14 Aralık 2026; `ig_yukle.py` içindeki `TEK_KAYNAK_YETERLI`). Diğer güvenilir sitelerdeki haberler en az 2 sitede ve en az 2 bağımsız kökende doğrulanır (`GUVENILIR_ALANLAR`; aynı ajansı aktaran siteler tek köken sayılır). Kaynaklar çelişirse ya da konu hassassa paylaşım yapılmaz. Bu istisna sadece rutin bülten içindir.
@@ -99,35 +118,77 @@ Atahan 08:30, 13:30 ve 19:30'da okulda olduğu için bu üç paylaşım onay bek
 - Maç haberi her bültende verilmez, sadece derbi, milli maç, Türk takımlarının Avrupa kupası maçları ve final gibi büyük maçlarda verilir (Atahan'ın kuralı, 14 Aralık 2026). Transfer, istifa, rekor gibi maç dışı spor haberleri seçilebilir.
 - Siyasi haber yapılmaz (Atahan'ın kuralı): siyasetçi ziyaretleri, görüşmeleri, açıklamaları, zirveler, seçimler, partiler.
 - Seçilmeyecek diğer konular: son dakika ve sonucu belli olmayan olaylar, iddialar, soruşturma/dava/gözaltı, ölüm ve şiddet, çocuklar, sağlık iddiaları, yatırım yorumu.
-- Günde en fazla 3 otomatik paylaşım, aralarında en az 4 saat; sadece 08:00-09:30, 13:00-14:30 ve 19:00-20:30 arasında.
+- Günde en fazla 3 otomatik paylaşım, aralarında en az 2,5 saat; sadece 12:00-13:30, 17:30-19:00 ve 21:00-22:30 arasında.
 - Videolar `araclar\bulten_ritim.py` (Ritim formatı; hata verirse yedek `araclar\haber_video.py`) ile kredi harcamadan, kendi cümlelerimizle ve başkasının görüntüsü kullanılmadan yapılır.
 - Her çalışma `instagram\otomatik-gunluk.md` ve `instagram\otomatik-calisma.log` dosyalarına yazılır; paylaşımlar `instagram\log.md`'ye "Reel otomatik" olarak kaydedilir.
 - Otomatik akış `.env.local`, `instagram\otomatik.txt` ve `araclar\` dosyalarını değiştirmez, bir kontrolde durursa tekrar denemez.
 
 ## Tekli haber modu (Atahan'ın kararı, 17 Aralık 2026; GEÇİCİ, Atahan değiştirene kadar)
-- Atahan ikinci bir komut verene kadar rutin bültenlerin (08:30, 13:30, 19:30) her biri 3-4 haber yerine **tek haberlik** Reel olur, ortalama ~20 sn (kanca soru, sesli kanca, habere uygun animasyon). Sebep: tekli kısa videolar daha çok izlenme ve izlenme süresi alıyor; büyük rakam ve "kim ne kadar" merakı olan haberler iyi, maç sonucu ve hava haberleri zayıf.
+- Atahan ikinci bir komut verene kadar rutin bültenlerin (12:30, 18:00, 21:30) her biri 3-4 haber yerine **tek haberlik** Reel olur, ortalama ~20 sn (çeşitli kalıpta sesli kanca, habere uygun animasyon). Sebep: tekli kısa videolar daha çok izlenme ve izlenme süresi alıyor; büyük rakam ve "kim ne kadar" merakı olan haberler iyi, maç sonucu ve hava haberleri zayıf.
 - Süresiz kural değil, geri alınabilir: anahtar `instagram/tek-haber.txt` (ilk satırı `ACIK` ise tekli, başka bir şey yazıyorsa ya da dosya yoksa eski 3-4 haberli format). Araçlar (`haber_video.py`, `ig_yukle.py`) bu dosyaya bakar. Dosyayı sadece Atahan'ın isteğiyle değiştir. (16 Aralık denemesi aynı modun ilk günüydü.)
-- "İşe yarar" haber/mini rehber (Atahan'ın isteği, 17 Aralık 2026: "çok izleniyor"): günlük hayatta işe yarayan içerik (ör. VPN rehberi, fatura/abonelik/telefon ipucu, resmi bir başvuruyu nasıl yaparsın) arada serpiştirilir. "Arada" = günde yaklaşık 3 videodan 1'i; her gün zorunlu değil, uygun ve doğrulanmış içerik yoksa yapılmaz, doldurmak için uydurulmaz. Doğruluk ve kaynak kuralları aynen geçer: rehberdeki her adım güvenilir kaynakta (resmi kurum, AA, TRT, BBC vb.) yazmalı, `Kaynak:` satırı şart, sağlık/yatırım tavsiyesi ve hukuka aykırı yöntem (ör. engeli aşma hilesi) yok. Günlükte `[ISE YARAR]` etiketi.
+- "İşe yarar" haber/mini rehber (Atahan'ın isteği, 17 Aralık 2026: "çok izleniyor"): günlük hayatta işe yarayan içerik (ör. VPN rehberi, fatura/abonelik/telefon ipucu, resmi bir başvuruyu nasıl yaparsın) arada serpiştirilir. "Arada" yerine 18 Aralık 2026'dan itibaren **her gün en az 1 işe yarar video** (aşağıdaki "Günlük geri bildirim kuralları"). Uygun ve doğrulanmış içerik yoksa uydurulmaz, ama gün o içerik aranmadan geçmez. Doğruluk ve kaynak kuralları aynen geçer: rehberdeki her adım güvenilir kaynakta (resmi kurum, AA, TRT, BBC vb.) yazmalı, `Kaynak:` satırı şart, sağlık/yatırım tavsiyesi ve hukuka aykırı yöntem (ör. engeli aşma hilesi) yok. Günlükte `[ISE YARAR]` etiketi.
 - Günlükte `[TEK HABER]` etiketi; sonuçlar eski formatla karşılaştırılır. Ayrıntı: `araclar/otomatik-haber.md` 2-0.
 
 ## Para görseli, müzik ve yazı süresi (Atahan'ın kuralı, 17 Aralık 2026; rutin bülten ve tekli haber)
 Atahan'ın geri bildirimi: "para haberinde sadece telefon koymuşsun, ilk slayttan para olduğu anlaşılsın; hep aynı basit müzik var, aksiyon filmi değil haber yapıyoruz; 3 saniyede okunan yazıya 10 saniye verilmiş". Kalıcı kurallar (hepsi kodla, `araclar/bulten_ritim.py` ve `araclar/muzik_uret.py` uygular):
 - **Para haberi ilk kareden belli olur.** Haber parayla ilgiliyse (maaş, asgari ücret, zam, vergi, kur, altın, servet, miras, büyük tutar, tasarruf) `haber.json`'da o habere `"para_haberi": true` yazılır ve `"sahne"` listesinin ilk elemanı para efekti olur: `para` (düşen altın jeton ve banknot), `maas_zarfi`, `kumbara`, `altin_kulce` ya da `vergi_hesap`. `telefon`, `kurul` gibi sahneler tek başına para haberini anlatmaz; ancak para sahnesinden sonra ikinci sahne olarak gelebilir. Para sahnesi videonun 0. saniyesinde, kanca ekranında başlar (fotoğraf aşaması yoktur). İlk sahne para efekti değilse araç hata verir. Uygun sahne yoksa kodla yeni para sahnesi üretilip kütüphaneye eklenir (kredi harcayan araç yok).
-- **Para sadece ilk sahnede değil, videonun tamamında bolca görünür** (Atahan, 17 Aralık 2026: "diğer sahnelerde de bayağı para olsun"): `para_haberi` olan haberde araç tüm karelere (kanca, haber, ikinci sahne) yazının altında kalan sürekli bir altın jeton ve banknot yağmuru ekler (`sahneler.para_yagmuru`). Yazı okunaklı kalır; kapanış kartında yağmur yoktur.
+- **Para efekti abartılmaz, arka plan hep stok fotoğraf (Atahan, 17 Aralık 2026 akşamı: "arka planda şeritler geçirme, stok foto olsun; para efektini abartmışsın, hep aynı animasyon; bazen Türk lirası görselleri görmek istiyorum"):** (1) Açılış ekranında turuncu çapraz şeritler yoktur; arka plan her zaman karartılmış stok fotoğraftır (`arka_plan`, Pixabay/Pexels; para haberinde de, `bulten_ritim.para_zemini`). (2) Para yağmuru hafiftir (az sayıda ₺ işaretli jeton ve banknot, düşük görünürlük), ekranı doldurmaz. (3) Para haberinde hep `para` sahnesi kullanılmaz: ilk sahne `maas_zarfi`, `kumbara`, `altin_kulce`, `vergi_hesap` arasından habere uyanla dönüşümlü seçilir; aynı animasyon arka arkaya tekrar etmez. (4) Bazen (her para haberinde değil) Türk lirası banknot/jeton görseli öne çıkarılır.
 - **Müzik hep aynı olmaz, haber tonuna uygun ve sakin olur.** Stiller (`muzik_uret.STILLER`): `piyano` (yavaş arpej), `pad` (geniş ılık pad), `nabiz` (kısık nabız, hafif merak), `ritimli` (eski davullu, sadece hafif/eğlenceli haberde, nadir). Varsayılan seçim tarihten ve bülten türünden gelir; haber tonu farklıysa `haber.json` kökünde `"muzik"` ile stil istenir (ciddi/üzücü haberde `pad`, merak/rakam haberinde `nabiz` ya da `piyano`). Aksiyon filmi havası yok. Kısık müziğin üstüne yine kodla sentezlenen efektler biner.
-- **Kısa sessizlik:** cümle ya da büyük rakam çıkmadan hemen önce müzik yaklaşık 0,8 sn susar (heyecan için); araç bunu kendisi uygular.
-- **Yazı süresi okuma hızına göre:** haber bölümü süresi = cümlenin kelime sayısı / 3 kelime/sn + 1,5 sn bekleme (4 vuruş/2 sn adımlarla yukarı yuvarlanır, en az 6 sn, en fazla 20 sn). Okunması 3 sn süren yazıya 10 sn verilmez. Video kısa kalmasın diye süre şişirilmez, **yazı uzatılır**: başlık kısa kalır, ekrandaki cümle (`detaylar[0]`, en fazla 130 karakter, 4 satır) daha bilgilendirici yazılır (kim, ne kadar, ne zaman, izleyiciye etkisi; sadece kaynakta yazanlar). Tekli haberde toplam hedef ~20 sn; araç 18 sn altında `UYARI` verir, o zaman cümle zenginleştirilip video yeniden üretilir. Sade ekran kuralı (6 parça) aynen geçerlidir; "tek kısa cümle" yerine "tek bilgilendirici cümle" olur.
+- **Gerilim sessizliği YOK (Atahan, 18 Aralık 2026: "hiç becerememişsin, tamamen kaldır"):** müzik cümle ya da rakamdan önce susturulmaz, kesintisiz çalar. Araç bunu yapmaz; geri eklenmez.
+- **Yazı süresi okuma hızına göre (18 Aralık 2026'da güncellendi):** her yazı kendi okuma süresinden %10-25 kısa gösterilir (kelime / 3 kelime/sn); bekleme eklenmez. Süre doldurmak için yazı bekletilmez, **yazı uzatılır ya da slayt eklenir**: başlık kısa kalır, ekrandaki cümle (`detaylar[0]`, en fazla 130 karakter, 4 satır) daha bilgilendirici yazılır (kim, ne kadar, ne zaman, izleyiciye etkisi; sadece kaynakta yazanlar). Toplam video ortalaması okuma süresinden bağımsız ~20 sn (tüm slaytlar dahil); araç tekli haberde 18 sn altında `UYARI` verir, o zaman içerik/slayt eklenip video yeniden üretilir. Sade ekran kuralı (6 parça) aynen geçerlidir; "tek kısa cümle" yerine "tek bilgilendirici cümle" olur.
+
+## Günlük geri bildirim kuralları (Atahan'ın kuralları, 18 Aralık 2026)
+Atahan artık her gün videolar hakkında not verecek; notlar buraya ve `araclar/otomatik-haber.md`'ye işlenir. Bugünün notları (kalıcı):
+- **Her gün en az 1 işe yarar bilgi.** Günün 3 videosundan en az biri işe yarar haber/mini rehber olur (VPN, fatura, abonelik, başvuru, hak ve haklar gibi; kaynak ve doğruluk kuralları yukarıdaki "İşe yarar" maddesindeki gibi). Gün sonunda günlükte `[ISE YARAR]` yoksa o gün eksik kalmıştır; sıradaki bülten bunu telafi eder. Yapmadığın gün nedenini (doğrulanmış içerik bulunamadı vb.) günlüğe yaz.
+- **Yazı süresi ile video süresi ayrı kurallardır (Atahan, 18 Aralık 2026).**
+  1. **Her slayttaki yazı, kendi okuma süresinden %10-25 kısa gösterilir** (okuma süresi = kelime / 3 kelime/sn; ör. 15 sn'de okunan yazı 11-13 sn). Yazı bitmeden gider, izleyici tekrar baksın ya da sonuna kadar kalsın. Bu kural 20 sn hedefiyle ilgili değildir. Okuması 5 sn süren yazıyı 20 sn ekranda bekletmek yasak; bekleme ya da boş kare eklenmez. Araç (`bulten_ritim.py`) bunu kendisi uygular (`OKUMA_ORAN_UST`).
+  2. **Ortalama video süresi ~20 sn**, yazıların okuma süresinden bağımsız, tüm slaytlar (kanca, haber, ek slaytlar, kapanış) dahil. Süre kısa kalırsa yazıyı bekleterek değil, slayt ya da içerik ekleyerek (daha bilgilendirici cümle, ek rakam kartı, ikinci görsel/sahne) tamamla. Her videoyu zorla 20 sn yapma; ortalama günün genelinde ~20 sn olur.
+- **Slayt sayısı serbest.** "Kanca, haber, SabaHaber'i takip et" 3 slaytlık kalıp zorunlu değil: gerekirse 4-5 slayt (ek bilgi, rakam, ikinci görsel, ikinci sahne) kullan. Farklı görseller ve farklı renk temaları kullanmaktan çekinme; her video aynı görünmesin. Sade ekran kuralı (karede en fazla 6 parça) aynen geçerli.
+- **Daha ilgi çekici haber seç.** "Büyük oyna" kuralı geçerli; öncelik büyük rakam, herkesin cebi ve şaşırtıcı gelişme. Beğenilen örnekler: kredi kartı borcu gibi herkesi ilgilendiren, rakamlı haberler.
+- **Zam haberlerinde "zam kancası" (her seferinde değil, ara sıra; art arda iki videoda kullanılmaz).** Sıra: (1) kanca olarak Charon heyecanlı, yüksek enerjili sesle yüzdeyi bağırır: "%200 zam!" (neye geldiği söylenmez); (2) hemen yükselen grafik sahnesi (`borsa_yukselis`/`grafik`/`zam_etiketi`); (3) sonra neye geldiğini gösterir: "Emekli maaşında %200 zam". Böylece izleyici zam geldiğini anlar ama neye olduğunu öğrenmek için videoda kalır; neye geldiği bu yüzden de bir kancadır. Rakam kaynakta kesin yazmalı, abartı ve yanıltma yok; "zam" değil iddia/öneriyse dürüst ifade kullan. Günlükte kanca kalıbı olarak `Z` yaz.
+
+## Gündem önce (Atahan'ın kuralı, 22 Aralık 2026; rutin bülten)
+Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iyi ama sadece gençlere yönelik ve sadece onların anlayabileceği şeyler atmaya başlamışsın. Gündemden uzak kalmışsın." Aşağıdaki gençlik ve işe yarar kurallarıyla çelişirse bu bölüm kazanır.
+- Haber seçimine gündemden başlanır: o gün Türkiye'de en çok konuşulan, birçok kaynağın birden verdiği, her yaştan insanı ilgilendiren konular (`haber_topla.py` çıktısının "Olay" listesi, kaynak sayısına göre). Yasak konular (siyaset, ölüm, şiddet, dava/soruşturma vb.) elendikten sonra kalanların en güçlüsü seçilir.
+- Günün 3 videosundan en az 2'si geniş kitleye gündem haberidir. Gençlere dönük video günde en fazla 1'dir.
+- Her video, konuyu bilmeyen 50 yaşındaki birinin de anlayacağı dille yazılır: kısaltma ve jargon açılır ya da kullanılmaz. Sadece küçük bir grubun anlayacağı ya da umursayacağı konu seçilmez.
+- **Önce Türkiye, sonra dünya (Atahan, 22 Aralık 2026):** "Olabildiğince Türkiye'den yapmaya çalış. Çok ilgi çekici bir başlık bulamazsan dünya çapında araştır." Sadece Türkiye'den haber yapmak zorunlu değil.
+- **Siyaset yasağı yurt dışı haberlerini kapsamaz:** dış ülkelerin siyaset dışı haberleri (ekonomi, kültür, bilim, teknoloji, spor vb.) serbesttir.
+- **Ekonomi yönü (Atahan'ın örneği: Hürmüz Boğazı'nda petrol tankerlerinde patlama, "ekonomik değil mi"):** asıl önemi petrol, akaryakıt, ticaret ya da fiyatlar olan bir olay, ölü ve yaralı yoksa ekonomi haberi olarak verilebilir. Sadece doğrulanmış bilgi; kimin yaptığı, siyasi açıklamalar, savaş yorumu, patlamanın şiddet görüntüsü gibi canlandırılması ve fiyat tahmini yok.
+- Ayrıntı: `araclar/otomatik-haber.md` "Gündem önce".
+
+## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; bütün videolar)
+Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
+- Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.
+- Sıra: (1) izleyiciyi ilgilendiren sonuç ya da yapabileceği şey, (2) nasıl ya da ne kadar, (3) arka plan ve ayrıntı, (4) kapanış.
+- Haber bir işletmeyi, kurumu ya da küçük bir grubu ilgilendiriyorsa genel izleyicinin açısından anlatılır. Örnek: "Markete 2 milyon lira ceza" yerine "Şişirilmiş fiyatı şikayet edebilirsin" ile başlanır, ceza sonda gelir.
+- Sıra bitince yönetmen notuna tek satır yazılır: `Sıra: ... > ... > ...`. "Zam kancası" gibi cevabı bilerek geciktiren kalıplar serbesttir, ama cevap hemen sonraki slaytta gelir.
+
+## Konu görseli ve verilen sıra (Atahan'ın kuralı, 24 Aralık 2026; bütün videolar)
+Atahan (okullar videosundan sonra): "Bundan sonra videolarda ilk başta ve bütün video boyunca, ilk başta özellikle göze çarpacak şekilde videonun konusuyla alakalı imge olan görsel imge kullan."
+- İlk karede konuyu tek bakışta anlatan, büyük ve göze çarpan bir konu görseli olur (ör. koronavirüs haberinde dev virüs ve maskeli, kapısı kilitli okul). Küre, tabela, sunucu ya da yazı tek başına yetmez. Kapakta da aynı görsel görünür.
+- Video boyunca her sahnede konuya ait görsel imge ekranda kalır.
+- Atahan açılış sözünü ya da anlatım sırasını kendisi verdiyse aynen uygulanır: açılışa söz eklenmez ("Ama nerede?" gibi), sona saklanmasını istediği bilgi önceden söylenmez ve ima edilmez (ör. "Türkiye'de tatil kararı yok" cümlesi). Bir sakınca görülürse video üretilmeden önce bir kez ona söylenir, onun kararı uygulanır.
+
+## Gençlere dönük günlük video (Atahan'ın kuralı, 20 Aralık 2026; DENEME)
+- Her gün rutin bültenlerden **en fazla 1 video 15-25 yaş kitlesine dönük** olur; hedef günde 1'dir ama konu geniş ilgi görmüyorsa atlanır (22 Aralık 2026, "Gündem önce"). Konular: öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi. Atahan: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle". Diğer videolar genel kitleye kalır; tüm videolar bu kitleye çevrilmez.
+- Bu bir denemedir; geri alınabilir. Kayıt: `instagram/degisiklik-gunlugu.md`. Atahan geri almak isterse bu bölümü ve kayıttaki diğer dosya değişikliklerini eski hâline çevir.
+- Doğruluk, kaynak, siyaset ve yasak konu kuralları aynen geçer; konu "büyük oyna" ve "işe yarar" kurallarıyla çelişmez. Genç videosu aynı zamanda işe yarar video olabilir (günlükte iki etiket); o gün en az 1 `[ISE YARAR]` bulunmalıdır. Uygun ve doğrulanmış içerik bulunamazsa uydurulmaz, nedeni günlüğe yazılır.
+- Günlükte `[GENC]` etiketi. Haftalık raporda `[GENC]` videoların izlenmesi hesabın medyanıyla kıyaslanır (`araclar/haftalik-rapor.md`).
+
+## Tempo ve kapanış (Atahan, 18 Aralık 2026)
+- Slaytlar hızlı geçer (yazı okuma süresinin en çok %75'i kadar, cümle erken gelir); kapanış "Takip et" ekranı en fazla ~1 sn sürer. Aracın sabitleri: `OKUMA_ORAN_UST`, `SON_V`.
 
 ## Bulutta çalışma (13 Aralık 2026'dan itibaren)
-- Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (08:30 sabah özeti, 13:30 öğle bülteni, 19:30 akşam bülteni, Türkiye saati). Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa öğle bülteni atlanır. Talimat: `araclar/otomatik-haber.md`.
+- Otomatik bültenler laptop yerine buluttaki zamanlanmış görevden çalışır (12:30 öğle bülteni, 18:00 akşam bülteni, 21:30 gece bülteni, Türkiye saati). Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa öğle bülteni atlanır. Talimat: `araclar/otomatik-haber.md`.
 - Bulutta `.env.local` yoktur; anahtarlar bulut ortamının ayarlarındaki ortam değişkenlerinden okunur (IG_SABAHABERTR_TOKEN, IG_SABAHABERTR_USER_ID, SUPABASE_URL, SUPABASE_SECRET_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, GEMINI_API_KEY). Bunları asla yazdırma veya dosyaya koyma.
 - Açma/kapama anahtarı `instagram/otomatik.txt` (depoda). Sadece Atahan'ın isteğiyle değiştir.
 - Her bülten videosunun en altında kayan bir piyasa şeridi olur: dolar, euro ve gram altın satış fiyatları, video üretildiği anda çekilir (Atahan'ın kuralı, 13 Aralık 2026). Fiyat alınamazsa şerit gösterilmez; uydurma fiyat yazılmaz.
 - Video tarzı (Atahan'ın kuralları, 14 Aralık 2026; `araclar/haber_video.py` bunları uygular):
   - Hareketli ve her bültende farklı arka plan müziği (`araclar/muzik_uret.py`); hep aynı müzik olmaz.
   - Daha fazla görsel ve efekt: her habere mümkünse 2 farklı görüntü, bölümler arası geçiş efektleri, kayan kutular.
-  - Girişte haber başlıkları verilmez; merak uyandıran, cevabı vermeyen kısa bir "kanca" cümlesi ve konu etiketleri olur.
-  - Kanca (Atahan'ın kuralı, 15 Aralık 2026): haberdeki dikkat çeken unsuru (büyük para, ünlü isim, beklenmedik sonuç, izleyicinin hayatı) cevabı videoda olan bir merak sorusuna çevirir. "Warren Buffett'ın vasiyeti açıklandı" değil, "Warren Buffett vefat edince arkasında kaç milyar dolar bıraktı?". Düz duyuru kanca olmaz. Kanca ilk haber hakkındadır, kısa ve tek fikirdir; vaat ettiği cevap videoda görünür, abartı ve yanıltma yoktur. En az 3 kanca yazılıp en güçlüsü seçilir. Ayrıntı ve örnekler: `araclar/otomatik-haber.md`.
+  - Girişte haber başlıkları verilmez; dikkat çeken (hep soru değil, çeşitli kalıplarda) kısa bir "kanca" cümlesi ve konu etiketleri olur.
+  - Kanca (Atahan'ın kuralı, 15 Aralık 2026; 17 Aralık 2026'da çeşitlendirildi): haberdeki dikkat çeken unsuru (büyük para, ünlü isim, beklenmedik sonuç, izleyicinin hayatı) öne çıkarır. Kanca hep soru değildir (Atahan: "hep sadece cevabı soran kancalar sıkıcı oldu"): müjde/doğrudan haber cümlesi, rakam vurgusu, kısa ünlem, kişiye seslenme, hikaye başlangıcı ve soru kalıpları arasında dönülür; soru sadece ara sıra (~4'te 1). Art arda iki videoda aynı kalıp olmaz; seçmeden önce günlükteki son kancalara bakılır ve günlüğe `Kanca: "..." [kalıp: A-F]` yazılır. Ton habere uyar; abartı, clickbait ve yanıltma yoktur, vaat edilen videoda görünür. Kanca ilk haber hakkındadır, kısa ve tek fikirdir. Çok iyi haberlerde (indirim, zam yapılmaması, destek, kazanç; kaynakta kesin) kanca yerine direkt müjde cümlesi kullanılır (Atahan, 17 Aralık 2026). En az 3 farklı kalıpta kanca yazılıp en güçlüsü seçilir. Ayrıntı ve örnekler: `araclar/otomatik-haber.md`. **18 Aralık 2026 güncellemesi ("daha güzel hooklar bekliyorum"):** kanca somut olur (rakam/isim/yer), izleyicinin cebine ya da çelişkiye/merak boşluğuna bağlanır; "büyük indirim", "yeni düzenleme" gibi genel kalıplar yasak; yeni kalıplar G-K (çelişki, rakam+ayrıntı, cebe etki, tarih/geri sayım, merak boşluğu); en az 5 aday yazılıp 5 soruluk testten geçirilir; günlüğe `Kanca: ... | Aday: ...` yazılır. Rakamın kendisi eskisi gibi saklanır (Atahan, 18 Aralık: "iptal"). Ayrıntı ve eski/yeni örnekler: `araclar/otomatik-haber.md` "Güçlü kanca formülü".
   - Videolar eskisinden biraz kısa (3 haber ~25 sn).
   - Renkli, turuncu vurgulu temalar; kapanış kartı simsiyah olmaz.
   - Her videonun görselli bir kapağı olur (`kapak.jpg`), Instagram'a kapak olarak gönderilir.
@@ -147,6 +208,14 @@ Atahan'ın geri bildirimi: "para haberinde sadece telefon koymuşsun, ilk slaytt
 - Yüklemeler `instagram/log.md`'ye "YouTube Short otomatik" olarak yazılır. Yükleme sonrası proje sohbetine linkli bildirim atılır (Instagram ve YouTube için aynı kural).
 - Elle haberler şimdilik YouTube'a gitmez (Atahan isterse ayrıca eklenir).
 
+## TikTok (Atahan'ın isteği, 17 Aralık 2026; Buffer kararı 22 Aralık 2026)
+- Rutin bülten videosu YouTube'dan sonra Buffer üzerinden TikTok'a yayınlanır (`python3 araclar/buffer_yukle.py yukle ... --otomatik`, talimat: `araclar/otomatik-haber.md` 6c). Instagram ve YouTube başarısız olsa da yayınlanır, ayarlı değilse sessizce atlanır.
+- Sadece Buffer'ın resmi API'si kullanılır (ücretsiz plan; ücretli plana Atahan'a sormadan geçilmez). Tek TikTok hesabı SabaHaber haber hesabıdır; kişisel hesaplar kullanılmaz.
+- Anahtar: `BUFFER_API_KEY` (bulutta ortam değişkeni, laptopta `.env.local`). Asla yazdırma.
+- Açma anahtarı `instagram/tiktok.txt` (ilk satır `ACIK`). İlk deneme videosu başarılı olunca açılır; sadece Atahan'ın isteğiyle değiştir.
+- Kendi TikTok uygulamamız (`araclar/tt_yukle.py`) denetimden geçmediği için bültende kullanılmıyor.
+- Elle haberler şimdilik TikTok'a gitmez.
+
 ## Konuya özel animasyonlar (Atahan'ın isteği, 15 Aralık 2026)
 - Haberi anlatan animasyonlar kullanılır (para haberinde düşüp dönen para, araba haberinde ekrandan geçen araba, toplantı haberinde yuvarlak masa ve düşünce baloncuğu). Ritme göre büyüyüp küçülen (zıplayan) arka plan yakınlaştırması kullanılmaz.
 - Araçlar ve hangi animasyona hangisinin yaradığı: `animasyon/BENIOKU.md`. Ana araç Remotion (`animasyon/remotion/`, skill'leri `.claude/skills/remotion-*`), Python tarafında pycairo, cairosvg, rlottie-python (`animasyon/requirements.txt`).
@@ -161,8 +230,17 @@ Atahan'ın geri bildirimi: "para haberinde sadece telefon koymuşsun, ilk slaytt
 ## Elle verilen haberler (rutin bültenden ayrı)
 - Atahan'ın elle verdiği tek haber, kısa (~9 sn) bir Reel olarak paylaşılır (Atahan'ın kararı, 14 Aralık 2026: takipçi azken Reel daha çok erişim alıyor; önceki "tek fotoğraflı post" kuralının yerine geçer). Reel, `elle_post.py`'nin ürettiği haber görselinden yapılır (`reel.mp4` + `kapak.jpg`); bülten Reel şablonu kullanılmaz. Rutin bülten sistemine (zamanlama, `haber.json`, Reel şablonu, `log.md`) dahil edilmez; kaydı `elle-haber/kayit.md`'de tutulur.
 - Görsel: önce `python3 araclar/foto_bul.py --kisi "Ad Soyad" <klasör>/foto.jpg` (kişi haberi) ya da konu araması, sonra `python3 araclar/elle_post.py <klasör>/post.json` ile 1080x1350 `gorsel.jpg`, ondan 1080x1920 `reel.mp4`, `kapak.jpg` ve `story.jpg`. Fotoğraf yoksa aynı araç tasarım kart çizer. Vefat gibi üzücü haberlerde `post.json`'a `"sessiz": true` yaz (hareketli müzik olmaz).
-- Elle haberde de açılış yazısı (ilk görünen başlık/kanca) yukarıdaki kanca kuralına uyar: dikkat çeken unsuru merak sorusuna çevirir, cevabı videoda verir. Adı geçen kişi için tanıtma satırı yazılır.
+- Elle haberde de açılış yazısı (ilk görünen başlık/kanca) yukarıdaki kanca kuralına uyar: dikkat çeken unsuru çeşitli kalıplardan biriyle (müjde, rakam, ünlem, soru vb.; hep soru değil, son elle haberdeki kalıbı tekrarlama) öne çıkarır, vaadi videoda verir. Adı geçen kişi için tanıtma satırı yazılır.
 - Fotoğrafın `ATIF:` satırı açıklamada `Kaynak:` satırının altına eklenir.
 - Paylaşmadan önce metin kontrolü: `python3 araclar/metin_kontrol.py <klasör>/aciklama.txt --post <klasör>/post.json --duzelt`. `HATA` varsa metni düzelt ve tekrar çalıştır; geçmeden paylaşma.
 - Story: Reel paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`--story`); Reel yerine istisnai olarak tek fotoğraf atılırsa Story için `story.jpg` kullanılır (resmi API, `media_type=STORIES`; elle iş akışında `ig_yukle.py story --hesap sabahabertr --gorsel <klasör>/story.jpg` EVET ister). Bülten Story'siyle karıştırılmaz.
 - Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.
+
+## Atahan'ın notları (20 Aralık 2026, F1 füzesi denemesinden sonra; kalıcı)
+- **Önce göster, sonra paylaş:** yeni bir deneme (yeni müzik, yeni seslendirme biçimi, yeni format) ilk kez yapılıyorsa video önce Atahan'a gönderilir, onayından sonra paylaşılır. Elle haberde "onay beklemeden paylaş" kuralı denemeleri kapsamaz; Atahan sohbette açıkça "onay beklemeden" demediyse sor.
+- **Tam seslendirme denemesinde slaytlarda sadece başlık okunur** (`bulten_ritim.py --tam-ses`); alttaki kısa bilgi cümlesi okunmaz. Kanca da okunur.
+- **Kişiyi izleyici tanımaz:** başlıkta ve seslendirmede kısaltma kullanma ("SSB Başkanı" yerine "Savunma Sanayii Başkanı Haluk Görgün"), adın altında `kisi` satırı yaz; sadece kaynakta doğrulanmış unvan (Atahan'ın "Türk Silahlı Kuvvetleri Başkanı" örneği genel bir örnekti; unvan kaynakta ne yazıyorsa o).
+- **Okuma hataları:** İngilizce/kısaltma kelimeler `seslendirme.okunus` içinde düzeltilir (F1 -> "Ef bir", DELTAV -> "Delta Ve"); yeni hatalı okunan kelime çıkarsa oraya eklenir.
+- **Seslendirme kalıcı notları (Atahan, 20 Aralık 2026):** bundan sonraki tüm voiceover'larda slaytlarda sadece başlık okunur (ilk bilgi slaytında kişi unvanı gibi gerekli bilgi seslendirmede verilebilir). Ses hızlı ama aşırı değil: haber/kapanış `HIZ_GOVDE = 1.08` (1.2 fazla hızlıydı, ilk hâl çok yavaştı). Seslendirme varken müzik biraz kısık (taban 0.68, konuşurken 0.32) ama sıfır değil; voiceover öne çıkar.
+- **Slayt ve animasyon sınırı yok:** hook, bilgilendirme ve takip et slaytı dışında istenen kadar slayt ve animasyon kullanılır (`haber.json` kökünde `"slayt_serbest": true`); yeni animasyon kodlanıp isimlendirilir ve kütüphaneye + KATALOG'a eklenir. Video ortalaması ~20 sn kalır, slaytlar kısa tutulur.
+- **Animasyonlar tek yerde (Atahan, 20 Aralık 2026):** bundan sonra üretilen bütün animasyonlar (elle haber dahil) sadece `animasyon/kutuphane/` içine ve `KATALOG.md`'ye eklenir; videonun kendi klasöründe ya da başka bir yerde ayrı animasyon kodu bırakılmaz. Eski elle haber klasörlerindeki animasyon kodları şimdilik taşınmaz.

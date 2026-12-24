@@ -17,7 +17,7 @@ Kullanım (reel-studio klasöründe):
 
 Bülten dosyası şöyle olmalı:
 {
-  "tur": "sabah",                         (sabah, ogle ya da aksam)
+  "tur": "sabah",                         (ogle, aksam ya da gece; eski: sabah)
   "tarih": "2026-12-14",                  (bugünün tarihi olmalı)
   "kanca": "Kadıköy'deki maçta kazanan kim?",   (isteğe bağlı, en fazla 50 karakter: girişte görünen
                                            merak cümlesi; cevabı/başlığı vermez, doğru ve abartısız olur)
@@ -101,7 +101,7 @@ def hata(mesaj):
     sys.exit(1)
 
 
-TUR_ADLARI = {"sabah": "SABAH", "ogle": "ÖĞLE", "aksam": "AKŞAM"}
+TUR_ADLARI = {"sabah": "SABAH", "ogle": "ÖĞLE", "aksam": "AKŞAM", "gece": "GECE"}
 
 
 def font_bul(tur):
@@ -141,12 +141,19 @@ def dogrula(b, tarih_kontrol=True):
         if alan not in b:
             hata(f"haber.json içinde '{alan}' yok.")
     if b["tur"] not in TUR_ADLARI:
-        hata("tur 'sabah', 'ogle' ya da 'aksam' olmalı.")
+        hata("tur 'ogle', 'aksam', 'gece' ya da 'sabah' olmalı.")
     if tarih_kontrol and b["tarih"] != datetime.date.today().isoformat():
         hata(f"tarih bugünün tarihi değil: {b['tarih']} (bugün {datetime.date.today().isoformat()}).")
-    if tek_haber_modu(b["tarih"]):
-        if len(b["haberler"]) != 1:
-            hata(f"{b['tarih']} tek haber modu açık: bültende tam 1 haber olmalı.")
+    if b.get("slayt_serbest"):
+        # Atahan, 20 Aralık 2026: hook, bilgilendirme ve takip et slaytları dışında istenen sayıda slayt ve animasyon.
+        # Tek bir haberin slaytları; hepsi aynı haberin kaynağına dayanmalı.
+        if not (1 <= len(b["haberler"]) <= 8):
+            hata("slayt_serbest: 1-8 slayt olmalı.")
+    elif tek_haber_modu(b["tarih"]):
+        # İşe yarar mini rehber (Atahan, 18 Aralık 2026): adımlar ayrı slayt olabilir, 3-4 slayt, hepsi "İŞE YARAR".
+        rehber = all(str(h.get("kategori", "")).strip().upper() == "İŞE YARAR" for h in b["haberler"])
+        if not (len(b["haberler"]) == 1 or (rehber and 3 <= len(b["haberler"]) <= 4)):
+            hata(f"{b['tarih']} tek haber modu açık: bültende tam 1 haber (işe yarar rehberde 3-4 slayt) olmalı.")
     elif not (3 <= len(b["haberler"]) <= 4):
         hata("Bültende 3-4 haber olmalı.")
     for i, h in enumerate(b["haberler"], 1):
@@ -203,7 +210,7 @@ def piyasa_getir():
     Alınamazsa ya da değerler mantıksızsa None döner (şerit gösterilmez, uydurma fiyat yazılmaz)."""
     import urllib.request
     veri, son_hata = None, None
-    for deneme in range(3):
+    for deneme in range(8):     # sunucu bazen yarım dosya veriyor (24 Aralık 2026)
         try:
             istek = urllib.request.Request(PIYASA_ADRES, headers={"User-Agent": "sabahaber-bulten/1.0"})
             with urllib.request.urlopen(istek, timeout=20) as yanit:
@@ -396,7 +403,7 @@ def main():
         f.append(yazi("Takip et", "kalin", 120, MUREKKEP, 60, 640, bas + 0.1, bit))
         kayan_kutu(60, 810, 640, 96, V, bas + 0.2, bit)
         f.append(yazi("@sabahabertr", "kalin", 72, MUREKKEP, 84, 820, bas + 0.3, bit, golge=False))
-        f.append(yazi("08:30  ·  13:30  ·  19:30", "kalin", 44, I2, 60, 960, bas + 0.4, bit))
+        f.append(yazi("12:30  ·  18:00  ·  21:30", "kalin", 44, I2, 60, 960, bas + 0.4, bit))
         kareler.append(("kare-son.png", sure - 0.3))
 
         # Arka planlar: giriş ve son hareketli degrade, haberlerde konuyla ilgili görüntüler

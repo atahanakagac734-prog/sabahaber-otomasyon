@@ -17,7 +17,7 @@ yazılır. Story'ler log.md'ye "Story" / "Story otomatik" olarak yazılır ve g�
 
 Otomatik mod (zamanlanmış haber paylaşımı, EVET sormaz ama sıkı kontrol yapar):
   py araclar\\ig_yukle.py yukle --hesap sabahabertr --video <klasor>\\video.mp4 \\
-      --aciklama-dosyasi <klasor>\\aciklama.txt --otomatik --rapor <klasor>\\rapor.json --saat 08:30 --story
+      --aciklama-dosyasi <klasor>\\aciklama.txt --otomatik --rapor <klasor>\\rapor.json --saat 12:30 --story
 
 Anahtarlar .env.local dosyasından okunur (asla ekrana yazılmaz):
   IG_SABAHABERTR_TOKEN=...      (Meta panelinden üretilen erişim anahtarı)
@@ -30,7 +30,7 @@ Güvenlik kuralları:
   - Her paylaşımdan önce özeti gösterir ve klavyeden "EVET" yazılmasını bekler.
   - --otomatik modda EVET sorulmaz; onun yerine otomatik_kontrol() geçilmezse hiçbir şey paylaşılmaz:
     instagram/otomatik.txt "ACIK" olmalı, saat paylaşım aralığında olmalı, günde en fazla 3 otomatik
-    paylaşım ve aralarında en az 4 saat. rapor.json'daki her haber ya TEK_KAYNAK_YETERLI listesindeki
+    paylaşım ve aralarında en az 2,5 saat. rapor.json'daki her haber ya TEK_KAYNAK_YETERLI listesindeki
     bir kaynakta (AA, TRT Haber, BBC Türkçe, Reuters gibi) yayımlanmış olmalı ya da en az 2 güvenilir
     sitede ve en az 2 bağımsız kökende (aynı ajansı aktaran siteler tek köken) doğrulanmış olmalı.
 """
@@ -80,11 +80,16 @@ TEK_KAYNAK_YETERLI = {
     "apnews.com", "dw.com", "gov.tr", "tff.org",
 }
 # Otomatik paylaşımın yapılabileceği saat aralıkları (bilgisayarın yerel saati).
-# 13:00-14:30 öğle bülteni için eklendi (Atahan'ın isteği, 14 Aralık 2026).
-OTOMATIK_ARALIKLAR = [("08:00", "09:30"), ("13:00", "14:30"), ("19:00", "20:30")]
+# Prime time saatleri: 12:30, 18:00, 21:30 (Atahan'ın isteği, 23 Aralık 2026).
+OTOMATIK_ARALIKLAR = [("12:00", "13:30"), ("17:30", "19:00"), ("21:00", "22:30")]
 OTOMATIK_GUNLUK_EN_FAZLA = 3
-OTOMATIK_EN_AZ_ARA_SAAT = 4
+OTOMATIK_EN_AZ_ARA_SAAT = 2.5  # 18:00 ile 21:30 arası 3,5 saat; geç kalan bülten takılmasın
 YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
+
+
+def _tr_kucuk(metin):
+    """Türkçe harflere duyarlı küçük harf: İ -> i, I -> ı (Python lower() İ'yi bozar)."""
+    return str(metin).strip().replace("İ", "i").replace("I", "ı").lower()
 
 
 def hata(mesaj):
@@ -280,13 +285,15 @@ def otomatik_kontrol(args, aciklama):
         _acik = False
     tek_gun = _acik or time.strftime("%Y-%m-%d") in {"2026-12-16"}
     if tek_gun:
-        if len(haberler) != 1:
-            hata("Tek haber modu açık: rapor.json'da tam 1 haber olmalı.")
+        # İşe yarar rehberde adımlar ayrı slayt olabilir (Atahan, 18 Aralık 2026): 3-4 kayıt, hepsi "İŞE YARAR".
+        rehber = all(_tr_kucuk(h.get("kategori", "")) == "işe yarar" for h in haberler)
+        if not (len(haberler) == 1 or (rehber and 3 <= len(haberler) <= 4)):
+            hata("Tek haber modu açık: rapor.json'da tam 1 haber (işe yarar rehberde 3-4 slayt) olmalı.")
     elif not (3 <= len(haberler) <= 4):
         hata("rapor.json'da 3-4 haber olmalı.")
-    konular = [str(h.get("kategori", "")).strip().lower() for h in haberler]
+    konular = [_tr_kucuk(h.get("kategori", "")) for h in haberler]
     for konu in set(konular):
-        if konu and konular.count(konu) > 2:
+        if konu and konu != "işe yarar" and konular.count(konu) > 2:
             hata(f"Bültende aynı konudan ({konu}) 2'den fazla haber var.")
     for i, h in enumerate(haberler, 1):
         alanlar, kokenler = set(), set()

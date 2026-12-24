@@ -1,0 +1,78 @@
+# Değişiklik günlüğü
+
+Atahan'ın isteğiyle yapılan deneme niteliğindeki kural değişiklikleri. Geri almak için "Eski hâli" sütunundaki duruma dön.
+
+## 2026-12-22: Dış haberler ve ekonomi yönü
+- **Neden:** Atahan: "patlama ekonomik değil mi", "Olabildiğince Türkiye'den yapmaya çalış. Çok ilgi çekici bir başlık bulamazsan dünya çapında araştır."
+- `CLAUDE.md`, `araclar/otomatik-haber.md`: önce Türkiye sonra dünya; dış ülkelerin siyaset dışı haberleri serbest; ölü/yaralı olmayan olayın ekonomi yönü verilebilir. Geri alma: `git revert`.
+
+## 2026-12-22: Gündem önce, gençlik videosu en fazla 1
+- **Neden:** Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gündemden uzak kalmışsın."
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `CLAUDE.md`, `araclar/otomatik-haber.md` | Yeni bölüm "Gündem önce"; günün en az 2 videosu geniş kitleye | Bölüm yoktu |
+| `CLAUDE.md`, `araclar/otomatik-haber.md` | Gençlik videosu günde en fazla 1, uygun konu yoksa atlanır | Günde en az 1, akşam telafi |
+| `araclar/haber_topla.py` | Gündem listesinde 30 olay gösterilir | 10 olay (çoğu yasak konu olunca seçenek kalmıyordu) |
+
+Geri alma: `git revert <bu değişikliğin commit'i>`.
+
+## 2026-12-20: Gençlere dönük günlük video (DENEME)
+- **Neden:** Atahan 15-25 yaş kitlesine dönük içerik denemek istiyor. İstek: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle".
+- **Durum:** Deneme, aktif. Atahan değiştirene kadar sürer.
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `CLAUDE.md` | Yeni bölüm "Gençlere dönük günlük video" (Tempo ve kapanış bölümünden önce) | Bölüm yoktu |
+| `araclar/otomatik-haber.md` | Yeni bölüm "Gençlere dönük günlük video" (Günlük geri bildirim bölümünden önce) | Bölüm yoktu |
+| `araclar/haftalik-rapor.md` | Yorum adımına `[GENC]` videoların izlenmesini medyanla kıyaslayan "GENÇ VİDEOLAR:" satırı | Satır yoktu |
+
+Geri alma: üç dosyadaki yukarıdaki eklemeleri sil (sadece ekleme yapıldı, mevcut metin değişmedi) ve bu kaydın durumunu "Geri alındı" yap. `git revert <bu değişikliğin commit'i>` de aynısını yapar.
+
+## 2026-12-20: Voiceover ve müzik dengesi, serbest slayt/animasyon (DENEME, F1 füzesi videosu)
+- **Neden:** Atahan: "voiceover'ı fazla hızlandırmışsın, çok daha az kıs ama yine de hızlı olsun; müzik çok az daha kısık, voiceover öne çıksın ama müzik sıfır olmasın; sadece başlıkları oku".
+- **Durum:** 21 Aralık 2026'da Atahan "bugünkü denemen bitti normale dön" dedi; CLAUDE.md bölümü kaldırıldı, 22 Aralık'tan itibaren eski kurallar geçerli.
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `araclar/seslendirme.py` | `seslendir_tam` (kanca + başlık + kapanış), `HIZ_GOVDE = 1.08`, "F1"/"DELTAV" okunuşu | Sadece kanca okunurdu |
+| `araclar/bulten_ritim.py` | `--tam-ses`; seslendirme varken müzik taban 0.68 (eskiden 0.75), konuşurken 0.32 (eskiden 0.38); tam seslendirmede slayt süresi sese göre | Müzik 0.75 / 0.38 |
+| `araclar/haber_video.py` | `"slayt_serbest": true` ile 1-8 slayt | Tek haber modunda tam 1 slayt |
+| `animasyon/kutuphane/` | Yeni sahneler `hibrit_motor`, `ucus_testi` | Yoktu |
+
+Geri alma: `HIZ_GOVDE`, müzik katsayıları ve `--tam-ses` bayrağı tek yerden eski değerlere döner; `git revert <commit>`.
+
+## 2026-12-20: Serbest deneme günü (21 Aralık 2026, TEK GÜN)
+- **Neden:** Atahan videoların neden izlenmediğini sordu, analiz sonrası "yarın nasıl yapman gerektiğini düşünüyorsan öyle yap" dedi.
+- **Durum:** 21 Aralık 2026'da Atahan "bugünkü denemen bitti normale dön" dedi; CLAUDE.md bölümü kaldırıldı, 22 Aralık'tan itibaren eski kurallar geçerli.
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `CLAUDE.md` | Yeni bölüm "Serbest deneme günü" | Bölüm yoktu |
+
+Geri alma: bölümü sil; 22 Aralık'ta kendiliğinden biter.
+
+## 21 Aralık 2026: kumbara animasyonu yenilendi
+Atahan: "donmuş kumbara animasyonunu sil, bir daha kullanma, yeni kumbara animasyonu üret."
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `animasyon/kutuphane/kumbara.py` | Sıfırdan yeniden yazıldı: süre boyunca kesintisiz para akışı, nefes, göz kırpma, kuyruk/kulak, parıltı | 2,4. saniyeden sonra sabit kalıyordu (git geçmişinde) |
+| `animasyon/kutuphane/onizleme/kumbara.mp4/.jpg` | Yeni önizleme (100 karede donan kare yok) | Eski önizleme |
+| `animasyon/kutuphane/KATALOG.md` | `kumbara` satırı güncellendi | Eski açıklama |
+
+## 22 Aralık 2026: videolar Opus 5.6 ile 2B
+Atahan: "Güzel, bundan sonra videoları Opus 5.6 kullanarak 2D şeklinde yap."
+
+| Dosya | Değişiklik | Eski hâli |
+|---|---|---|
+| `CLAUDE.md` | Yeni bölüm "Videolar Opus 5.6 ile 2B yapılır" | Bölüm yoktu |
+| `araclar/otomatik-haber.md` | Yeni bölüm "5-0", 5-5c'nin yerine geçer | Ritim formatı (`bulten_ritim.py`) |
+| `animasyon/2b/` | Yeni: 2B video çatısı ve üretim aracı | Yoktu |
+| Zamanlanmış bülten görevleri (08:30, 13:30, 19:30) | Görev metnine 2B kuralı eklendi | Pixabay görüntülü eski tarz |
+
+Geri alma: iki bölümü sil, görev metinlerinden "VİDEO BİÇİMİ" paragrafını çıkar.
+
+## 23 Aralık 2026: bültenler prime time saatlerine alındı
+Atahan: "bide prime timelere geçil yapalım". 08:30, 13:30, 19:30 yerine 12:30 (öğle), 18:00 (akşam), 21:30 (gece), 24 Aralık'tan itibaren.
+Geri almak için: bu değişikliğin PR'ını geri al ve üç zamanlanmış görevin saatini ve TUR/SAAT satırını eski hâline getir (08:15 sabah, 13:15 ogle, 19:15 aksam).

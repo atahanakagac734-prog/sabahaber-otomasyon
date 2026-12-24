@@ -8,3 +8,78 @@
 - 2026-12-17 13:30 | @sabahabertr | Reel otomatik | medya id 18075795509789763 | Öğle bülteni, 17 Aralık
 - 2026-12-17 13:31 | @sabahabertr | Story otomatik | medya id 18419783503090306 | Öğle bülteni, 17 Aralık
 - 2026-12-17 13:31 | YouTube SabaHaber | YouTube Short otomatik | video id 2XBrxCiZlgQ | Öğle bülteni, 17 Aralık
+- 2026-12-17 21:40 | @sabahabertr | Reel | medya id 18113142848277230 | Elle haber, 17 Aralık
+- 2026-12-17 21:41 | @sabahabertr | Story | medya id 18110868314198295 | Elle haber, 17 Aralık
+- 2026-12-17 21:41 | YouTube SabaHaber | YouTube Short | video id jyVyceD5i9U | Elle haber, 17 Aralık
+- 2026-12-17 22:18 | @sabahabertr | Reel | medya id 18131583895906286 | Elle haber, 17 Aralık
+- 2026-12-17 22:19 | @sabahabertr | Story | medya id 18476126395189139 | Elle haber, 17 Aralık
+- 2026-12-17 22:19 | YouTube SabaHaber | YouTube Short | video id LHob4jIlRoU | Elle haber, 17 Aralık
+- 2026-12-18 08:32 | @sabahabertr | Reel otomatik | medya id 18036200018683834 | Sabah bülteni, 18 Aralık
+- 2026-12-18 08:33 | @sabahabertr | Story otomatik | medya id 18185887165442293 | Sabah bülteni, 18 Aralık
+- 2026-12-18 08:34 | YouTube SabaHaber | YouTube Short otomatik | video id 9IqL9R6c8hk | Sabah bülteni, 18 Aralık
+- 2026-12-18 13:31 | @sabahabertr | Reel otomatik | medya id 18007915710001207 | Öğle bülteni, 18 Aralık
+- 2026-12-18 13:31 | @sabahabertr | Story otomatik | medya id 18167380351500803 | Öğle bülteni, 18 Aralık
+- 2026-12-18 13:35 | YouTube SabaHaber | YouTube Short otomatik | video id Qa1Mxu_-RjQ | Öğle bülteni, 18 Aralık
+- 2026-12-18 19:30 | @sabahabertr | Reel otomatik | medya id 18139858681681848 | Akşam bülteni, 18 Aralık
+- 2026-12-18 19:31 | @sabahabertr | Story otomatik | medya id 17925261942243876 | Akşam bülteni, 18 Aralık
+- 2026-12-18 19:31 | YouTube SabaHaber | YouTube Short otomatik | video id iR2XSviVTjE | Akşam bülteni, 18 Aralık
+- 2026-12-18 23:33 | @sabahabertr | Reel | medya id 18043395731895779 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
+- 2026-12-18 23:34 | @sabahabertr | Story | medya id 17888472597523241 | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
+- 2026-12-18 23:34 | YouTube SabaHaber | YouTube Short | video id HOmOxQSVuRM | Akşam bülteni, 18 Aralık: Kışın doğal gazdan tasarruf için 3 adım
+- 2026-12-20 15:40 | @sabahabertr | Reel | medya id 18099087320188108 | Türkiye'den F1 füzesi: dünyanın ilk hibrit itkili füzesi
+- 2026-12-20 15:41 | @sabahabertr | Story | medya id 17884522212554930 | Türkiye'den F1 füzesi: dünyanın ilk hibrit itkili füzesi
+- 2026-12-20 15:41 | YouTube SabaHaber | YouTube Short | video id mh2Y-0hFAW0 | Türkiye'den F1 füzesi: dünyanın ilk hibrit itkili füzesi
+- 2026-12-20 16:14 | @sabahabertr | Reel | medya id 18007125467796472 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
+- 2026-12-20 16:16 | @sabahabertr | Story | medya id 17919381834573563 | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
+- 2026-12-20 16:16 | YouTube SabaHaber | YouTube Short | video id 8k5xXfzxttI | Türkiye'nin F1 füzesi: dünyanın ilk hibrit itkili füzesi mi?
+- 2026-12-21 13:30 | @sabahabertr | Reel otomatik | medya id 18019322307002523 | Öğle bülteni, 21 Aralık
+- 2026-12-21 13:31 | @sabahabertr | Story otomatik | medya id 17984818431138656 | Öğle bülteni, 21 Aralık
+- 2026-12-21 13:31 | YouTube SabaHaber | YouTube Short otomatik | video id gAb3HAalcLA | Öğle bülteni, 21 Aralık
+- 2026-12-22 07:23 | @sabahabertr | Reel | medya id 17918583546285788 | Dev roketi havada yakaladılar!
+- 2026-12-22 07:24 | @sabahabertr | Story | medya id 18108564152551302 | Dev roketi havada yakaladılar!
+- 2026-12-22 07:24 | YouTube SabaHaber | YouTube Short | video id IlLzVHWQWGI | Dev roketi havada yakaladılar!
+- 2026-12-22 08:32 | @sabahabertr | Reel otomatik | medya id 17996257112862227 | Sabah bülteni, 22 Aralık
+- 2026-12-22 08:34 | @sabahabertr | Story otomatik | medya id 18001069013838308 | Sabah bülteni, 22 Aralık
+- 2026-12-22 08:34 | YouTube SabaHaber | YouTube Short otomatik | video id USlwrA2C6lU | Sabah bülteni, 22 Aralık
+- 2026-12-22 13:31 | @sabahabertr | Reel otomatik | medya id 18109449101367311 | Öğle bülteni, 22 Aralık
+- 2026-12-22 13:31 | @sabahabertr | Story otomatik | medya id 18238497913329533 | Öğle bülteni, 22 Aralık
+- 2026-12-22 13:32 | YouTube SabaHaber | YouTube Short otomatik | video id wt3TI-o8v48 | Öğle bülteni, 22 Aralık
+- 2026-12-22 18:24 | @sabahabertr | Reel | medya id 18180647512492728 | Gündem için günde 1 dakika yeter!
+- 2026-12-22 18:25 | @sabahabertr | Story | medya id 18068899712797136 | Gündem için günde 1 dakika yeter!
+- 2026-12-22 18:25 | YouTube SabaHaber | YouTube Short | video id X8lkvgMkQTc | Gündem için günde 1 dakika yeter!
+- 2026-12-22 19:31 | @sabahabertr | Reel otomatik | medya id 17908663074678255 | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
+- 2026-12-22 19:32 | @sabahabertr | Story otomatik | medya id 18127536049959149 | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
+- 2026-12-22 19:32 | YouTube SabaHaber | YouTube Short otomatik | video id S8OpC5mpJUE | Asgari ücretliysen 1 Ocak'ta maaşın değişiyor.
+- 2026-12-22 21:02 | TikTok SabaHaber | TikTok | publish id 6b2abb268172c626b1a1c311 (buffer) | Gündem için günde 1 dakika yeter!
+- 2026-12-22 21:17 | YouTube SabaHaber | YouTube Short | video id cp8je8alXQY | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
+- 2026-12-22 21:17 | TikTok SabaHaber | TikTok | publish id 6b2abebac97acf3c10c8e63b (buffer) | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
+- 2026-12-22 21:18 | @sabahabertr | Reel | medya id 18082597889775987 | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
+- 2026-12-22 21:19 | @sabahabertr | Story | medya id 17971695897248807 | 2027 asgari ücreti belli oldu: net 36 bin 521 lira, artış yaklaşık yüzde 30.
+- 2026-12-22 21:35 | YouTube SabaHaber | YouTube Short | video id kCqk-e1eHS8 | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
+- 2026-12-22 21:35 | TikTok SabaHaber | TikTok | publish id 6b2ac2f3d6281654a145e6da (buffer) | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
+- 2026-12-22 21:36 | @sabahabertr | Reel | medya id 18104965049551415 | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
+- 2026-12-22 21:36 | @sabahabertr | Story | medya id 18131935453677310 | Yazılılar 4 Ocak'ta başlıyor, 12 Ocak'ta bitiyor: gün gün takvim.
+- 2026-12-23 08:30 | @sabahabertr | Reel otomatik | medya id 17966418410999584 | Sabah bülteni, 23 Aralık
+- 2026-12-23 08:31 | @sabahabertr | Story otomatik | medya id 18133886512874430 | Sabah bülteni, 23 Aralık
+- 2026-12-23 08:31 | YouTube SabaHaber | YouTube Short otomatik | video id 3maiyI-uURU | Sabah bülteni, 23 Aralık
+- 2026-12-23 08:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b2b5cbbe4cc67a486eb3e9d (buffer) | Sabah bülteni, 23 Aralık
+- 2026-12-23 13:31 | @sabahabertr | Reel otomatik | medya id 18003059781017590 | Yılbaşı için rezervasyon yapacaksan ödemeden önce şunlara bak.
+- 2026-12-23 13:32 | @sabahabertr | Story otomatik | medya id 18087767087358949 | Yılbaşı için rezervasyon yapacaksan ödemeden önce şunlara bak.
+- 2026-12-23 13:32 | YouTube SabaHaber | YouTube Short otomatik | video id EjcvzXI6wCo | Yılbaşı için rezervasyon yapacaksan ödemeden önce şunlara bak.
+- 2026-12-23 13:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b2ba33297ccd0c07eeb2b9c (buffer) | Yılbaşı için rezervasyon yapacaksan ödemeden önce şunlara bak.
+- 2026-12-23 19:31 | @sabahabertr | Reel otomatik | medya id 18122446703176567 | Akşam bülteni, 23 Aralık
+- 2026-12-23 19:32 | @sabahabertr | Story otomatik | medya id 17923583568540194 | Akşam bülteni, 23 Aralık
+- 2026-12-23 19:32 | YouTube SabaHaber | YouTube Short otomatik | video id wHTzh9OklLM | Akşam bülteni, 23 Aralık
+- 2026-12-23 19:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b2bf7b19861242f57509270 (buffer) | Akşam bülteni, 23 Aralık
+- 2026-12-23 22:39 | @sabahabertr | Reel | medya id 17996594322092098 | Markette fiyatı şişirilmiş ürün gördüysen şikayet edebilirsin.
+- 2026-12-23 22:40 | @sabahabertr | Story | medya id 18122319544807905 | Markette fiyatı şişirilmiş ürün gördüysen şikayet edebilirsin.
+- 2026-12-23 22:53 | YouTube SabaHaber | YouTube Short | video id JAQmCb2TKeI | Markette fiyatı şişirilmiş ürün gördüysen şikayet edebilirsin.
+- 2026-12-23 22:53 | TikTok SabaHaber | TikTok | publish id 6b2c26b12880381f190d1dfa (buffer) | Markette fiyatı şişirilmiş ürün gördüysen şikayet edebilirsin.
+- 2026-12-24 12:31 | @sabahabertr | Reel otomatik | medya id 18064425224596847 | Öğle bülteni, 24 Aralık
+- 2026-12-24 12:32 | @sabahabertr | Story otomatik | medya id 17965506789266250 | Öğle bülteni, 24 Aralık
+- 2026-12-24 12:32 | YouTube SabaHaber | YouTube Short otomatik | video id f94tTxMORcs | Öğle bülteni, 24 Aralık
+- 2026-12-24 12:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b2ce6b72880381f19494b9c (buffer) | Öğle bülteni, 24 Aralık
+- 2026-12-24 16:21 | @sabahabertr | Reel | medya id 17924964540462235 | Okullar tatil! Ama nerede? Cevap videonun sonunda.
+- 2026-12-24 16:22 | @sabahabertr | Story | medya id 17963469354319688 | Okullar tatil! Ama nerede? Cevap videonun sonunda.
+- 2026-12-24 16:51 | @sabahabertr | Reel | medya id 18031560095928686 | Okullar tatil! Sebep grip ve koronavirüs.
+- 2026-12-24 16:52 | @sabahabertr | Story | medya id 18191234896423433 | Okullar tatil! Sebep grip ve koronavirüs.

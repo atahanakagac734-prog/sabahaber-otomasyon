@@ -16,10 +16,10 @@ aynı video YouTube Shorts olarak da yüklenir. --otomatik modda EVET sorulmaz a
 hiçbir şey yüklenmez:
   - instagram/otomatik.txt ilk satırı ACIK olmalı.
   - Instagram şartı yok (Atahan'ın kararı, 16 Aralık 2026): Instagram paylaşımı başarısız ya da engelli olsa
-    bile YouTube'a yüklenir. Instagram Reel'i son 3 saatte paylaşıldıysa, o Reel'den sonra YouTube'a
+    bile YouTube'a yüklenir. Instagram Reel'i son 2 saatte paylaşıldıysa, o Reel'den sonra YouTube'a
     yükleme yapılmamış olmalı; Reel yoksa son YouTube yüklemesinin üstünden en az 2 saat geçmiş olmalı
     (aynı bülten iki kez gitmez).
-  - Günde en fazla 3 otomatik YouTube yüklemesi (08:30, 13:30, 19:30 bültenleri).
+  - Günde en fazla 3 otomatik YouTube yüklemesi (12:30, 18:00, 21:30 bültenleri).
   - Açıklamada "Kaynak" satırı olmalı, yasak ifade olmamalı.
 YouTube ayarlı değilse (anahtarlar yoksa) araç "YOUTUBE AYARLI DEĞİL" yazar ve hata vermeden çıkar;
 Instagram akışı bundan etkilenmez.
@@ -60,7 +60,7 @@ KAPSAMLAR = "https://www.googleapis.com/auth/youtube.upload https://www.googleap
 
 KATEGORI_HABER = "25"  # YouTube "Haberler ve Politika" kategorisi
 OTOMATIK_GUNLUK_EN_FAZLA = 3
-REEL_SONRASI_EN_COK_SAAT = 3
+REEL_SONRASI_EN_COK_SAAT = 2
 YOUTUBE_ARALIK_SAAT = 2
 YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
 LOG_TUR_OTOMATIK = "YouTube Short otomatik"

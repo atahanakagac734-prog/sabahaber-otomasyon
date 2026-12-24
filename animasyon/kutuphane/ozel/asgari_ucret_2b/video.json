@@ -1,0 +1,284 @@
+{
+ "muzik": "pad",
+ "tohum": "asgari-ucret-2b",
+ "kapak_sn": 2.36,
+ "seslendirme": [
+  {
+   "ad": "kanca",
+   "bas": 0.1,
+   "metin": "Asgari ücretliysen, 1 Ocak'ta maaşın değişiyor!",
+   "heyecan": true
+  },
+  {
+   "ad": "toplanti",
+   "bas": 3.3,
+   "metin": "Asgari ücret için bugün üçüncü toplantı yapıldı.",
+   "heyecan": false
+  },
+  {
+   "ad": "net",
+   "bas": 7.3,
+   "metin": "Şu an net asgari ücret yirmi sekiz bin yetmiş beş lira.",
+   "heyecan": false
+  },
+  {
+   "ad": "yeni",
+   "bas": 11.4,
+   "metin": "Yeni rakam henüz açıklanmadı.",
+   "heyecan": false
+  },
+  {
+   "ad": "ocak",
+   "bas": 15.1,
+   "metin": "Yeni ücret bir Ocak iki bin yirmi yedide başlıyor.",
+   "heyecan": false
+  },
+  {
+   "ad": "kapanis",
+   "bas": 18.55,
+   "metin": "SabaHaber'i takip et.",
+   "heyecan": false
+  }
+ ],
+ "sesler": [
+  [
+   0.05,
+   "kagit",
+   0.4
+  ],
+  [
+   0.32,
+   "flap",
+   0.55
+  ],
+  [
+   0.6,
+   "flap",
+   0.55
+  ],
+  [
+   0.84,
+   "flap",
+   0.55
+  ],
+  [
+   1.05,
+   "flap",
+   0.55
+  ],
+  [
+   1.23,
+   "flap",
+   0.55
+  ],
+  [
+   1.39,
+   "flap",
+   0.55
+  ],
+  [
+   1.4,
+   "tikirti",
+   0.3,
+   0.7
+  ],
+  [
+   1.53,
+   "flap",
+   0.55
+  ],
+  [
+   1.67,
+   "flap",
+   0.55
+  ],
+  [
+   1.81,
+   "flap",
+   0.55
+  ],
+  [
+   2.12,
+   "damga",
+   0.7
+  ],
+  [
+   2.3,
+   "zil",
+   0.4
+  ],
+  [
+   2.42,
+   "servo",
+   0.5
+  ],
+  [
+   2.5,
+   "yukari",
+   0.3
+  ],
+  [
+   2.62,
+   "flap",
+   0.6
+  ],
+  [
+   2.78,
+   "whoosh",
+   0.6
+  ],
+  [
+   3.95,
+   "pop",
+   0.35
+  ],
+  [
+   4.2,
+   "damga",
+   0.6
+  ],
+  [
+   4.95,
+   "pop",
+   0.35
+  ],
+  [
+   5.6,
+   "kagit",
+   0.4
+  ],
+  [
+   6.75,
+   "whoosh",
+   0.6
+  ],
+  [
+   7.25,
+   "tikirti",
+   0.55,
+   1.35
+  ],
+  [
+   8.55,
+   "cizik",
+   0.5
+  ],
+  [
+   9.15,
+   "kagit",
+   0.6
+  ],
+  [
+   9.31,
+   "kagit",
+   0.6
+  ],
+  [
+   9.47,
+   "kagit",
+   0.65
+  ],
+  [
+   9.63,
+   "kagit",
+   0.7
+  ],
+  [
+   9.85,
+   "kasa",
+   0.5
+  ],
+  [
+   10.85,
+   "whoosh",
+   0.55
+  ],
+  [
+   11.4,
+   "adim",
+   0.4
+  ],
+  [
+   12.2,
+   "tik",
+   0.8
+  ],
+  [
+   12.42,
+   "whoosh",
+   0.45
+  ],
+  [
+   12.5,
+   "tikirti",
+   0.4,
+   0.85
+  ],
+  [
+   13.35,
+   "flap",
+   0.7
+  ],
+  [
+   13.57,
+   "flap",
+   0.7
+  ],
+  [
+   13.79,
+   "flap",
+   0.8
+  ],
+  [
+   13.95,
+   "asagi",
+   0.35
+  ],
+  [
+   14.55,
+   "whoosh",
+   0.6
+  ],
+  [
+   15.0,
+   "ruzgar",
+   0.25,
+   2.8
+  ],
+  [
+   16.2,
+   "flap",
+   0.9
+  ],
+  [
+   16.5,
+   "zil",
+   0.5
+  ],
+  [
+   16.8,
+   "servo",
+   0.35
+  ],
+  [
+   17.35,
+   "kagit",
+   0.7
+  ],
+  [
+   17.45,
+   "tink",
+   0.4
+  ],
+  [
+   18.65,
+   "whoosh",
+   0.6
+  ],
+  [
+   18.95,
+   "vurus",
+   0.5
+  ]
+ ]
+}
