@@ -2,7 +2,7 @@
 // Bütün olaylar söylenen kelimeye bağlıdır: kb('s3',4) = "Turkey" kelimesinin başladığı an.
 LAC='#0B3336';KREM='#FFF6E3';MER='#E2352B';HAR='#FFC83A';TUR='#1F9A8A';
 const YR=820,KOY2='#062326',PAR='#46B072',PAK='#256B49';
-const G2=kb('s2',0)-.3,G3=kb('s3',0)-.25,G4=kb('s4',0)-.2,G5=kb('s5',0)-.2,G6=kb('s6',0)-.28;
+const G2=kb('s2',0)-.3,G3=kb('s3',0)-.25,G4=kb('s4',0)-.2,G5=kb('s5',0)-.2,GS=kb('s6',0)-.25,G6=kb('s7',0)-.28;
 const T5=kb('s2',7),TD=kb('s2',9),TY=kb('s3',2),TYE=kb('s3',3),TK=kb('s3',4),DZ=kb('s4',1),IS=kb('s4',2),BU=kb('s4',7),YA=kb('s5',3),AY=kb('s5',6),GI=kb('s5',8);
 const rh=(a,b,k)=>'#'+rk(a,b,k).match(/\d+/g).map(v=>(+v).toString(16).padStart(2,'0')).join('');   // iç içe karıştırma için onaltılık renk
 const kirp_=(f,g)=>{x.save();x.beginPath();f();x.clip();g();x.restore()};
@@ -122,7 +122,16 @@ function sahne(t){arena(t);
  etiket("Turabi'nin anlatımı",868,775,asma((t-kb('s4',4))/.26,.8)*(1-eo((t-G5)/.2)),LAC,KREM,36);
  // vinyet
  x.fillStyle=(()=>{const g=x.createRadialGradient(540,620,330,540,620,760);g.addColorStop(0,'rgba(3,18,20,0)');g.addColorStop(1,'rgba(3,18,20,.5)');return g})();x.fillRect(0,0,1080,990);
- kapanis(t)}
+ soru(t);kapanis(t)}
+// ---------- izleyiciye soru: tişört mü, 5 milyon dolar mı? İkisi de soru tabelasının altında asılı
+function soru(t){const l=t-GS;if(l<=0||t>G6+.5)return;x.save();x.beginPath();x.arc(300,650,eio(l/.42)*1250,0,7);x.clip();x.fillStyle=lg(0,200,0,900,[0,'#0A2F35'],[1,'#1C8583']);x.fillRect(0,0,W,1000);
+ const tp=son_(t-kb('s6',5),14,6),pp=son_(t-kb('s6',2),14,6),g=asma((l-.05)/.35,.7),in_=(1-g)*-260;
+ isik(285,670,330,'255,250,225',.45);
+ pano(785,697+in_,.72*(1+pp*.07),t,1,L_=>sayi('5',150,L_));
+ tisort(285,713+in_,.44*(1+tp*.07),{t,aski:1,tk:0,tky:-46,c1:0,c2:0,ty:1,rol:.045*Math.sin(t*2.2)+tp*.05,sal:.22*Math.sin(t*2.2-.8)});
+ rr(66,410,960,180,24,'rgba(0,0,0,.3)');rr(60,402,960,180,24,KREM);
+ met('SİZ OLSANIZ',540,450,72,LAC);met('BIRAKIR MIYDINIZ?',540,532,90,MER);
+ etiket('Yorumlara yaz',540,832,asma((t-kb('s6',8)-.05)/.28,.9),HAR,KOY2,36);x.restore()}
 function kapanis(t){const l=t-G6;if(l<=0)return;x.save();x.beginPath();x.arc(840,640,eio(l/.42)*1250,0,7);x.clip();x.fillStyle=lg(0,340,0,900,[0,'#C4231F'],[1,'#F0583A']);x.fillRect(0,0,W,1000);
  x.save();x.translate(850,620);x.rotate(t*.06);for(let i=0;i<14;i++){x.rotate(6.2832/14);po([[0,0],[1300,-120],[1300,120]],'rgba(255,220,130,.13)')}x.restore();
  const e=asma((l-.12)/.3,.8);if(e>0)grup(350,630,-.012,e,()=>{met('Takip et',-6,-66,146,KREM);rr(-298,42,596,108,20,LAC);met('@sabahabertr',0,99,74,KREM)});
@@ -133,4 +142,4 @@ const altyaziA=altyazi;altyazi=t=>{const q=cum('s1');if(t>q.s+.22)return altyazi
  rr(540-T/2-32,924,T+64,138,26,LAC);x.textBaseline='middle';S.forEach((s,j)=>{let a=540-w[j]/2;const y=961+j*64;for(const z of s){const g=x.measureText(z.m).width;if(z===k[i])rr(a-9,y-32,g+18,64,12,MER);x.fillStyle=KREM;x.fillText(z.m,a,y+4);a+=g+18}});x.restore()};
 var SAHNE={kategori:'MAGAZİN',kaynak:'Hürriyet, Milliyet, CNN Türk',kes:[0,KON.sure],yazi:[],ciz:sahne,kiyafet:'turuncu',vakit:'gece',
  sunucu:oyun([[0,'dinlen','saskin'],[kb('s1',3),'ikiEl','saskin'],[kb('s2',0)-.05,'dinlen','anlat'],[kb('s2',6),'yukari','yukari'],[kb('s2',9)+.2,'dinlen','sicak'],[kb('s3',0),'dinlen','merak'],[kb('s3',4)-.05,'yukariSol','yukariSol'],[kb('s3',5)+.3,'dinlen','ciddi'],
-  [kb('s4',0),'dinlen','anlat'],[kb('s4',4),'gogus','ciddi'],[kb('s4',7)+.3,'dinlen','ciddi'],[kb('s5',2)-.05,'anlat','anlat'],[kb('s5',6)+.1,'dinlen','sicak'],[kb('s6',0)-.05,'onay','gulus']])};
+  [kb('s4',0),'dinlen','anlat'],[kb('s4',4),'gogus','ciddi'],[kb('s4',7)+.3,'dinlen','ciddi'],[kb('s5',2)-.05,'anlat','anlat'],[kb('s5',6)+.1,'dinlen','sicak'],[kb('s6',0)-.05,'dinlen','merak'],[kb('s6',2)-.05,'ikiEl','merak'],[kb('s6',8)+.35,'dinlen','sicak'],[kb('s7',0)-.05,'onay','gulus']])};

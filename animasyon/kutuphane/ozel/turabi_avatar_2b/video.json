@@ -8,7 +8,8 @@
   {"ad": "s3", "metin": "Ama tişörtünde / Türkiye yerine / {Turkey|Törki} yazıyordu."},
   {"ad": "s4", "metin": "Turabi düzeltilmesini istedi / ama anlattığına göre / karşılık bulamadı."},
   {"ad": "s5", "metin": "O da {5|beş} milyon dolarlık yarışmayı / kendi isteğiyle bıraktı.", "ara": 0.35},
-  {"ad": "s6", "metin": "SabaHaber'i takip et."}
+  {"ad": "s6", "metin": "Siz olsanız {5|beş} milyon doları / Türkiye için bırakır mıydınız?", "ara": 0.35},
+  {"ad": "s7", "metin": "SabaHaber'i takip et."}
  ],
  "sesler": [
   ["s1:0-0.1", "vurus", 0.8],
@@ -36,7 +37,11 @@
   ["s5:3", "whoosh", 0.5],
   ["s5:4", "adim", 0.4, 1.0],
   ["s5:6", "kapi", 0.6],
-  ["s6:0-0.25", "whoosh", 0.6],
-  ["s6:1", "pop", 0.4]
+  ["s6:0-0.25", "whoosh", 0.5],
+  ["s6:2", "zil", 0.4],
+  ["s6:5", "pop", 0.45],
+  ["s6:8+0.1", "pop", 0.4],
+  ["s7:0-0.25", "whoosh", 0.6],
+  ["s7:1", "pop", 0.4]
  ]
 }
