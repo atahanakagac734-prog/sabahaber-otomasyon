@@ -36,6 +36,14 @@ Haber seçimi her bültende bu sırayla yapılır; aşağıdaki gençlik ve işe
 - Günün en az 2 videosu geniş kitleye gündem haberidir; işe yarar video da mümkünse gündemden seçilir (fatura, maaş, zam, başvuru gibi).
 - Kısaltma ve jargon kanca, başlık ve seslendirmede kullanılmaz ya da açılır.
 
+## İlgi eşiği (Atahan, 25 Aralık 2026: "ilgi çekici bir haber olmamış"; CLAUDE.md "İlgi eşiği")
+"Gündem önce" adımlarıyla birlikte uygulanır, çelişirse bu kazanır.
+1. Adayları yazarken en az biri ünlü, eğlence, spor yıldızı ya da viral konulardan olsun: `haber_topla.py` listesine ek olarak `https://www.haberturk.com/rss/magazin.xml` ve gerekirse arama. B seviyesi sitelerde yine 2 site ve 2 köken gerekir.
+- **Örnek al: Atahan'ın kendi seçtiği haberler** (25 Aralık: "farkında mısın benim yönettiğim videolar daha fazla izleniyor"): okullar tatil (herkesin gününü değiştiren, merak uyandıran), Turabi'nin MrBeast yarışmasından ayrılması (tanınan isim, beklenmedik olay), dev roketin havada yakalanması (görmeden inanılmayacak görüntü). Adaya "Atahan bunu arkadaşına anlatır mıydı?" diye de bak.
+2. Her adayı sına: (a) çok kişinin gününü/cebini hemen değiştiriyor mu, (b) herkesin tanıdığı birine/bir şeye beklenmedik bir şey mi oldu, (c) "buna bak" diye gönderilir mi? Hiçbirine net "evet" yoksa aday elenir. Kaynak sayısı bunun yerine geçmez.
+3. Mevzuat ve usul ayrıntısı (ticaret şartı, süre uzatımı, limit güncellemesi) çoğu kişinin parasını doğrudan değiştirmiyorsa seçilmez, işe yarar video olarak da.
+4. Günlüğe `İlgi testi: <seçilen> a/b/c ...` yaz. Eşiği geçen yoksa aramayı genişlet; yine yoksa 2-0'daki "güçlü haber yoksa atla" kuralı geçerli.
+
 ## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; CLAUDE.md "Bilgi sırası")
 Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
 - Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.

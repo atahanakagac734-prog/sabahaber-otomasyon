@@ -2,6 +2,10 @@
 
 Atahan'ın isteğiyle yapılan deneme niteliğindeki kural değişiklikleri. Geri almak için "Eski hâli" sütunundaki duruma dön.
 
+## 2026-12-25: İlgi eşiği
+- **Neden:** Atahan: "ilgi çekici bir haber olmamış".
+- `CLAUDE.md`, `araclar/otomatik-haber.md`: yeni "İlgi eşiği" bölümü; kuru mevzuat haberleri elenir, ünlü/viral aday zorunlu. `araclar/haber_topla.py`: Habertürk magazin akışı eklendi. Geri alma: `git revert`.
+
 ## 2026-12-22: Dış haberler ve ekonomi yönü
 - **Neden:** Atahan: "patlama ekonomik değil mi", "Olabildiğince Türkiye'den yapmaya çalış. Çok ilgi çekici bir başlık bulamazsan dünya çapında araştır."
 - `CLAUDE.md`, `araclar/otomatik-haber.md`: önce Türkiye sonra dünya; dış ülkelerin siyaset dışı haberleri serbest; ölü/yaralı olmayan olayın ekonomi yönü verilebilir. Geri alma: `git revert`.

@@ -50,7 +50,8 @@ KAYNAKLAR = {
         "https://www.ntv.com.tr/dunya.rss",
         "https://www.ntv.com.tr/teknoloji.rss",
     ],
-    "Habertürk": ["https://www.haberturk.com/rss", "https://www.haberturk.com/rss/spor.xml"],
+    "Habertürk": ["https://www.haberturk.com/rss", "https://www.haberturk.com/rss/spor.xml",
+                  "https://www.haberturk.com/rss/magazin.xml"],
     "CNN Türk": ["https://www.cnnturk.com/feed/rss/all/news", "https://www.cnnturk.com/feed/rss/spor/news"],
     "Hürriyet": ["https://www.hurriyet.com.tr/rss/anasayfa"],
 }
