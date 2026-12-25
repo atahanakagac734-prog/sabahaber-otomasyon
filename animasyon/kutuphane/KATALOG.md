@@ -152,3 +152,4 @@ Sahneler sadece kaynakta yazan olayı canlandırır: kişileri suçlu ya da mağ
 
 ## Animasyon ilkeleri (15 Aralık 2026)
 Yeni sahnelerde: sabit hız yok (`sahneler.ease_in_out`, `ease_out`), fırlamadan önce `hazirlik`, durduktan sonra `takip`; tek ışık odağı için `BILGI["odak"] = (x, y)` (0-1); sesler için dosyada `SES(sure)` tanımla (`araclar/sahne_sesleri.py` adları). Ayrıntı: `animasyon/YONETMEN_NOTU.md`. Işık havuzu, vinyet ve yavaş kamera `sahneler.ciz` tarafından otomatik eklenir.
+- `ozel/kardan_adam_goruntu/`: gerçek görüntünün üstüne kodla kelime kelime yazı, ağır çekim, geri sarma, ok ve seçim kutuları (kardan adam ve direk, elle haber, 25 Aralık 2026). Sadece Atahan gerçek görüntü kullanılmasını isterse; kaynak video depoda yok.
