@@ -162,6 +162,14 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - **Ekonomi yönü (Atahan'ın örneği: Hürmüz Boğazı'nda petrol tankerlerinde patlama, "ekonomik değil mi"):** asıl önemi petrol, akaryakıt, ticaret ya da fiyatlar olan bir olay, ölü ve yaralı yoksa ekonomi haberi olarak verilebilir. Sadece doğrulanmış bilgi; kimin yaptığı, siyasi açıklamalar, savaş yorumu, patlamanın şiddet görüntüsü gibi canlandırılması ve fiyat tahmini yok.
 - Ayrıntı: `araclar/otomatik-haber.md` "Gündem önce".
 
+## İlgi eşiği (Atahan, 25 Aralık 2026: "ilgi çekici bir haber olmamış"; rutin bülten)
+"Gündem önce" ile çelişirse bu bölüm kazanır. Çok kaynakta geçmek bir haberi aday yapar, ilgi çekici yapmaz.
+- **Örnek al: Atahan'ın kendi seçtiği haberler** (25 Aralık: "farkında mısın benim yönettiğim videolar daha fazla izleniyor"): okullar tatil (herkesin gününü değiştiren, merak uyandıran), Turabi'nin MrBeast yarışmasından ayrılması (tanınan isim, beklenmedik olay), dev roketin havada yakalanması (görmeden inanılmayacak görüntü). Adaya "Atahan bunu arkadaşına anlatır mıydı?" diye de bak.
+- Seçilen haber şu üçünden en az birini açıkça sağlar: (1) çok kişinin gününü ya da cebini hemen ve hissedilir biçimde değiştiriyor (okul tatili, büyük zam ya da fiyat); (2) herkesin tanıdığı bir kişi, dizi, program, takım ya da marka beklenmedik bir şey yaşadı (ör. Turabi'nin MrBeast yarışmasını bırakması); (3) duyan birinin "buna bak" diye göndereceği kadar şaşırtıcı (ilk, rekor, tuhaf olay).
+- Mevzuat ve usul ayrıntıları (ticaret şartı, süre uzatımı, limit güncellemesi gibi) çoğu kişinin parasını doğrudan değiştirmiyorsa eşiği geçmez, resmi ve "işe yarar" olsa da. İşe yarar video da bu eşiği geçmelidir.
+- Her bültende adayların en az biri ünlü, eğlence, spor yıldızı ya da viral konulardan aranır (Habertürk magazin, Hürriyet, Milliyet, CNN Türk dahil). Doğrulama ve yasak konu kuralları aynen geçer: söylenti, iddia, özel hayat dedikodusu yok.
+- Eşiği geçen aday yoksa önce arama genişletilir (tek kaynak listesi, magazin ve spor, sonra dünya). Yine yoksa tekli haber modundaki kural uygulanır (doldurma haber yok).
+
 ## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; bütün videolar)
 Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
 - Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.
