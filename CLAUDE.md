@@ -170,6 +170,15 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - Her bültende adayların en az biri ünlü, eğlence, spor yıldızı ya da viral konulardan aranır (Habertürk magazin, Hürriyet, Milliyet, CNN Türk dahil). Doğrulama ve yasak konu kuralları aynen geçer: söylenti, iddia, özel hayat dedikodusu yok.
 - Eşiği geçen aday yoksa önce arama genişletilir (tek kaynak listesi, magazin ve spor, sonra dünya). Yine yoksa tekli haber modundaki kural uygulanır (doldurma haber yok).
 
+## Açılış (Atahan, 25 Aralık 2026: "sadece konu değil HOOK HOOK HOOK"; bütün videolar)
+Eski kanca kurallarıyla çelişirse bu bölüm kazanır. Elle haberler dahildir; Atahan açılışı kendisi verdiyse aynen onunki kullanılır.
+- **İlk 1 saniyede üç şey birden:** (1) büyük, hareketli, konuyu tek bakışta anlatan görsel (ilk kare durağan ya da boş olmaz), (2) sessiz izleyenin de okuyacağı dev kanca yazısı, (3) sesin doğrudan kanca ile başlaması.
+- **İlk iki kelime** izleyicinin hayatını ya da herkesin tanıdığı bir ismi söyler: "Okullar tatil!", "Turabi, tişörtü yüzünden...". En fazla 7 kelime; kısa, ünlemli ya da olay anlatan cümle.
+- **Kural diliyle açılmaz:** "... şartı kalktı", "... süresi uzadı", "... açıklandı" gibi cümleler kanca olamaz. Olayın insana yaptığı şey söylenir.
+- Kanca bir merak bırakır (neden, nerede, kim) ve cevap videoda verilir. Yanıltma, uydurma ve abartı yok; doğruluk kuralları aynen geçer.
+- En az 5 aday yazılır ve "okullar tatil açılışı kadar durdurur mu?" diye karşılaştırılır. Hiçbiri durdurmuyorsa sorun haberdedir: başka haber seçilir ("İlgi eşiği").
+- **Açıklamanın ilk satırı kancanın kendisidir**, bülten adı ve tarihi ikinci satıra yazılır.
+
 ## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; bütün videolar)
 Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
 - Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.

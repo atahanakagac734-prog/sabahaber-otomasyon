@@ -2,6 +2,10 @@
 
 Atahan'ın isteğiyle yapılan deneme niteliğindeki kural değişiklikleri. Geri almak için "Eski hâli" sütunundaki duruma dön.
 
+## 2026-12-25: Açılış (kanca)
+- **Neden:** Atahan: "sadece konu değil HOOK HOOK HOOK".
+- `CLAUDE.md`, `araclar/otomatik-haber.md`: yeni "Açılış" bölümü; açıklamanın ilk satırı kanca. `haftalik_rapor.py` ve `yt_yukle.py` buna uyarlandı. Geri alma: `git revert`.
+
 ## 2026-12-25: İlgi eşiği
 - **Neden:** Atahan: "ilgi çekici bir haber olmamış".
 - `CLAUDE.md`, `araclar/otomatik-haber.md`: yeni "İlgi eşiği" bölümü; kuru mevzuat haberleri elenir, ünlü/viral aday zorunlu. `araclar/haber_topla.py`: Habertürk magazin akışı eklendi. Geri alma: `git revert`.

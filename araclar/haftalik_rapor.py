@@ -91,15 +91,11 @@ def icgoruler(mid, token):
 
 
 def tur_bul(caption):
-    ilk = (caption or "").strip().split("\n")[0].lower()
-    if ilk.startswith("sabah bülteni"):
-        return "Sabah bülteni"
-    if ilk.startswith("öğle bülteni"):
-        return "Öğle bülteni"
-    if ilk.startswith("akşam bülteni"):
-        return "Akşam bülteni"
-    if ilk.startswith("gece bülteni"):
-        return "Gece bülteni"
+    # Bülten adı ilk satırda (eski) ya da kancadan sonraki ikinci satırda (25 Aralık 2026'dan beri) durur.
+    for satir in (caption or "").strip().split("\n")[:2]:
+        for tur in ("Sabah bülteni", "Öğle bülteni", "Akşam bülteni", "Gece bülteni"):
+            if satir.strip().lower().startswith(tur.lower()):
+                return tur
     return "Elle haber / diğer"
 
 
