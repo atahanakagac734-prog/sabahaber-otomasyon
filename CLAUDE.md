@@ -69,6 +69,12 @@ Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun baş
 ## Atahan'ın istediği bülten konusu (25 Aralık 2026 gece; SADECE o bülten)
 - 25 Aralık 2026'nın 21:30 bültenini Atahan'ın isteğiyle sohbetteki iş parçacığı hazırlar ve 21:30'da kendisi paylaşır (`instagram/istek/2026-12-25-gece.md`). **Zamanlanmış 21:30 görevi bu akşam HİÇBİR ŞEY paylaşmaz:** video üretmez, Instagram, Story, YouTube, TikTok'a yükleme yapmaz; günlüğe "gece: video sohbette hazırlanıyor, görev paylaşmadı" yazıp çıkar. Başka bülten ve tarihte bu bölüm yok sayılır.
 
+## Videolu haberde gerçek görüntü (Atahan'ın izni, 25 Aralık 2026)
+- Atahan, kardan adam videosundan sonra: "bundan sonra videolu haber olursa video kullanabilirsin bu şekilde". Haberin kendisi bir videoysa gerçek görüntü kullanılabilir. "Başkasının görüntüsü kullanılmaz", "stok fotoğraf/video yok" ve "çizim olur" kurallarıyla çelişirse bu bölüm kazanır.
+- Biçim o videodaki gibidir: üstte gerçek görüntü, altta avatar. Örnek ve araç: `animasyon/kutuphane/ozel/kardan_adam_goruntu/` (`hazirla.py` görüntünün karelerini sahneye gömer).
+- Görüntü olduğu gibi yeniden yüklenmez: kendi anlatımımız, seslendirmemiz ve kurgumuzla kullanılır, orijinal sesi alınmaz. Ekranda "Görüntü: ..." yazar, açıklamada kimin paylaşımından alındığı belirtilir.
+- Kaynak video depoya konmaz. Doğrulama, yasak konu, onay ve hesap kuralları aynen geçer; yeri ya da tarihi kesin olmayan bilgi kesinmiş gibi söylenmez.
+
 ## Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026; rutin bülten ve elle haber)
 - Bir haberde bir kişiden bahsedildiğinde, adının altında farklı yazı tipi ve renkte o kişinin en çok neyle tanındığı yazılır (ör. "Warren Buffett" altında "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı"). İzleyici kişiyi tanımıyor olabilir; "Bu adam kim?" diye kaydırıp geçmesin.
 - Rutin bültende `haber.json`'daki `"kisi"` alanı (en fazla 70 karakter), elle haberde görselin/videonun başlık altı satırı. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır.
