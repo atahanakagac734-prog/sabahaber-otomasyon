@@ -1,0 +1,26 @@
+{
+ "muzik": "nabiz",
+ "tohum": "nakit-uyarisi-avatar",
+ "kapak": "s1:5+0.35",
+ "son_bosluk": 0.8,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Evinizde nakit bulundurun! / {7|Yedi} ülkeden uyarı!", "ara": 0.35},
+  {"ad": "s2", "metin": "Çünkü bir siber saldırıda / kartlar bir anda durabilir.", "ara": 0.35},
+  {"ad": "s3", "metin": "Almanya, Hollanda ve Kanada dahil / {7|yedi} ülke, / en az {3|üç} gün yetecek / nakit ve malzeme istiyor.", "ara": 0.35},
+  {"ad": "s4", "metin": "Kanada'da çok kişi para çekince / bazı şubelerde nakit yetmedi.", "ara": 0.35},
+  {"ad": "s5", "metin": "Paranız kaybolacak demek değil, / ödemeler geçici aksayabilir.", "ara": 0.4},
+  {"ad": "s6", "metin": "Kartlar {3|üç} gün çalışmasa / siz ne yapardınız?", "ara": 0.5},
+  {"ad": "s7", "metin": "SabaHaber'i takip et."}
+ ],
+ "sesler": [
+  ["s1:0-0.1", "vurus", 0.7], ["s1:0", "bip", 0.35], ["s1:0+0.45", "bip", 0.3], ["s1:1", "kagit", 0.6], ["s1:2", "kagit", 0.5],
+  ["s1:3-0.25", "whoosh", 0.6], ["s1:3", "damga", 0.7], ["s1:4", "pop", 0.45], ["s1:4+0.2", "pop", 0.4], ["s1:5", "zil", 0.4],
+  ["s2:0-0.3", "whoosh", 0.55], ["s2:2", "vizilti", 0.35, 1.0], ["s2:4", "bip", 0.5], ["s2:6-0.05", "damga", 0.75], ["s2:7", "sonme", 0.55],
+  ["s3:0-0.25", "whoosh", 0.5], ["s3:0", "pop", 0.5], ["s3:1", "pop", 0.5], ["s3:3", "pop", 0.5], ["s3:5", "yukari", 0.4],
+  ["s3:9", "vurus", 0.6], ["s3:12", "kagit", 0.6], ["s3:14", "pat", 0.5], ["s3:14+0.15", "pat", 0.45],
+  ["s4:0-0.3", "whoosh", 0.55], ["s4:1", "adim", 0.4], ["s4:3", "kagit", 0.6], ["s4:4", "kagit", 0.55], ["s4:8-0.05", "damga", 0.7], ["s4:8+0.1", "asagi", 0.4],
+  ["s5:0-0.3", "whoosh", 0.5], ["s5:3", "kasa", 0.6], ["s5:4", "tiktak", 0.35, 1.2], ["s5:6+0.4", "zil", 0.35],
+  ["s6:0-0.3", "whoosh", 0.55], ["s6:1", "pop", 0.45], ["s6:4", "pop", 0.45],
+  ["s7:0-0.3", "whoosh", 0.55], ["s7:1", "zil", 0.35]
+ ]
+}
