@@ -1,0 +1,41 @@
+{
+ "muzik": "nabiz",
+ "tohum": "ikinci-el-kilometre-avatar",
+ "kapak": "s1:5+0.28",
+ "seslendirme": [
+  {"ad": "s1", "metin": "İkinci el arabada kilometre şartı kalktı!", "ara": 0.35},
+  {"ad": "s2", "metin": "{6|Altı} ay ve {6 bin|altı bin} kilometre yerine / ilk kayıttan sonra / {4|dört} ay beklemek yetiyor."},
+  {"ad": "s3", "metin": "Kural galerileri / ve yılda {3|üç} veya daha fazla / araç satanları kapsıyor."},
+  {"ad": "s4", "metin": "İkinci el arabayı / sıfırının tavsiye fiyatından / pahalıya ilana koyma yasağı da / {1|bir} Temmuz {2027'ye|iki bin yirmi yediye} uzadı.", "ara": 0.35},
+  {"ad": "s5", "metin": "Siz bu kararı / doğru buluyor musunuz?", "ara": 0.35},
+  {"ad": "s6", "metin": "SabaHaber'i takip et."}
+ ],
+ "sesler": [
+  ["s1:0-0.1", "vurus", 0.7],
+  ["s1:3", "tikirti", 0.45, 0.6],
+  ["s1:5-0.05", "damga", 0.85],
+  ["s1:5+0.05", "zil", 0.4],
+  ["s2:0-0.35", "motor", 0.4, 0.9],
+  ["s2:0", "pop", 0.45],
+  ["s2:5", "cizik", 0.5],
+  ["s2:5+0.15", "asagi", 0.4],
+  ["s2:7", "motor", 0.35, 0.9],
+  ["s2:9", "zil", 0.5],
+  ["s2:11", "servo", 0.45],
+  ["s3:0-0.35", "whoosh", 0.55],
+  ["s3:4", "pat", 0.5],
+  ["s3:4+0.2", "pat", 0.5],
+  ["s3:4+0.4", "pat", 0.5],
+  ["s3:10", "ping", 0.45],
+  ["s4:0-0.35", "whoosh", 0.55],
+  ["s4:3", "kalem", 0.4],
+  ["s4:6+0.25", "vurus", 0.55],
+  ["s4:9", "damga", 0.8],
+  ["s4:11-0.1", "flap", 0.6],
+  ["s5:0-0.35", "motor", 0.4, 0.9],
+  ["s5:3", "pop", 0.45],
+  ["s5:4", "pop", 0.45],
+  ["s6:0-0.35", "whoosh", 0.55],
+  ["s6:1", "korna", 0.25]
+ ]
+}
