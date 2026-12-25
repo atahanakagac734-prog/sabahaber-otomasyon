@@ -32,7 +32,7 @@ function sahne(t){let[z,ox,sy,ky]=kam(t);for(const[a,g]of[[CARP,16],[DIREK,20],[
  const yer=(sx,sy)=>[X+sx*FK*z,Y+sy*FK*z];
  const g=x.createLinearGradient(0,0,0,560);g.addColorStop(0,'rgba(8,16,30,.6)');g.addColorStop(1,'rgba(8,16,30,0)');x.fillStyle=g;x.fillRect(0,0,1080,560)
  for(const a of[CARP,CARP2,DIREK]){const q=(t-a)/.12;if(q>=0&&q<1){x.fillStyle=`rgba(255,250,240,${.5*(1-q)})`;x.fillRect(0,0,1080,990)}}
- if(t<G2){if(t<VUR){kontur('ÇOCUKLARIN',540,358,80,KREM,LAC,1);kontur('EMEĞİNİ EZDİ',540,440,92,HAR,LAC,1)}else{const p=asma((t-VUR)/.22,1.2);kontur('BEDELİNİ',540,358,80,KREM,LAC,p);kontur('ANINDA ÖDEDİ!',540,440,92,HAR,LAC,p)}}
+ if(t<G2){if(t<VUR){kontur('ÇOCUKLARIN',540,348,74,KREM,LAC,1);kontur('EMEĞİNİ EZDİ',540,454,92,HAR,LAC,1)}else{const p=asma((t-VUR)/.22,1.2);kontur('BEDELİNİ',540,348,74,KREM,LAC,p);kontur('ANINDA ÖDEDİ!',540,454,92,HAR,LAC,p)}}
  if(t>DIREK+.25&&t<G4){const p=asma((t-DIREK-.25)/.3,1),[a,b]=yer(181,318),c=b-22-14*Math.abs(Math.sin(t*5));
   po([[a-34*p,c-44],[a+34*p,c-44],[a,c]],MER);etiket('DİREK',a,c-84,p,MER,'#fff',54)}
  if(t>=G5)kontur('SİZ NE DERDİNİZ?',540,380,96,HAR,LAC,asma((t-kb('s5',4)+.05)/.28,1))}
