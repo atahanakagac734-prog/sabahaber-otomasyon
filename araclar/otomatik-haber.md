@@ -44,6 +44,13 @@ Haber seçimi her bültende bu sırayla yapılır; aşağıdaki gençlik ve işe
 3. Mevzuat ve usul ayrıntısı (ticaret şartı, süre uzatımı, limit güncellemesi) çoğu kişinin parasını doğrudan değiştirmiyorsa seçilmez, işe yarar video olarak da.
 4. Günlüğe `İlgi testi: <seçilen> a/b/c ...` yaz. Eşiği geçen yoksa aramayı genişlet; yine yoksa 2-0'daki "güçlü haber yoksa atla" kuralı geçerli.
 
+## Açılış (Atahan, 25 Aralık 2026: "HOOK HOOK HOOK"; CLAUDE.md "Açılış")
+Aşağıdaki eski kanca kurallarıyla çelişirse bu bölüm kazanır.
+- İlk kare: hareket eden büyük konu görseli + dev kanca yazısı; ses 0. saniyede kancayla başlar. Video bitince ilk kareyi ve 1. saniyeyi ayrı ayrı çıkarıp bak: sessiz bakan konuyu ve neden durması gerektiğini anlamıyorsa açılışı yeniden yap.
+- Kanca en fazla 7 kelime; ilk iki kelime izleyicinin hayatı ya da tanınan isim. Kural dili ("şartı kalktı", "süre uzadı", "açıklandı") yasak.
+- Merak bırakır, cevabı videoda verir, yanıltmaz. 5 aday yaz; en durdurucu olanı seç.
+- Açıklamanın 1. satırı kanca, 2. satırı bülten adı ve tarihi.
+
 ## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; CLAUDE.md "Bilgi sırası")
 Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
 - Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.
@@ -190,7 +197,7 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
 
 **Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026: "Warren Buffett kim? Ben unuttum. Bir insandan bahsederken onun en çok neyle tanındığını belirteceksin"):** haberde adı geçen her kişi için `haber.json`'da o habere `"kisi"` alanı yaz: kişinin **en çok neyle tanındığı**, kısa (en fazla 70 karakter), kaynakta ya da güvenilir bir kaynakta yazan bilgiyle (ör. "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı", "Ferrari'nin F1 takım patronu", "Real Madrid'in milli futbolcusu"). Videoda başlığın altında farklı yazı tipi ve renkte görünür. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır. Emin olmadığın unvanı yazma.
 
-`aciklama.txt`: İlk satır bültenin adı ve tarihi ("Öğle bülteni, 24 Aralık", "Akşam bülteni, 24 Aralık" ya da "Gece bülteni, 24 Aralık"). Sonra her haber için 2-3 cümlelik özet: ne oldu, önce nasıldı şimdi ne değişiyor, kim, kaç, ne zaman ve bunun izleyiciye etkisi (videoda yer almayan detaylar burada; sadece kaynakta yazanlar). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag, en altta tek satırda. "Son dakika", "şok", "flaş", em dash (—), link ve abartılı kelimeler yok.
+`aciklama.txt`: İlk satır kanca cümlesi ("Açılış", 25 Aralık 2026), ikinci satır bültenin adı ve tarihi ("Öğle bülteni, 24 Aralık", "Akşam bülteni, 24 Aralık" ya da "Gece bülteni, 24 Aralık"). Sonra her haber için 2-3 cümlelik özet: ne oldu, önce nasıldı şimdi ne değişiyor, kim, kaç, ne zaman ve bunun izleyiciye etkisi (videoda yer almayan detaylar burada; sadece kaynakta yazanlar). Sonra `Kaynak: ...` satırında tüm kaynak adları. Sonra en fazla 5 hashtag, en altta tek satırda. "Son dakika", "şok", "flaş", em dash (—), link ve abartılı kelimeler yok.
 
 **Metin kontrolü (ig-human + ig-caption skill'lerinin Türkçe kuralları):** `haber.json` ve `aciklama.txt` yazıldıktan sonra çalıştır:
 `python3 araclar/metin_kontrol.py videolar/otomatik/<klasör>/aciklama.txt --haber videolar/otomatik/<klasör>/haber.json --duzelt`

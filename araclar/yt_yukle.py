@@ -315,7 +315,8 @@ def baslik_yap(aciklama, haber_dosyasi=None, baslik=None):
         if haber_dosyasi and os.path.isfile(haber_dosyasi):
             with open(haber_dosyasi, encoding="utf-8") as f:
                 kanca = str(json.load(f).get("kanca", "")).strip()
-        b = f"{kanca} | {ilk}" if kanca else ilk
+        # Açıklamanın ilk satırı zaten kancaysa başlıkta iki kez yazılmaz.
+        b = f"{kanca} | {ilk}" if kanca and kanca.rstrip(".!?") != ilk.rstrip(".!?") else (kanca or ilk)
     b = " ".join(temizle(b).split())
     if len(b) > 100:
         b = b[:99].rstrip() + "…"
