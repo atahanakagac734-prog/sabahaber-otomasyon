@@ -105,3 +105,7 @@
 - 2026-12-25 21:31 | @sabahabertr | Story otomatik | medya id 18125247107062027 | Evinizde nakit bulundurun! 7 ülkeden uyarı!
 - 2026-12-25 21:31 | YouTube SabaHaber | YouTube Short otomatik | video id _BWfbiFtJWc | Evinizde nakit bulundurun! 7 ülkeden uyarı!
 - 2026-12-25 21:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b2eb68c2b0a871074ec0755 (buffer) | Evinizde nakit bulundurun! 7 ülkeden uyarı!
+- 2026-12-25 23:02 | @sabahabertr | Reel | medya id 18100462238676793 | Çocukların emeğini ezdi, bedelini anında ödedi!
+- 2026-12-25 23:03 | @sabahabertr | Story | medya id 17957119359084376 | Çocukların emeğini ezdi, bedelini anında ödedi!
+- 2026-12-25 23:03 | YouTube SabaHaber | YouTube Short | video id lTdc92S_3hI | Çocukların emeğini ezdi, bedelini anında ödedi!
+- 2026-12-25 23:03 | TikTok SabaHaber | TikTok | publish id 6b2ecc109150bd720a61c45a (buffer) | Çocukların emeğini ezdi, bedelini anında ödedi!
