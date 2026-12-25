@@ -101,3 +101,7 @@
 - 2026-12-25 18:01 | @sabahabertr | Story otomatik | medya id 18429627427159166 | Yılbaşında tatilin bu yıl uzun!
 - 2026-12-25 18:01 | YouTube SabaHaber | YouTube Short otomatik | video id _pBjcIBzP-Y | Yılbaşında tatilin bu yıl uzun!
 - 2026-12-25 18:02 | TikTok SabaHaber | TikTok otomatik | publish id 6b2e8563b153ef714d340bcf (buffer) | Yılbaşında tatilin bu yıl uzun!
+- 2026-12-25 21:30 | @sabahabertr | Reel otomatik | medya id 18151827094577275 | Evinizde nakit bulundurun! 7 ülkeden uyarı!
+- 2026-12-25 21:31 | @sabahabertr | Story otomatik | medya id 18125247107062027 | Evinizde nakit bulundurun! 7 ülkeden uyarı!
+- 2026-12-25 21:31 | YouTube SabaHaber | YouTube Short otomatik | video id _BWfbiFtJWc | Evinizde nakit bulundurun! 7 ülkeden uyarı!
+- 2026-12-25 21:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b2eb68c2b0a871074ec0755 (buffer) | Evinizde nakit bulundurun! 7 ülkeden uyarı!
