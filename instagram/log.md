@@ -97,3 +97,7 @@
 - 2026-12-25 12:31 | @sabahabertr | Story otomatik | medya id 18505591456110821 | İkinci el arabada 6 bin kilometre şartı kalktı. Siz bu kararı doğru buluyor musu
 - 2026-12-25 12:31 | YouTube SabaHaber | YouTube Short otomatik | video id KgDu66VLN7M | İkinci el arabada 6 bin kilometre şartı kalktı. Siz bu kararı doğru buluyor musu
 - 2026-12-25 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b2e3802b153ef714d1a57f5 (buffer) | İkinci el arabada 6 bin kilometre şartı kalktı. Siz bu kararı doğru buluyor musu
+- 2026-12-25 18:00 | @sabahabertr | Reel otomatik | medya id 18145416181631105 | Yılbaşında tatilin bu yıl uzun!
+- 2026-12-25 18:01 | @sabahabertr | Story otomatik | medya id 18429627427159166 | Yılbaşında tatilin bu yıl uzun!
+- 2026-12-25 18:01 | YouTube SabaHaber | YouTube Short otomatik | video id _pBjcIBzP-Y | Yılbaşında tatilin bu yıl uzun!
+- 2026-12-25 18:02 | TikTok SabaHaber | TikTok otomatik | publish id 6b2e8563b153ef714d340bcf (buffer) | Yılbaşında tatilin bu yıl uzun!

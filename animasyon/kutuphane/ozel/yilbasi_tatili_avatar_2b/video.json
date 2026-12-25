@@ -1,0 +1,42 @@
+{
+ "muzik": "ritimli",
+ "tohum": "yilbasi-tatili-avatar",
+ "kapak": "s1:4+0.5",
+ "son_bosluk": 0.9,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Yılbaşında tatilin bu yıl uzun!", "ara": 0.5},
+  {"ad": "s2", "metin": "{1|Bir} Ocak cumaya geliyor, / hafta sonun varsa / {3|üç} gün.", "ara": 0.85},
+  {"ad": "s3", "metin": "Ama {31|otuz bir} Aralık / yarım gün değil.", "ara": 0.8},
+  {"ad": "s4", "metin": "Perşembe okulda da işte de / tam mesai.", "ara": 0.8},
+  {"ad": "s5", "metin": "Yılbaşı tatilinde / sen ne yapacaksın?", "ara": 1.0},
+  {"ad": "s6", "metin": "SabaHaber'i takip et."}
+ ],
+ "sesler": [
+  ["s1:0-0.1", "fisek", 0.6],
+  ["s1:1", "flap", 0.45],
+  ["s1:4-0.12", "whoosh", 0.6],
+  ["s1:4+0.08", "vurus", 0.7],
+  ["s1:4+0.2", "zil", 0.4],
+  ["s2:0-0.3", "flap", 0.5],
+  ["s2:2", "pop", 0.5],
+  ["s2:4", "pop", 0.45],
+  ["s2:5", "pop", 0.45],
+  ["s2:7-0.05", "yukari", 0.4],
+  ["s2:7+0.1", "zil", 0.4],
+  ["s3:0-0.35", "whoosh", 0.6],
+  ["s3:3", "cizik", 0.6],
+  ["s3:5", "damga", 0.85],
+  ["s4:0-0.35", "whoosh", 0.55],
+  ["s4:1", "zil", 0.4],
+  ["s4:3", "tikirti", 0.4, 0.5],
+  ["s4:5", "tiktak", 0.45],
+  ["s4:6+0.05", "vurus", 0.5],
+  ["s5:0-0.4", "whoosh", 0.6],
+  ["s5:0+0.2", "fisek", 0.45],
+  ["s5:2", "pop", 0.45],
+  ["s5:3", "pop", 0.45],
+  ["s5:4", "pop", 0.45],
+  ["s6:0-0.35", "whoosh", 0.55],
+  ["s6:1", "fisek", 0.45]
+ ]
+}
