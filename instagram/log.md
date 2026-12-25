@@ -93,3 +93,7 @@
 - 2026-12-24 21:41 | @sabahabertr | Story otomatik | medya id 18136778975490641 | Gece bülteni, 24 Aralık
 - 2026-12-24 21:41 | YouTube SabaHaber | YouTube Short otomatik | video id 46iUCGzAqrE | Gece bülteni, 24 Aralık
 - 2026-12-24 21:41 | TikTok SabaHaber | TikTok otomatik | publish id 6b2d676661e424a9f8af45be (buffer) | Gece bülteni, 24 Aralık
+- 2026-12-25 12:30 | @sabahabertr | Reel otomatik | medya id 17922277230552790 | İkinci el arabada 6 bin kilometre şartı kalktı. Siz bu kararı doğru buluyor musu
+- 2026-12-25 12:31 | @sabahabertr | Story otomatik | medya id 18505591456110821 | İkinci el arabada 6 bin kilometre şartı kalktı. Siz bu kararı doğru buluyor musu
+- 2026-12-25 12:31 | YouTube SabaHaber | YouTube Short otomatik | video id KgDu66VLN7M | İkinci el arabada 6 bin kilometre şartı kalktı. Siz bu kararı doğru buluyor musu
+- 2026-12-25 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b2e3802b153ef714d1a57f5 (buffer) | İkinci el arabada 6 bin kilometre şartı kalktı. Siz bu kararı doğru buluyor musu
