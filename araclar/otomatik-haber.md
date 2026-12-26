@@ -239,6 +239,8 @@ Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesin
 5. 2B çizim zaman alır; paylaşım 12:30, 18:00 ya da 21:30'dan en fazla 40 dakika geç olabilir (araç saat geçtiyse beklemeden paylaşır, izin verilen aralık 13:30, 19:00, 22:30'da biter). Bu süre dolmak üzereyse ya da araç iki düzeltmeden sonra hâlâ hata veriyorsa yedek olarak 5, 5a, 5b, 5c bölümleriyle eski biçimi üret ve günlüğe "2B olmadı: <neden>" yaz.
 6. Günlük satırına `[2B]` etiketi ekle. `sahne.js`, `video.json` ve `yonetim.md`'yi `animasyon/kutuphane/ozel/<kısa_ad>_2b/` klasörüne kopyala ve `KATALOG.md`'ye satır ekle (8. adımdaki kayıt bunları da alır).
 
+**Olay haberinde önce gerçek görüntü (Atahan, 26 Aralık 2026; CLAUDE.md "Olay haberinde önce gerçek görüntü ara"):** olay haberinde 2B çizimden önce olayın doğrulanmış gerçek görüntüsünü ara. Bulursan `animasyon/kutuphane/ozel/kardan_adam_goruntu/` düzeniyle yap (`hazirla.py`, üstte görüntü, altta avatar) ve Opus görev metnine bunu yaz. 10 dakikada bulunamaz ya da indirilemezse çizimle devam et, günlüğe "görüntü yok: <neden>" yaz. Bu durumda aşağıdaki "kendi görüntülerini asla kullanma" satırları olay görüntüsü için geçerli değildir; şartlar CLAUDE.md'deki gibidir.
+
 ## 5. Arka plan görüntüsü (Pixabay video ya da telifsiz fotoğraf)
 - Haber kanallarının, TV'lerin, ajansların veya sitelerin kendi görüntülerini ve fotoğraflarını **asla** indirme veya kullanma. Görsel sadece aşağıdaki iki araçla alınır; Higgsfield gibi kredi harcayan üretim araçları **asla** kullanılmaz.
 - Her haber için konuyu genel olarak anlatan, İngilizce kısa bir arama yaz (ör. maç için "football stadium night", sel için "heavy rain street", kar için "snowfall city") ve önce video dene:
