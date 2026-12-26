@@ -275,3 +275,9 @@ Atahan: "HER ŞEYİ HER YERE AT BAK". Elle verilen haberler dahil paylaşılan h
 - **Seslendirme kalıcı notları (Atahan, 20 Aralık 2026):** bundan sonraki tüm voiceover'larda slaytlarda sadece başlık okunur (ilk bilgi slaytında kişi unvanı gibi gerekli bilgi seslendirmede verilebilir). Ses hızlı ama aşırı değil: haber/kapanış `HIZ_GOVDE = 1.08` (1.2 fazla hızlıydı, ilk hâl çok yavaştı). Seslendirme varken müzik biraz kısık (taban 0.68, konuşurken 0.32) ama sıfır değil; voiceover öne çıkar.
 - **Slayt ve animasyon sınırı yok:** hook, bilgilendirme ve takip et slaytı dışında istenen kadar slayt ve animasyon kullanılır (`haber.json` kökünde `"slayt_serbest": true`); yeni animasyon kodlanıp isimlendirilir ve kütüphaneye + KATALOG'a eklenir. Video ortalaması ~20 sn kalır, slaytlar kısa tutulur.
 - **Animasyonlar tek yerde (Atahan, 20 Aralık 2026):** bundan sonra üretilen bütün animasyonlar (elle haber dahil) sadece `animasyon/kutuphane/` içine ve `KATALOG.md`'ye eklenir; videonun kendi klasöründe ya da başka bir yerde ayrı animasyon kodu bırakılmaz. Eski elle haber klasörlerindeki animasyon kodları şimdilik taşınmaz.
+
+## İnsan figürleri (Atahan'ın kuralı, 26 Aralık 2026; bütün videolar)
+Atahan (LeBron ve Turabi videolarından sonra): "İnsan animasyonlarına biraz daha dikkat et. Çok orantısız yapmışsın. Avatar'ın insan animasyonu iyi ama ... gövde animasyonları falan kötü olmuş. Onları eskiden daha güzel yapıyordun."
+- Videonun üst bölümündeki insanlar `animasyon/2b/insan.js` (`FIGUR`) ile çizilir; habere özel baştan figür kodlanmaz. Kullanımı `animasyon/2b/BENIOKU.md` "İnsan figürü".
+- Figür orantılı ve tam boy olur (yaklaşık 7 baş), eklemli kol ve bacaklı; piyasa şeridi, altyazı ya da kartlar gövdeyi kesmez.
+- Paylaşmadan önce figürlü kareler büyük boyda açılıp oranlara bakılır. Avatar çizimi değiştirilmez.
