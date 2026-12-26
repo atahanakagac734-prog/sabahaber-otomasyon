@@ -121,3 +121,7 @@
 - 2026-12-26 18:25 | @sabahabertr | Story | medya id 17920024146488529 | Uludağ'da 64 kişi havada kaldı!
 - 2026-12-26 18:26 | YouTube SabaHaber | YouTube Short | video id YspokjJTlnI | Uludağ'da 64 kişi havada kaldı!
 - 2026-12-26 18:26 | TikTok SabaHaber | TikTok | publish id 6b2fdc976a8dfd2bf7456ca3 (buffer) | Uludağ'da 64 kişi havada kaldı!
+- 2026-12-26 21:30 | @sabahabertr | Reel otomatik | medya id 18438323260151597 | Askerlik yaptıysan 31 Aralık'ı kaçırma!
+- 2026-12-26 21:31 | @sabahabertr | Story otomatik | medya id 18040851155898192 | Askerlik yaptıysan 31 Aralık'ı kaçırma!
+- 2026-12-26 21:31 | YouTube SabaHaber | YouTube Short otomatik | video id 5KrUpZmfJ3o | Askerlik yaptıysan 31 Aralık'ı kaçırma!
+- 2026-12-26 21:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b30080c08ffecf39e94820e (buffer) | Askerlik yaptıysan 31 Aralık'ı kaçırma!
