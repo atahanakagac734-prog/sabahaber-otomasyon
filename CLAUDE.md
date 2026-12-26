@@ -192,6 +192,13 @@ Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dik
 - Haber bir işletmeyi, kurumu ya da küçük bir grubu ilgilendiriyorsa genel izleyicinin açısından anlatılır. Örnek: "Markete 2 milyon lira ceza" yerine "Şişirilmiş fiyatı şikayet edebilirsin" ile başlanır, ceza sonda gelir.
 - Sıra bitince yönetmen notuna tek satır yazılır: `Sıra: ... > ... > ...`. "Zam kancası" gibi cevabı bilerek geciktiren kalıplar serbesttir, ama cevap hemen sonraki slaytta gelir.
 
+## Olay haberinde sonuç sonda (Atahan, 26 Aralık 2026; bütün videolar)
+Atahan (Uludağ telesiyej videosundan sonra): "kişiler kaldı dedin, tamam, ondan sonra neden ilk indirildiklerini söylüyon". Kanca merak uyandırıp hemen ardından sonuç söylenince video bitmiş gibi olur.
+- **Sonucu merak edilen olay haberinde** (mahsur kalma, kaybolan bulundu mu, yarışma, maç, deneme, kurtarma gibi "sonra ne oldu?" dedirten haber) sıra: (1) kanca, (2) olay nasıl oldu, (3) gerilim: ne halde kaldılar, kim geldi, ne yapıldı, (4) sonuç (kurtuldular mı, kim kazandı) sonlara doğru, (5) yorum sorusu ve kapanış. Sonuç kancada, ikinci cümlede, ekran yazısında ya da açıklamanın ilk satırlarında önceden söylenmez ve çizimde de erken gösterilmez.
+- **İzleyicinin işine yarayan bilgi haberinde** (zam, ödeme, tatil, başvuru, ceza, hak) "Bilgi sırası" aynen geçerlidir: işe yarayan bilgi başta verilir.
+- Ayırma sorusu: izleyici bunu cebi ya da planı için mi izliyor (bilgi başta), yoksa "sonunda ne oldu?" diye mi (sonuç sonda)?
+- "Bilgi sırası" ve "İlgi eşiği/Açılış" bölümleriyle olay haberinde çelişirse bu bölüm kazanır. Yanıltma yok: sonuç videoda mutlaka verilir.
+
 ## Konu görseli ve verilen sıra (Atahan'ın kuralı, 24 Aralık 2026; bütün videolar)
 Atahan (okullar videosundan sonra): "Bundan sonra videolarda ilk başta ve bütün video boyunca, ilk başta özellikle göze çarpacak şekilde videonun konusuyla alakalı imge olan görsel imge kullan."
 - İlk karede konuyu tek bakışta anlatan, büyük ve göze çarpan bir konu görseli olur (ör. koronavirüs haberinde dev virüs ve maskeli, kapısı kilitli okul). Küre, tabela, sunucu ya da yazı tek başına yetmez. Kapakta da aynı görsel görünür.
