@@ -14,6 +14,7 @@
 ## Rutin bültende kullanım
 1. Bülten klasörüne `yonetim.md`, `video.json`, `sahne.js` yaz. Cümleler tam seslendirilir, bu yüzden metin kısa olur: 5-6 cümle, toplam 45-55 kelime, ~20-24 sn. İlk cümle `haber.json`'daki `kanca` ile kelimesi kelimesine aynıdır, son cümle "SabaHaber'i takip et." olur. Sıra kuralı geçerli: izleyicinin işine yarayan bilgi başta.
 2. Üst yarıda haberi anlatan olay çizilir; görünür alan y 390..860 (altında 866-922 arasında piyasa şeridi, sonra altyazı var). Her cümlede yeni bir şey olur ve söylenen kelimeye bağlanır (`kb('s2',3)`). Örnekteki market sahnesi kopyalanmaz.
+   **İnsan figürü** (Atahan, 26 Aralık 2026: "gövde animasyonları kötü olmuş"): üst yarıdaki kişiler `FIGUR.ciz` ile (`animasyon/2b/insan.js`, kendiliğinden yüklenir), tam boy ve `py` en fazla 846 olacak şekilde çizilir; piyasa şeridi, kart ve başlık figürü kesmez. Kurallar ve kullanım: `animasyon/2b/BENIOKU.md` "İnsan figürü".
 3. Sunucu hazır jestlerle oynatılır, elle koordinat yazmak gerekmez:
 ```js
 LAC='#12304A';MER='#F0522B';          // tema (const/let yazma)
