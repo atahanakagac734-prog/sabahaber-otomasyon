@@ -109,3 +109,7 @@
 - 2026-12-25 23:03 | @sabahabertr | Story | medya id 17957119359084376 | Çocukların emeğini ezdi, bedelini anında ödedi!
 - 2026-12-25 23:03 | YouTube SabaHaber | YouTube Short | video id lTdc92S_3hI | Çocukların emeğini ezdi, bedelini anında ödedi!
 - 2026-12-25 23:03 | TikTok SabaHaber | TikTok | publish id 6b2ecc109150bd720a61c45a (buffer) | Çocukların emeğini ezdi, bedelini anında ödedi!
+- 2026-12-26 12:30 | @sabahabertr | Reel otomatik | medya id 18139875967737665 | LeBron kendi oğlunu yendi!
+- 2026-12-26 12:31 | @sabahabertr | Story otomatik | medya id 18113653628459117 | LeBron kendi oğlunu yendi!
+- 2026-12-26 12:31 | YouTube SabaHaber | YouTube Short otomatik | video id L3LwAULW0jM | LeBron kendi oğlunu yendi!
+- 2026-12-26 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b2f89811190b2fe84f724b8 (buffer) | LeBron kendi oğlunu yendi!
