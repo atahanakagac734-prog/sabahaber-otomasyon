@@ -83,6 +83,13 @@ Atahan: "EN ÖNEMLİ ŞEY HOOK VE ONU VİDEO BOYUNCA AÇIK TUTABİLMEK". Bir vid
 - Görüntü olduğu gibi yeniden yüklenmez: kendi anlatımımız, seslendirmemiz ve kurgumuzla kullanılır, orijinal sesi alınmaz. Ekranda "Görüntü: ..." yazar, açıklamada kimin paylaşımından alındığı belirtilir.
 - Kaynak video depoya konmaz. Doğrulama, yasak konu, onay ve hesap kuralları aynen geçer; yeri ya da tarihi kesin olmayan bilgi kesinmiş gibi söylenmez.
 
+## Olay haberinde önce gerçek görüntü ara (Atahan, 26 Aralık 2026; bütün videolar)
+Atahan: "Bundan sonra olaya ya da yaşanan bir şeye dair haberlerde video bulabilirsem video kullan." (Okunuşu: video bulunabiliyorsa kullan.)
+- Bir olayı anlatan haberde (kaza olmayan bir kurtarma, hava olayı, gösteri, deneme, spor dışı bir an gibi) çizime geçmeden önce olayın gerçek görüntüsü aranır. Bulunursa yukarıdaki "Videolu haberde gerçek görüntü" düzeniyle yapılır (üstte görüntü, altta avatar; kardan adam örneği). Bulunamazsa ya da indirilemezse bugünkü gibi çizimle yapılır, bülten bunun için gecikmez ya da atlanmaz; günlüğe "görüntü yok: <neden>" yazılır.
+- Görüntünün bu olaya ait olduğu haberin kaynağıyla doğrulanır (yer, tarih, olay). Emin olunmayan görüntü kullanılmaz.
+- O bölümdeki şartlar aynen geçer: orijinal ses alınmaz, ekranda "Görüntü: ..." yazar, açıklamada kimden alındığı belirtilir, video depoya konmaz. Yaralı, ölü, şiddet ve çocuk görüntüsü kullanılmaz. Maç, TV programı, dizi ve film görüntüsü kullanılmaz.
+- Yeni program ya da paket kurulacaksa önce sorulur.
+
 ## Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026; rutin bülten ve elle haber)
 - Bir haberde bir kişiden bahsedildiğinde, adının altında farklı yazı tipi ve renkte o kişinin en çok neyle tanındığı yazılır (ör. "Warren Buffett" altında "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı"). İzleyici kişiyi tanımıyor olabilir; "Bu adam kim?" diye kaydırıp geçmesin.
 - Rutin bültende `haber.json`'daki `"kisi"` alanı (en fazla 70 karakter), elle haberde görselin/videonun başlık altı satırı. Açıklamada da kişinin adı ilk geçtiği yerde aynı tanıtma yazılır.
