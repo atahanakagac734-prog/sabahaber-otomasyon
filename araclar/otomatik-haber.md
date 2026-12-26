@@ -58,6 +58,9 @@ Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dik
 - Haber bir işletmeyi, kurumu ya da küçük bir grubu ilgilendiriyorsa genel izleyicinin açısından anlatılır. Örnek: "Markete 2 milyon lira ceza" yerine "Şişirilmiş fiyatı şikayet edebilirsin" ile başlanır, ceza sonda gelir.
 - Sıra bitince yönetmen notuna tek satır yazılır: `Sıra: ... > ... > ...`. "Zam kancası" gibi cevabı bilerek geciktiren kalıplar serbesttir, ama cevap hemen sonraki slaytta gelir.
 
+## Olay haberinde sonuç sonda (Atahan, 26 Aralık 2026; CLAUDE.md "Olay haberinde sonuç sonda")
+Sonucu merak edilen olay haberinde (mahsur kalma, kurtarma, kayıp, yarışma, deneme) sıra: kanca > nasıl oldu > gerilim (ne halde kaldılar, kim geldi, ne yapıldı) > sonuç > yorum sorusu > kapanış. Sonuç erken söylenmez, yazılmaz, çizilmez. İzleyicinin işine yarayan bilgi haberlerinde (zam, ödeme, tatil, başvuru, hak) "Bilgi sırası" aynen geçer. Videoyu Opus yardımcısına yaptırırken bu sırayı görev metnine yaz.
+
 ## Gençlere dönük günlük video (Atahan, 20 Aralık 2026; DENEME; CLAUDE.md "Gençlere dönük günlük video")
 - Her gün üç bültenden **en fazla biri 15-25 yaş kitlesine dönük** olur (hedef 1; konu herkesin anlayacağı ve ilgi duyacağı gibi değilse atla): öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular. Diğer bültenler genel kitleye kalır; her videoyu gençlere çevirme.
 - Günlüğün son satırlarına bak: o gün `[GENC]` varsa bu bültende gençlik konusu seçme. Yoksa telafi zorunlu değil; sadece gündemde güçlü ve herkesin anlayacağı bir gençlik konusu varsa seç. `[ISE YARAR]` ile aynı video olabilir (iki etiket yaz).
