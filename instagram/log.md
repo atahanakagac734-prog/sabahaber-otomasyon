@@ -113,3 +113,7 @@
 - 2026-12-26 12:31 | @sabahabertr | Story otomatik | medya id 18113653628459117 | LeBron kendi oğlunu yendi!
 - 2026-12-26 12:31 | YouTube SabaHaber | YouTube Short otomatik | video id L3LwAULW0jM | LeBron kendi oğlunu yendi!
 - 2026-12-26 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b2f89811190b2fe84f724b8 (buffer) | LeBron kendi oğlunu yendi!
+- 2026-12-26 18:01 | @sabahabertr | Reel otomatik | medya id 18108565760219229 | Uludağ'da 64 kişi havada kaldı!
+- 2026-12-26 18:02 | @sabahabertr | Story otomatik | medya id 18123650213325927 | Uludağ'da 64 kişi havada kaldı!
+- 2026-12-26 18:02 | YouTube SabaHaber | YouTube Short otomatik | video id dYfc_JDjvC8 | Uludağ'da 64 kişi havada kaldı!
+- 2026-12-26 18:02 | TikTok SabaHaber | TikTok otomatik | publish id 6b2fd7171190b2fe84133db1 (buffer) | Uludağ'da 64 kişi havada kaldı!
