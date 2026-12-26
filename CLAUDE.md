@@ -2,6 +2,14 @@
 
 Bu klasör Atahan'ın Instagram içerik stüdyosu. Claude Code her oturumun başında bu dosyayı okur.
 
+## EN ÜST ÖNCELİK: kanca ve açık kalan merak (Atahan, 26 Aralık 2026; bütün videolar, elle haberler dahil)
+Atahan: "EN ÖNEMLİ ŞEY HOOK VE ONU VİDEO BOYUNCA AÇIK TUTABİLMEK". Bir videoda en önce bu gözetilir; aşağıdaki sıralama, kanca ve biçim kurallarıyla çelişirse bu bölüm kazanır (doğruluk, yasak konu, onay ve hesap kuralları aynen geçer).
+- Güçlü bir kanca ilk saniyede bir soru açar ("sonra ne oldu?", "nasıl?", "kim?", "bana etkisi ne?").
+- O soru video boyunca açık kalır: her cümle merakı büyütür ya da bir adım ilerletir, cevabı erken vermez. Cevap sonlara doğru gelir.
+- Paylaşmadan önce her cümle için sorulur: "Bunu duyan hâlâ izlemek için bir sebep görüyor mu?" Hayırsa sıra değiştirilir.
+- Cevap videoda mutlaka verilir; yanıltma yok.
+- İşe yarayan bilgi haberinde bilginin kendisi başta verilir ("Bilgi sırası"), ama merak yine açık tutulur: nasıl, ne kadar, kimleri kapsıyor, son tarih ne gibi sorular sırayla cevaplanır.
+
 ## Onay kuralları
 - Benim bu sohbetteki açık "evet"im olmadan Instagram'da hiçbir şey paylaşma, zamanlama, onaylama, silme veya yanıtlama.
   - Tek istisna: Atahan'ın isteğiyle kurulan otomatik haber paylaşımı (aşağıda "Otomatik haber paylaşımı"). O akışta onay sorulmaz, ama oradaki kontrollerin hepsi geçmeden paylaşım yapılmaz.
