@@ -10,7 +10,7 @@ float kutu(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min
 float gur(vec2 u){return textureLod(uGur,u,0.).r-.5;}
 `;
 const HARITA=SDF+`
-uniform mat4 uBas;uniform vec4 uAgz,uYuz;uniform vec2 uBak;uniform vec4 uEl[40];uniform vec4 uKol[6];uniform vec4 uElS[2];uniform vec3 uNefes;
+uniform mat4 uBas;uniform vec4 uAgz,uYuz;uniform vec2 uBak;uniform vec4 uEl[40];uniform vec4 uKol[6];uniform vec4 uElS[2];uniform vec3 uNefes;uniform float uBos;
 // uAgz: açıklık, genişlik, gülümseme, - | uYuz: kaş, çatık, kırpma, -
 float gM,gKu;vec3 gQ;float gSk,gKs,gYs;
 void ek(inout float d,float a,float m){if(a<d){d=a;gM=m;}}
@@ -60,6 +60,7 @@ float map(vec3 p){float d=1e3;gM=0.;
  // masa ve fincan
  ek(d,kutu(p-vec3(0.,-3.32,.75),vec3(9.,.30,1.55),.07),8.);ek(d,kutu(p-vec3(0.,-4.6,.55),vec3(9.,1.1,1.5),.05),12.);
  vec3 f=p-vec3(-2.42,-2.72,1.15);float fb=length(f-vec3(0,.0,0))-.62;if(fb>.3)ek(d,fb,9.);else{float r=length(f.xz);float g=smax(r-.245-.02*f.y,abs(f.y)-.30,.05);g=smax(g,-max(r-.205,-(f.y+.24)),.03);vec2 k=vec2(length((f.xy-vec2(.27,0.))*vec2(1.,.85))-.145,f.z);g=smin(g,length(k)-.038,.03);ek(d,g,9.);ek(d,max(r-.21,abs(f.y-.17)-.01),13.);}
+ if(uBos>.5)return d;   // yalnızca stüdyo
  // baş
  vec3 q=(uBas*vec4(p,1.)).xyz;float bb=length(q-vec3(0.,.12,0.))-1.62;
  if(bb>.25)ek(d,bb,1.);else{
@@ -192,7 +193,7 @@ const SPIKER={w:0,h:0,kur(w,h,kare=[0,0,w,h]){const D=this.D={};this.w=w;this.h=
   for(let i=0;i<4;i++){let p=[X[i],Y[i],0],a=0;o.push(N(...p),Q[i]*1.12);[.46,.30,.24].forEach((l,k)=>{a+=kv[i]*[1.35,1.65,1.0][k];const u=L[i]*l,s=Math.sin(A[i]*ac*(1-kv[i]))*u;p=[p[0]+s,p[1]+Math.cos(a)*u,p[2]+Math.sin(a)*u];o.push(N(...p),Q[i]*[1.0,.94,.84][k])})}
   const t=kv[4],p0=[-.17,.17,.07],p1=[p0[0]-.17*(1-t*.9),p0[1]+.20,p0[2]+.06+.14*t],p2=[p1[0]-.10*(1-t*2.6),p1[1]+.20-.05*t,p1[2]+.03+.05*t];o.push(N(...p0),.105,N(...p1),.082,N(...p2),.068,N(0,.02,0),.135);const mr=N(0,.45,.1);return{u:o.flat(),s:[...mr,.86]}},
  ciz(q,n=4){const D=this.D,w=this.w,h=this.h;const[yaw,pit,rol]=q.bas||[0,0,0],pv=[0,-.85,-.2];const B=M.zin(M.T(...v3.a(pv,q.kay||[0,0,0])),M.RY(yaw),M.RX(-pit),M.RZ(rol),M.T(...v3.k(pv,-1))),I=M.ters(B);
-  const s0=this.el(...q.sol),s1=this.el(...q.sag),kl=k=>k.flat();const o={uBas:I,uBas3:[B[0],B[1],B[2],B[4],B[5],B[6],B[8],B[9],B[10]],uAgz:[...q.agiz,0],uYuz:[...q.yuz,0],uBak:q.bak||[0,0],uEl:[...s0.u,...s1.u],uElS:[...s0.s,...s1.s],uKol:[...kl(q.kolSol),...kl(q.kolSag)],uNefes:q.nefes||[0,0,0]};
+  const s0=this.el(...q.sol),s1=this.el(...q.sag),kl=k=>k.flat();const o={uBas:I,uBas3:[B[0],B[1],B[2],B[4],B[5],B[6],B[8],B[9],B[10]],uAgz:[...q.agiz,0],uYuz:[...q.yuz,0],uBak:q.bak||[0,0],uEl:[...s0.u,...s1.u],uElS:[...s0.s,...s1.s],uKol:[...kl(q.kolSol),...kl(q.kolSag)],uNefes:q.nefes||[0,0,0],uBos:q.bos?1:0};
   gl.bindVertexArray(D.bos);gl.disable(gl.DEPTH_TEST);hedef(D.ftop);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);const J=[[-.125,-.375],[.375,-.125],[-.375,.125],[.125,.375]];
   for(let k=0;k<n;k++){const j=n==1?[0,0]:n==4?J[k]:[(k%3-1)/3,((k/3|0)-1)/3];gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);this.kul(P.spiker,this.o,o,{uFon:D.fon,uKare:this.kare.slice(2),uJit:[j[0]+this.kare[0],j[1]+this.kare[1]],uAg:1/n});this.parca(w,h)}gl.disable(gl.BLEND);
   let a=D.top;D.bl.forEach((b,i)=>{hedef(b.f);kul(P.kucult,{uR:a,uE:i?0:1.1});tam();a=b.t});gl.enable(gl.BLEND);for(let i=D.bl.length-1;i>0;i--){hedef(D.bl[i-1].f);kul(P.buyut,{uR:D.bl[i].t,uK:.9});tam()}gl.disable(gl.BLEND);
