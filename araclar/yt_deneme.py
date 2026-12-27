@@ -9,7 +9,9 @@ Kullanım: python3 araclar/yt_deneme.py <cikti_klasoru> [--gun 2026-12-27]
 """
 import argparse
 import datetime
+import glob
 import os
+import shutil
 import sys
 import urllib.request
 
@@ -33,6 +35,18 @@ def youtube_ilk_satirlar():
     liste = al("/channels?part=contentDetails&mine=true")["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     videolar = al(f"/playlistItems?part=snippet&maxResults=50&playlistId={liste}").get("items", [])
     return {ilk_satir(v["snippet"].get("description")) for v in videolar}
+
+
+ORIJINALLER = "/mnt/project-files/yt-deneme/orijinal/"
+
+
+def orijinal_bul(satir):
+    """Açıklamasının ilk satırı aynı olan, üretim oturumunun sakladığı tam kalite video (yoksa None)."""
+    for txt in sorted(glob.glob(ORIJINALLER + "*.txt"), reverse=True):
+        with open(txt, encoding="utf-8") as f:
+            if ilk_satir(f.read()) == satir and os.path.isfile(txt[:-4] + ".mp4"):
+                return txt[:-4] + ".mp4"
+    return None
 
 
 def main():
@@ -63,13 +77,19 @@ def main():
     for izlenme, m in adaylar:
         print(f"  {izlenme:>7} | {m['timestamp'][:16]} | {ilk_satir(m.get('caption'))[:70]}")
     izlenme, secilen = adaylar[0]
-    veri, hata = hr.get(f"{secilen['id']}?fields=media_url", token)
-    if hata or not (veri or {}).get("media_url"):
-        ig_yukle.hata(f"Video adresi alınamadı: {hata or 'media_url yok'}")
-
     os.makedirs(args.cikti, exist_ok=True)
     video = os.path.join(args.cikti, f"youtube-{gun:%Y-%m-%d}.mp4")
-    urllib.request.urlretrieve(veri["media_url"], video)
+    orijinal = orijinal_bul(ilk_satir(secilen.get("caption")))
+    if orijinal:
+        shutil.copyfile(orijinal, video)
+        print("Kaynak: orijinal dosya")
+    else:
+        veri, hata = hr.get(f"{secilen['id']}?fields=media_url", token)
+        if hata or not (veri or {}).get("media_url"):
+            ig_yukle.hata(f"Video adresi alınamadı: {hata or 'media_url yok'}")
+        urllib.request.urlretrieve(veri["media_url"], video)
+        print("Kaynak: Instagram kopyası (720p)")
+
     aciklama = yt_yukle.temizle(secilen.get("caption") or "")
     baslik = yt_yukle.baslik_yap(aciklama.split("\n")[0])
     with open(os.path.join(args.cikti, f"youtube-{gun:%Y-%m-%d}.txt"), "w", encoding="utf-8") as f:
