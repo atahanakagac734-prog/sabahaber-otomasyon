@@ -18,6 +18,7 @@ Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kad
 - Dil herkesin ilk duyuşta anlayacağı günlük Türkçe: kısa cümle, tanıdık kelime; kısaltma, jargon ve resmi dil yok.
 - Kapanış en fazla 1 sn: "Takip et." denir, arkasından bekleme olmaz.
 - Kanca, açık kalan merak, sondaki yorum sorusu, doğruluk ve kaynak kuralları aynen geçer.
+- **Arkadaşa gönderilecek video (Atahan, 27 Aralık 2026: "paylaşmak artı"):** haber seçerken ve anlatırken "Bunu izleyen arkadaşına atar mıydı?" diye sorulur; eşit adaylardan gönderilecek olan seçilir, anlatım da o "buna bak" anını öne çıkarır. Elle haberlerde de geçerli; yanıltma ve abartı yok, yasak konular aynen.
 
 ## Onay kuralları
 - Benim bu sohbetteki açık "evet"im olmadan Instagram'da hiçbir şey paylaşma, zamanlama, onaylama, silme veya yanıtlama.
