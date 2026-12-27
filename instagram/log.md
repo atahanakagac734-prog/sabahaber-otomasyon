@@ -128,3 +128,6 @@
 - 2026-12-27 12:31 | @sabahabertr | Reel otomatik | medya id 18115899467098422 | Pasaport alacaksan yılbaşını bekleme!
 - 2026-12-27 12:32 | @sabahabertr | Story otomatik | medya id 18043886876896564 | Pasaport alacaksan yılbaşını bekleme!
 - 2026-12-27 12:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b30db293e18cd50049b9e91 (buffer) | Pasaport alacaksan yılbaşını bekleme!
+- 2026-12-27 14:02 | @sabahabertr | Reel | medya id 17885810181547391 | KAAN'ın füzesi yok mu?
+- 2026-12-27 14:03 | @sabahabertr | Story | medya id 18075425522619758 | KAAN'ın füzesi yok mu?
+- 2026-12-27 14:03 | TikTok SabaHaber | TikTok | publish id 6b30f07b7ef1858d850dba5c (buffer) | KAAN'ın füzesi yok mu?
