@@ -222,6 +222,13 @@ def main():
     if args.post:
         hatalar += gonderme_kontrol(pj, klasor)
 
+    atif_yolu = os.path.join(klasor, "muzik-atif.txt")     # lisanslı müzik kullanıldıysa araç yazar
+    if os.path.exists(atif_yolu):
+        with open(atif_yolu, encoding="utf-8") as f:
+            atif = f.read().strip()
+        if atif and atif not in metin:
+            hatalar.append(f"Müzik atfı açıklamada yok, Kaynak satırının altına aynen ekle: {atif}")
+
     print("METİN KONTROLÜ (ig-human + ig-caption, Türkçe)")
     print("=" * 50)
     ilk = next((s for s in metin.splitlines() if s.strip()), "")

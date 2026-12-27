@@ -50,7 +50,7 @@ FIGUR.gec(a,b,k)                                        // iki duruş arası ge�
 ## video.json
 - `seslendirme`: `ad`, `bas` (saniye), `metin`, `heyecan`. İlki `kanca` ve 0.1. saniyede; sonuncusu `kapanis`. Sadece başlıklar okunur, alt cümle okunmaz.
 - `sesler`: `[saniye, "ad", hacim, süre]`; adlar `araclar/sahne_sesleri.py` içinde, ayrıca `whoosh`, `vurus`, `tik`, `zil`.
-- `muzik`: `piyano`, `pad`, `nabiz`, `ritimli`. Son videodakinden farklı seç. `kapak_sn`: kapağın alınacağı an.
+- `muzik`: haberin havası: `gerilim`, `huzun`, `merak`, `bilgi`, `neseli`, `enerji` (CLAUDE.md "Müzik"). Aracın yazdığı atıf satırı açıklamaya eklenir. `kapak_sn`: kapağın alınacağı an.
 
 ## Kalite ölçüsü
 - Bilgi sırası: izleyicinin işine yarayan ya da onu ilgilendiren bilgi başa gelir, sona kalmaz (CLAUDE.md "Bilgi sırası").

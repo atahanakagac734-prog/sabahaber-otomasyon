@@ -4,6 +4,7 @@
 `python3 animasyon/2b/avatar/uret.py <klasör> [--cikti <klasör>] [--kare 1,3.5,8] [--piyasa-yok]` (tam üretim 2-3 dakika). Örnek: `animasyon/kutuphane/ozel/fiyat_denetimi_avatar_2b/`.
 
 - `video.json`: `seslendirme` sırayla okunur, zamanlar kendiliğinden hesaplanır. `/` altyazı sayfasını böler, `{2 milyon|iki milyon}` ekranda birinciyi yazar, ikinciyi okur. `sesler` ve `kapak` anı kelimeye bağlanabilir: `"s4:3+0.1"` = s4 cümlesinin 3. kelimesi (0'dan sayılır) + 0,1 sn.
+- `video.json` `"muzik"`: haberin havası: `gerilim`, `huzun`, `merak`, `bilgi`, `neseli`, `enerji` (CLAUDE.md "Müzik"). Aracın yazdığı "AÇIKLAMAYA EKLE" satırı açıklamaya eklenir.
 - `sahne.js`: `SAHNE.ciz(t)` üst yarıyı çizer (görünür alan y 390..925). `kb('s4',4)` kelimenin başladığı an.
 - `SAHNE.sunucu`: `bas`, `sol`, `sag` duruş listeleri; değer sırası örneğin sonunda yazılı.
 - El hareketi dengeli olur (Atahan, 23 Aralık 2026: önce "elleri sürekli hareket ediyor", sonra "hiç hareket etmemiş"): her cümlede anlatılana uyan tek hareket, aralarda eller masada; kalkan el titremez. Haberde bir eşya geçiyorsa sunucu onu eline alır.

@@ -47,6 +47,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import haber_video as hv  # noqa: E402  (doğrulama, piyasa, temalar, arka plan listesi)
+import muzik_kutuphane  # noqa: E402
 import muzik_uret  # noqa: E402
 import hareket  # noqa: E402
 import sahne_sesleri  # noqa: E402  (konu efektleri: tıngırtı, motor, adım, alkış ...)
@@ -154,10 +155,17 @@ def zil(sure=1.4):
 
 def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
     """Müzik + efektler; büyük vuruşlarda müzik kısa süre kısılır (ducking)."""
-    st, bilgi = muzik_uret.uret(sure, tohum, stil, sessizlik)
+    klip = muzik_kutuphane.sec(stil, tohum) if stil else None     # lisanslı gerçek müzik (araclar/muzik/)
+    if klip:
+        ad, k = klip
+        st = muzik_kutuphane.oku(ad, int(sure * SR), SR)
+        st = muzik_kutuphane.seviyele(st, [(b, seslendirme.oku(y)) for b, y, _ in (konusma or {}).values()], SR, muzik_uret.alcak_gecir)
+        bilgi = {"stil": k["hava"], "parca": k["parca"], "atif": k["atif"]}
+    else:
+        st, bilgi = muzik_uret.uret(sure, tohum, muzik_kutuphane.KODLU.get(stil, stil), sessizlik)
     if st.ndim == 1:
         st = np.stack([st, st], axis=1)
-    st = st.astype(np.float64) * (0.68 if konusma else 0.75)   # seslendirme varsa müzik biraz kısık (Atahan, 20 Aralık 2026), ama sıfır değil
+    st = st.astype(np.float64) * (1.0 if klip else 0.68 if konusma else 0.75)   # seslendirme varsa müzik biraz kısık (Atahan, 20 Aralık 2026), ama sıfır değil
     n = st.shape[0]
     fx = np.zeros(n)
     duck = np.ones(n)
@@ -199,7 +207,8 @@ def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
                 g = np.ones(n)
                 g[max(0, bas - int(0.1 * SR)):son + int(0.25 * SR)] = 0.32
                 duck = np.minimum(duck, g)
-        karisim = st * duck[:, None] + fx[:, None] * 0.8 * np.minimum(1.0, duck[:, None] * 1.4) + ko[:, None] * 1.0
+        md = 1.0 if klip else duck[:, None]      # klibin seviyesi konuşmaya göre zaten ayarlı
+        karisim = st * md + fx[:, None] * 0.8 * np.minimum(1.0, duck[:, None] * 1.4) + ko[:, None] * 1.0
     else:
         karisim = st * duck[:, None] + fx[:, None] * 0.8
     tepe = np.max(np.abs(karisim)) or 1
@@ -376,7 +385,10 @@ def main():
     haberler = b["haberler"]
     # Müzik stili (Atahan, 17 Aralık 2026: hep aynı basit/aksiyon müziği olmasın, haber tonuna uygun sakin müzik).
     # Haber ekle `"muzik": "piyano|pad|nabiz|ritimli"` ile istenebilir; yoksa tohumdan seçilir.
-    stil, tempo = muzik_uret.stil_sec(muzik_tohum, b.get("muzik") or haberler[0].get("muzik"))
+    istek = b.get("muzik") or haberler[0].get("muzik")
+    stil, tempo = muzik_uret.stil_sec(muzik_tohum, istek)
+    if istek and muzik_kutuphane.sec(istek, muzik_tohum):
+        stil = istek
     # Sakin stillerde yazı zamanlaması müzik tempoyundan bağımsız, sabit 0.5 sn'lik birimdir; sadece ritimli stil vuruşa oturur.
     vur = 60.0 / tempo if stil == "ritimli" else 0.5
     n = len(haberler)
@@ -743,6 +755,7 @@ def main():
     gecici = os.path.join(is_klasoru, "ses.wav")
     bilgi = ses_yap(gecici, sure, muzik_tohum, olaylar, stil, sessizlik,
                     {k: (bas + 0.0, y, d) for k, (bas, y, d) in konusma_mutlak.items()} if konusma else None)
+    muzik_kutuphane.atif_yaz(bilgi, cikti)
 
     # --- görüntü
     video = os.path.join(cikti, "video.mp4")
