@@ -269,6 +269,7 @@ YouTube Shorts neredeyse hiç izlenmediği için (53 video, ortanca 2 izlenme) A
 - Rutin bültende de elle haberde de YouTube'a otomatik yükleme yapılmaz (`yt_yukle.py yukle` bu tarihlerde kendisi reddeder; atlatılmaz).
 - Instagram Reel/Story ve TikTok aynen devam eder.
 - Her gün 22:15'te proje iş parçacığı günün en iyi 1 videosunu (Instagram izlenmesine göre, `python3 araclar/yt_deneme.py <klasör>`) başlık ve açıklamasıyla Atahan'a verir; Atahan telefondaki YouTube uygulamasından kendisi yükler.
+- Videoyu üreten her oturum (bülten ve elle haber), paylaşımdan sonra orijinal videoyu ve açıklamasını `/mnt/project-files/yt-deneme/orijinal/<tarih-saat>.mp4` ve aynı adla `.txt` olarak kopyalar (klasör erişilemiyorsa atlanır). `yt_deneme.py` bunu kullanır, yoksa Instagram kopyasını (720p) indirir.
 - Yayındaki YouTube videolarına dokunulmaz. 3 Ocak 2027'de sonuç karşılaştırılıp Atahan'a yazılır; yükleme 3 Ocak'ta kendiliğinden açılır.
 
 ## YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026)
