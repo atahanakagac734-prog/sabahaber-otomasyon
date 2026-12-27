@@ -1,0 +1,35 @@
+{
+ "muzik": "nabiz",
+ "tohum": "kaan-fuze-3d",
+ "kapak": "s1:2+0.25",
+ "son_bosluk": 0.25,
+ "seslendirme": [
+  {"ad": "s1", "metin": "{KAAN'ın|Kaan'ın} füzesi yok mu?", "ara": 0.45},
+  {"ad": "s2", "metin": "Kanatlarının altı bilerek boş.", "ara": 0.45},
+  {"ad": "s3", "metin": "Çünkü dışarıdaki füze / radarda uçağı ele verir.", "ara": 0.85},
+  {"ad": "s4", "metin": "Füzeler gövdedeki / kapaklı yuvada saklanacak.", "ara": 0.75},
+  {"ad": "s5", "metin": "Sence radar / onu yakalar mı?", "ara": 0.6},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  ["s1:0-0.1", "jet", 0.75, 2.0],
+  ["s1:2", "vurus", 0.5],
+  ["s2:0-0.35", "whoosh", 0.55],
+  ["s2:3-0.02", "damga", 0.5],
+  ["s3:0-0.3", "whoosh", 0.55],
+  ["s3:1", "servo", 0.35],
+  ["s3:3", "ping", 0.6],
+  ["s3:5", "bip", 0.6],
+  ["s3:5+0.2", "bip", 0.6],
+  ["s3:6+0.55", "vurus", 0.8],
+  ["s3:6+0.55", "pat", 0.7],
+  ["s4:0+0.1", "servo", 0.6, 0.9],
+  ["s4:2", "kapi", 0.5],
+  ["s4:4+0.75", "kapi", 0.6],
+  ["s5:0-0.35", "whoosh", 0.55],
+  ["s5:1", "ping", 0.55],
+  ["s5:3", "ping", 0.45],
+  ["s6:0-0.4", "jet", 0.6, 1.2],
+  ["s6:0-0.2", "whoosh", 0.6]
+ ]
+}
