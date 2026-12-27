@@ -1,0 +1,27 @@
+{
+ "muzik": "nabiz",
+ "tohum": "besiktas-agac",
+ "kapak": "s1:0-0.06",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Koca çınar / kadının üstüne devrildi!", "ara": 0.3},
+  {"ad": "s2", "metin": "{4 Aralık'ta|Dört Aralık'ta} / Beşiktaş'ta yürüyordu."},
+  {"ad": "s3", "metin": "Rüzgar, / {15|on beş} metrelik ağacı / bir anda yıktı.", "ara": 0.25},
+  {"ad": "s4", "metin": "Dalların altında / üç kişi kaldı, / hafif yaralandılar.", "ara": 0.35},
+  {"ad": "s5", "metin": "Peki kadın? / Son anda kurtuldu!", "ara": 0.35},
+  {"ad": "s6", "metin": "En şanslı arkadaşın / kurtulur muydu? / Takip et."}
+ ],
+ "sesler": [
+  ["s1:0", "whoosh", 0.5],
+  ["s1:4", "pat", 0.5],
+  ["s2:0-0.2", "whoosh", 0.4],
+  ["s3:0", "ruzgar", 0.35, 2.0],
+  ["s3:6", "pat", 0.5],
+  ["s4:0-0.2", "whoosh", 0.4],
+  ["s5:0", "pat", 0.45],
+  ["s5:2-0.2", "whoosh", 0.5],
+  ["s5:4", "pop", 0.5],
+  ["s6:0-0.2", "whoosh", 0.4],
+  ["s6:5", "pop", 0.45]
+ ]
+}
