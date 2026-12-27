@@ -114,6 +114,9 @@ Fatih'te denize düşen bebek haberinde Atahan: "abi videoyu kullan", "SAKIN BUN
 - Hassas bir şey görünüyorsa (çocuk, tanınabilir yüz, yara) görüntü bırakılıp çizime dönülmez, o yer bulanıklaştırılır. Ölü, ağır yaralı ve şiddet anı yine gösterilmez (bulanıkla kurtarılmaz, o kare kullanılmaz). Çocuk hiçbir karede tanınmaz, adı yazılmaz.
 - Doğrulama, "Görüntü: ..." yazısı ve onay kuralları aynen geçer.
 
+## Müzik haberin havasına göre (Atahan, 27 Aralık 2026: "BUNDAN SONRA MÜZİĞİ HABER UYGUN YAP"; bütün videolar)
+Müzik tarih ya da bülten türünden gelen varsayılana bırakılmaz; her videoda `video.json` / `haber.json` içindeki `"muzik"` haberin havasına göre yazılır: gerilimli olay, kurtarma, merak ya da rakam haberinde `nabiz`; yas ve üzücü haberde `pad`; sakin bilgi ve işe yarar haberde `piyano`; hafif, eğlenceli haberde `ritimli`. Aksiyon filmi havası yok.
+
 ## Olay videosu seçme ölçütü (Atahan'ın geri bildirimi, 27 Aralık 2026; bütün videolar)
 Yayla köpeği videosundan sonra Atahan: "ben hayatımda bu kadar ilgi çekmeyen ve kötü bir video görmedim". O videoda çarpıcı bir an yoktu, görüntü bulanık ve karanlıktı. Gerçek görüntülü bir olay ancak üçü de sağlanıyorsa seçilir:
 1. **Ses kapalıyken durdurur:** ne olduğu görüntüden anlaşılır ve insan sonunu görmek ister.
