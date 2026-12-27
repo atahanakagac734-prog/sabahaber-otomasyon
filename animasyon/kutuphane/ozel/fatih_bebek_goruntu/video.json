@@ -1,0 +1,23 @@
+{
+ "muzik": "pad",
+ "tohum": "fatih-bebek",
+ "kapak": "s1:0+0.02",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Bebek arabası denize düştü, / içinde bebek vardı!", "ara": 0.25},
+  {"ad": "s2", "metin": "İstanbul'da bir genç / annenin çığlığını duydu."},
+  {"ad": "s3", "metin": "Kıyafetleriyle / suya atladı."},
+  {"ad": "s4", "metin": "Kadir Özkaya / bebeği denizden çıkardı.", "ara": 0.25},
+  {"ad": "s5", "metin": "Bebek hastanede, / son bilgiye göre / hayati tehlikesi sürüyor.", "ara": 0.28},
+  {"ad": "s6", "metin": "İyi yüzen arkadaşın / atlar mıydı? / Takip et."}
+ ],
+ "sesler": [
+  ["s1:0", "pat", 0.4],
+  ["s2:0-0.2", "whoosh", 0.35],
+  ["s3:0-0.2", "whoosh", 0.4],
+  ["s3:2", "pat", 0.4],
+  ["s4:0-0.2", "whoosh", 0.35],
+  ["s5:0-0.2", "whoosh", 0.3],
+  ["s6:0-0.2", "whoosh", 0.3]
+ ]
+}

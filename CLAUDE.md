@@ -108,6 +108,12 @@ Atahan: "Bundan sonra olaya ya da yaşanan bir şeye dair haberlerde video bulab
 - O bölümdeki şartlar aynen geçer: orijinal ses alınmaz, ekranda "Görüntü: ..." yazar, açıklamada kimden alındığı belirtilir, video depoya konmaz. Yaralı, ölü, şiddet ve çocuk görüntüsü kullanılmaz. Maç, TV programı, dizi ve film görüntüsü kullanılmaz.
 - Yeni program ya da paket kurulacaksa önce sorulur.
 
+## Her olay haberi videoyla, gerekirse sadece bulanık sansür (Atahan, 27 Aralık 2026 akşamı; bütün videolar)
+Fatih'te denize düşen bebek haberinde Atahan: "abi videoyu kullan", "SAKIN BUNDAN SONRA BENİM SÖZÜNDEN ÇIKMA HER OLAY HABERİNİ VİDEO İLE YAP", "GEREKİRSE BULANIK SANSÜR KULLAN SADECEE". Bu bölüm, görüntüyle ilgili eski kurallarla çelişirse kazanır.
+- Olay haberi gerçek görüntüyle yapılır; görüntü bulunabiliyorsa çizime geçilmez.
+- Hassas bir şey görünüyorsa (çocuk, tanınabilir yüz, yara) görüntü bırakılıp çizime dönülmez, o yer bulanıklaştırılır. Ölü, ağır yaralı ve şiddet anı yine gösterilmez (bulanıkla kurtarılmaz, o kare kullanılmaz). Çocuk hiçbir karede tanınmaz, adı yazılmaz.
+- Doğrulama, "Görüntü: ..." yazısı ve onay kuralları aynen geçer.
+
 ## Olay videosu seçme ölçütü (Atahan'ın geri bildirimi, 27 Aralık 2026; bütün videolar)
 Yayla köpeği videosundan sonra Atahan: "ben hayatımda bu kadar ilgi çekmeyen ve kötü bir video görmedim". O videoda çarpıcı bir an yoktu, görüntü bulanık ve karanlıktı. Gerçek görüntülü bir olay ancak üçü de sağlanıyorsa seçilir:
 1. **Ses kapalıyken durdurur:** ne olduğu görüntüden anlaşılır ve insan sonunu görmek ister.
