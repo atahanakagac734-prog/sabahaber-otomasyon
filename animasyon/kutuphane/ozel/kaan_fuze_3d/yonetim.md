@@ -1,4 +1,4 @@
-# KAAN'ın füzesi yok mu? 3D deneme (27 Aralık 2026, paylaşılmadı)
+# KAAN'ın füzesi yok mu? 3D deneme (27 Aralık 2026, 16:52 paylaşıldı)
 Atahan'ın isteği: 2B KAAN videosunun 11 teknikle 3D hali. Karar verilene kadar 2B kuralı geçerlidir.
 - Sıra: füzesi yok mu > kanat altı bilerek boş > dışarıdaki füze radarda ele verir > füzeler kapaklı yuvada > radar yakalar mı > takip et
 - Işık: altın saat, "Çünkü" ile akşama döner, yuva ışığı tek odak. Kamera: 10,5 saniye kesintisiz, sonra iki kesme.
