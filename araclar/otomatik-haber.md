@@ -61,6 +61,11 @@ Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dik
 ## Olay haberinde sonuç sonda (Atahan, 26 Aralık 2026; CLAUDE.md "Olay haberinde sonuç sonda")
 Sonucu merak edilen olay haberinde (mahsur kalma, kurtarma, kayıp, yarışma, deneme) sıra: kanca > nasıl oldu > gerilim (ne halde kaldılar, kim geldi, ne yapıldı) > sonuç > yorum sorusu > kapanış. Sonuç erken söylenmez, yazılmaz, çizilmez. İzleyicinin işine yarayan bilgi haberlerinde (zam, ödeme, tatil, başvuru, hak) "Bilgi sırası" aynen geçer. Videoyu Opus yardımcısına yaptırırken bu sırayı görev metnine yaz.
 
+## Gönderme sorusu ve cümlesi (Atahan, 27 Aralık 2026; zorunlu; CLAUDE.md "Arkadaşa gönderilecek video")
+- Haber seçilince önce tek cümle yaz: "Bunu kim, kime, neden gönderir?" Somut cevap yoksa açıyı ya da haberi değiştir.
+- `haber.json` köküne `"gonderme"` (bu cevap) ve `"gonderme_cumlesi"` (videonun sonunda söylenen, o kişiyi akla getiren soru ya da "... arkadaşına gönder" çağrısı) yaz. Aynı cümle `video.json` seslendirmesinde "Takip et."ten önce geçer. Art arda aynı kalıp yok (günlükteki son videoya bak).
+- `metin_kontrol.py --haber` bunları denetler; `video.json` yazıldıktan sonra, paylaşmadan önce bir kez daha çalıştır. Opus yardımcısının görev metnine gönderme cümlesini aynen yaz. Günlüğe `Gönderme: ...` ekle.
+
 ## Gençlere dönük günlük video (Atahan, 20 Aralık 2026; DENEME; CLAUDE.md "Gençlere dönük günlük video")
 - Her gün üç bültenden **en fazla biri 15-25 yaş kitlesine dönük** olur (hedef 1; konu herkesin anlayacağı ve ilgi duyacağı gibi değilse atla): öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular. Diğer bültenler genel kitleye kalır; her videoyu gençlere çevirme.
 - Günlüğün son satırlarına bak: o gün `[GENC]` varsa bu bültende gençlik konusu seçme. Yoksa telafi zorunlu değil; sadece gündemde güçlü ve herkesin anlayacağı bir gençlik konusu varsa seç. `[ISE YARAR]` ile aynı video olabilir (iki etiket yaz).
