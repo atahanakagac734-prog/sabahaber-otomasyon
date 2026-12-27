@@ -134,3 +134,6 @@
 - 2026-12-27 15:26 | @sabahabertr | Reel | medya id 18022147715746966 | Kamerada bunu görünce dağa çıktılar!
 - 2026-12-27 15:26 | @sabahabertr | Story | medya id 18161389999518926 | Kamerada bunu görünce dağa çıktılar!
 - 2026-12-27 15:27 | TikTok SabaHaber | TikTok | publish id 6b31041f7b4f623d9269bfee (buffer) | Kamerada bunu görünce dağa çıktılar!
+- 2026-12-27 15:49 | @sabahabertr | Reel | medya id 17876877018647452 | Antalya'da yol şelaleye döndü!
+- 2026-12-27 15:50 | @sabahabertr | Story | medya id 18138086692794368 | Antalya'da yol şelaleye döndü!
+- 2026-12-27 15:50 | TikTok SabaHaber | TikTok | publish id 6b31098e7ef1858d8517a51c (buffer) | Antalya'da yol şelaleye döndü!
