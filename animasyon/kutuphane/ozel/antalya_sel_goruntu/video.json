@@ -1,0 +1,31 @@
+{
+ "muzik": "nabiz",
+ "tohum": "antalya-sel",
+ "kapak": "s1:0+0.3",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Antalya'da / yol şelaleye döndü!", "ara": 0.35},
+  {"ad": "s2", "metin": "Aksu'da cadde / sular altında kaldı."},
+  {"ad": "s3", "metin": "Üç araç / suyun ortasında mahsur kaldı.", "ara": 0.35},
+  {"ad": "s4", "metin": "İçeride / beş kişi vardı.", "ara": 0.35},
+  {"ad": "s5", "metin": "İtfaiye ve AFAD yetişti, / beşi de kurtuldu!", "ara": 0.35},
+  {"ad": "s6", "metin": "Sen bu suya / arabayla girer miydin? / Takip et."}
+ ],
+ "sesler": [
+  ["s1:0", "pat", 0.5],
+  ["s1:2-0.1", "whoosh", 0.5],
+  ["s1:3", "pop", 0.5],
+  ["s2:0-0.2", "whoosh", 0.5],
+  ["s3:0-0.2", "whoosh", 0.45],
+  ["s3:0", "pat", 0.45],
+  ["s3:2-0.1", "whoosh", 0.4],
+  ["s4:0-0.2", "whoosh", 0.5],
+  ["s4:1", "pat", 0.5],
+  ["s5:0-0.2", "whoosh", 0.5],
+  ["s5:4-0.2", "whoosh", 0.4],
+  ["s5:6", "zil", 0.5],
+  ["s5:6+0.05", "pop", 0.5],
+  ["s6:0-0.2", "whoosh", 0.45],
+  ["s6:6", "pop", 0.5]
+ ]
+}
