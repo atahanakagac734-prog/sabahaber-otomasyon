@@ -62,10 +62,15 @@ def main():
 
     _, token, uid = ig_yukle.hesap_bilgisi("sabahabertr")
     youtubeda = youtube_ilk_satirlar()
+    try:
+        with open(os.path.join(ig_yukle.KLASOR, "instagram", "yt-deneme-haric.txt"), encoding="utf-8") as f:
+            haric = {satir.split()[0] for satir in f if satir.strip()}
+    except FileNotFoundError:
+        haric = set()
     adaylar = []
     for m in hr.tum_medya(uid, token):
         zaman = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-        if not (hr.reel_mi(m) and baslangic <= zaman < bitis) or ilk_satir(m.get("caption")) in youtubeda:
+        if m["id"] in haric or not (hr.reel_mi(m) and baslangic <= zaman < bitis) or ilk_satir(m.get("caption")) in youtubeda:
             continue
         degerler, _, _ = hr.icgoruler(m["id"], token)
         adaylar.append((degerler.get("views") or 0, m))
