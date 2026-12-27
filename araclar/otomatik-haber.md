@@ -282,6 +282,7 @@ Ana ses artık **Google Chirp 3 HD Charon** (24 Aralık 2026; aylık 900 bin kar
 - Araç bir kontrolde durursa ya da Instagram hata verirse (ör. `API access blocked`) tekrar deneme, kontrolleri atlatmaya çalışma, dosyaları kontrolden geçsin diye değiştirme; günlüğe nedenini yaz ve **6b'ye (YouTube) geç**: YouTube Instagram'a bağlı değildir.
 
 ## 6b. YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026; 16 Aralık 2026'da genişletildi: "bundan sonra insta olmasa bile yt at")
+- **27 Aralık 2026 - 2 Ocak 2027 (dahil) deneme: YouTube'a yükleme yapılmaz** (CLAUDE.md "YouTube elle yükleme denemesi"). Komut "YOUTUBE DENEMESİ" yazıp çıkar; günlüğe "youtube yok: elle yükleme denemesi" yaz, tekrar deneme, başka yoldan yükleme, bildirimde YouTube linki arama.
 - **Instagram'a bağlı değildir.** 6. adımın sonucu ne olursa olsun (Reel paylaşıldı, `API access blocked` gibi bir hata verdi, ya da Instagram anahtar kontrolü başarısız oldu) video üretildiyse hemen ardından YouTube'a Shorts olarak bir kez yükle:
   `python3 araclar/yt_yukle.py yukle --video videolar/otomatik/<klasör>/video.mp4 --aciklama-dosyasi videolar/otomatik/<klasör>/aciklama.txt --haber videolar/otomatik/<klasör>/haber.json --otomatik`
 - **Instagram kontrolü hata verirse bülten durmaz** (Atahan'ın kararı, 16 Aralık 2026): haber seçimi, doğrulama, metin kontrolü, video üretimi aynen yapılır; Instagram adımı (6) atlanır, günlüğe "paylaşılmadı: <Instagram hatası>" yazılır ve 6b'ye geçilir. Instagram düzelince ikisi birden kendiliğinden çalışır (6 sonra 6b).
