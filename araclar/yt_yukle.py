@@ -65,6 +65,11 @@ YOUTUBE_ARALIK_SAAT = 2
 YASAK_IFADELER = ["son dakika", "şok", "flaş", "inanılmaz", "—"]
 LOG_TUR_OTOMATIK = "YouTube Short otomatik"
 
+# Bir haftalık elle yükleme denemesi (Atahan, 27 Aralık 2026): bu tarihlerde (ikisi de dahil) araç hiçbir
+# video yüklemez; Atahan günün en iyi videosunu telefondan kendisi yükler. Sonrasında kendiliğinden açılır.
+DENEME_ILK = datetime.date(2026, 12, 27)
+DENEME_SON = datetime.date(2027, 1, 2)
+
 
 def hata(mesaj):
     print("HATA: " + mesaj)
@@ -360,6 +365,9 @@ def videoyu_yukle(token, dosya, baslik, aciklama):
 
 
 def yukle(args):
+    if DENEME_ILK <= datetime.date.today() <= DENEME_SON:
+        print(f"YOUTUBE DENEMESİ: {DENEME_SON:%d.%m.%Y} dahil otomatik yükleme kapalı, video yüklenmedi.")
+        return
     env = env_oku()
     if not ayarli_mi(env):
         print("YOUTUBE AYARLI DEĞİL: anahtarlar yok, YouTube'a yükleme yapılmadı.")

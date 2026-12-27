@@ -264,6 +264,13 @@ Atahan (okullar videosundan sonra): "Bundan sonra videolarda ilk başta ve büt�
 ## Her video her yere (Atahan'ın kuralı, 24 Aralık 2026)
 Atahan: "HER ŞEYİ HER YERE AT BAK". Elle verilen haberler dahil paylaşılan her video Instagram Reel ve Story, YouTube Shorts ve TikTok'a gider. Sadece Instagram'a atıp bırakılmaz. Bu kural neyin ne zaman paylaşılacağını değiştirmez (onay ve deneme kuralları aynen geçer), sadece nereye gideceğini belirler.
 
+## YouTube elle yükleme denemesi (Atahan, 27 Aralık 2026; 27 Aralık - 2 Ocak 2027 dahil)
+YouTube Shorts neredeyse hiç izlenmediği için (53 video, ortanca 2 izlenme) Atahan bir haftalık denemeye "tamam" dedi. Bu tarihlerde "Her video her yere" ve aşağıdaki YouTube bölümleriyle çelişirse bu bölüm kazanır.
+- Rutin bültende de elle haberde de YouTube'a otomatik yükleme yapılmaz (`yt_yukle.py yukle` bu tarihlerde kendisi reddeder; atlatılmaz).
+- Instagram Reel/Story ve TikTok aynen devam eder.
+- Her gün 22:15'te proje iş parçacığı günün en iyi 1 videosunu (Instagram izlenmesine göre, `python3 araclar/yt_deneme.py <klasör>`) başlık ve açıklamasıyla Atahan'a verir; Atahan telefondaki YouTube uygulamasından kendisi yükler.
+- Yayındaki YouTube videolarına dokunulmaz. 3 Ocak 2027'de sonuç karşılaştırılıp Atahan'a yazılır; yükleme 3 Ocak'ta kendiliğinden açılır.
+
 ## YouTube Shorts (Atahan'ın isteği, 14 Aralık 2026)
 - Rutin bülten videosu üretildikten sonra YouTube'a Shorts olarak yüklenir; **Instagram paylaşımı başarısız ya da engelli olsa bile (ör. "API access blocked") yüklenir** (Atahan'ın kararı, 16 Aralık 2026: "bundan sonra insta olmasa bile yt at"). Instagram kontrolü hata verirse bülten durmaz: haber seçilir, video üretilir, YouTube'a yüklenir, Instagram adımı atlanır ve günlüğe yazılır. Instagram düzelince ikisi birden çalışır (önce Instagram, sonra YouTube). Aynı bülten iki kez yüklenmez: `python3 araclar/yt_yukle.py yukle ... --otomatik` (talimat: `araclar/otomatik-haber.md` 6b).
 - Sadece Google'ın resmi YouTube Data API'si kullanılır (ücretsiz). Paylaşım yapılacak tek YouTube kanalı SabaHaber'dir; kişisel kanallar kullanılmaz.
