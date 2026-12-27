@@ -84,6 +84,10 @@ Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kad
 - Günlükte `[AVATAR]` etiketi (`[2B]` ile birlikte). Avatar aracı çalışmazsa bülten durmaz, normal 2B yapılır ve nedeni günlüğe yazılır.
 - 1 Ocak 2027'den itibaren bu bölüm uygulanmaz, bültenler normal 2B'ye döner; Atahan devam isterse tarih güncellenir.
 
+## Avatarın 3D stüdyosu (Atahan, 27 Aralık 2026: "bundan sonra böle"; avatarlı bütün videolar, elle haberler dahil)
+- Avatarlı videolarda spiker, 3D çizilmiş stüdyoda oturur: `animasyon/2b/avatar/uret.py` bunu kendiliğinden yapar (`studyo3d.js`, `studyo3d-aksam.jpg`, `studyo3d-gece.jpg`), ek ayar gerekmez.
+- Spikerin çizimi eski düz 2B halidir; üstüne sadece stüdyo ışığı, yumuşak gölge ve masadaki yansıma gelir. Yüze, saça, sakala, cekete ayrıntı ya da gerçekçi doku eklenmez, 3D insan yapılmaz (Atahan 3D adama "çok kötü", ayrıntılı yüze "çok yanlış hissettiriyor" dedi).
+
 ## Atahan'ın istediği bülten konusu (25 Aralık 2026 gece; SADECE o bülten)
 - 25 Aralık 2026'nın 21:30 bültenini Atahan'ın isteğiyle sohbetteki iş parçacığı hazırlar ve 21:30'da kendisi paylaşır (`instagram/istek/2026-12-25-gece.md`). **Zamanlanmış 21:30 görevi bu akşam HİÇBİR ŞEY paylaşmaz:** video üretmez, Instagram, Story, YouTube, TikTok'a yükleme yapmaz; günlüğe "gece: video sohbette hazırlanıyor, görev paylaşmadı" yazıp çıkar. Başka bülten ve tarihte bu bölüm yok sayılır.
 
