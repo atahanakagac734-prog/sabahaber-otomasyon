@@ -9,6 +9,7 @@
 - El hareketi dengeli olur (Atahan, 23 Aralık 2026: önce "elleri sürekli hareket ediyor", sonra "hiç hareket etmemiş"): her cümlede anlatılana uyan tek hareket, aralarda eller masada; kalkan el titremez. Haberde bir eşya geçiyorsa sunucu onu eline alır.
 - `SAHNE.telefon` ({x, al, birak, ekran}) sunucuya masadan telefon aldırır, `SAHNE.ust(t)` iki yarının üstüne çizer (ör. telefondan yukarı uçan bildirim).
 - `video.json`'da cümleye `"ara": 0.55` yazılırsa sonrasında o kadar beklenir.
+- Stüdyo (27 Aralık 2026'dan itibaren): `studyo3d.js` spikeri 3D çizilmiş stüdyoya oturtur, ışık, gölge ve yansıma verir; `uret.py` kendisi ekler. `SAHNE.vakit` 'gece' ise gece şehri, değilse akşam şehri gelir. Masa üstü y 1743-1857 arasıdır, spiker eskisinden 40 px aşağıdadır. Stüdyo resmini yeniden çizmek için: `animasyon/3d/avatar/cek.js` başındaki komut.
 - `hizala.py` harflerin zamanını sesten bulur, ağız şeklini çıkarır; ek paket gerekmez. Gemini ses vermezse video üretilmez, çünkü sunucu sessiz kalamaz.
 
 ## Rutin bültende kullanım
@@ -26,5 +27,5 @@ var SAHNE={kategori:'EKONOMİ',kaynak:'AA',kes:[0,KON.sure],yazi:[],ciz:sahne,
    Jestler: `dinlen` (eller masada), `anlat`, `anlatSol`, `ikiEl`, `yukari` (üstteki çizimi gösterir), `yukariSol`, `bir`, `iki`, `uc` (sayar), `gogus`, `onay`. Yüzler: `sicak`, `anlat`, `ciddi`, `saskin`, `yukari`, `yukariSol`, `merak`, `gulus`.
    Her cümlede en çok bir jest, jestler arasında `dinlen`; aynı jest art arda gelmez. Üzücü haberde `gulus` ve `onay` yok.
 4. `--kare` ile her cümleden en az bir kareye bak, düzelt, sonra tam üret. `video.mp4`, `kapak.jpg`, `kontrol.jpg` bülten klasörüne yazılır; `kapak` anında sunucunun gözü açık, kanca okunur olsun.
-5. Avatarın kendi çizimi (`avatar.js`) bültende değiştirilmez.
+5. Avatarın kendi çizimi (`avatar.js`) ve stüdyosu (`studyo3d.js`) bültende değiştirilmez.
 6. Araç `seslendirme üretilemedi` derse (Gemini limiti) ya da iki düzeltmeden sonra hâlâ hata verirse bülten normal 2B ile yapılır (`animasyon/2b/uret.py`), nedeni günlüğe yazılır.

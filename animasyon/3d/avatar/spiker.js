@@ -1,4 +1,5 @@
 // spiker.js - 3D spiker ve stüdyo. KAAN 3D'nin motorunu (kaan_fuze_3d/motor.js: doku, fbo, matris, ışıma, renk) kullanır.
+// Bugün yalnızca stüdyo resmi ("bos") için kullanılır; 3D spikeri Atahan istemedi (27 Aralık 2026), 2B spiker kaldı.
 // Spiker uzaklık alanıyla (SDF) kodla yontulur, ışın adımlamayla çizilir. SPIKER.ciz(poz) bir kare çizer. Ölçü: baş yaklaşık 2,2 birim, göz hizası y=0.
 const SDF=`
 uniform sampler2D uGur;
@@ -173,9 +174,9 @@ P.spiker=prg(`out vec2 uv;`+TAM,HARITA+CEVRE+ISIKLAR+`in vec2 uv;out vec4 o;unif
    if(gM==8.){vec3 N=normalize(nor(p,.003)+vec3(gur(p.xz*.9)*.006,0.,gur(p.zx*1.1)*.01));vec3 R=reflect(rd,N);float F=fre(dot(N,-rd),.035);float tr=yur(p+N*.02,R,.02,4.,36);vec3 y=env(R,1.2)*.6;if(tr>0.&&tr<4.){vec3 pp=p+N*.02+R*tr;map(pp);float mm=gM;vec3 aa=mm==6.||mm==15.?vec3(.02,.17,.13):mm==7.||mm==9.?vec3(.7,.66,.6):mm==16.||mm==1.?vec3(.62,.34,.22):vec3(.1);y=aa*(.45+.6*sat(dot(nor(pp,.004),L1)));}c+=y*F*1.0;}}
   o=vec4(min(c,vec3(12.))*uAg,1.);}`,'spiker');
 // akşam şehri (arka planda bulanıklaşır)
-function sehir(){const k=document.createElement('canvas');k.width=1600;k.height=1426;const g=k.getContext('2d');let z=7;const r=()=>(z=(z*16807)%2147483647)/2147483647;const G=g.createLinearGradient(0,0,0,1426);[[0,'#1c2350'],[.32,'#4a3f7c'],[.50,'#a3587c'],[.60,'#e8825f'],[.68,'#ffb877']].forEach(([a,c])=>G.addColorStop(a,c));g.fillStyle=G;g.fillRect(0,0,1600,1426);
- for(let i=0;i<26;i++){const y=330+r()*480,w=200+r()*500;g.fillStyle=`rgba(${r()<.5?'255,150,120':'120,80,140'},${.05+.08*r()})`;g.beginPath();g.ellipse(r()*1600,y,w,8+r()*16,0,0,7);g.fill()}
- const kat=[['#a2627f',880,120,60,.0],['#6d4a78',930,190,80,.25],['#3b2f5c',1000,250,100,.6],['#1f1c3f',1090,240,120,1]];
+function sehir(){const k=document.createElement('canvas');k.width=1600;k.height=1426;const g=k.getContext('2d');let z=7;const r=()=>(z=(z*16807)%2147483647)/2147483647;const G=g.createLinearGradient(0,0,0,1426);(window.GECE?[[0,'#0b1230'],[.35,'#17234f'],[.55,'#2c3a72'],[.68,'#4a5590']]:[[0,'#1c2350'],[.32,'#4a3f7c'],[.50,'#a3587c'],[.60,'#e8825f'],[.68,'#ffb877']]).forEach(([a,c])=>G.addColorStop(a,c));g.fillStyle=G;g.fillRect(0,0,1600,1426);
+ for(let i=0;i<26;i++){const y=330+r()*480,w=200+r()*500;g.fillStyle=`rgba(${window.GECE?'90,110,170':r()<.5?'255,150,120':'120,80,140'},${.05+.08*r()})`;g.beginPath();g.ellipse(r()*1600,y,w,8+r()*16,0,0,7);g.fill()}
+ const kat=[[window.GECE?'#3a4675':'#a2627f',880,120,60,.0],[window.GECE?'#283258':'#6d4a78',930,190,80,.25],[window.GECE?'#1c2446':'#3b2f5c',1000,250,100,.6],['#1f1c3f',1090,240,120,1]];
  kat.forEach(([c,y0,h,w,p],n)=>{g.fillStyle=c;if(n==1){const cm=(x,y,s)=>{g.beginPath();g.arc(x,y,70*s,Math.PI,0);g.fill();g.fillRect(x-120*s,y-2,240*s,300);for(const d of[-1,1]){g.beginPath();g.arc(x+d*78*s,y+14*s,36*s,Math.PI,0);g.fill();for(const e of[128,170]){g.fillRect(x+d*e*s-5*s,y-150*s,10*s,400);g.beginPath();g.moveTo(x+d*e*s-7*s,y-150*s);g.lineTo(x+d*e*s+7*s,y-150*s);g.lineTo(x+d*e*s,y-205*s);g.fill()}}};cm(430,850,1);g.fillRect(1175,690,76,400);g.beginPath();g.moveTo(1164,692);g.lineTo(1262,692);g.lineTo(1213,590);g.fill();g.fillRect(1160,712,106,12)}
   for(let x=-20;x<1620;){const b=w*(.55+r()*.8),t=y0-r()*h;g.fillStyle=c;g.fillRect(x,t,b,1426-t);if(p)for(let yy=t+14;yy<1400;yy+=19)for(let xx=x+9;xx<x+b-12;xx+=17)if(r()<.20*p){g.fillStyle=['#ffd58a','#ffb45c','#fff0cc','#ffc870'][r()*4|0];g.globalAlpha=.5+.5*r();g.fillRect(xx,yy,8,10);g.globalAlpha=1}x+=b+r()*8}});
  return k}
