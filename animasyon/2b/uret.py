@@ -82,8 +82,8 @@ def main():
             return
         kes = json.load(open(os.path.join(kare, "bilgi.json")))["kes"]
         sure = kes[-1]
-        if not 15 <= sure <= 26:
-            print(f"UYARI: video {sure:.1f} sn, hedef ortalama ~20 sn")
+        if sure > 18:
+            print(f"UYARI: video {sure:.1f} sn, hedef 15-16 sn, en fazla 18: metni kısalt")
         kon = seslendir(v, kl, sure)
         wav = os.path.join(kl, "ses.wav")
         olay = [tuple(o) for o in v.get("sesler", [])]
