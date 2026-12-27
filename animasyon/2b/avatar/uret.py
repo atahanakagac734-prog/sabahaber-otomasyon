@@ -114,8 +114,8 @@ def main():
         f = lambda q: os.path.join(kare, f"f{min(n - 1, int(q * 30)):04d}.jpg")  # noqa: E731
         shutil.copyfile(f(an(v.get("kapak", 1.5))), os.path.join(a.cikti, "kapak.jpg"))
         u2.tablo([f(sure * (i + .5) / 18) for i in range(18)], os.path.join(a.cikti, "kontrol.jpg"))
-        if not 15 <= sure <= 26:
-            print(f"UYARI: video {sure:.1f} sn, hedef ortalama ~20 sn")
+        if sure > 18:
+            print(f"UYARI: video {sure:.1f} sn, hedef 15-16 sn, en fazla 18: metni kısalt")
         print(f"Tamam: {sure:.1f} sn, seslendirme var, piyasa şeridi {'var' if metin else 'YOK'} -> {a.cikti}")
     finally:
         shutil.rmtree(kl, ignore_errors=True)

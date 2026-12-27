@@ -408,7 +408,7 @@ def main():
     HOOK_BAS = 0.1    # sesli kanca videonun 0.1. saniyesinde başlar (Atahan, 16 Aralık 2026); giriş sesi/logo yok
     # Haber bölümü süresi (Atahan, 18 Aralık 2026): ekrandaki yazı kendi okuma süresinden %10-25 KISA kalır
     # (okuma süresi = kelime / OKUMA_HIZI); bekleme eklenmez, süre doldurmak için yazı bekletilmez.
-    # Toplam video ortalaması (~20 sn) okuma süresinden bağımsızdır; süre gerekiyorsa yazı/slayt eklenir.
+    # Toplam video ortalaması (15-16 sn) kısadır; süre doldurmak için yazı ya da slayt eklenmez.
     def haber_vurus(h):
         if h.get("vurgu") and not sahneler.liste(h):
             bit = 6 * vur + 0.35 + 3.5
@@ -470,9 +470,9 @@ def main():
     HABER_S = [v * vur for v in HABER_V]
     SON = SON_V * vur
     sure = GIRIS + sum(HABER_S) + SON
-    if n == 1 and sure < 18:
-        print(f"UYARI: video {sure:.1f} sn, tekli haber için hedef ~20 sn. Yazıyı bekleterek süre doldurulmaz: "
-              f"cümleyi (detaylar[0], en fazla 130 karakter) daha bilgilendirici yaz ya da slayt/sahne ekle, sonra yeniden üret.", file=sys.stderr)
+    if n == 1 and sure > 18:
+        print(f"UYARI: video {sure:.1f} sn, tekli haber için hedef 15-16 sn (en fazla 18): "
+              f"cümleyi kısalt ya da fazla slayt/sahneyi çıkar, sonra yeniden üret.", file=sys.stderr)
     print(f"Süre planı: giriş {GIRIS:.1f} + haber {sum(HABER_S):.1f} + kapanış {SON:.1f} = {sure:.1f} sn (müzik stili: {stil})")
     bolum_bas = [GIRIS + sum(HABER_S[:i]) for i in range(n)]
     son_bas = GIRIS + sum(HABER_S)
