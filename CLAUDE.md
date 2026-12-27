@@ -116,6 +116,7 @@ Fatih'te denize düşen bebek haberinde Atahan: "abi videoyu kullan", "SAKIN BUN
 
 ## Müzik haberin havasına göre (Atahan, 27 Aralık 2026: "BUNDAN SONRA MÜZİĞİ HABER UYGUN YAP"; bütün videolar)
 Müzik tarih ya da bülten türünden gelen varsayılana bırakılmaz; her videoda `video.json` / `haber.json` içindeki `"muzik"` haberin havasına göre yazılır: gerilimli olay, kurtarma, merak ya da rakam haberinde `nabiz`; yas ve üzücü haberde `pad`; sakin bilgi ve işe yarar haberde `piyano`; hafif, eğlenceli haberde `ritimli`. Aksiyon filmi havası yok.
+- `nabiz` telefonda neredeyse duyulmuyor (Atahan: "neresi gerilimli müziğin anlamadım"). Gerilimli olay haberinde `animasyon/kutuphane/ozel/fatih_bebek_goruntu/gerilim.py` örnek alınır: yaylı, kalp atışı, saat tıkı sonuca kadar yükselir, sonuçta havası değişir; seviye telefon hoparlörüne göre (300 Hz üstü) ölçülür. Müziği de Opus yapar ("opus kullan").
 
 ## Olay videosu seçme ölçütü (Atahan'ın geri bildirimi, 27 Aralık 2026; bütün videolar)
 Yayla köpeği videosundan sonra Atahan: "ben hayatımda bu kadar ilgi çekmeyen ve kötü bir video görmedim". O videoda çarpıcı bir an yoktu, görüntü bulanık ve karanlıktı. Gerçek görüntülü bir olay ancak üçü de sağlanıyorsa seçilir:
