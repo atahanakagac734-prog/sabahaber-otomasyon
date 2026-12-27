@@ -13,7 +13,7 @@
 - `hizala.py` harflerin zamanını sesten bulur, ağız şeklini çıkarır; ek paket gerekmez. Gemini ses vermezse video üretilmez, çünkü sunucu sessiz kalamaz.
 
 ## Rutin bültende kullanım
-1. Bülten klasörüne `yonetim.md`, `video.json`, `sahne.js` yaz. Cümleler tam seslendirilir, bu yüzden metin kısa olur: en fazla 6 kısa cümle, toplam 30-40 kelime, 15-16 sn (en fazla 18). Sade günlük Türkçe; `"son_bosluk": 0.2`. İlk cümle `haber.json`'daki `kanca` ile kelimesi kelimesine aynıdır, son cümle "Takip et." olur. Sıra kuralı geçerli: izleyicinin işine yarayan bilgi başta.
+1. Bülten klasörüne `yonetim.md`, `video.json`, `sahne.js` yaz. Cümleler tam seslendirilir, bu yüzden metin kısa olur: en fazla 6 kısa cümle, toplam 30-40 kelime, 15-16 sn (en fazla 18). Sade günlük Türkçe; `"son_bosluk": 0.2`. İlk cümle `haber.json`'daki `kanca` ile kelimesi kelimesine aynıdır, son cümle "Takip et." olur; ondan önceki cümle `haber.json` `gonderme_cumlesi`dir (CLAUDE.md "Arkadaşa gönderilecek video"). Sıra kuralı geçerli: izleyicinin işine yarayan bilgi başta.
 2. Üst yarıda haberi anlatan olay çizilir; görünür alan y 390..860 (altında 866-922 arasında piyasa şeridi, sonra altyazı var). Her cümlede yeni bir şey olur ve söylenen kelimeye bağlanır (`kb('s2',3)`). Örnekteki market sahnesi kopyalanmaz.
    **İnsan figürü** (Atahan, 26 Aralık 2026: "gövde animasyonları kötü olmuş"): üst yarıdaki kişiler `FIGUR.ciz` ile (`animasyon/2b/insan.js`, kendiliğinden yüklenir), tam boy ve `py` en fazla 846 olacak şekilde çizilir; piyasa şeridi, kart ve başlık figürü kesmez. Kurallar ve kullanım: `animasyon/2b/BENIOKU.md` "İnsan figürü".
 3. Sunucu hazır jestlerle oynatılır, elle koordinat yazmak gerekmez:

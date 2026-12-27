@@ -18,7 +18,11 @@ Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kad
 - Dil herkesin ilk duyuşta anlayacağı günlük Türkçe: kısa cümle, tanıdık kelime; kısaltma, jargon ve resmi dil yok.
 - Kapanış en fazla 1 sn: "Takip et." denir, arkasından bekleme olmaz.
 - Kanca, açık kalan merak, sondaki yorum sorusu, doğruluk ve kaynak kuralları aynen geçer.
-- **Arkadaşa gönderilecek video (Atahan, 27 Aralık 2026: "paylaşmak artı"):** haber seçerken ve anlatırken "Bunu izleyen arkadaşına atar mıydı?" diye sorulur; eşit adaylardan gönderilecek olan seçilir, anlatım da o "buna bak" anını öne çıkarır. Elle haberlerde de geçerli; yanıltma ve abartı yok, yasak konular aynen.
+- **Arkadaşa gönderilecek video (Atahan, 27 Aralık 2026: "paylaşmak artı"; aynı akşam, 3D KAAN videosunun paylaşımı %0 kalınca: "zaten öyle yapman gerekmiyor muydu"):** her video ve her elle haber için zorunlu, atlanmaz:
+  1. Video yapılmadan önce tek cümle yazılır: **"Bunu kim, kime, neden gönderir?"** (ör. "Uçak meraklısı biri arkadaşına, ilk uçuşu görsün diye"). Somut bir kişi ve neden yoksa haber ya da açı değiştirilir. "Herkes" cevap değildir.
+  2. Videonun sonunda o kişiyi akla getiren bir cümle **söylenir**: ya yorum sorusu o kişiyi anar ("Arkadaşın binebilir miydi?") ya da kısa bir çağrı ("Bunu uçak meraklısı arkadaşına gönder."). Art arda iki videoda aynı kalıp kullanılmaz; "arkadaşını etiketle" yasak. Süre sınırı (en fazla 18 sn) aşılmaz; gerekirse başka cümle kısaltılır.
+  3. `haber.json` (elle haberde `post.json`; yoksa video klasörüne aynı iki alanla `haber.json`) içine `"gonderme"` (1. maddedeki cümle) ve `"gonderme_cumlesi"` (söylenen cümle) yazılır. `metin_kontrol.py --haber/--post` bunlar yoksa ya da cümle `video.json`'da geçmiyorsa `HATA` verir; geçmeden paylaşılmaz.
+  4. Haber seçerken eşit adaylardan gönderilecek olan seçilir; anlatım o "buna bak" anını öne çıkarır. Yanıltma ve abartı yok, yasak konular aynen.
 
 ## Onay kuralları
 - Benim bu sohbetteki açık "evet"im olmadan Instagram'da hiçbir şey paylaşma, zamanlama, onaylama, silme veya yanıtlama.

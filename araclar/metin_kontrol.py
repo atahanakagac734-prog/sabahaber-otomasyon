@@ -24,6 +24,7 @@ Hiçbir şey paylaşmaz, ağa çıkmaz, ek paket gerektirmez.
 """
 import argparse
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -151,6 +152,36 @@ def ekran_kontrol(etiket, metin, sinir):
     return hatalar
 
 
+# Gönderme kontrolü (Atahan, 27 Aralık 2026): her videoda "kim, kime, neden gönderir?" cevaplı olmalı
+# ve videonun sonunda birini akla getiren bir cümle söylenmeli.
+GONDERME_SOZU = re.compile(r"\b(gönder|yolla|arkadaş|kardeş|anne|baba|sevgili|eşin|dostun)", re.IGNORECASE)
+
+
+def _sade(s):
+    s = re.sub(r"\{([^|{}]*)\|[^{}]*\}", r"\1", s).replace("/", " ")
+    return " ".join(re.findall(r"\w+", s.replace("İ", "i").lower()))
+
+
+def gonderme_kontrol(veri, klasor):
+    hatalar = []
+    neden = (veri.get("gonderme") or "").strip()
+    cumle = (veri.get("gonderme_cumlesi") or "").strip()
+    if len(neden) < 20:
+        hatalar.append('"gonderme" alanı yok/kısa: "kim, kime, neden gönderir?" tek cümleyle yaz. '
+                       "Cevap yoksa haberi ya da açıyı değiştir.")
+    if not GONDERME_SOZU.search(cumle):
+        hatalar.append('"gonderme_cumlesi" yok ya da kimseyi akla getirmiyor '
+                       '(ör. "Bunu uçak meraklısı arkadaşına gönder.").')
+    video = os.path.join(klasor, "video.json")
+    if cumle and os.path.isfile(video):
+        with open(video, encoding="utf-8") as f:
+            v = json.load(f)
+        soylenen = " ".join(c.get("metin", "") for c in v.get("seslendirme", []) if isinstance(c, dict))
+        if soylenen and _sade(cumle) not in _sade(soylenen):
+            hatalar.append('"gonderme_cumlesi" video.json seslendirmesinde geçmiyor.')
+    return hatalar
+
+
 def main():
     p = argparse.ArgumentParser(description="Açıklama ve ekran yazısı kontrolü (ig-human + ig-caption, Türkçe)")
     p.add_argument("aciklama", help="aciklama.txt yolu")
@@ -184,6 +215,12 @@ def main():
         hatalar += ekran_kontrol("Başlık", pj.get("baslik", ""), 40)
         hatalar += ekran_kontrol("Özet", pj.get("ozet", ""), 160)
         hatalar += ekran_kontrol("Alt not", pj.get("alt_not", ""), 70)
+
+    klasor = os.path.dirname(os.path.abspath(args.aciklama))
+    if args.haber:
+        hatalar += gonderme_kontrol(h, klasor)
+    if args.post:
+        hatalar += gonderme_kontrol(pj, klasor)
 
     print("METİN KONTROLÜ (ig-human + ig-caption, Türkçe)")
     print("=" * 50)
