@@ -87,7 +87,9 @@ def main():
         kon = seslendir(v, kl, sure)
         wav = os.path.join(kl, "ses.wav")
         olay = [tuple(o) for o in v.get("sesler", [])]
-        print("Müzik:", bulten_ritim.ses_yap(wav, sure, v.get("tohum") or os.path.basename(os.path.abspath(a.klasor)), olay, v.get("muzik"), (), kon))
+        muzik = bulten_ritim.ses_yap(wav, sure, v.get("tohum") or os.path.basename(os.path.abspath(a.klasor)), olay, v.get("muzik"), (), kon)
+        print("Müzik:", muzik)
+        bulten_ritim.muzik_kutuphane.atif_yaz(muzik, cikti)
         gecici = os.path.join(kl, "video.mp4")
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(kare, "f%04d.jpg"), "-i", wav,
                             "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
