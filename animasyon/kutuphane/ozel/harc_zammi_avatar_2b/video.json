@@ -1,0 +1,22 @@
+{
+ "muzik": "piyano",
+ "tohum": "harc-zammi-avatar",
+ "kapak": "s1:3+0.4",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Pasaport alacaksan yılbaşını bekleme!", "ara": 0.85},
+  {"ad": "s2", "metin": "Perşembeye kadar / işini bitiren / bugünkü fiyattan öder.", "ara": 0.3},
+  {"ad": "s3", "metin": "On yıllık pasaport harcı / {13 bin|on üç bin} liradan / {17 bine|on yedi bine} çıkabilir.", "ara": 0.3},
+  {"ad": "s4", "metin": "Ehliyet ve kimlik de / pahalanacak.", "ara": 0.3},
+  {"ad": "s5", "metin": "Senin yenilemen gereken / bir şey var mı?", "ara": 0.35},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  ["s1:0", "tink", 0.45], ["s1:1", "tink", 0.45], ["s1:2", "yukari", 0.45], ["s1:3", "vurus", 0.5], ["s1:3+0.12", "kasa", 0.45],
+  ["s2:0-0.3", "kagit", 0.6], ["s2:0+0.1", "flap", 0.45], ["s2:0+0.3", "flap", 0.45], ["s2:3", "damga", 0.7], ["s2:4", "pop", 0.45],
+  ["s3:0-0.3", "kagit", 0.6], ["s3:4", "pop", 0.45], ["s3:6", "yukari", 0.45], ["s3:6+0.2", "kasa", 0.5],
+  ["s4:0-0.3", "kagit", 0.6], ["s4:0+0.05", "pop", 0.45], ["s4:2", "pop", 0.45], ["s4:4", "damga", 0.6],
+  ["s5:0-0.3", "kagit", 0.6], ["s5:1", "tik", 0.4], ["s5:5", "zil", 0.35],
+  ["s6:0-0.3", "kagit", 0.6], ["s6:0", "tink", 0.45]
+ ]
+}

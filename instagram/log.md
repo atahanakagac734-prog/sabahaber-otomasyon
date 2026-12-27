@@ -125,3 +125,6 @@
 - 2026-12-26 21:31 | @sabahabertr | Story otomatik | medya id 18040851155898192 | Askerlik yaptıysan 31 Aralık'ı kaçırma!
 - 2026-12-26 21:31 | YouTube SabaHaber | YouTube Short otomatik | video id 5KrUpZmfJ3o | Askerlik yaptıysan 31 Aralık'ı kaçırma!
 - 2026-12-26 21:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b30080c08ffecf39e94820e (buffer) | Askerlik yaptıysan 31 Aralık'ı kaçırma!
+- 2026-12-27 12:31 | @sabahabertr | Reel otomatik | medya id 18115899467098422 | Pasaport alacaksan yılbaşını bekleme!
+- 2026-12-27 12:32 | @sabahabertr | Story otomatik | medya id 18043886876896564 | Pasaport alacaksan yılbaşını bekleme!
+- 2026-12-27 12:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b30db293e18cd50049b9e91 (buffer) | Pasaport alacaksan yılbaşını bekleme!
