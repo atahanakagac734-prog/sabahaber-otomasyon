@@ -243,13 +243,6 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - Her bültende adayların en az biri ünlü, eğlence, spor yıldızı ya da viral konulardan aranır (Habertürk magazin, Hürriyet, Milliyet, CNN Türk dahil). Doğrulama ve yasak konu kuralları aynen geçer: söylenti, iddia, özel hayat dedikodusu yok.
 - Eşiği geçen aday yoksa önce arama genişletilir (tek kaynak listesi, magazin ve spor, sonra dünya). Yine yoksa tekli haber modundaki kural uygulanır (doldurma haber yok).
 
-## Haberin yaşı (Atahan, 28 Aralık 2026; rutin bülten)
-Atahan: "çok güncel haber arayacağına çok eski olmayacak haberlere bak".
-- En yeni haberi aramak şart değil: **son 3 günün (72 saat)** haberleri adaydır. Aralarında en ilgi çekici olan seçilir ("İlgi eşiği"), bir günlük ya da iki günlük olması eksi sayılmaz. 3 günden eski haber seçilmez.
-- Eski tarihli haberde "bugün", "az önce" denmez; gerekiyorsa gün söylenir. Sonradan yeni gelişme, düzeltme ya da geçmiş bir son tarih var mı kontrol edilir.
-- Daha önce paylaştığımız haber tekrar edilmez: `instagram/log.md` ve günlüğün son 3 gününe bakılır.
-- Atahan'ın elle verdiği haberler bu sınıra tabi değildir.
-
 ## Açılış (Atahan, 25 Aralık 2026: "sadece konu değil HOOK HOOK HOOK"; bütün videolar)
 Eski kanca kurallarıyla çelişirse bu bölüm kazanır. Elle haberler dahildir; Atahan açılışı kendisi verdiyse aynen onunki kullanılır.
 - **İlk 1 saniyede üç şey birden:** (1) büyük, hareketli, konuyu tek bakışta anlatan görsel (ilk kare durağan ya da boş olmaz), (2) sessiz izleyenin de okuyacağı dev kanca yazısı, (3) sesin doğrudan kanca ile başlaması.
