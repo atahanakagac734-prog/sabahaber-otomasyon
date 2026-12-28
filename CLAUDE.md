@@ -326,6 +326,12 @@ YouTube Shorts neredeyse hiç izlenmediği için (53 video, ortanca 2 izlenme) A
 - Raporlar `instagram/rapor/haftalik-<tarih>.md` dosyasına yazılır. ig-viral bu görevde çalışmaz (tarayıcıyla Instagram gezmek gerekir); Atahan isterse laptopta elle kullanılır.
 - Reel başına istatistik için anahtarda `instagram_manage_insights` izni gerekir; yoksa rapor beğeni + yorumla sıralar ve bunu yazar.
 
+## Elle haber sırası (Atahan, 28 Aralık 2026: "benim attığım haberleri sıraya koy")
+- Atahan'ın attığı haberler `python3 araclar/sira.py` ile sıraya girer (dosya: `/mnt/project-files/sira/sira.json`). Sırayı tek iş parçacığı ("Kur attığım haberler için sıra sistemi") yazar ve paylaşır; başka oturum yeni haberi ona iletir, kendisi ayrıca paylaşmaz.
+- Sıra geliş sırasıdır. Atahan "öne al", "hemen at" ya da saat derse onunki geçerli.
+- Paylaşım yuvaları her gün 10:00 ve 15:00 (Türkiye saati), yuva başına bir haber. Rutin bültenlerden ayrıdır, onların saatine dokunmaz.
+- Paylaşım onay beklemez (elle haber kuralı). Doğrulama, yasak konu, metin kontrolü ve diğer bütün elle haber kuralları aynen geçer; geçemeyen haber sıradan çıkarılmadan Atahan'a nedeni yazılır ve sonrakine geçilir.
+
 ## Elle verilen haberler (rutin bültenden ayrı)
 - Atahan'ın elle verdiği tek haber, kısa (~9 sn) bir Reel olarak paylaşılır (Atahan'ın kararı, 14 Aralık 2026: takipçi azken Reel daha çok erişim alıyor; önceki "tek fotoğraflı post" kuralının yerine geçer). Reel, `elle_post.py`'nin ürettiği haber görselinden yapılır (`reel.mp4` + `kapak.jpg`); bülten Reel şablonu kullanılmaz. Rutin bülten sistemine (zamanlama, `haber.json`, Reel şablonu, `log.md`) dahil edilmez; kaydı `elle-haber/kayit.md`'de tutulur.
 - Görsel: önce `python3 araclar/foto_bul.py --kisi "Ad Soyad" <klasör>/foto.jpg` (kişi haberi) ya da konu araması, sonra `python3 araclar/elle_post.py <klasör>/post.json` ile 1080x1350 `gorsel.jpg`, ondan 1080x1920 `reel.mp4`, `kapak.jpg` ve `story.jpg`. Fotoğraf yoksa aynı araç tasarım kart çizer. Vefat gibi üzücü haberlerde `post.json`'a `"sessiz": true` yaz (hareketli müzik olmaz).
