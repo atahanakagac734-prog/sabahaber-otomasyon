@@ -26,9 +26,9 @@ function sahne(t){AN=t;const [sol,ust,w]=ara(KADRAJ,NO),b=bolum(t),h=w*(990-UST)
  else if(t>=once('s5'))t<kb('s5',3)-.08?kontur('AYNAYA TUTUNDU',540,y,104,HAR,gir(t,kb('s5',1)-.05)):kontur('HAFİF YARALANDI',540,y,100,KREM,gir(t,kb('s5',3)-.08));
  else if(t>=once('s4')){const v=t-kb('s4',2);t<kb('s4',3)-.08?kontur('CAMA ÇARPTI',540,y,116,HAR,gir(t,kb('s4',1)-.05)*(v<0?1:1+.07*Math.exp(-v*7))):kontur('AMA SAVRULMADI',540,y,104,KREM,gir(t,kb('s4',3)-.08))}
  else if(t>=once('s3'))kontur('SIÇRADI!',540,y,120,HAR,gir(t,kb('s3',2)-.05));
- else if(t>=once('s2'))kontur('BURSA, 6 EKİM 2026',540,y,90,KREM,gir(t,once('s2')));
+ else if(t>=once('s2'))kontur('BURSA',540,y,90,KREM,gir(t,once('s2')));
 }
-ustbilgi=function(){x.save();x.textBaseline='middle';rr(60,238,270,54,14,MER);x.font=F(900,38);x.fillStyle='#fff';x.fillText('SabaHaber',90,266);x.restore();golge((bolum(AN)==2?'Tekrar  ·  ':'')+'Görüntü: DHA  ·  6 Ekim 2026',356,266,30,'#fff')};
+ustbilgi=function(){x.save();x.textBaseline='middle';rr(60,238,270,54,14,MER);x.font=F(900,38);x.fillStyle='#fff';x.fillText('SabaHaber',90,266);x.restore();golge((bolum(AN)==2?'Tekrar  ·  ':'')+'Görüntü: DHA',356,266,30,'#fff')};
 var SAHNE={kategori:'YAŞAM',kaynak:'DHA',kes:[0,SON],yazi:[],ciz:sahne,kiyafet:'yesil',vakit:'aksam',
  sunucu:oyun([[0,'dinlen','saskin'],[kb('s1',0),'dinlen','anlat'],[kb('s1',3)-.05,'yukari','yukari'],[once('s2')+.1,'dinlen','anlat'],[kb('s2',4)-.05,'anlatSol','ciddi'],[once('s3')+.1,'dinlen','merak'],[kb('s3',2)-.1,'ikiEl','saskin'],[once('s4')+.15,'dinlen','ciddi'],[kb('s4',3),'bir','merak'],[once('s5')+.1,'dinlen','anlat'],[kb('s5',2)-.05,'anlatSol','anlat'],[once('s6')+.1,'dinlen','sicak'],[kb('s6',3)-.05,'anlat','merak'],[kb('s6',6),'dinlen','gulus']])};
 (()=>{const eski=window.render;window.render=async t=>{NO=ara(BOLUM[bolum(t)],t)[0];const r=new Image();r.src='data:image/jpeg;base64,'+FILM[Math.max(0,Math.min(FILM.length-1,Math.round((NO-FBAS)*FKAT)))];await r.decode();RESIM=r;return eski(t)}})();
