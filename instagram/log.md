@@ -146,3 +146,6 @@
 - 2026-12-27 21:28 | @sabahabertr | Reel | medya id 18105631262197242 | Bebek arabası denize düştü, içinde bebek vardı!
 - 2026-12-27 21:28 | @sabahabertr | Story | medya id 17907924693375415 | Bebek arabası denize düştü, içinde bebek vardı!
 - 2026-12-27 21:29 | TikTok SabaHaber | TikTok | publish id 6b3158edff2c8162da7e4ffc (buffer) | Bebek arabası denize düştü, içinde bebek vardı!
+- 2026-12-28 12:31 | @sabahabertr | Reel otomatik | medya id 17878573707602322 | İstanbul'un barajları neredeyse boştu! Şimdi bak!
+- 2026-12-28 12:31 | @sabahabertr | Story otomatik | medya id 18112705829256788 | İstanbul'un barajları neredeyse boştu! Şimdi bak!
+- 2026-12-28 12:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b322ca071989f39880d9762 (buffer) | İstanbul'un barajları neredeyse boştu! Şimdi bak!
