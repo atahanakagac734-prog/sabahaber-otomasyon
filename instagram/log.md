@@ -155,3 +155,6 @@
 - 2026-12-28 15:32 | @sabahabertr | Reel | medya id 17942852277409901 | Bu adam sadece yolun karşısına geçiyordu!
 - 2026-12-28 15:33 | @sabahabertr | Story | medya id 18140287657890519 | Bu adam sadece yolun karşısına geçiyordu!
 - 2026-12-28 15:33 | TikTok SabaHaber | TikTok | publish id 6b32572168f15583ca2c4809 (buffer) | Bu adam sadece yolun karşısına geçiyordu!
+- 2026-12-28 17:43 | @sabahabertr | Reel | medya id 18122466563084077 | Arabalar geçerken koca bina yola devrildi!
+- 2026-12-28 17:43 | @sabahabertr | Story | medya id 17882747982651041 | Arabalar geçerken koca bina yola devrildi!
+- 2026-12-28 17:44 | TikTok SabaHaber | TikTok | publish id 6b3275bbfcf6738affb3db65 (buffer) | Arabalar geçerken koca bina yola devrildi!

@@ -1,0 +1,29 @@
+{
+ "muzik": "merak",
+ "tohum": "esenyurt-bina",
+ "on_bosluk": 1.15,
+ "kapak": 0.3,
+ "kapak_ozel": true,
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Arabalar geçerken / koca bina yola devrildi!"},
+  {"ad": "s2", "metin": "Esenyurt'ta bina / kontrollü yıkılacaktı."},
+  {"ad": "s3", "metin": "Ama birden / {E-5'e|E beşe} doğru çöktü."},
+  {"ad": "s4", "metin": "Molozlar bazı araçlara / zarar verdi.", "ara": 0.3},
+  {"ad": "s5", "metin": "Ama kimsenin / burnu bile kanamadı!", "ara": 0.28},
+  {"ad": "s6", "metin": "{E-5'ten|E beşten} geçen / arkadaşına gönder. / Takip et."}
+ ],
+ "sesler": [
+  [0.0, "kaya_dusmesi", 0.6, 1.15],
+  [0.55, "yikilma", 0.8],
+  [0.98, "whoosh", 0.45],
+  ["s1:0+0.3", "araba_gecis", 0.6],
+  ["s2:0-0.2", "whoosh", 0.3],
+  ["s2:0", "is_makinesi", 0.35, 1.8],
+  ["s3:0", "kaya_dusmesi", 0.5, 3.6],
+  ["s3:4", "yikilma", 0.8],
+  ["s5:0-0.2", "whoosh", 0.35],
+  ["s5:2", "araba_gecis", 0.4],
+  ["s6:0-0.2", "whoosh", 0.3]
+ ]
+}
