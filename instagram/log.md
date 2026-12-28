@@ -149,3 +149,6 @@
 - 2026-12-28 12:31 | @sabahabertr | Reel otomatik | medya id 17878573707602322 | İstanbul'un barajları neredeyse boştu! Şimdi bak!
 - 2026-12-28 12:31 | @sabahabertr | Story otomatik | medya id 18112705829256788 | İstanbul'un barajları neredeyse boştu! Şimdi bak!
 - 2026-12-28 12:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b322ca071989f39880d9762 (buffer) | İstanbul'un barajları neredeyse boştu! Şimdi bak!
+- 2026-12-28 15:02 | @sabahabertr | Reel | medya id 18124103105090725 | Koca çınar kadının üstüne devrildi!
+- 2026-12-28 15:03 | @sabahabertr | Story | medya id 18382190572244157 | Koca çınar kadının üstüne devrildi!
+- 2026-12-28 15:04 | TikTok SabaHaber | TikTok | publish id 6b32502f08f19e7bb3f5716f (buffer) | Koca çınar kadının üstüne devrildi!
