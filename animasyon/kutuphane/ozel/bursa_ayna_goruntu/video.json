@@ -1,0 +1,25 @@
+{
+ "muzik": "gerilim",
+ "tohum": "bursa-ayna",
+ "on_bosluk": 1.15,
+ "kapak": 0.36,
+ "kapak_ozel": true,
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Bu adam sadece / yolun karşısına geçiyordu!"},
+  {"ad": "s2", "metin": "Bursa'da ara sokaktan / bir araba çıktı."},
+  {"ad": "s3", "metin": "Çarpacağını anlayınca / sıçradı."},
+  {"ad": "s4", "metin": "Ön cama çarptı, / ama yola savrulmadı."},
+  {"ad": "s5", "metin": "Yan aynaya tutundu, / hafif yaralandı.", "ara": 0.28},
+  {"ad": "s6", "metin": "Refleksi güçlü arkadaşın / bunu yapabilir miydi? / Takip et."}
+ ],
+ "sesler": [
+  [0.0, "whoosh", 0.45],
+  [0.42, "vurus", 0.8],
+  [0.95, "whoosh", 0.45],
+  ["s2:3-0.1", "whoosh", 0.35],
+  ["s4:2", "vurus", 0.7],
+  ["s5:0-0.2", "whoosh", 0.3],
+  ["s6:0-0.2", "whoosh", 0.3]
+ ]
+}
