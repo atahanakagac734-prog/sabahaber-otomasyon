@@ -1,0 +1,14 @@
+{
+ "kanca": "Raylara düşüp bayıldı, tren geliyordu!",
+ "gonderme": "En yakın arkadaşına gönderir, onun için raylara koşacak kişi olduğunu söylemek için.",
+ "gonderme_cumlesi": "Hangi arkadaşın senin için koşardı?",
+ "muzik": "gerilim",
+ "haberler": [
+  {
+   "baslik": "Trenden 1 saniye önce çekti",
+   "kategori": "DÜNYA",
+   "detaylar": ["Vietnam'da raylara düşen adamı torununu okula götüren biri trenden bir saniye önce çekti; kurtardığı eski arkadaşıydı."],
+   "kaynak": "VnExpress, ABC News"
+  }
+ ]
+}

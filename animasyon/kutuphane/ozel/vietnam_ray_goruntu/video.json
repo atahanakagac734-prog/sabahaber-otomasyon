@@ -1,0 +1,31 @@
+{
+ "muzik": "gerilim",
+ "tohum": "vietnam-ray",
+ "on_bosluk": 1.15,
+ "kapak": 0.86,
+ "kapak_ozel": true,
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Raylara düşüp bayıldı, / tren geliyordu!"},
+  {"ad": "s2", "metin": "Vietnam'da güneş gözünü aldı, / kapalı bariyere çarptı."},
+  {"ad": "s3", "metin": "Torununu okula götüren biri / bunu görüp koştu."},
+  {"ad": "s4", "metin": "Tren gelmeden / bir saniye önce çekti!", "ara": 0.25},
+  {"ad": "s5", "metin": "Meğer kurtardığı, / eski arkadaşıydı!", "ara": 0.25},
+  {"ad": "s6", "metin": "Hangi arkadaşın / senin için koşardı? / Takip et."}
+ ],
+ "sesler": [
+  [0.0, "tren", 0.55, 1.0],
+  [0.35, "korna", 0.45],
+  [0.95, "whoosh_2", 0.45],
+  ["s1:3", "tren", 0.3, 1.2],
+  ["s2:0-0.2", "whoosh_3", 0.4],
+  ["s2:4", "fren", 0.35],
+  ["s3:0-0.15", "whoosh", 0.3],
+  ["s3:4", "adimlar", 0.6, 1.5],
+  ["s4:0", "tren", 0.45, 4.6],
+  ["s4:0+0.5", "korna", 0.45],
+  ["s5:2-0.15", "whoosh_4", 0.4],
+  ["s6:0-0.2", "whoosh", 0.3],
+  ["s6:5", "tren", 0.3, 0.9]
+ ]
+}
