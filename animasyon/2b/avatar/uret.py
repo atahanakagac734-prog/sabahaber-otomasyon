@@ -60,7 +60,7 @@ def main():
                              {ad: YONERGE for ad, _ in par[1:]})
         if not r:
             u2.dur("seslendirme üretilemedi; bu biçim sessiz yapılmaz")
-        t, kon, cumle, harf = 0.1, {}, [], []
+        t, kon, cumle, harf = v.get("on_bosluk", 0.1), {}, [], []     # on_bosluk: önizleme (foreshadowing) kadar konuşmasız başlar
         for ad, tok in par:
             yol = r[ad][0]
             d = s.hizlandir(yol, s.HIZ_TABAN if ad == par[0][0] else s.HIZ_GOVDE)

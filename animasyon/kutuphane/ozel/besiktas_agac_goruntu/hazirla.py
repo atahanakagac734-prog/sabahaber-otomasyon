@@ -18,10 +18,11 @@ BU = os.path.dirname(os.path.abspath(__file__))
 # Logo ve tarih kutusu y<224, İngilizce altyazı y>775 (kare 200'den sonra yok). Kadın 166. kareden sonra ayakta görünür:
 # sonuç cümlesinden önceki hiçbir çekim 163. kareyi geçmez, dal çekimi ise kadını kadraj dışında bırakır.
 CEKIM = [
-    (150, 163, (80, 224), (80, 224), 600),     # kanca: ağaç iner
-    (147, 163, (185, 290), (175, 290), 480),   # aynı an, yakın
-    (84, 134, (0, 224), (85, 224), 600),       # taksinin yanından yürüyüş
-    (122, 163, (119, 224), (119, 224), 600),   # gerçek hızda devrilme
+    (146, 163, (90, 224), (90, 224), 600),     # önizleme: ağaç iner (konuşmasız 1 sn)
+    (163, 70, (90, 224), (0, 224), 600, 8),    # geri sarma: 8'er kare geriye
+    (70, 128, (0, 224), (85, 224), 600),       # baştan: taksinin yanından yürüyüş
+    (129, 150, (85, 224), (119, 224), 600),    # kesintisiz devam, dallar görünür
+    (147, 163, (185, 290), (175, 290), 480),   # devrilme, yakın
     (300, 345, (0, 395), (0, 385), 520),       # dallar, taksi (kadın kadraj dışı)
     (163, 163, (119, 224), (119, 224), 600),   # donuk kare: "Peki kadın?"
     (167, 199, (100, 224), (119, 224), 600),   # kadın ayakta
@@ -34,10 +35,10 @@ film = []
 with tempfile.TemporaryDirectory() as g:
     subprocess.run(["ffmpeg", "-v", "error", "-i", kaynak, "-an", "-vf", "hqdn3d=1.2:1.2:1.5:1.5", os.path.join(g, "%04d.png")], check=True)
     assert len(glob.glob(os.path.join(g, "*.png"))) >= 371
-    for a, b, p, r, w in CEKIM:
+    for a, b, p, r, w, *adim in CEKIM:
         kareler = []
-        for n in range(a, b + 1):
-            q = (n - a) / max(1, b - a)
+        for n in range(a, b + 1) if b >= a else range(a, b - 1, -adim[0]):
+            q = (n - a) / ((b - a) or 1)
             q = q * q * (3 - 2 * q)
             u, v = p[0] + (r[0] - p[0]) * q, p[1] + (r[1] - p[1]) * q
             im = Image.open(os.path.join(g, "%04d.png" % n)).convert("RGB")
