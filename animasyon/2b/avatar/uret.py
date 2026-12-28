@@ -118,6 +118,13 @@ def main():
         n = int(round(sure * 30))
         f = lambda q: os.path.join(kare, f"f{min(n - 1, int(q * 30)):04d}.jpg")  # noqa: E731
         shutil.copyfile(f(an(v.get("kapak", 1.5))), os.path.join(a.cikti, "kapak.jpg"))
+        if v.get("kapak_ozel"):     # sahne.js SAHNE.kapak iken kapağa özel yazı çizer, videoda görünmez
+            with open(paket, "a", encoding="utf-8") as g:
+                g.write("SAHNE.kapak=true;\n")
+            q = an(v.get("kapak", 1.5))
+            if subprocess.run(["node", os.path.join(BU, "..", "cek.js"), paket, kare, str(q), piy, "1"]).returncode:
+                u2.dur("kapak çizilemedi")
+            shutil.copyfile(os.path.join(kare, f"t{q:.2f}.jpg"), os.path.join(a.cikti, "kapak.jpg"))
         u2.tablo([f(sure * (i + .5) / 18) for i in range(18)], os.path.join(a.cikti, "kontrol.jpg"))
         if sure > 18:
             print(f"UYARI: video {sure:.1f} sn, hedef 15-16 sn, en fazla 18: metni kısalt")

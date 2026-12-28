@@ -9,6 +9,7 @@
 - `SAHNE.sunucu`: `bas`, `sol`, `sag` duruş listeleri; değer sırası örneğin sonunda yazılı.
 - El hareketi dengeli olur (Atahan, 23 Aralık 2026: önce "elleri sürekli hareket ediyor", sonra "hiç hareket etmemiş"): her cümlede anlatılana uyan tek hareket, aralarda eller masada; kalkan el titremez. Haberde bir eşya geçiyorsa sunucu onu eline alır.
 - `SAHNE.telefon` ({x, al, birak, ekran}) sunucuya masadan telefon aldırır, `SAHNE.ust(t)` iki yarının üstüne çizer (ör. telefondan yukarı uçan bildirim).
+- `video.json` `"kapak_ozel": true` ise kapak, `SAHNE.kapak` doğruyken `sahne.js`'in çizdiği yazıyla ayrıca üretilir. Örnek: `animasyon/kutuphane/ozel/bursa_ayna_goruntu/`.
 - `video.json`'da cümleye `"ara": 0.55` yazılırsa sonrasında o kadar beklenir.
 - `video.json` kökünde `"on_bosluk": 1.4` yazılırsa ilk cümle o saniyede başlar (varsayılan 0.1). Gerçek görüntülü olay haberinde "foreshadowing" açılışı içindir: ~1 sn konuşmasız çarpıcı an, kısa geri sarma, sonra görüntü baştan. Örnek: `animasyon/kutuphane/ozel/besiktas_agac_goruntu/`.
 - Stüdyo (27 Aralık 2026'dan itibaren): `studyo3d.js` spikeri 3D çizilmiş stüdyoya oturtur, ışık, gölge ve yansıma verir; `uret.py` kendisi ekler. `SAHNE.vakit` 'gece' ise gece şehri, değilse akşam şehri gelir. Masa üstü y 1743-1857 arasıdır, spiker eskisinden 40 px aşağıdadır. Stüdyo resmini yeniden çizmek için: `animasyon/3d/avatar/cek.js` başındaki komut.
