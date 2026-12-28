@@ -1,0 +1,22 @@
+{
+ "muzik": "neseli",
+ "tohum": "trafik-sigortasi-avatar",
+ "kapak": "s1:4+0.4",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Araban varsa sigortan bedavaya büyüyor!", "ara": 0.3},
+  {"ad": "s2", "metin": "{1|Bir} Ocak'ta, / ek ücret ödemeden.", "ara": 0.35},
+  {"ad": "s3", "metin": "Karşı araca hasarda / limit {550 bin|beş yüz elli bin} lira.", "ara": 0.4},
+  {"ad": "s4", "metin": "Yaralanmada kişi başı / {5|beş} milyon lira.", "ara": 0.4},
+  {"ad": "s5", "metin": "Moped de sigorta istiyor, / arkadaşın biliyor mu?", "ara": 0.3},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  ["s1:0+0.35", "araba_gecis", 0.55], ["s1:2", "madeni_para", 0.6], ["s1:3", "madeni_para", 0.6], ["s1:4-0.12", "whoosh", 0.6], ["s1:4+0.12", "pat", 0.6],
+  ["s2:0", "kagit", 0.7], ["s2:2", "pop", 0.4], ["s2:4", "damga", 0.85],
+  ["s3:0-0.35", "whoosh_2", 0.5], ["s3:1", "fren", 0.35], ["s3:2", "pat", 0.7], ["s3:3", "pop", 0.45], ["s3:4", "madeni_para", 0.7],
+  ["s4:0-0.35", "whoosh_3", 0.5], ["s4:1", "pop", 0.4], ["s4:2", "pop", 0.4], ["s4:3", "madeni_para", 0.7],
+  ["s5:0-0.35", "motor", 0.45, 1.1], ["s5:2", "pop", 0.45], ["s5:4", "araba_kornasi", 0.3],
+  ["s6:0-0.3", "whoosh_4", 0.5]
+ ]
+}

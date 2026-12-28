@@ -158,3 +158,6 @@
 - 2026-12-28 17:43 | @sabahabertr | Reel | medya id 18122466563084077 | Arabalar geçerken koca bina yola devrildi!
 - 2026-12-28 17:43 | @sabahabertr | Story | medya id 17882747982651041 | Arabalar geçerken koca bina yola devrildi!
 - 2026-12-28 17:44 | TikTok SabaHaber | TikTok | publish id 6b3275bbfcf6738affb3db65 (buffer) | Arabalar geçerken koca bina yola devrildi!
+- 2026-12-28 18:04 | @sabahabertr | Reel otomatik | medya id 18514437433099748 | Araban varsa sigortan bedavaya büyüyor!
+- 2026-12-28 18:04 | @sabahabertr | Story otomatik | medya id 18664142272020450 | Araban varsa sigortan bedavaya büyüyor!
+- 2026-12-28 18:05 | TikTok SabaHaber | TikTok otomatik | publish id 6b327ab1128e65085a8fada3 (buffer) | Araban varsa sigortan bedavaya büyüyor!
