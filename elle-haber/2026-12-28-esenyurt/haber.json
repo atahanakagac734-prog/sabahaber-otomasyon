@@ -1,0 +1,14 @@
+{
+ "kanca": "Arabalar geçerken koca bina yola devrildi!",
+ "gonderme": "İstanbul'da her gün E-5'i kullanan birine arkadaşı gönderir, geçtiği yolda ne olduğunu görsün diye.",
+ "gonderme_cumlesi": "E-5'ten geçen arkadaşına gönder.",
+ "muzik": "merak",
+ "haberler": [
+  {
+   "baslik": "Yıkılan bina E-5'e doğru çöktü",
+   "kategori": "GÜNDEM",
+   "detaylar": ["Esenyurt'ta kontrollü yıkımı yapılan bina E-5'e doğru çöktü, bazı araçlar zarar gördü, ölen ya da yaralanan olmadı."],
+   "kaynak": "NTV, Habertürk, Milliyet"
+  }
+ ]
+}
