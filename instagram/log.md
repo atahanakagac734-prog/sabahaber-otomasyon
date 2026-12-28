@@ -152,3 +152,6 @@
 - 2026-12-28 15:02 | @sabahabertr | Reel | medya id 18124103105090725 | Koca çınar kadının üstüne devrildi!
 - 2026-12-28 15:03 | @sabahabertr | Story | medya id 18382190572244157 | Koca çınar kadının üstüne devrildi!
 - 2026-12-28 15:04 | TikTok SabaHaber | TikTok | publish id 6b32502f08f19e7bb3f5716f (buffer) | Koca çınar kadının üstüne devrildi!
+- 2026-12-28 15:32 | @sabahabertr | Reel | medya id 17942852277409901 | Bu adam sadece yolun karşısına geçiyordu!
+- 2026-12-28 15:33 | @sabahabertr | Story | medya id 18140287657890519 | Bu adam sadece yolun karşısına geçiyordu!
+- 2026-12-28 15:33 | TikTok SabaHaber | TikTok | publish id 6b32572168f15583ca2c4809 (buffer) | Bu adam sadece yolun karşısına geçiyordu!
