@@ -2,6 +2,10 @@
 
 Atahan'ın isteğiyle yapılan deneme niteliğindeki kural değişiklikleri. Geri almak için "Eski hâli" sütunundaki duruma dön.
 
+## 2026-12-28: Haberin yaşı
+- **Neden:** Atahan: "çok güncel haber arayacağına çok eski olmayacak haberlere bak".
+- `CLAUDE.md`, `araclar/otomatik-haber.md`: rutin bültende son 72 saat aday (eskiden tarama 14 saatti). Geri alma: `git revert`.
+
 ## 2026-12-25: Açılış (kanca)
 - **Neden:** Atahan: "sadece konu değil HOOK HOOK HOOK".
 - `CLAUDE.md`, `araclar/otomatik-haber.md`: yeni "Açılış" bölümü; açıklamanın ilk satırı kanca. `haftalik_rapor.py` ve `yt_yukle.py` buna uyarlandı. Geri alma: `git revert`.

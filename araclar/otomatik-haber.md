@@ -7,7 +7,7 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 ## 1. Hazırlık
 - Bugünün tarihini sistem saatinden al (`YYYY-AA-GG`). Videoda ve dosyalarda sadece bu tarih kullanılır.
 - Klasör: `videolar/otomatik/<YYYY-AA-GG>-<TUR>/` (yoksa oluştur). Tüm dosyaları buraya yaz.
-- `instagram/otomatik-gunluk.md` dosyasının son 10 satırını oku; bir önceki bültende verilen haberi, yeni bir gelişme yoksa tekrar verme.
+- `instagram/log.md` ve `instagram/otomatik-gunluk.md` dosyalarında son 3 günü oku (haberler 3 günlük olabilir); bir önceki bültende verilen haberi, yeni bir gelişme yoksa tekrar verme.
 
 **Atahan'ın istediği konu:** `instagram/istek/<YYYY-AA-GG>-<TUR>.md` dosyası varsa o dosyayı oku ve oradaki talimat bu dosyadan önce gelir. Dosyada `PAYLAŞMA` yazıyorsa hiçbir şey üretme ve paylaşma, günlüğe nedenini yaz ve çık.
 
@@ -26,7 +26,7 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 
 ## Gündem önce (Atahan, 22 Aralık 2026: "gündemden uzak kalmışsın"; CLAUDE.md "Gündem önce")
 Haber seçimi her bültende bu sırayla yapılır; aşağıdaki gençlik ve işe yarar maddeleriyle çelişirse bu bölüm kazanır.
-1. Önce gündemi oku: `python3 araclar/haber_topla.py --saat 14`. "Olay" listesi kaynak sayısına göre sıralıdır; çok kaynakta geçen konu gündemdir.
+1. Önce gündemi oku: `python3 araclar/haber_topla.py --saat 72 --tek-kaynak 150` (son 3 gün; CLAUDE.md "Haberin yaşı": en yeni olması şart değil, 3 günden eski olmasın, paylaşılmış haber tekrar edilmez). "Olay" listesi kaynak sayısına göre sıralıdır; çok kaynakta geçen konu gündemdir.
 2. Listeyi yukarıdan aşağı gez, yasak konuları (siyaset, ölüm, şiddet, dava/soruşturma, sonucu belli olmayan olaylar) ele, kalanlardan en az 3 aday yaz. Büyük gündem konusunun izin verilen bir yüzü varsa onu al (ör. asgari ücrette açıklanan rakam ya da resmi takvim; siyasetçi sözü ve pazarlık iddiası değil).
 3. Adayları üç soruyla tart: Bugün insanlar bunu konuşuyor mu? Cebine ya da günlük hayatına dokunuyor mu ya da herkesin bildiği bir isim/marka mı? 17 yaşındaki de 50 yaşındaki de ilk cümlede anlar mı? Üçüne en çok "evet" diyen seçilir.
 4. "Olay" listesinde uygun haber yoksa tek kaynak bölümünden, o da yoksa normal kurallardan devam et.
@@ -88,7 +88,7 @@ Her bültende **3 ya da 4 ayrı haber** olur. Karışık olsun; **aynı konudan 
 - **Saatler (Atahan, 23 Aralık 2026, prime time):** 12:30 öğle, 18:00 akşam, 21:30 gece. Sabah bülteni yok. Gece bülteni, günün önceki iki bülteninde verilen haberi yeni gelişme yoksa tekrar vermez; açıklamanın ilk satırı "Gece bülteni, <tarih>" olur.
 - **Öğle bülteni (TUR=ogle, 12:30):** bugün hayatı etkileyecek haberler (hava durumu uyarıları, yollar, okullar, resmi kararlar) ve sabahtan bu yana çıkan ilgi çekici haberler: spor (transfer, teknik direktör, rekor; maç haberi sadece büyük maçlarda), dünya, bilim, teknoloji, kültür-sanat ve günün hayatı etkileyen duyuruları. Önceki bültenlerde verilen haberleri yeni bir gelişme yoksa tekrar verme. Öğlen yeterince ilgi çekici ve doğrulanmış haber yoksa bu bülteni atla (aşağıdaki "3 uygun haber" kuralı); doldurmak için sıkıcı haber seçme, uydurma yok.
 - **Kaynak listesi:** haber ararken ve doğrularken önce `araclar/guvenilir-kaynaklar.md` dosyasındaki siteleri ve adresleri kullan (konu başlıklarına göre RSS adresleri, A/B/C seviyeleri). Listede olmayan siteyi kaynak yazma; arama yaparak yeni site bulmaya çalışma. Transfer söylentisi ve tek kaynaklı iddialar için o dosyadaki uyarıya uy.
-- Haber bulmak için `python3 araclar/haber_topla.py --saat 14` çalıştır. Çıktının iki bölümü var: birden çok kaynakta geçen olaylar ve **tek güvenilir kaynaktan haberler** (AA, TRT Haber, BBC Türkçe, DW Türkçe; ikinci kaynak gerekmez). İkisinden de seçebilirsin; çok kaynakta geçmesi konunun gündemde olduğunu gösterir ("Gündem önce"), ama doğrulama ve yasak konu kurallarının yerine geçmez. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
+- Haber bulmak için `python3 araclar/haber_topla.py --saat 72 --tek-kaynak 150` çalıştır (son 3 gün; "Haberin yaşı", 28 Aralık 2026). Çıktının iki bölümü var: birden çok kaynakta geçen olaylar ve **tek güvenilir kaynaktan haberler** (AA, TRT Haber, BBC Türkçe, DW Türkçe; ikinci kaynak gerekmez). İkisinden de seçebilirsin; çok kaynakta geçmesi konunun gündemde olduğunu gösterir ("Gündem önce"), ama doğrulama ve yasak konu kurallarının yerine geçmez. Spor için ayrıca WebFetch ile `https://www.aa.com.tr/tr/spor` ve `https://www.trtspor.com.tr` sayfalarına bak.
 
 **İlgi çekicilik: büyük oyna (Atahan'ın kuralı, 14 ve 15 Aralık 2026: "çok ilgi çekecek haberler seç, büyük oynayalım, para kazanmamız lazım"):** hesabın büyümesi için her haber insanların konuşacağı, paylaşacağı, "bunu duydun mu?" diyeceği haber olmalı. Önce ilgi çekici olanı seç, sonra doğrula; sıkıcı ama kolay doğrulanan haberi, ilginç haberin yerine koyma. Her aday için üç soru sor ve en az ikisine "evet" diyemiyorsan ele:
   1. Kaydırmayı durdurur mu? (büyük rakam, tanınan isim, beklenmedik sonuç)
