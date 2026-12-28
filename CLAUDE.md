@@ -10,6 +10,12 @@ Atahan: "EN ÖNEMLİ ŞEY HOOK VE ONU VİDEO BOYUNCA AÇIK TUTABİLMEK". Bir vid
 - Cevap videoda mutlaka verilir; yanıltma yok.
 - İşe yarayan bilgi haberinde bilginin kendisi başta verilir ("Bilgi sırası"), ama merak yine açık tutulur: nasıl, ne kadar, kimleri kapsıyor, son tarih ne gibi sorular sırayla cevaplanır.
 
+## Hook taktiği: foreshadowing (Atahan, 28 Aralık 2026: "bu taktiği kaydet kullan", "foreshadowing olarak kaydet, bu bir hook"; gerçek görüntülü olay haberleri, bültenler ve elle haberler)
+- Video, olayın en çarpıcı anının yaklaşık 1 saniyesiyle açılır (ör. arabanın adama çarptığı an). Bu 1 saniyede hiçbir şey söylenmez.
+- Sonra görüntü **baştan** oynar ve anlatım başlar. İzleyici ne olacağını görmüştür, nasıl olduğunu anlamak için izler.
+- Açılışta sadece o an gösterilir, sonucu gösterilmez ("Olay haberinde sonuç sonda" aynen geçer).
+- "Açılış" bölümündeki "ses doğrudan kanca ile başlar" kuralı bu taktikte 1 saniye sonra geçerlidir. Ölü, ağır yaralı ve şiddet anı gösterilmez kuralı aynen geçer.
+
 ## Kısa ve herkesin izleyebileceği video (Atahan, 27 Aralık 2026; bütün videolar, elle haberler dahil)
 Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kadar izleyebilsin" (öncesinde: "video çok gereksiz uzayabiliyor"). Süreyle ilgili bütün eski kurallarla ("~20 sn ortalama" dahil) çelişirse bu bölüm kazanır.
 - Hedef süre **15-16 sn**, en fazla 18 sn. Kısa çıkan video uzatılmaz; süre doldurmak için cümle, slayt ya da sahne eklenmez.
