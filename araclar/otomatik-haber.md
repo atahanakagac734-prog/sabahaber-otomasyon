@@ -259,7 +259,7 @@ Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesin
 - Görüntü haberi yanlış anlatmamalı: gerçek olayın görüntüsüymüş gibi durmamalı, kişileri suçlu ya da mağdur gibi göstermemeli, kaza, yaralı, kan, silah veya çocuk içermemeli.
 
 ## 5a. Yönetmen notu (Atahan'ın kuralı, 15 Aralık 2026)
-Videoyu üretmeden önce bülten klasörüne `yonetim.md` yaz (şablon: `animasyon/YONETMEN_NOTU.md`): hareket (ease, hazırlık, takip), ışık (tek odak), kamera (yavaş yakınlaşma) ve ses (hangi harekette hangi efekt) kararları, haber başına birkaç satır. Yeni bir sahne kodlarsan sahnenin `ciz` işlevi bunlara uymalı ve sesi için `SES(sure)` tanımlamalı. Dosya yoksa araç uyarı verir ama durmaz.
+Videoyu üretmeden önce bülten klasörüne `yonetim.md` yaz (şablon: `animasyon/YONETMEN_NOTU.md`): hareket (ease, hazırlık, takip), ışık (tek odak), kamera (yavaş yakınlaşma) ve ses (hangi harekette hangi efekt; önce gerçek kayıtlar, `python3 araclar/efekt_kutuphane.py`, CLAUDE.md "Gerçek ses efektleri") kararları, haber başına birkaç satır. Yeni bir sahne kodlarsan sahnenin `ciz` işlevi bunlara uymalı ve sesi için `SES(sure)` tanımlamalı. Dosya yoksa araç uyarı verir ama durmaz.
 
 ## 5b. Video
 - **Ritim formatı (Atahan'ın seçimi, 14 Aralık 2026):** `python3 araclar/bulten_ritim.py videolar/otomatik/<klasör>/haber.json` çalıştır. Yazılar müziğin vuruşuna oturarak kelime kelime gelir, ses efektleri (whoosh, vuruş, tık, zil) ve kayma geçişleri vardır; hepsi kodla üretilir, telifsizdir, kredi harcamaz. Bu araç hata verirse yedek olarak `python3 araclar/haber_video.py videolar/otomatik/<klasör>/haber.json` çalıştır ve günlüğe "ritim formatı çalışmadı, eski şablon kullanıldı: <hata>" yaz.

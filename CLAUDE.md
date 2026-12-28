@@ -127,6 +127,14 @@ Atahan kodla üretilen müziğe "kötü müzik" dedi, hazır lisanslı müzikle 
 - Atıf zorunlu: araç çıktı klasörüne `muzik-atif.txt` yazar ve "AÇIKLAMAYA EKLE" der; o satır açıklamada `Kaynak:` satırının altına aynen eklenir. `metin_kontrol.py` yoksa `HATA` verir (video üretildikten sonra yeniden çalıştır).
 - Yeni parça sadece ticari kullanıma ve değişikliğe açık lisansla (CC0, CC BY) ve indirmeden önce Atahan'a sorularak eklenir: `araclar/muzik/ekle.py`. Popüler şarkı, dizi/film müziği kullanılmaz.
 
+## Gerçek ses efektleri (Atahan, 28 Aralık 2026: "ekle"; bütün videolar, bültenler ve elle haberler)
+Fatih videosunun gerçek su sesli örneğinden sonra. "Ses efektleri kodla sentezlenir" diyen eski kurallarla çelişirse bu bölüm kazanır.
+- Kütüphane `araclar/efekt/` (`katalog.json`, hepsi CC0, açıklamaya atıf gerekmez), liste: `python3 araclar/efekt_kutuphane.py`. `video.json`'da `"sesler"` içine adı yazılır; kütüphanede olmayan adlar eskisi gibi kodlu sesle çalar.
+- Her videoda haberin kendi sesi olur: görüntüde ya da çizimde ne oluyorsa onun sesi, olduğu anda (su, yağmur, araba, ağaç, tezahürat). Sadece `whoosh`, `pat`, `pop` ile yetinilmez; uyan gerçek ses yoksa kodlu ses kullanılır, uymayan ses zorla konmaz.
+- `an` türü ses en güçlü anında verilen saniyeye denk gelir. `yatak` türü (su, yağmur, kalabalık) 4. değerdeki süre kadar sürer. Hacim: tek vuruş 0,6-0,9, yatak 0,3-0,6; konuşmanın önüne geçmez.
+- Gerçek görüntünün üstüne o olayda duyulmuş gibi sanılacak insan sesi (çığlık, ağlama, bağırma, `saskinlik`, `kalabalik`) konmaz. Yaralanma ya da ölüm içeren haberde `carpma`, `yikilma` gibi sesler kullanılmaz.
+- Yeni ses sadece CC0 ya da kamu malı kayıtla eklenir: `araclar/efekt/ekle.py`. Freesound'dan otomatik indirme yapılmaz (site izin vermiyor); kaynak archive.org'daki USC arşivi (`Red_Library_*`, `SSE_Library_*`).
+
 ## Olay videosu seçme ölçütü (Atahan'ın geri bildirimi, 27 Aralık 2026; bütün videolar)
 Yayla köpeği videosundan sonra Atahan: "ben hayatımda bu kadar ilgi çekmeyen ve kötü bir video görmedim". O videoda çarpıcı bir an yoktu, görüntü bulanık ve karanlıktı. Gerçek görüntülü bir olay ancak üçü de sağlanıyorsa seçilir:
 1. **Ses kapalıyken durdurur:** ne olduğu görüntüden anlaşılır ve insan sonunu görmek ister.

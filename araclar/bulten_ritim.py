@@ -50,6 +50,7 @@ import haber_video as hv  # noqa: E402  (doğrulama, piyasa, temalar, arka plan 
 import muzik_kutuphane  # noqa: E402
 import muzik_uret  # noqa: E402
 import hareket  # noqa: E402
+import efekt_kutuphane  # noqa: E402  (gerçek ses kayıtları, CC0; yoksa kodlu ses)
 import sahne_sesleri  # noqa: E402  (konu efektleri: tıngırtı, motor, adım, alkış ...)
 try:
     import seslendirme  # noqa: E402  (sadece Gemini TTS; olmazsa sessiz)
@@ -168,6 +169,8 @@ def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
     st = st.astype(np.float64) * (1.0 if klip else 0.68 if konusma else 0.75)   # seslendirme varsa müzik biraz kısık (Atahan, 20 Aralık 2026), ama sıfır değil
     n = st.shape[0]
     fx = np.zeros(n)
+    fxg = np.zeros(n)        # gerçek kayıtlar
+    kac = {}
     duck = np.ones(n)
     rng = np.random.default_rng(zlib.crc32(tohum.encode()))
     kutuphane = {"whoosh": lambda: whoosh(rng), "vurus": lambda: vurus(rng), "tik": lambda: tik(rng),
@@ -176,6 +179,17 @@ def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
     for olay in olaylar:
         zaman, tur, hacim = olay[:3]
         ssure = olay[3] if len(olay) > 3 else None   # isteğe bağlı 4. değer: süreli seslerde uzunluk
+        g = efekt_kutuphane.uret(tur, SR, ssure, kac.get(tur, 0))
+        if g:
+            kac[tur] = kac.get(tur, 0) + 1
+            s, vurus_an = g
+            bas = int(zaman * SR) - vurus_an
+            s = s[max(0, -bas):]
+            bas = max(0, bas)
+            son = min(n, bas + len(s))
+            if son > bas:
+                fxg[bas:son] += s[: son - bas] * hacim
+            continue
         anahtar = (tur, round(ssure, 1) if ssure else None)
         if anahtar not in onbellek:
             if tur in kutuphane:
@@ -208,9 +222,11 @@ def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
                 g[max(0, bas - int(0.1 * SR)):son + int(0.25 * SR)] = 0.32
                 duck = np.minimum(duck, g)
         md = 1.0 if klip else duck[:, None]      # klibin seviyesi konuşmaya göre zaten ayarlı
-        karisim = st * md + fx[:, None] * 0.8 * np.minimum(1.0, duck[:, None] * 1.4) + ko[:, None] * 1.0
+        p = int(.12 * SR)                        # gerçek kayıt konuşurken yumuşakça geri çekilir, basamak duyulmaz
+        gd = np.convolve(np.minimum(1.0, duck * 1.9), np.ones(p) / p, "same")
+        karisim = st * md + (fx * np.minimum(1.0, duck * 1.4) * 0.8 + fxg * gd)[:, None] + ko[:, None] * 1.0
     else:
-        karisim = st * duck[:, None] + fx[:, None] * 0.8
+        karisim = st * duck[:, None] + (fx * 0.8 + fxg)[:, None]
     tepe = np.max(np.abs(karisim)) or 1
     karisim = karisim / max(1.0, tepe / 0.95)
     muzik_uret.yaz(yol, karisim)

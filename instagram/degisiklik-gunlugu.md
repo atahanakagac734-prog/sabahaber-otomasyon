@@ -88,3 +88,7 @@ Geri almak için: bu değişikliğin PR'ını geri al ve üç zamanlanmış gör
 ## 24 Aralık 2026: avatarlı bülten 31 Aralık'a kadar uzatıldı
 Atahan: "Avatar'a devam edelim". 24-31 Aralık arasındaki bütün rutin bültenler avatarlı, 1 Ocak 2027'den itibaren normal 2B.
 Geri almak için: `CLAUDE.md` "Avatarlı bülten" ve `araclar/otomatik-haber.md` 5-0'daki tarihleri geri çek.
+
+## 28 Aralık 2026: gerçek ses efektleri
+Atahan, Fatih videosunun gerçek su sesli örneğinden sonra: "ekle". `araclar/efekt/` (CC0 kayıtlar) ve `araclar/efekt_kutuphane.py` eklendi, `bulten_ritim.ses_yap` önce buraya bakar.
+Geri almak için: `araclar/efekt/katalog.json` dosyasını sil (bütün sesler kodlu hâline döner) ve `CLAUDE.md` "Gerçek ses efektleri" bölümünü çıkar.

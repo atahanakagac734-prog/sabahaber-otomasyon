@@ -1,0 +1,330 @@
+{
+ "adimlar": {
+  "tur": "yatak",
+  "ne": "sert zeminde yürüme",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Footsteps_1 (R10-05-Footsteps on Hard Tile Floor)"
+ },
+ "agac_devrilme": {
+  "tur": "an",
+  "ne": "ağacın devrilip yere çarpması",
+  "vurus": 1.48,
+  "sure": 3.2,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Nature_Rain (R22-33-Tree Falls and Hits Ground)"
+ },
+ "alkis": {
+  "tur": "yatak",
+  "ne": "kalabalık alkış",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Crowds_Applause (R02-05-Large Crowd Applauding)"
+ },
+ "araba_gecis": {
+  "tur": "an",
+  "ne": "yanından geçen araba",
+  "vurus": 0.63,
+  "sure": 3.1,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_VEHICLES (VEHBy_Car by_CS_USC)"
+ },
+ "araba_kornasi": {
+  "tur": "an",
+  "ne": "araba kornası",
+  "vurus": 0.1,
+  "sure": 0.93,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Bells_Horns_Whistles (R12-45-Car Horn Beeps)"
+ },
+ "cam_kirilma": {
+  "tur": "an",
+  "ne": "cam kırılması",
+  "vurus": 0.35,
+  "sure": 1.52,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Crashes (R28-11-Glass Windows Break)"
+ },
+ "carpma": {
+  "tur": "an",
+  "ne": "arabanın çarpması",
+  "vurus": 0.23,
+  "sure": 2.24,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_VEHICLES (VEHCar-CRASH_Heavy short car crash_CS_USC)"
+ },
+ "citirti": {
+  "tur": "yatak",
+  "ne": "küçük ateş çıtırtısı",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Fire (R24-12-Fire Burning)"
+ },
+ "daktilo": {
+  "tur": "yatak",
+  "ne": "daktilo",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Communications (R20-10-Fast Typing on Manual Typewriter)"
+ },
+ "dalga": {
+  "tur": "yatak",
+  "ne": "sahile vuran dalga",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Water_2 (R23-46-Beach Waves)"
+ },
+ "deniz": {
+  "tur": "yatak",
+  "ne": "iskeleye çarpan sakin su",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Water_2 (R23-43-Water Against Wood)"
+ },
+ "fren": {
+  "tur": "an",
+  "ne": "lastik sesi, ani fren",
+  "vurus": 0.49,
+  "sure": 2.55,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Cars_1 (R03-19-Old Auto Tire Skid)"
+ },
+ "gok_gurultusu": {
+  "tur": "an",
+  "ne": "gök gürültüsü",
+  "vurus": 0.56,
+  "sure": 3.07,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Nature_Rain (R30-28-Classic Thunder Clap)"
+ },
+ "helikopter": {
+  "tur": "yatak",
+  "ne": "helikopter",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_AIRCRAFT (AEROHeli_Helicopter fly by_CS_USC)"
+ },
+ "is_makinesi": {
+  "tur": "yatak",
+  "ne": "buldozer, iş makinesi",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_VEHICLES (VEHCnst_Bulldozer_CS_USC)"
+ },
+ "jet": {
+  "tur": "an",
+  "ne": "geçen savaş uçağı",
+  "vurus": 0,
+  "sure": 3.1,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Aircraft_Jets (R03-01-Military Jet Fly By)"
+ },
+ "kalabalik": {
+  "tur": "yatak",
+  "ne": "büyük kalabalık uğultusu",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Crowds_Indoor_1 (R08-10-Large Crowd Murmur)"
+ },
+ "kapi": {
+  "tur": "an",
+  "ne": "kapı kapanması",
+  "vurus": 0.17,
+  "sure": 0.4,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Doors (R09-10-Door Shutting)"
+ },
+ "kapi_calma": {
+  "tur": "an",
+  "ne": "kapı çalma",
+  "vurus": 0.78,
+  "sure": 1.49,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Doors (R09-25-Door Knocks)"
+ },
+ "kaya_dusmesi": {
+  "tur": "yatak",
+  "ne": "heyelan, kayan toprak ve taş",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_NATURAL_DISASTER (NATDAval_Landslide_CS_USC)"
+ },
+ "kopek": {
+  "tur": "an",
+  "ne": "köpek havlaması",
+  "vurus": 0.1,
+  "sure": 0.38,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Animals_Dogs (R01-62-Single Dog Barks)"
+ },
+ "korna": {
+  "tur": "an",
+  "ne": "tren kornası",
+  "vurus": 0,
+  "sure": 3.1,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Trains (R20-24-Diesel Train with Air Horn)"
+ },
+ "madeni_para": {
+  "tur": "an",
+  "ne": "madeni para şıngırtısı",
+  "vurus": 0.22,
+  "sure": 0.56,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Foley_Props_1 (R15-81-Metal Clanking Coins)"
+ },
+ "okul_zili": {
+  "tur": "an",
+  "ne": "elektrikli okul ya da kapı zili",
+  "vurus": 0.6,
+  "sure": 3.1,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_BELLS (BELLDoor_Electric bell; long & short rings; could_CS_USC)"
+ },
+ "roket": {
+  "tur": "yatak",
+  "ne": "roket kalkışı",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_AIRCRAFT (AERORckt_Atlas missile launch_CS_USC)"
+ },
+ "ruzgar": {
+  "tur": "yatak",
+  "ne": "kış rüzgarı",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Nature_Wind (R27-28-Big Cold Winter Wind)"
+ },
+ "saskinlik": {
+  "tur": "an",
+  "ne": "kalabalığın şaşırma sesi",
+  "vurus": 0.26,
+  "sure": 0.54,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Crowds_Indoor_2 (R27-20-Small Crowd Gasps)"
+ },
+ "sel": {
+  "tur": "yatak",
+  "ne": "hızlı akan su, sel, dere",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_WATER (WATRFlow_River rapids_CS_USC)"
+ },
+ "siren": {
+  "tur": "an",
+  "ne": "geçen ambulans ya da polis sireni",
+  "vurus": 0.6,
+  "sure": 3.1,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_VEHICLES (VEHEmrg-EUROPE_European siren by with Doppler effect_CS_USC)"
+ },
+ "su_sicrama": {
+  "tur": "an",
+  "ne": "suya düşen şey, su sıçraması",
+  "vurus": 0.42,
+  "sure": 1.7,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Water_2 (R23-45-Jumping Into Water)"
+ },
+ "suya_atlama": {
+  "tur": "an",
+  "ne": "insanın suya atlaması",
+  "vurus": 0.31,
+  "sure": 1.14,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Water_2 (R23-25-Water Splash)"
+ },
+ "telefon": {
+  "tur": "an",
+  "ne": "eski telefon zili",
+  "vurus": 0.05,
+  "sure": 2.54,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Communications (R04-27-One Single Telephone Ring)"
+ },
+ "tezahurat": {
+  "tur": "yatak",
+  "ne": "stadyumda tezahürat",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Crowds_Sports (R07-27-Sporting Event with Steady Cheers)"
+ },
+ "tren": {
+  "tur": "yatak",
+  "ne": "geçen tren",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Trains (R21-02-Train Cars Roll By)"
+ },
+ "whoosh": {
+  "tur": "an",
+  "ne": "geçiş, savrulma",
+  "vurus": 0.17,
+  "sure": 0.75,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_SWOOSHES (SWSH_Processed swishes)"
+ },
+ "whoosh_2": {
+  "tur": "an",
+  "ne": "geçiş, savrulma",
+  "vurus": 0.17,
+  "sure": 0.75,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_SWOOSHES (SWSH_Processed swishes)"
+ },
+ "whoosh_3": {
+  "tur": "an",
+  "ne": "geçiş, savrulma",
+  "vurus": 0.16,
+  "sure": 0.74,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_SWOOSHES (SWSH_Processed swishes)"
+ },
+ "whoosh_4": {
+  "tur": "an",
+  "ne": "geçiş, savrulma",
+  "vurus": 0.18,
+  "sure": 0.75,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/SSE_Library_SWOOSHES (SWSH_Processed swishes)"
+ },
+ "yagmur": {
+  "tur": "yatak",
+  "ne": "kuvvetli yağmur",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Nature_Rain (R23-32-Rain Downpour)"
+ },
+ "yikilma": {
+  "tur": "an",
+  "ne": "ahşap yapı çökmesi",
+  "vurus": 0.13,
+  "sure": 1.96,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Crashes (R29-04-Crashing Collapse of Wood Building)"
+ },
+ "yuzme": {
+  "tur": "yatak",
+  "ne": "kulaç, suda çırpınma",
+  "vurus": 0,
+  "sure": 14.0,
+  "lisans": "CC0",
+  "kaynak": "https://archive.org/details/Red_Library_Water_2 (R23-24-Person Swimming)"
+ }
+}
