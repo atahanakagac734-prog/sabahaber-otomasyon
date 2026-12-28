@@ -1,0 +1,14 @@
+{
+ "kanca": "Kaldırımda yürürken arkasından tekerlek geldi!",
+ "gonderme": "Yolda hep kulaklıkla yürüyen kardeşine abisi ya da ablası gönderir, çevresine dikkat etsin diye.",
+ "gonderme_cumlesi": "Kulaklıkla yürüyen kardeşine izlet.",
+ "muzik": "disquiet",
+ "haberler": [
+  {
+   "baslik": "Kopan tekerlek öğrenciyi yere serdi",
+   "kategori": "DÜNYA",
+   "detaylar": ["Şili'de arabadan kopan tekerlek iki araca çarptı, sonra kaldırımdaki öğrenciyi yere serdi; ciddi yarası yok."],
+   "kaynak": "BioBioChile, 24 Horas, Emol, FOX 9"
+  }
+ ]
+}

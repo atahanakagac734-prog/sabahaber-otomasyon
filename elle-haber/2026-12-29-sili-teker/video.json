@@ -1,0 +1,29 @@
+{
+ "muzik": "disquiet",
+ "tohum": "sili-teker",
+ "on_bosluk": 1.15,
+ "kapak": 0.9,
+ "kapak_ozel": true,
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Kaldırımda yürürken / arkasından tekerlek geldi!"},
+  {"ad": "s2", "metin": "Şili'de arabadan kopan tekerlek / iki araca çarptı."},
+  {"ad": "s3", "metin": "Sonra kaldırımdaki / öğrenciyi yere serdi."},
+  {"ad": "s4", "metin": "Sürücü tamirciden / yeni çıktığını söyledi.", "ara": 0.2},
+  {"ad": "s5", "metin": "Öğrencinin / ciddi yarası yok.", "ara": 0.2},
+  {"ad": "s6", "metin": "Kulaklıkla yürüyen / kardeşine izlet. / Takip et."}
+ ],
+ "sesler": [
+  [0.0, "adimlar", 0.5, 1.0],
+  [0.75, "whoosh_2", 0.7],
+  ["s1:0", "araba_gecis", 0.5],
+  ["s1:2", "whoosh", 0.45],
+  ["s2:0-0.2", "whoosh_3", 0.3],
+  ["s2:2", "araba_gecis", 0.6],
+  ["s3:0+0.45", "pat", 0.6],
+  ["s3:3", "whoosh_2", 0.65],
+  ["s4:0-0.1", "whoosh_4", 0.4],
+  ["s5:0", "adimlar", 0.45, 1.6],
+  ["s6:0-0.2", "whoosh", 0.3]
+ ]
+}
