@@ -243,6 +243,13 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 - Her bültende adayların en az biri ünlü, eğlence, spor yıldızı ya da viral konulardan aranır (Habertürk magazin, Hürriyet, Milliyet, CNN Türk dahil). Doğrulama ve yasak konu kuralları aynen geçer: söylenti, iddia, özel hayat dedikodusu yok.
 - Eşiği geçen aday yoksa önce arama genişletilir (tek kaynak listesi, magazin ve spor, sonra dünya). Yine yoksa tekli haber modundaki kural uygulanır (doldurma haber yok).
 
+## Toplumun çoğunu ilgilendirmeli (Atahan, 28 Aralık 2026; rutin bülten)
+Atahan, İŞKUR öğrenci programı zammı videosundan sonra: "genel toplum açısından ilgi çekici mi". "Haber toplumun çoğunu ilgilendirmiyorsa elenir, güçlü haber yoksa son 3 güne bakılır" önerisine "tamam" dedi. Gençlik ve işe yarar kurallarıyla çelişirse bu bölüm kazanır.
+- **Sınama:** sokaktaki rastgele insanların çoğu bunu görünce durur mu? Kendisinin ya da ailesinin parasına, gününe dokunuyor ya da herkesin tanıdığı, merak ettiği bir isim ya da olay. Sadece bir programa, mesleğe, okula ya da küçük bir gruba dokunan haber elenir (örnek: yalnız İŞKUR programındaki öğrenciler). Gençlik ve işe yarar videoları da bu sınamadan geçer.
+- **Güçlü haber yoksa son 3 gün:** günün haberlerinde bu sınamayı geçen güçlü aday yoksa son 72 saatin haberleri de adaydır (`haber_topla.py --saat 72 --tek-kaynak 150`). Günde 3 bülten sürer; "atla" kuralı ancak 3 günde de aday yoksa uygulanır.
+- 3 günlük haberde "bugün" denmez; sonradan gelişme ya da geçmiş son tarih kontrol edilir; daha önce paylaşılan haber tekrar edilmez (`instagram/log.md` ve günlüğün son 3 günü).
+- Atahan'ın elle verdiği haberler kapsam dışıdır.
+
 ## Açılış (Atahan, 25 Aralık 2026: "sadece konu değil HOOK HOOK HOOK"; bütün videolar)
 Eski kanca kurallarıyla çelişirse bu bölüm kazanır. Elle haberler dahildir; Atahan açılışı kendisi verdiyse aynen onunki kullanılır.
 - **İlk 1 saniyede üç şey birden:** (1) büyük, hareketli, konuyu tek bakışta anlatan görsel (ilk kare durağan ya da boş olmaz), (2) sessiz izleyenin de okuyacağı dev kanca yazısı, (3) sesin doğrudan kanca ile başlaması.

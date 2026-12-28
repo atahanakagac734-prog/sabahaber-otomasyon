@@ -2,6 +2,10 @@
 
 Atahan'ın isteğiyle yapılan deneme niteliğindeki kural değişiklikleri. Geri almak için "Eski hâli" sütunundaki duruma dön.
 
+## 2026-12-28: Toplumun çoğunu ilgilendirmeli
+- **Neden:** Atahan İŞKUR haberini sordu, öneriye "tamam" dedi.
+- `CLAUDE.md`, `araclar/otomatik-haber.md`: dar gruba dokunan haber elenir; günün güçlü haberi yoksa son 72 saat de aday. Geri alma: `git revert`.
+
 ## 2026-12-25: Açılış (kanca)
 - **Neden:** Atahan: "sadece konu değil HOOK HOOK HOOK".
 - `CLAUDE.md`, `araclar/otomatik-haber.md`: yeni "Açılış" bölümü; açıklamanın ilk satırı kanca. `haftalik_rapor.py` ve `yt_yukle.py` buna uyarlandı. Geri alma: `git revert`.
