@@ -161,3 +161,6 @@
 - 2026-12-28 18:04 | @sabahabertr | Reel otomatik | medya id 18514437433099748 | Araban varsa sigortan bedavaya büyüyor!
 - 2026-12-28 18:04 | @sabahabertr | Story otomatik | medya id 18664142272020450 | Araban varsa sigortan bedavaya büyüyor!
 - 2026-12-28 18:05 | TikTok SabaHaber | TikTok otomatik | publish id 6b327ab1128e65085a8fada3 (buffer) | Araban varsa sigortan bedavaya büyüyor!
+- 2026-12-28 21:31 | @sabahabertr | Reel otomatik | medya id 17952754377365822 | Üniversiteliye İŞKUR zammı geldi!
+- 2026-12-28 21:32 | @sabahabertr | Story otomatik | medya id 18508856407110296 | Üniversiteliye İŞKUR zammı geldi!
+- 2026-12-28 21:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b32ab48fc98c37142452cf2 (buffer) | Üniversiteliye İŞKUR zammı geldi!
