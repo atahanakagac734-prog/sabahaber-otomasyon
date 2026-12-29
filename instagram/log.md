@@ -170,3 +170,6 @@
 - 2026-12-29 10:01 | @sabahabertr | Reel | medya id 17899701837618966 | Kaldırımda yürürken arkasından tekerlek geldi!
 - 2026-12-29 10:02 | @sabahabertr | Story | medya id 17970274797211060 | Kaldırımda yürürken arkasından tekerlek geldi!
 - 2026-12-29 10:03 | TikTok SabaHaber | TikTok | publish id 6b335b2a5a6ad1030a2b98be (buffer) | Kaldırımda yürürken arkasından tekerlek geldi!
+- 2026-12-29 12:30 | @sabahabertr | Reel otomatik | medya id 17935357320179946 | Ronaldo bir Türk'ün adını verdi!
+- 2026-12-29 12:31 | @sabahabertr | Story otomatik | medya id 17963450193325383 | Ronaldo bir Türk'ün adını verdi!
+- 2026-12-29 12:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b337e117cf40506c89001f5 (buffer) | Ronaldo bir Türk'ün adını verdi!
