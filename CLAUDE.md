@@ -33,6 +33,7 @@ Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kad
 ## Onay kuralları
 - Benim bu sohbetteki açık "evet"im olmadan Instagram'da hiçbir şey paylaşma, zamanlama, onaylama, silme veya yanıtlama.
   - Tek istisna: Atahan'ın isteğiyle kurulan otomatik haber paylaşımı (aşağıda "Otomatik haber paylaşımı"). O akışta onay sorulmaz, ama oradaki kontrollerin hepsi geçmeden paylaşım yapılmaz.
+  - Elle haber (Atahan, 29 Aralık 2026: "elle haberde at veya atma diom zaten"): Atahan o haber için ne derse o yapılır. Bir şey demediyse sormadan paylaşılır. Yeni deneme kuralı ("Önce göster, sonra paylaş") aynen geçer.
 - ElevenLabs gibi ücretli servislerde kredi harcamadan önce karakter sayısını ve harcanacak krediyi göster, onay bekle.
 - Vercel'e veya başka bir yere deploy etmeden önce sor.
 - Yeni bir paket veya program kurmadan önce sor.
@@ -117,6 +118,7 @@ Atahan: "Bundan sonra olaya ya da yaşanan bir şeye dair haberlerde video bulab
 ## Her olay haberi videoyla, gerekirse sadece bulanık sansür (Atahan, 27 Aralık 2026 akşamı; bütün videolar)
 Fatih'te denize düşen bebek haberinde Atahan: "abi videoyu kullan", "SAKIN BUNDAN SONRA BENİM SÖZÜNDEN ÇIKMA HER OLAY HABERİNİ VİDEO İLE YAP", "GEREKİRSE BULANIK SANSÜR KULLAN SADECEE". Bu bölüm, görüntüyle ilgili eski kurallarla çelişirse kazanır.
 - Olay haberi gerçek görüntüyle yapılır; görüntü bulunabiliyorsa çizime geçilmez.
+- Elle haberde olayın gerçek görüntüsü bulunamazsa (Atahan, 29 Aralık 2026) sormadan çizimle yapılıp paylaşılır ve görüntünün bulunamadığı ona söylenir. Atahan "atma" ya da "önce göster" dediyse onunki geçerli. Bültende başka habere geçme kuralı aynen kalır.
 - Hassas bir şey görünüyorsa (çocuk, tanınabilir yüz, yara) görüntü bırakılıp çizime dönülmez, o yer bulanıklaştırılır. Kan ve ağır yara da bulanıklaştırılır; ölüm varsa görüntü hiç gösterilmez ("Şiddet, kaza ve yaralanma"). Çocuk hiçbir karede tanınmaz, adı yazılmaz.
 - Doğrulama, "Görüntü: ..." yazısı ve onay kuralları aynen geçer.
 
@@ -147,7 +149,7 @@ Yayla köpeği videosundan sonra Atahan: "ben hayatımda bu kadar ilgi çekmeyen
 1. **Ses kapalıyken durdurur:** ne olduğu görüntüden anlaşılır ve insan sonunu görmek ister.
 2. **İlk saniyede çarpıcı an var:** açılışa konacak hareketli, şaşırtıcı bir kare. Durağan kare, boş kar ya da yol gibi görüntüyle açılmaz, videonun hiçbir yerinde "hiçbir şey görünmeyen" bölüm olmaz.
 3. **Görüntü net:** telefonda konu tek bakışta seçilir; bulanık güvenlik kamerası ve karanlık çekim elenir (halka ya da yazıyla kurtarılmaya çalışılmaz).
-Biri sağlanmıyorsa o olay seçilmez: rutin bültende başka habere geçilir (çizim), elle istenen olay videosunda zayıf video yapılmaz, uygun olay olmadığı Atahan'a yazılır. Görüntü seçmeden önce kareleri büyük boyda açıp bakılır.
+Biri sağlanmıyorsa o olay seçilmez: rutin bültende başka habere geçilir (çizim), elle verilen olayda zayıf görüntü kullanılmaz, çizimle yapılıp paylaşılır ve uygun görüntü olmadığı Atahan'a yazılır (Atahan'dan uygun olay aramamız istendiyse zayıf olay seçilmez, olmadığı yazılır). Görüntü seçmeden önce kareleri büyük boyda açıp bakılır.
 
 ## Kişi tanıtma (Atahan'ın kuralı, 15 Aralık 2026; rutin bülten ve elle haber)
 - Bir haberde bir kişiden bahsedildiğinde, adının altında farklı yazı tipi ve renkte o kişinin en çok neyle tanındığı yazılır (ör. "Warren Buffett" altında "Berkshire Hathaway'in kurucusu, dünyanın en ünlü yatırımcısı"). İzleyici kişiyi tanımıyor olabilir; "Bu adam kim?" diye kaydırıp geçmesin.
@@ -254,17 +256,17 @@ Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iy
 ## Toplumun çoğunu ilgilendirmeli (Atahan, 28 Aralık 2026; rutin bülten)
 Atahan, İŞKUR öğrenci programı zammı videosundan sonra: "genel toplum açısından ilgi çekici mi". "Haber toplumun çoğunu ilgilendirmiyorsa elenir, güçlü haber yoksa son 3 güne bakılır" önerisine "tamam" dedi. Gençlik ve işe yarar kurallarıyla çelişirse bu bölüm kazanır.
 - **Sınama:** sokaktaki rastgele insanların çoğu bunu görünce durur mu? Kendisinin ya da ailesinin parasına, gününe dokunuyor ya da herkesin tanıdığı, merak ettiği bir isim ya da olay. Sadece bir programa, mesleğe, okula ya da küçük bir gruba dokunan haber elenir (örnek: yalnız İŞKUR programındaki öğrenciler). Gençlik ve işe yarar videoları da bu sınamadan geçer.
-- **Güçlü haber yoksa son 3 gün:** günün haberlerinde bu sınamayı geçen güçlü aday yoksa son 72 saatin haberleri de adaydır (`haber_topla.py --saat 72 --tek-kaynak 150`). Günde 3 bülten sürer; "atla" kuralı ancak 3 günde de aday yoksa uygulanır.
+- **Güçlü haber yoksa son 3 gün:** günün haberlerinde bu sınamayı geçen güçlü aday yoksa son 72 saatin haberleri de adaydır (`haber_topla.py --saat 72 --tek-kaynak 150`). Günde 3 bülten hedeflenir. 3 güne bakıldıktan sonra da karar eldeki en iyi haberin gücüne bağlıdır (Atahan, 29 Aralık 2026: "elimizdeki haberin gücüne bağlı"): yeterince ilgi çekiciyse paylaşılır, zayıfsa o bülten atlanır ve Atahan'a söylenir.
 - 3 günlük haberde "bugün" denmez; sonradan gelişme ya da geçmiş son tarih kontrol edilir; daha önce paylaşılan haber tekrar edilmez (`instagram/log.md` ve günlüğün son 3 günü).
 - Atahan'ın elle verdiği haberler kapsam dışıdır.
 
 ## Görüntülü ve şaşırtan olay önce (Atahan, 29 Aralık 2026; rutin bülten; DENEME 30-31 Aralık)
-Atahan: "sen gerçekten ilgi çekecek haber bulamıyorsun". Coordinator'ın "önce görüntülü, şaşırtan olaylar aransın, resmi haber ancak herkesin gününü değiştiriyorsa girsin" önerisine "yap" dedi, ardından "denemelik, 2 gün sonra devam edeyim mi diye sor". Haber seçimiyle ilgili diğer bölümlerle ("Gündem önce", "İlgi eşiği", günlük işe yarar ve gençlik videosu) çelişirse bu bölüm kazanır.
+Atahan: "sen gerçekten ilgi çekecek haber bulamıyorsun". Coordinator'ın "önce görüntülü, şaşırtan olaylar aransın, resmi haber ancak herkesin gününü değiştiriyorsa girsin" önerisine "yap" dedi, ardından "denemelik, 2 gün sonra devam edeyim mi diye sor". Haber seçimiyle ilgili diğer bölümlerle ("Gündem önce", "İlgi eşiği") çelişirse bu bölüm kazanır.
 - **Önce olay:** her bültende ilk olarak gerçek görüntüsü olan, izleyene "bu nasıl olmuş?" dedirten olay aranır. Atahan'ın attıkları örnektir: Bursa'da yayanın refleksi, Şili'de yoldan fırlayan teker, Vietnam'da trenden kurtulan motosikletli. Türkiye'den bulunamazsa dünyadan.
-- **Resmi ve mevzuat haberi** (ehliyet yenileme, gıda etiketi gibi) ancak "Okullar tatil" gibi herkesin gününü değiştiriyorsa girer. İşe yarar ve gençlik videosu günlük zorunluluk değildir; ancak bu eşiği geçerse yapılır.
+- **Resmi ve mevzuat haberi** (ehliyet yenileme, gıda etiketi gibi) ancak "Okullar tatil" gibi herkesin gününü değiştiriyorsa girer. Günde en az 1 işe yarar video kuralı deneme sırasında da sürer (Atahan, 29 Aralık 2026: "bir işe yarar kalsın"); gençlik videosu zorunlu değil, günde en fazla 1.
 - **Aynen geçerli:** günde 3 bülten, "Toplumun çoğunu ilgilendirmeli" (güçlü aday yoksa son 3 gün), "Olay videosu seçme ölçütü", foreshadowing, "Olay haberinde sonuç sonda", görüntü şartları, doğrulama, yasak konular (ölüm, terör, savaş) ve onay kuralları.
 - **Atahan'ın haberleriyle çakışma yok:** sırasındaki (`/mnt/project-files/sira/sira.json`; 30 Aralık 10:00'daki Kazan'da yol çukuru dahil) ya da paylaştığı olay (`instagram/log.md`, `elle-haber/kayit.md`) seçilmez.
-- **Görüntülü olay bulunamazsa** bülten atlanmaz: herkesin ilgisini çekecek en güçlü olay dışı haber yapılır (olay haberi Atahan'a sorulmadan çizimle yapılmaz). Günlüğe "görüntülü olay yok: <neden>" yazılır ve paylaşım bildiriminde Atahan'a da söylenir.
+- **Görüntülü olay bulunamazsa** en güçlü olay dışı habere bakılır; yeterince ilgi çekiciyse paylaşılır, zayıfsa bülten atlanır ve Atahan'a söylenir (Atahan, 29 Aralık 2026). Olay haberi bültende çizimle yapılmaz. Günlüğe "görüntülü olay yok: <neden>" yazılır ve paylaşım bildiriminde Atahan'a da söylenir.
 - **Deneme:** 31 Aralık 22:00'de devam edilip edilmeyeceğini proje sohbetindeki coordinator sorar (ayrıca hatırlatma kurulmaz). Cevap gelene kadar kural sürer, kendiliğinden kapanmaz. Geri almak için: bu bölümü ve `araclar/otomatik-haber.md`'deki aynı başlığı sil.
 
 ## Yurt dışı olayında yer videoda söylenmez (Atahan, 29 Aralık 2026; bütün videolar, elle haberler dahil)
@@ -303,6 +305,7 @@ Atahan (okullar videosundan sonra): "Bundan sonra videolarda ilk başta ve büt�
 - Atahan açılış sözünü ya da anlatım sırasını kendisi verdiyse aynen uygulanır: açılışa söz eklenmez ("Ama nerede?" gibi), sona saklanmasını istediği bilgi önceden söylenmez ve ima edilmez (ör. "Türkiye'de tatil kararı yok" cümlesi). Bir sakınca görülürse video üretilmeden önce bir kez ona söylenir, onun kararı uygulanır.
 
 ## Gençlere dönük günlük video (Atahan'ın kuralı, 20 Aralık 2026; DENEME)
+- **Tanım (Atahan, 29 Aralık 2026: "sadece gençliği kapsayan değil ama onların önemseyeceği haber"):** gençlik videosu yalnız gençleri ilgilendiren haber değil, gençlerin de önemseyeceği genel haberdir. Aşağıdaki konu örnekleri buna göre okunur.
 - Her gün rutin bültenlerden **en fazla 1 video 15-25 yaş kitlesine dönük** olur; hedef günde 1'dir ama konu geniş ilgi görmüyorsa atlanır (22 Aralık 2026, "Gündem önce"). Konular: öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi. Atahan: "her video o kitleye değil, yine her gün en az bir video onlara olacak şekilde ekle". Diğer videolar genel kitleye kalır; tüm videolar bu kitleye çevrilmez.
 - Bu bir denemedir; geri alınabilir. Kayıt: `instagram/degisiklik-gunlugu.md`. Atahan geri almak isterse bu bölümü ve kayıttaki diğer dosya değişikliklerini eski hâline çevir.
 - Doğruluk, kaynak, siyaset ve yasak konu kuralları aynen geçer; konu "büyük oyna" ve "işe yarar" kurallarıyla çelişmez. Genç videosu aynı zamanda işe yarar video olabilir (günlükte iki etiket); o gün en az 1 `[ISE YARAR]` bulunmalıdır. Uygun ve doğrulanmış içerik bulunamazsa uydurulmaz, nedeni günlüğe yazılır.
