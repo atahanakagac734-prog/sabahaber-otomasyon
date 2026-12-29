@@ -173,3 +173,6 @@
 - 2026-12-29 12:30 | @sabahabertr | Reel otomatik | medya id 17935357320179946 | Ronaldo bir Türk'ün adını verdi!
 - 2026-12-29 12:31 | @sabahabertr | Story otomatik | medya id 17963450193325383 | Ronaldo bir Türk'ün adını verdi!
 - 2026-12-29 12:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b337e117cf40506c89001f5 (buffer) | Ronaldo bir Türk'ün adını verdi!
+- 2026-12-29 15:01 | @sabahabertr | Reel | medya id 18105991118414446 | Raylara düşüp bayıldı, tren geliyordu!
+- 2026-12-29 15:02 | @sabahabertr | Story | medya id 18135550327854397 | Raylara düşüp bayıldı, tren geliyordu!
+- 2026-12-29 15:02 | TikTok SabaHaber | TikTok | publish id 6b33a15b0b119a85eac8850d (buffer) | Raylara düşüp bayıldı, tren geliyordu!
