@@ -11,6 +11,16 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 
 **Atahan'ın istediği konu:** `instagram/istek/<YYYY-AA-GG>-<TUR>.md` dosyası varsa o dosyayı oku ve oradaki talimat bu dosyadan önce gelir. Dosyada `PAYLAŞMA` yazıyorsa hiçbir şey üretme ve paylaşma, günlüğe nedenini yaz ve çık.
 
+## Ajan ekibi (Atahan, 29 Aralık 2026; üç bülten; CLAUDE.md aynı başlık)
+`instagram/ajan-ekibi.txt` ilk satırı **ACIK** ise 2-6. adımlar aşağıdaki iş bölümüyle yapılır; bütün seçim, doğrulama, video ve paylaşım kuralları aynen geçer. ACIK değilse bu bölümü yok say. Bu bölüm, ajan açmak için Atahan'ın isteğidir. Her ajan Agent aracıyla (`subagent_type: "general-purpose"`) açılır, ön planda beklenir; görev metni: "`araclar/ajanlar/<rol>.md` dosyasını oku ve uygula" + TUR, tarih, klasör yolu (ve rolün istediği girdi). Aynı ajana devam ederken SendMessage kullan; kullanılamıyorsa aynı görev metniyle yenisini aç.
+1. **Haberci** (`model: "sonnet"`): `adaylar.md` yazar. Aramayı ana oturum tekrar etmez. "Uygun aday yok" derse bu ajan hatası değildir: normal kural geçerli (güçlü haber yoksa bülten atlanır ve Atahan'a söylenir).
+2. **Yazar** (`model: "opus"`; 5-0'daki Opus yardımcısının yerine geçer): `haber.json`, `aciklama.txt`, `rapor.json`, `video.json`, `yonetim.md`. Ardından ana oturum `metin_kontrol.py` çalıştırır.
+3. **Denetçi** (`model: "sonnet"`), 1. tur: görev metnine yalnız klasör yolu ve `rapor.json`'daki kaynak adresleri yazılır. Haberci ve yazarın notları, gerekçeleri, "doğrulanan" alanları verilmez. `DUZELT` ise yazar düzeltir, aynı denetçi bir kez daha bakar. Bilgi hatası kalırsa ya da `RET` ise o haber paylaşılmaz; zaman varsa sıradaki adaya geçilir, yoksa bülten atlanır. Yalnız kanca eleştirisi kaldıysa bülten durmaz.
+4. **Yazar** videoyu üretir. **Denetçi** 2. turda video karelerine ve son metne bakar.
+5. İkisi de geçtiyse: `python3 araclar/denetim.py imzala videolar/otomatik/<klasör> --denetci ajan --yakalanan "<ne düzeltildi ya da yok>"`. İmzasız ya da imzadan sonra değişmiş video `ig_yukle.py --otomatik` ve `buffer_yukle.py --otomatik` tarafından paylaşılmaz.
+6. **Ajan hata verir ya da gecikirse** (haberci 10 dk, yazar metin 10 dk ve video 20 dk, denetçi tur başına 8 dk; ya da saat aralığının bitmesine 20 dk kaldıysa): o işi ana oturum eski yolla yapar, bülten durmaz. **Doğrulama atlanmaz:** denetçi çalışmazsa ana oturum `araclar/ajanlar/denetci.md`'deki iki turu kendisi uygular (kaynakları yeniden açar) ve `--denetci ana-oturum` ile imzalar. Doğrulayamıyorsa paylaşmaz.
+7. Günlük satırına `[EKIP]` ve `Denetçi: <yakaladığı şey ya da "hata yok">; ajan sorunu: <varsa>` ekle. Proje sohbetine giden rapora denetçinin yakaladığını bir cümleyle yaz.
+
 ## 2-0. TEKLİ HABER MODU (Atahan'ın kararı, 17 Aralık 2026; geçici, Atahan değiştirene kadar)
 `instagram/tek-haber.txt` dosyasının ilk satırı **ACIK** ise aşağıdaki "3-4 haber" kuralı yerine şu geçerlidir. Dosya yoksa ya da başka bir şey yazıyorsa bu bölümü yok say, eski format aynen sürer. Dosyayı sadece Atahan'ın isteğiyle değiştir. (Eskiden 16 Aralık'a bağlıydı; artık süresiz değil ama Atahan kapatana kadar açık.)
 - Her bülten (12:30, 18:00, 21:30) **tek, en güçlü haberle** çıkar. `haber.json` ve `rapor.json`'da tam 1 haber olur (araçlar tam 1 haber ister). Video **15-16 sn** (en fazla 18; CLAUDE.md "Kısa ve herkesin izleyebileceği video").

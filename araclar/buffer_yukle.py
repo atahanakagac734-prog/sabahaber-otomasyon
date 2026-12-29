@@ -26,6 +26,7 @@ import time
 import urllib.error
 import urllib.request
 
+import denetim
 from tt_yukle import ENV_DOSYASI, LOG_TUR_OTOMATIK, aciklama_oku, hata, log_yaz, otomatik_kontrol
 
 API = "https://api.buffer.com"
@@ -172,6 +173,9 @@ def komut_yukle(a):
     if not metin:
         hata("Açıklama boş.")
     if a.otomatik:
+        engel = denetim.sorun(a.video)
+        if engel:
+            hata(engel)
         otomatik_kontrol(metin)
     org, kanal = tiktok_kanali(token)
     print(f"Hesap: {kanal.get('name')}\nVideo: {a.video}\nBaşlık: {metin[:200]}")

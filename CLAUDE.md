@@ -357,6 +357,11 @@ YouTube Shorts neredeyse hiç izlenmediği için (53 video, ortanca 2 izlenme) A
 - Raporlar `instagram/rapor/haftalik-<tarih>.md` dosyasına yazılır. ig-viral bu görevde çalışmaz (tarayıcıyla Instagram gezmek gerekir); Atahan isterse laptopta elle kullanılır.
 - Reel başına istatistik için anahtarda `instagram_manage_insights` izni gerekir; yoksa rapor beğeni + yorumla sıralar ve bunu yazar.
 
+## Bülten ajan ekibi (Atahan, 29 Aralık 2026; rutin bülten)
+Atahan bir ajan ekibi istedi ("2. aşama": biri fikir bulur, biri senaryoyu yazar, biri bilgileri doğrular). Üç rutin bültende Haberci (aday ve görüntü), Yazar (Opus; açılış, metin, video) ve Denetçi (yazarın gerekçesini görmeden kaynaktan doğrular) çalışır. Akış: `araclar/otomatik-haber.md` "Ajan ekibi", roller: `araclar/ajanlar/`. Bu kural o ajanlar için Atahan'ın isteğidir.
+- Doğrulanamayan haber paylaşılmaz; ajan çökse de doğrulama ana oturumda yapılır (`araclar/denetim.py` imzası olmadan paylaşım reddedilir).
+- Kapatmak için `instagram/ajan-ekibi.txt` ilk satırı `KAPALI` yapılır (sadece Atahan'ın isteğiyle). Elle haberler bu düzene dahil değildir.
+
 ## Elle haber sırası (Atahan, 28 Aralık 2026: "benim attığım haberleri sıraya koy")
 - Atahan'ın attığı haberler `python3 araclar/sira.py` ile sıraya girer (dosya: `/mnt/project-files/sira/sira.json`). Sırayı tek iş parçacığı ("Kur attığım haberler için sıra sistemi") yazar ve paylaşır; başka oturum yeni haberi ona iletir, kendisi ayrıca paylaşmaz.
 - Sıra geliş sırasıdır. Atahan "öne al", "hemen at" ya da saat derse onunki geçerli.

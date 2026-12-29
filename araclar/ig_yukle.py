@@ -44,6 +44,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import denetim
+
 # Bulutta saat dilimi UTC olur; tarih ve paylaşım saatleri Türkiye saatine göre hesaplanmalı.
 os.environ.setdefault("TZ", "Europe/Istanbul")
 if hasattr(time, "tzset"):
@@ -270,6 +272,9 @@ def otomatik_kontrol(args, aciklama):
             hata("Otomatik paylaşım kapalı (instagram/otomatik.txt içinde ACIK yazmıyor).")
     if not args.video:
         hata("Otomatik modda --video verilmeli.")
+    engel = denetim.sorun(args.video)
+    if engel:
+        hata(engel)
     if not args.rapor or not os.path.isfile(args.rapor):
         hata("Otomatik modda --rapor dosyası gerekli.")
     with open(args.rapor, encoding="utf-8") as f:
