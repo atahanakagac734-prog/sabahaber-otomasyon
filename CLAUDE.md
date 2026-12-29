@@ -14,7 +14,7 @@ Atahan: "EN ÖNEMLİ ŞEY HOOK VE ONU VİDEO BOYUNCA AÇIK TUTABİLMEK". Bir vid
 - Video, olayın en çarpıcı anının yaklaşık 1 saniyesiyle açılır (ör. arabanın adama çarptığı an). Bu 1 saniyede hiçbir şey söylenmez.
 - Sonra görüntü **baştan** oynar ve anlatım başlar. İzleyici ne olacağını görmüştür, nasıl olduğunu anlamak için izler.
 - Açılışta sadece o an gösterilir, sonucu gösterilmez ("Olay haberinde sonuç sonda" aynen geçer).
-- "Açılış" bölümündeki "ses doğrudan kanca ile başlar" kuralı bu taktikte 1 saniye sonra geçerlidir. Ölü, ağır yaralı ve şiddet anı gösterilmez kuralı aynen geçer.
+- "Açılış" bölümündeki "ses doğrudan kanca ile başlar" kuralı bu taktikte 1 saniye sonra geçerlidir. Ölüm ve bulanıklaştırma kuralı ("Şiddet, kaza ve yaralanma") aynen geçer.
 
 ## Kısa ve herkesin izleyebileceği video (Atahan, 27 Aralık 2026; bütün videolar, elle haberler dahil)
 Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kadar izleyebilsin" (öncesinde: "video çok gereksiz uzayabiliyor"). Süreyle ilgili bütün eski kurallarla ("~20 sn ortalama" dahil) çelişirse bu bölüm kazanır.
@@ -111,13 +111,13 @@ Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kad
 Atahan: "Bundan sonra olaya ya da yaşanan bir şeye dair haberlerde video bulabilirsem video kullan." (Okunuşu: video bulunabiliyorsa kullan.)
 - Bir olayı anlatan haberde (kaza olmayan bir kurtarma, hava olayı, gösteri, deneme, spor dışı bir an gibi) çizime geçmeden önce olayın gerçek görüntüsü aranır. Bulunursa yukarıdaki "Videolu haberde gerçek görüntü" düzeniyle yapılır (üstte görüntü, altta avatar; kardan adam örneği). Bulunamazsa ya da indirilemezse bugünkü gibi çizimle yapılır, bülten bunun için gecikmez ya da atlanmaz; günlüğe "görüntü yok: <neden>" yazılır.
 - Görüntünün bu olaya ait olduğu haberin kaynağıyla doğrulanır (yer, tarih, olay). Emin olunmayan görüntü kullanılmaz.
-- O bölümdeki şartlar aynen geçer: orijinal ses alınmaz, ekranda "Görüntü: ..." yazar, açıklamada kimden alındığı belirtilir, video depoya konmaz. Yaralı, ölü, şiddet ve çocuk görüntüsü kullanılmaz. Maç, TV programı, dizi ve film görüntüsü kullanılmaz.
+- O bölümdeki şartlar aynen geçer: orijinal ses alınmaz, ekranda "Görüntü: ..." yazar, açıklamada kimden alındığı belirtilir, video depoya konmaz. Ölüm olan olayın görüntüsü ve çocuk görüntüsü kullanılmaz; şiddet ve yaralanmada bulanık sansür kullanılır ("Şiddet, kaza ve yaralanma"). Maç, TV programı, dizi ve film görüntüsü kullanılmaz.
 - Yeni program ya da paket kurulacaksa önce sorulur.
 
 ## Her olay haberi videoyla, gerekirse sadece bulanık sansür (Atahan, 27 Aralık 2026 akşamı; bütün videolar)
 Fatih'te denize düşen bebek haberinde Atahan: "abi videoyu kullan", "SAKIN BUNDAN SONRA BENİM SÖZÜNDEN ÇIKMA HER OLAY HABERİNİ VİDEO İLE YAP", "GEREKİRSE BULANIK SANSÜR KULLAN SADECEE". Bu bölüm, görüntüyle ilgili eski kurallarla çelişirse kazanır.
 - Olay haberi gerçek görüntüyle yapılır; görüntü bulunabiliyorsa çizime geçilmez.
-- Hassas bir şey görünüyorsa (çocuk, tanınabilir yüz, yara) görüntü bırakılıp çizime dönülmez, o yer bulanıklaştırılır. Ölü, ağır yaralı ve şiddet anı yine gösterilmez (bulanıkla kurtarılmaz, o kare kullanılmaz). Çocuk hiçbir karede tanınmaz, adı yazılmaz.
+- Hassas bir şey görünüyorsa (çocuk, tanınabilir yüz, yara) görüntü bırakılıp çizime dönülmez, o yer bulanıklaştırılır. Kan ve ağır yara da bulanıklaştırılır; ölüm varsa görüntü hiç gösterilmez ("Şiddet, kaza ve yaralanma"). Çocuk hiçbir karede tanınmaz, adı yazılmaz.
 - Doğrulama, "Görüntü: ..." yazısı ve onay kuralları aynen geçer.
 
 ## Müzik: habere uygun, lisanslı gerçek müzik (Atahan, 27 Aralık 2026; bütün videolar, bültenler ve elle haberler)
@@ -133,6 +133,14 @@ Atahan: "bu stok sesleri bırak birtek gerilimlerde yıkılan binada kullandığ
 - Tek istisna: gerilim anlarında (bir şeyin yıkılması, çökmesi gibi) Esenyurt'ta yıkılan bina videosundaki `yikilma` ve `kaya_dusmesi`. Başka amaçla (ör. kar yağışı) kullanılmaz.
 - Yaralanma ya da ölüm içeren haberde yıkılma sesi kullanılmaz; gerçek görüntünün üstüne o olayda duyulmuş sanılacak insan sesi konmaz.
 - Müzik kuralı değişmedi (lisanslı hazır müzik).
+
+## Şiddet, kaza ve yaralanma: bulanık sansür; ölüm varsa görüntü yok (Atahan, 29 Aralık 2026; bütün videolar)
+Atahan: "blur kullan sadece", "ama ölüm varsa gösterme". Şiddet ve yaralanmayla ilgili eski kurallarla çelişirse bu bölüm kazanır.
+- Ölüm olmayan şiddet, kaza ve yaralanma olayları haber olabilir ve gerçek görüntüsü kullanılır. Kare atılmaz; kan ve ağır yara seçilemeyecek kadar güçlü bulanıklaştırılır, baştaki 1 saniyelik kanca ve kapak dahil. Ses efekti ve diğer görüntü kuralları aynen geçer.
+- Yara, kan ve çocukların yüzü her videoda her zaman bulanıktır, kapak ve açılış kancası dahil (Atahan: "yara çocuk yüzü falan blur").
+- Birinin öldüğü olayın görüntüsü hiç gösterilmez, bulanık da olsa (ölüm anı ve ceset dahil). Rutin bülten böyle bir olay yerine başka haber seçer.
+- Bu olaylar yalnız şiddet, kaza ya da yaralanma içerdiği için `rapor.json`'da `hassas_konu` true sayılmaz.
+- Terör, savaş, siyaset, soruşturma/dava/gözaltı ve çocuk kuralları değişmedi.
 
 ## Olay videosu seçme ölçütü (Atahan'ın geri bildirimi, 27 Aralık 2026; bütün videolar)
 Yayla köpeği videosundan sonra Atahan: "ben hayatımda bu kadar ilgi çekmeyen ve kötü bir video görmedim". O videoda çarpıcı bir an yoktu, görüntü bulanık ve karanlıktı. Gerçek görüntülü bir olay ancak üçü de sağlanıyorsa seçilir:
@@ -184,7 +192,7 @@ Bir İngilizce animasyon dersindeki ilkeler kalıcı kural oldu. Hepsi kodla uyg
 - Her haberi en az iki güvenilir kaynakta doğrulamadan senaryoya koyma. Kaynakları senaryonun altına ve açıklamaya yaz ("Kaynak: ...").
 - Doğrulanmamış iddia, söylenti veya "son dakika" abartısı yazma. Emin değilsen "iddia edildi", "açıklandı" gibi kime ait olduğunu belirten ifadeler kullan.
 - Kişileri suçlu gibi gösteren, hakaret veya nefret içeren ifade yazma. Mahkeme kararı olmayan konularda "şüpheli" de.
-- Kazalar, şiddet ve çocuklar içeren görüntüleri kullanma.
+- Çocuk içeren görüntüleri kullanma (olay haberinde çocuk bulanıklaştırılır). Kaza ve şiddet görüntüsü için "Şiddet, kaza ve yaralanma" bölümü geçerlidir.
 
 ## Otomatik haber paylaşımı (@sabahabertr)
 Rutin üç bülten 12:30, 18:00 ve 21:30'da (Türkiye saati) onay beklemeden paylaşılır (onaysız paylaşım: Atahan'ın isteği, 13 Aralık 2026; prime time saatleri: 23 Aralık 2026, önceki saatler 08:30, 13:30, 19:30). Kurallar:
@@ -195,7 +203,7 @@ Rutin üç bülten 12:30, 18:00 ve 21:30'da (Türkiye saati) onay beklemeden pay
 - Haber seçiminde büyük oynanır (Atahan'ın kuralı, 15 Aralık 2026: "çok ilgi çekecek haberler seç, para kazanmamız lazım"): her haber "kaydırmayı durdurur mu, paylaştırır mı, herkesi ilgilendirir mi?" sorusundan geçer. Öncelik: büyük para ve rakamlar, herkesin cebini ve günlük hayatını etkileyenler (zam, maaş, fiyat, vergi, yasak), ünlüler ve büyük markalar, şaşırtıcı ve viral gelişmeler. Sıkıcı protokol ve kurum haberleri seçilmez. Doğrulama ve yasak konu kuralları aynen kalır. Ayrıntı: `araclar/otomatik-haber.md`.
 - Maç haberi her bültende verilmez, sadece derbi, milli maç, Türk takımlarının Avrupa kupası maçları ve final gibi büyük maçlarda verilir (Atahan'ın kuralı, 14 Aralık 2026). Transfer, istifa, rekor gibi maç dışı spor haberleri seçilebilir.
 - Siyasi haber yapılmaz (Atahan'ın kuralı): siyasetçi ziyaretleri, görüşmeleri, açıklamaları, zirveler, seçimler, partiler.
-- Seçilmeyecek diğer konular: son dakika ve sonucu belli olmayan olaylar, iddialar, soruşturma/dava/gözaltı, ölüm ve şiddet, çocuklar, sağlık iddiaları, yatırım yorumu.
+- Seçilmeyecek diğer konular: son dakika ve sonucu belli olmayan olaylar, iddialar, soruşturma/dava/gözaltı, ölüm, terör ve savaş, çocuklar, sağlık iddiaları, yatırım yorumu.
 - Günde en fazla 3 otomatik paylaşım, aralarında en az 2,5 saat; sadece 12:00-13:30, 17:30-19:00 ve 21:00-22:30 arasında.
 - Videolar `araclar\bulten_ritim.py` (Ritim formatı; hata verirse yedek `araclar\haber_video.py`) ile kredi harcamadan, kendi cümlelerimizle ve başkasının görüntüsü kullanılmadan yapılır.
 - Her çalışma `instagram\otomatik-gunluk.md` ve `instagram\otomatik-calisma.log` dosyalarına yazılır; paylaşımlar `instagram\log.md`'ye "Reel otomatik" olarak kaydedilir.
@@ -227,7 +235,7 @@ Atahan artık her gün videolar hakkında not verecek; notlar buraya ve `araclar
 
 ## Gündem önce (Atahan'ın kuralı, 22 Aralık 2026; rutin bülten)
 Atahan: "Daha ilgi çekici haberler bulamıyor musun? ... Gençlere yönelmen iyi ama sadece gençlere yönelik ve sadece onların anlayabileceği şeyler atmaya başlamışsın. Gündemden uzak kalmışsın." Aşağıdaki gençlik ve işe yarar kurallarıyla çelişirse bu bölüm kazanır.
-- Haber seçimine gündemden başlanır: o gün Türkiye'de en çok konuşulan, birçok kaynağın birden verdiği, her yaştan insanı ilgilendiren konular (`haber_topla.py` çıktısının "Olay" listesi, kaynak sayısına göre). Yasak konular (siyaset, ölüm, şiddet, dava/soruşturma vb.) elendikten sonra kalanların en güçlüsü seçilir.
+- Haber seçimine gündemden başlanır: o gün Türkiye'de en çok konuşulan, birçok kaynağın birden verdiği, her yaştan insanı ilgilendiren konular (`haber_topla.py` çıktısının "Olay" listesi, kaynak sayısına göre). Yasak konular (siyaset, ölüm, terör, savaş, dava/soruşturma vb.) elendikten sonra kalanların en güçlüsü seçilir.
 - Günün 3 videosundan en az 2'si geniş kitleye gündem haberidir. Gençlere dönük video günde en fazla 1'dir.
 - Her video, konuyu bilmeyen 50 yaşındaki birinin de anlayacağı dille yazılır: kısaltma ve jargon açılır ya da kullanılmaz. Sadece küçük bir grubun anlayacağı ya da umursayacağı konu seçilmez.
 - **Önce Türkiye, sonra dünya (Atahan, 22 Aralık 2026):** "Olabildiğince Türkiye'den yapmaya çalış. Çok ilgi çekici bir başlık bulamazsan dünya çapında araştır." Sadece Türkiye'den haber yapmak zorunlu değil.
@@ -254,7 +262,7 @@ Atahan, İŞKUR öğrenci programı zammı videosundan sonra: "genel toplum aç�
 Atahan: "sen gerçekten ilgi çekecek haber bulamıyorsun". Coordinator'ın "önce görüntülü, şaşırtan olaylar aransın, resmi haber ancak herkesin gününü değiştiriyorsa girsin" önerisine "yap" dedi, ardından "denemelik, 2 gün sonra devam edeyim mi diye sor". Haber seçimiyle ilgili diğer bölümlerle ("Gündem önce", "İlgi eşiği", günlük işe yarar ve gençlik videosu) çelişirse bu bölüm kazanır.
 - **Önce olay:** her bültende ilk olarak gerçek görüntüsü olan, izleyene "bu nasıl olmuş?" dedirten olay aranır. Atahan'ın attıkları örnektir: Bursa'da yayanın refleksi, Şili'de yoldan fırlayan teker, Vietnam'da trenden kurtulan motosikletli. Türkiye'den bulunamazsa dünyadan.
 - **Resmi ve mevzuat haberi** (ehliyet yenileme, gıda etiketi gibi) ancak "Okullar tatil" gibi herkesin gününü değiştiriyorsa girer. İşe yarar ve gençlik videosu günlük zorunluluk değildir; ancak bu eşiği geçerse yapılır.
-- **Aynen geçerli:** günde 3 bülten, "Toplumun çoğunu ilgilendirmeli" (güçlü aday yoksa son 3 gün), "Olay videosu seçme ölçütü", foreshadowing, "Olay haberinde sonuç sonda", görüntü şartları, doğrulama, yasak konular (ölüm, ağır yaralı, şiddet) ve onay kuralları.
+- **Aynen geçerli:** günde 3 bülten, "Toplumun çoğunu ilgilendirmeli" (güçlü aday yoksa son 3 gün), "Olay videosu seçme ölçütü", foreshadowing, "Olay haberinde sonuç sonda", görüntü şartları, doğrulama, yasak konular (ölüm, terör, savaş) ve onay kuralları.
 - **Atahan'ın haberleriyle çakışma yok:** sırasındaki (`/mnt/project-files/sira/sira.json`; 30 Aralık 10:00'daki Kazan'da yol çukuru dahil) ya da paylaştığı olay (`instagram/log.md`, `elle-haber/kayit.md`) seçilmez.
 - **Görüntülü olay bulunamazsa** bülten atlanmaz: herkesin ilgisini çekecek en güçlü olay dışı haber yapılır (olay haberi Atahan'a sorulmadan çizimle yapılmaz). Günlüğe "görüntülü olay yok: <neden>" yazılır ve paylaşım bildiriminde Atahan'a da söylenir.
 - **Deneme:** 31 Aralık 22:00'de devam edilip edilmeyeceğini proje sohbetindeki coordinator sorar (ayrıca hatırlatma kurulmaz). Cevap gelene kadar kural sürer, kendiliğinden kapanmaz. Geri almak için: bu bölümü ve `araclar/otomatik-haber.md`'deki aynı başlığı sil.

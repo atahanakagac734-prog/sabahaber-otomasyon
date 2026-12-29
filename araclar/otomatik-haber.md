@@ -27,7 +27,7 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 ## Gündem önce (Atahan, 22 Aralık 2026: "gündemden uzak kalmışsın"; CLAUDE.md "Gündem önce")
 Haber seçimi her bültende bu sırayla yapılır; aşağıdaki gençlik ve işe yarar maddeleriyle çelişirse bu bölüm kazanır.
 1. Önce gündemi oku: `python3 araclar/haber_topla.py --saat 14`. "Olay" listesi kaynak sayısına göre sıralıdır; çok kaynakta geçen konu gündemdir.
-2. Listeyi yukarıdan aşağı gez, yasak konuları (siyaset, ölüm, şiddet, dava/soruşturma, sonucu belli olmayan olaylar) ele, kalanlardan en az 3 aday yaz. Büyük gündem konusunun izin verilen bir yüzü varsa onu al (ör. asgari ücrette açıklanan rakam ya da resmi takvim; siyasetçi sözü ve pazarlık iddiası değil).
+2. Listeyi yukarıdan aşağı gez, yasak konuları (siyaset, ölüm, terör, savaş, dava/soruşturma, sonucu belli olmayan olaylar) ele, kalanlardan en az 3 aday yaz. Büyük gündem konusunun izin verilen bir yüzü varsa onu al (ör. asgari ücrette açıklanan rakam ya da resmi takvim; siyasetçi sözü ve pazarlık iddiası değil).
 3. Adayları üç soruyla tart: Bugün insanlar bunu konuşuyor mu? Cebine ya da günlük hayatına dokunuyor mu ya da herkesin bildiği bir isim/marka mı? 17 yaşındaki de 50 yaşındaki de ilk cümlede anlar mı? Üçüne en çok "evet" diyen seçilir.
 4. "Olay" listesinde uygun haber yoksa tek kaynak bölümünden, o da yoksa normal kurallardan devam et.
 5. Günlüğe `Gündem adayları: <haber> (<kaynak sayısı>), ... | seçilen: ... | neden` yaz. Gündemin ilk sıradaki izinli konusunu seçmediysen nedenini de yaz.
@@ -128,7 +128,7 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
 - Son dakika gelişmeleri, sonucu henüz belli olmayan olaylar, iddia ve söylentiler.
 - **Siyasi haberlerin hiçbiri** (Atahan'ın kuralı): cumhurbaşkanı, bakan, milletvekili, parti, Meclis, seçim, miting, diplomasi ve liderler zirvesi haberleri, Türkiye'den ya da dünyadan. Yabancı ülkeden olmak tek başına siyaset değildir: dış ekonomi, kültür, bilim ve spor haberleri serbesttir (22 Aralık 2026). Tarafsız ya da resmi açıklama olsa bile seçme. Resmi kurumların siyasetle ilgisi olmayan duyuruları (hava uyarısı, okul takvimi, ulaşım) olabilir.
 - Soruşturma, dava ve gözaltı haberleri, adı verilen kişilerin suçlandığı haberler.
-- Ölüm, yaralanma, şiddet, terör, savaş ve çocuk içeren olaylar.
+- Ölüm, terör, savaş ve çocuk içeren olaylar. Ölüm olmayan şiddet, kaza ve yaralanma seçilebilir: görüntüde kan ve ağır yara güçlü bulanıklaştırılır, baştaki 1 saniyelik kanca ve kapak dahil; çocukların yüzü de her zaman bulanıktır; ölüm varsa görüntü hiç gösterilmez, başka haber seçilir (CLAUDE.md "Şiddet, kaza ve yaralanma"; Atahan, 29 Aralık 2026). Bu haberlerde `hassas_konu` yalnız bu yüzden true yazılmaz.
 - Sağlık iddiaları, ilaç veya tedavi önerileri.
 - Kur, borsa veya kripto yorumu (resmi karar haberi olabilir, yorum olmaz). Bahis ve iddaa oranları.
 
@@ -268,7 +268,7 @@ Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesin
 
 **Görüntü bulma ve indirme (29 Aralık 2026'da denendi; yeni paket kurma):**
 1. Arama: WebSearch ("son anda kurtuldu kamerada", "o anlar kamerada", dünya için "caught on camera" ve tarih). Haberin tarihini sayfadan doğrula; arama eski olayları da getirir.
-2. Haber sayfasını ver: `python3 araclar/goruntu_indir.py <sayfa>` videoları listeler; `... <sayfa> /tmp/goruntu/kaynak.mp4 [--no N]` indirir ve kare tablosu yazar. Tabloyu Read ile aç (doğru olay, net, ölü/ağır yaralı yok). Video depoya konmaz.
+2. Haber sayfasını ver: `python3 araclar/goruntu_indir.py <sayfa>` videoları listeler; `... <sayfa> /tmp/goruntu/kaynak.mp4 [--no N]` indirir ve kare tablosu yazar. Tabloyu Read ile aç (doğru olay, net, ölüm yok; kan ve ağır yara bulanıklaştırılacak). Video depoya konmaz.
 3. 29 Aralık'ta çalışan siteler: sabah.com.tr/video, tgrthaber.com, ABD yerel TV siteleri. iha.com.tr 403 verdi; www.aa.com.tr zaman aşımı verdi (aa.com.tr açıldı). Video adresi çıkmazsa aynı olayı başka sitede ara; 10 dakikada olmazsa başka olaya geç.
 4. Görüntüyü yayınlayan site doğrulama için tek başına yetmeyebilir; kaynak kuralları (3. bölüm) aynen geçer.
 

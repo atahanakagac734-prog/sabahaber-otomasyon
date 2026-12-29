@@ -104,3 +104,7 @@ Geri almak için: `CLAUDE.md` ve `araclar/otomatik-haber.md` içindeki "Görünt
 ## 29 Aralık 2026: yurt dışı olayında yer videoda söylenmez
 Atahan isteği (Şili teker videosu sonrası). Yer açıklamada yazılır; olay aramasında öncelik Türkiye, yurt dışı serbest.
 Geri almak için: `CLAUDE.md` ve `araclar/otomatik-haber.md` içindeki aynı başlıklı bölümleri sil.
+
+## 29 Aralık 2026: şiddet ve yaralanmada bulanık sansür, ölümde görüntü yok
+Atahan: "blur kullan sadece", "ama ölüm varsa gösterme". Ölüm olmayan şiddet, kaza ve yaralanma haber olabilir, görüntü bulanık sansürle kullanılır. Terör, savaş, siyaset maddeleri değişmedi.
+Geri almak için: bu değişikliğin PR'ını geri al.
