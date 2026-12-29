@@ -66,6 +66,11 @@ Seçimde ilk bu uygulanır; yukarıdaki maddelerle ve 2-0'daki "işe yarar" zoru
 4. Resmi/mevzuat haberi ancak "Okullar tatil" gibi herkesin gününü değiştiriyorsa girer.
 5. Görüntülü olay yoksa bülteni atlama: en güçlü olay dışı haberi yap, günlüğe "görüntülü olay yok: <neden>" yaz, paylaşım bildiriminde de söyle. Günlükte görüntülü olay seçildiyse `[OLAY]` etiketi.
 
+## Yurt dışı olayında yer videoda söylenmez (Atahan, 29 Aralık 2026; CLAUDE.md aynı başlık)
+- Yurt dışındaki olayda ülke ve şehir seslendirmede, ekran yazısında, altyazıda, kancada ve kapakta geçmez; `aciklama.txt`'de açıkça yazılır. Opus yardımcısına bunu görev metninde söyle.
+- Video olayı Türkiye'de olmuş gibi göstermez (Türk bayrağı, Türkiye haritası, "bizde" gibi söz yok).
+- Olay ararken yurt dışına da bak; öncelik olabildiğince Türkiye.
+
 ## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; CLAUDE.md "Bilgi sırası")
 Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
 - Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.

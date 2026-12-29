@@ -100,3 +100,7 @@ Geri almak için: `araclar/efekt/katalog.json` dosyasını sil (bütün sesler k
 ## 29 Aralık 2026: görüntülü ve şaşırtan olay önce (deneme, 30-31 Aralık)
 Atahan: "sen gerçekten ilgi çekecek haber bulamıyorsun", "yap", "denemelik 2 gün sonra devam edeyim mi diye sor". 31 Aralık 22:00'de coordinator sorar; cevap gelene kadar kural sürer.
 Geri almak için: `CLAUDE.md` ve `araclar/otomatik-haber.md` içindeki "Görüntülü ve şaşırtan olay önce" bölümlerini sil.
+
+## 29 Aralık 2026: yurt dışı olayında yer videoda söylenmez
+Atahan isteği (Şili teker videosu sonrası). Yer açıklamada yazılır; olay aramasında öncelik Türkiye, yurt dışı serbest.
+Geri almak için: `CLAUDE.md` ve `araclar/otomatik-haber.md` içindeki aynı başlıklı bölümleri sil.
