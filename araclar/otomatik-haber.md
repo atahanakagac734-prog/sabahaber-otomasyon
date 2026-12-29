@@ -71,12 +71,8 @@ Seçimde ilk bu uygulanır; yukarıdaki maddelerle çelişirse bu kazanır. 2-0'
 - Video olayı Türkiye'de olmuş gibi göstermez (Türk bayrağı, Türkiye haritası, "bizde" gibi söz yok).
 - Olay ararken yurt dışına da bak; öncelik olabildiğince Türkiye.
 
-## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; CLAUDE.md "Bilgi sırası")
-Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
-- Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.
-- Sıra: (1) izleyiciyi ilgilendiren sonuç ya da yapabileceği şey, (2) nasıl ya da ne kadar, (3) arka plan ve ayrıntı, (4) kapanış.
-- Haber bir işletmeyi, kurumu ya da küçük bir grubu ilgilendiriyorsa genel izleyicinin açısından anlatılır. Örnek: "Markete 2 milyon lira ceza" yerine "Şişirilmiş fiyatı şikayet edebilirsin" ile başlanır, ceza sonda gelir.
-- Sıra bitince yönetmen notuna tek satır yazılır: `Sıra: ... > ... > ...`. "Zam kancası" gibi cevabı bilerek geciktiren kalıplar serbesttir, ama cevap hemen sonraki slaytta gelir.
+## Bilgi sırası
+CLAUDE.md "Bilgi sırası" aynen uygulanır; yönetmen notuna `Sıra: ... > ... > ...` satırı yazılır.
 
 ## Olay haberinde sonuç sonda (Atahan, 26 Aralık 2026; CLAUDE.md "Olay haberinde sonuç sonda")
 Sonucu merak edilen olay haberinde (mahsur kalma, kurtarma, kayıp, yarışma, deneme) sıra: kanca > nasıl oldu > gerilim (ne halde kaldılar, kim geldi, ne yapıldı) > sonuç > yorum sorusu > kapanış. Sonuç erken söylenmez, yazılmaz, çizilmez. İzleyicinin işine yarayan bilgi haberlerinde (zam, ödeme, tatil, başvuru, hak) "Bilgi sırası" aynen geçer. Videoyu Opus yardımcısına yaptırırken bu sırayı görev metnine yaz.
@@ -265,7 +261,7 @@ Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesin
 5. 2B çizim zaman alır; paylaşım 12:30, 18:00 ya da 21:30'dan en fazla 40 dakika geç olabilir (araç saat geçtiyse beklemeden paylaşır, izin verilen aralık 13:30, 19:00, 22:30'da biter). Bu süre dolmak üzereyse ya da araç iki düzeltmeden sonra hâlâ hata veriyorsa yedek olarak 5, 5a, 5b, 5c bölümleriyle eski biçimi üret ve günlüğe "2B olmadı: <neden>" yaz.
 6. Günlük satırına `[2B]` etiketi ekle. `sahne.js`, `video.json` ve `yonetim.md`'yi `animasyon/kutuphane/ozel/<kısa_ad>_2b/` klasörüne kopyala ve `KATALOG.md`'ye satır ekle (8. adımdaki kayıt bunları da alır).
 
-**Olay haberinde önce gerçek görüntü (Atahan, 26 Aralık 2026; CLAUDE.md "Olay haberinde önce gerçek görüntü ara"):** olay haberinde 2B çizimden önce olayın doğrulanmış gerçek görüntüsünü ara. Bulursan `animasyon/kutuphane/ozel/kardan_adam_goruntu/` düzeniyle yap (`hazirla.py`, üstte görüntü, altta avatar) ve Opus görev metnine bunu yaz. 10 dakikada bulunamaz ya da indirilemezse çizimle devam et, günlüğe "görüntü yok: <neden>" yaz. Bu durumda aşağıdaki "kendi görüntülerini asla kullanma" satırları olay görüntüsü için geçerli değildir; şartlar CLAUDE.md'deki gibidir.
+**Olay haberinde önce gerçek görüntü (Atahan, 26 Aralık 2026; CLAUDE.md "Videolu haberde gerçek görüntü"):** olay haberinde 2B çizimden önce olayın doğrulanmış gerçek görüntüsünü ara. Bulursan `animasyon/kutuphane/ozel/kardan_adam_goruntu/` düzeniyle yap (`hazirla.py`, üstte görüntü, altta avatar) ve Opus görev metnine bunu yaz. 10 dakikada bulunamaz ya da indirilemezse çizimle devam et, günlüğe "görüntü yok: <neden>" yaz. Bu durumda aşağıdaki "kendi görüntülerini asla kullanma" satırları olay görüntüsü için geçerli değildir; şartlar CLAUDE.md'deki gibidir.
 
 **Görüntü bulma ve indirme (29 Aralık 2026'da denendi; yeni paket kurma):**
 1. Arama: WebSearch ("son anda kurtuldu kamerada", "o anlar kamerada", dünya için "caught on camera" ve tarih). Haberin tarihini sayfadan doğrula; arama eski olayları da getirir.
