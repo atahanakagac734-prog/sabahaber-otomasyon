@@ -97,7 +97,7 @@ Sağlık iddiaları, ilaç ve tedavi önerileri seçilmez (kural). Sadece resmî
 | WHO (who.int) | C | `https://www.who.int/rss-feeds/news-english.xml` (kod listesinde yok) | 200, 83 haber |
 
 ## Hava ve deprem
-Hava uyarısında nerede, ne zaman, kaç km/saat ya da kaç mm ve günlük hayata etkisi kaynakta yazmalı. Deprem haberi ölüm ya da yaralanma içeriyorsa seçilmez; sadece bitmiş, zayiatsız olay ve resmî veriyle.
+Hava uyarısında nerede, ne zaman, kaç km/saat ya da kaç mm ve günlük hayata etkisi kaynakta yazmalı. Deprem haberi ölüm içeriyorsa seçilmez; sadece bitmiş, can kaybı olmayan olay ve resmî veriyle.
 
 | Kaynak | Seviye | Adres | Test |
 |---|---|---|---|
@@ -120,7 +120,7 @@ Hava uyarısında nerede, ne zaman, kaç km/saat ya da kaç mm ve günlük hayat
 | CNN Türk Dünya | B | `https://www.cnnturk.com/feed/rss/dunya/news` | 200, 35 haber |
 | Euronews | B | `https://tr.euronews.com/rss`, İngilizce `https://www.euronews.com/rss` | 200, 50 haber |
 
-Siyasi haberler (liderler, zirveler, seçimler, diplomasi) hiçbir seviyede seçilmez; savaş, ölüm ve şiddet de seçilmez. Dış ülkelerin siyaset dışı haberleri serbesttir; ekonomi yönü istisnası için `otomatik-haber.md` "Gündem önce".
+Siyasi haberler (liderler, zirveler, seçimler, diplomasi) hiçbir seviyede seçilmez; savaş, terör ve ölüm de seçilmez (ölüm olmayan şiddet ve kaza: CLAUDE.md "Şiddet, kaza ve yaralanma"). Dış ülkelerin siyaset dışı haberleri serbesttir; ekonomi yönü istisnası için `otomatik-haber.md` "Gündem önce".
 
 ## Kaynak seçerken kısa kurallar
 1. Önce A seviyesindeki RSS akışlarına bak (`python3 araclar/haber_topla.py`), sonra gerekirse konuya özel adrese git. Genel arama ile kaynak aramak son çaredir.
