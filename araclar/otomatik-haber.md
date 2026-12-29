@@ -58,6 +58,14 @@ Seçimden önce her adaya sorulur; yukarıdaki maddelerle çelişirse bu kazanı
 3. Bülten ancak 3 günde de aday yoksa atlanır.
 4. Günlüğe `Genel ilgi: <kimleri ilgilendiriyor>` yaz.
 
+## Görüntülü ve şaşırtan olay önce (Atahan, 29 Aralık 2026; DENEME 30-31 Aralık; CLAUDE.md aynı başlık)
+Seçimde ilk bu uygulanır; yukarıdaki maddelerle ve 2-0'daki "işe yarar" zorunluluğuyla çelişirse bu kazanır. Atahan cevap verene kadar 31 Aralık'tan sonra da geçerlidir.
+1. Önce görüntülü olay ara: `haber_topla.py` listesi ve arama ile "bu nasıl olmuş?" dedirten, gerçek görüntüsü olan olaylar (örnek: Bursa'da yayanın refleksi, Şili'de fırlayan teker, Vietnam'da trenden kurtulan motosikletli). Önce Türkiye, sonra dünya. Güçlü aday yoksa son 3 gün.
+2. Her aday "Olay videosu seçme ölçütü"nü ve doğrulama kurallarını geçmeli; görüntüyü Atahan'a sormadan çizimle değiştirme, geçmeyen adayda başka olaya geç.
+3. Atahan'ın sırasındaki (`/mnt/project-files/sira/sira.json`, erişilebiliyorsa; 30 Aralık 10:00: Kazan'da yol çukuru) ya da paylaştığı olayı (`instagram/log.md`, `elle-haber/kayit.md`) seçme.
+4. Resmi/mevzuat haberi ancak "Okullar tatil" gibi herkesin gününü değiştiriyorsa girer.
+5. Görüntülü olay yoksa bülteni atlama: en güçlü olay dışı haberi yap, günlüğe "görüntülü olay yok: <neden>" yaz, paylaşım bildiriminde de söyle. Günlükte görüntülü olay seçildiyse `[OLAY]` etiketi.
+
 ## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; CLAUDE.md "Bilgi sırası")
 Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
 - Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.
