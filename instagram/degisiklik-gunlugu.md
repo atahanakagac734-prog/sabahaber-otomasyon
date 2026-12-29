@@ -108,3 +108,7 @@ Geri almak için: `CLAUDE.md` ve `araclar/otomatik-haber.md` içindeki aynı ba�
 ## 29 Aralık 2026: şiddet ve yaralanmada bulanık sansür, ölümde görüntü yok
 Atahan: "blur kullan sadece", "ama ölüm varsa gösterme". Ölüm olmayan şiddet, kaza ve yaralanma haber olabilir, görüntü bulanık sansürle kullanılır. Terör, savaş, siyaset maddeleri değişmedi.
 Geri almak için: bu değişikliğin PR'ını geri al.
+
+## 29 Aralık 2026: dört çelişki Atahan'ın cevabıyla çözüldü
+Elle haberde Atahan ne derse o (demediyse sormadan); olay görüntüsü yoksa elle haber çizimle paylaşılır; bültende karar haberin gücüne bağlı; günde 1 işe yarar kalır, gençlik haberi gençlerin de önemseyeceği genel haber.
+Geri almak için: bu değişikliğin PR'ını geri al.

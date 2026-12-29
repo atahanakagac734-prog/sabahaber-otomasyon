@@ -55,16 +55,16 @@ Aşağıdaki eski kanca kurallarıyla çelişirse bu bölüm kazanır.
 Seçimden önce her adaya sorulur; yukarıdaki maddelerle çelişirse bu kazanır.
 1. Rastgele insanların çoğu bunu görünce durur mu? Sadece bir programa, mesleğe, okula ya da küçük gruba dokunuyorsa elenir (gençlik ve işe yarar videoları dahil).
 2. Günün haberlerinde geçen güçlü aday yoksa: `python3 araclar/haber_topla.py --saat 72 --tek-kaynak 150` ile son 3 güne bak. "Bugün" deme; gelişme ve son tarih kontrol et; `instagram/log.md` ile günlüğün son 3 günündeki haberi tekrar etme.
-3. Bülten ancak 3 günde de aday yoksa atlanır.
+3. Karar eldeki en iyi haberin gücüne bağlıdır (Atahan, 29 Aralık 2026): yeterince ilgi çekiciyse paylaş, zayıfsa bülteni atla, günlüğe ve rapora yaz ki Atahan'a söylensin.
 4. Günlüğe `Genel ilgi: <kimleri ilgilendiriyor>` yaz.
 
 ## Görüntülü ve şaşırtan olay önce (Atahan, 29 Aralık 2026; DENEME 30-31 Aralık; CLAUDE.md aynı başlık)
-Seçimde ilk bu uygulanır; yukarıdaki maddelerle ve 2-0'daki "işe yarar" zorunluluğuyla çelişirse bu kazanır. Atahan cevap verene kadar 31 Aralık'tan sonra da geçerlidir.
+Seçimde ilk bu uygulanır; yukarıdaki maddelerle çelişirse bu kazanır. 2-0'daki günde en az 1 işe yarar video kuralı deneme sırasında da sürer. Atahan cevap verene kadar 31 Aralık'tan sonra da geçerlidir.
 1. Önce görüntülü olay ara: `haber_topla.py` listesi ve arama ile "bu nasıl olmuş?" dedirten, gerçek görüntüsü olan olaylar (örnek: Bursa'da yayanın refleksi, Şili'de fırlayan teker, Vietnam'da trenden kurtulan motosikletli). Önce Türkiye, sonra dünya. Güçlü aday yoksa son 3 gün.
 2. Her aday "Olay videosu seçme ölçütü"nü ve doğrulama kurallarını geçmeli; görüntüyü Atahan'a sormadan çizimle değiştirme, geçmeyen adayda başka olaya geç.
 3. Atahan'ın sırasındaki (`/mnt/project-files/sira/sira.json`, erişilebiliyorsa; 30 Aralık 10:00: Kazan'da yol çukuru) ya da paylaştığı olayı (`instagram/log.md`, `elle-haber/kayit.md`) seçme.
 4. Resmi/mevzuat haberi ancak "Okullar tatil" gibi herkesin gününü değiştiriyorsa girer.
-5. Görüntülü olay yoksa bülteni atlama: en güçlü olay dışı haberi yap, günlüğe "görüntülü olay yok: <neden>" yaz, paylaşım bildiriminde de söyle. Günlükte görüntülü olay seçildiyse `[OLAY]` etiketi.
+5. Görüntülü olay yoksa en güçlü olay dışı habere bak: yeterince ilgi çekiciyse paylaş, zayıfsa bülteni atla ve rapora yaz. Günlüğe "görüntülü olay yok: <neden>" yaz, paylaşım bildiriminde de söyle. Günlükte görüntülü olay seçildiyse `[OLAY]` etiketi.
 
 ## Yurt dışı olayında yer videoda söylenmez (Atahan, 29 Aralık 2026; CLAUDE.md aynı başlık)
 - Yurt dışındaki olayda ülke ve şehir seslendirmede, ekran yazısında, altyazıda, kancada ve kapakta geçmez; `aciklama.txt`'de açıkça yazılır. Opus yardımcısına bunu görev metninde söyle.
@@ -87,6 +87,7 @@ Sonucu merak edilen olay haberinde (mahsur kalma, kurtarma, kayıp, yarışma, d
 - `metin_kontrol.py --haber` bunları denetler; `video.json` yazıldıktan sonra, paylaşmadan önce bir kez daha çalıştır. Opus yardımcısının görev metnine gönderme cümlesini aynen yaz. Günlüğe `Gönderme: ...` ekle.
 
 ## Gençlere dönük günlük video (Atahan, 20 Aralık 2026; DENEME; CLAUDE.md "Gençlere dönük günlük video")
+- Tanım (Atahan, 29 Aralık 2026): yalnız gençleri ilgilendiren haber değil, gençlerin de önemseyeceği genel haber.
 - Her gün üç bültenden **en fazla biri 15-25 yaş kitlesine dönük** olur (hedef 1; konu herkesin anlayacağı ve ilgi duyacağı gibi değilse atla): öğrenci indirimi, burs, KYK, staj, kira, telefon/internet faturası, sınav takvimi gibi konular. Diğer bültenler genel kitleye kalır; her videoyu gençlere çevirme.
 - Günlüğün son satırlarına bak: o gün `[GENC]` varsa bu bültende gençlik konusu seçme. Yoksa telafi zorunlu değil; sadece gündemde güçlü ve herkesin anlayacağı bir gençlik konusu varsa seç. `[ISE YARAR]` ile aynı video olabilir (iki etiket yaz).
 - Doğrulama, kaynak, `Kaynak:` satırı, yasak konular ve siyaset kuralları aynen geçer; doğrulanmış içerik yoksa uydurma, nedenini günlüğe yaz. Günlükte `[GENC]` etiketi.
