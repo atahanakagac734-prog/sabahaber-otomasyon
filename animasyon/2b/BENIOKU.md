@@ -49,7 +49,7 @@ FIGUR.gec(a,b,k)                                        // iki duruş arası ge�
 
 ## video.json
 - `seslendirme`: `ad`, `bas` (saniye), `metin`, `heyecan`. İlki `kanca` ve 0.1. saniyede; sonuncusu `kapanis`. Sadece başlıklar okunur, alt cümle okunmaz.
-- `sesler`: `[saniye, "ad", hacim, süre]`; önce gerçek kayıtlar (`python3 araclar/efekt_kutuphane.py`, kural: CLAUDE.md "Gerçek ses efektleri"), orada yoksa kodlu adlar `araclar/sahne_sesleri.py` içinde, ayrıca `whoosh`, `vurus`, `tik`, `zil`.
+- `sesler`: `[saniye, "ad", hacim, süre]`; kodla yazılan sesler (CLAUDE.md "Ses efektleri"; stoktan sadece gerilim anında `yikilma`, `kaya_dusmesi`): `araclar/sahne_sesleri.py` içinde, ayrıca `whoosh`, `vurus`, `tik`, `zil`.
 - `muzik`: haberin havası: `gerilim`, `huzun`, `merak`, `bilgi`, `neseli`, `enerji` (CLAUDE.md "Müzik"). Aracın yazdığı atıf satırı açıklamaya eklenir. `kapak_sn`: kapağın alınacağı an.
 
 ## Kalite ölçüsü

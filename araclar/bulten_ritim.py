@@ -190,6 +190,9 @@ def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
             if son > bas:
                 fxg[bas:son] += s[: son - bas] * hacim
             continue
+        tur = efekt_kutuphane.KODLU_KARSILIK.get(tur, tur)
+        if tur not in kutuphane and tur not in sahne_sesleri.SESLER:
+            continue                                  # kodda karşılığı yok: stok kayıt da kullanılmaz
         anahtar = (tur, round(ssure, 1) if ssure else None)
         if anahtar not in onbellek:
             if tur in kutuphane:
