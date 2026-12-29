@@ -3,7 +3,7 @@ Fikir: foreshadowing hook. İlk 1,05 sn konuşmasız: araba dikilip çukura kaya
 Biçim: üstte gerçek görüntü (TRT Haber paylaşımı), altta sunucu. Kapak yazısı sadece kapakta (`kapak_ozel`).
 Gönderme: Arabasını gözü gibi koruyan babasına çocuğu gönderir, tepkisini görmek için.
 Kanca adayları: "Arabanın altındaki yol çöktü!" (seçildi: herkesin bindiği araba + korkulan olay, 4 kelime) | "Araba bir anda yok oldu!" (sonucu erken verir) | "Yol arabayı yuttu!" (TRT'nin deyimine yakın) | "Bu araba birazdan kaybolacak!" (ani çarpıcılık zayıf) | "Caddede dev çukur açıldı!" (kural dili, elendi)
-Sıra: dikilen araba > yol çöktü > Kazan, dev çukur > burnu, sonra tamamı > ters döndü, peki sürücü > çıkarıldı, yaralanan yok > baban ne derdi ve takip.
+Sıra: dikilen araba > yol çöktü > caddede dev çukur (yer videoda söylenmez, açıklamada yazar: Atahan, 29 Aralık) > burnu, sonra tamamı > ters döndü, peki sürücü > çıkarıldı, yaralanan yok > baban ne derdi ve takip.
 Hareket: ilk iki cümlede kadraj camdan tekerleğin arkasındaki çukura iner; düşüş 2-3 kat ağır çekim (ara kareler kodla), "burnu" ve "tamamı" sözleri görüntüdeki ana denk gelir. Son cümle açılış karesinde biter (döngü).
 Işık: üstte künye, altta yazı için koyu geçiş; çukurun içi biraz aydınlatıldı.
 Ses: müzik merak (I Can Feel it Coming), kayan toprak, çökme, ağır düşme, kış rüzgarı. İnsan sesi ve orijinal ses yok.

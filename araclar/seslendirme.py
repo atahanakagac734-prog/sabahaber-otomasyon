@@ -40,6 +40,8 @@ HIZ_TABAN = 1.15              # kanca her zaman en az bu kadar hızlı okunur (A
 YONERGE = ("Say in Turkish like an excited, high-energy news presenter. Start with a high, punchy, "
            "enthusiastic tone right from the first word, then keep a fast, lively, upbeat pace. "
            "No added words, read exactly this text: ")
+# Açılış cümlesi (Atahan, 29 Aralık 2026, numaralı örneklerden 3'ü seçti: "girişleri bunla devam et")
+GIRIS_MODELI = "gemini-3.1-flash-tts-preview"      # ses SES_ADI (Charon), yönerge YONERGE, hız HIZ_TABAN
 SR = 44100
 ONBELLEK = os.path.join(os.environ.get("TMPDIR", "/tmp"), "sabahaber-tts-onbellek")
 
@@ -212,13 +214,35 @@ def _google_parcalari(parcalar, klasor, ses):
     return sonuc
 
 
+def _giris_sesi(sonuc, ad, metin, ses):
+    """İlk parçayı GIRIS_MODELI ile yeniden okur. Olmazsa öteki ses kalır ve UYARI yazılır."""
+    try:
+        os.makedirs(ONBELLEK, exist_ok=True)
+        kimlik = hashlib.sha1(f"{GIRIS_MODELI}|{ses}|{YONERGE}|{metin}".encode()).hexdigest()[:16]
+        onb = os.path.join(ONBELLEK, f"giris-{kimlik}.ham")
+        if os.path.isfile(onb):
+            ham = open(onb, "rb").read()
+        else:
+            ham = _gemini(metin, ses, GIRIS_MODELI, yonerge=YONERGE)
+            if _cok_uzun(ham, metin):
+                raise RuntimeError("yönergeyi de okudu")
+            open(onb, "wb").write(ham)
+        yol = sonuc[ad][0]
+        sonuc[ad] = (yol, _wav_yap(ham, yol))
+        print(f"Giriş sesi: {GIRIS_MODELI} ({ses}).")
+    except Exception as e:   # noqa: BLE001 - video durmasın
+        print(f"UYARI: giriş sesi okunamadı, giriş diğer sesle çıktı (paylaşım mesajında söyle): {e}", file=sys.stderr)
+
+
 def parcalari_uret(parcalar, klasor, ses=None, yonergeler=None):
     """parcalar: {ad: metin}. Önce Google Chirp 3 HD, olmazsa Gemini; ikisi de olmazsa None (sessiz video).
     Dönüş: {ad: (wav_yolu, saniye)} ya da None."""
     ses = ses or os.environ.get("TTS_SES") or SES_ADI
     os.makedirs(klasor, exist_ok=True)
     sonuc = _google_parcalari(parcalar, klasor, ses)
+    ilk = next(iter(parcalar))
     if sonuc:
+        _giris_sesi(sonuc, ilk, parcalar[ilk], ses)
         return sonuc
     durum = {"model": 0}
     sonuc = {}
@@ -228,6 +252,7 @@ def parcalari_uret(parcalar, klasor, ses=None, yonergeler=None):
             yol = os.path.join(klasor, f"ses-{ad}.wav")
             sonuc[ad] = (yol, _wav_yap(ham, yol))
         print(f"Seslendirme: Gemini ({ses}), {len(sonuc)} parça.")
+        _giris_sesi(sonuc, ilk, parcalar[ilk], ses)
         return sonuc
     except Exception as e:   # noqa: BLE001 - bülten durmasın
         print(f"Seslendirme yok, sessiz (müzik + efekt) video yapılacak: {type(e).__name__}: {e}", file=sys.stderr)
