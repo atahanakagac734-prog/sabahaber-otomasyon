@@ -112,3 +112,7 @@ Geri almak için: bu değişikliğin PR'ını geri al.
 ## 29 Aralık 2026: dört çelişki Atahan'ın cevabıyla çözüldü
 Elle haberde Atahan ne derse o (demediyse sormadan); olay görüntüsü yoksa elle haber çizimle paylaşılır; bültende karar haberin gücüne bağlı; günde 1 işe yarar kalır, gençlik haberi gençlerin de önemseyeceği genel haber.
 Geri almak için: bu değişikliğin PR'ını geri al.
+
+## 29 Aralık 2026: kural temizliği
+Atahan: "sil ama yanlış yerleri silme sakın". Eski video biçimi anlatımı (yedek biçim olarak kısaldı), Opus 5.5 notu, 25 Aralık özel bölümü ve olmayan Windows dosyaları silindi; görüntü, ses, kanca, yazı süresi, animasyon tekrarları birleşti. Kod ve şablonlara dokunulmadı.
+Geri almak için: bu değişikliğin PR'ını geri al.
