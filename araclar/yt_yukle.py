@@ -42,6 +42,8 @@ import urllib.parse
 import urllib.request
 import webbrowser
 
+import denetim
+
 os.environ.setdefault("TZ", "Europe/Istanbul")
 if hasattr(time, "tzset"):
     time.tzset()
@@ -384,6 +386,9 @@ def yukle(args):
     baslik = baslik_yap(aciklama, args.haber, args.baslik)
 
     if args.otomatik:
+        engel = denetim.sorun(args.video)
+        if engel:
+            hata(engel)
         otomatik_kontrol(aciklama)
     print("YouTube Shorts özeti")
     print(f"  Başlık : {baslik}")
