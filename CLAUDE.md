@@ -258,6 +258,12 @@ Atahan: "sen gerçekten ilgi çekecek haber bulamıyorsun". Coordinator'ın "ön
 - **Görüntülü olay bulunamazsa** bülten atlanmaz: herkesin ilgisini çekecek en güçlü olay dışı haber yapılır (olay haberi Atahan'a sorulmadan çizimle yapılmaz). Günlüğe "görüntülü olay yok: <neden>" yazılır ve paylaşım bildiriminde Atahan'a da söylenir.
 - **Deneme:** 31 Aralık 22:00'de devam edilip edilmeyeceğini proje sohbetindeki coordinator sorar (ayrıca hatırlatma kurulmaz). Cevap gelene kadar kural sürer, kendiliğinden kapanmaz. Geri almak için: bu bölümü ve `araclar/otomatik-haber.md`'deki aynı başlığı sil.
 
+## Yurt dışı olayında yer videoda söylenmez (Atahan, 29 Aralık 2026; bütün videolar, elle haberler dahil)
+Atahan (Şili teker videosu için): "bundan sonra böyle yurtdışında olan olay haberlerinin yerini videoda değil açıklamada söle" ve "olay haberlerini sadece türkiye bazında araltırma ama olabildiğine türkiye yap". Yer söylemeyi isteyen diğer kurallarla (Açılış, Bilgi sırası, kanca kalıpları) çelişirse bu bölüm kazanır.
+- Yurt dışındaki olay haberinde ülke ve şehir videoda geçmez: seslendirme, ekran yazısı, altyazı, kanca, kapak. Yer açıklamada açıkça yazılır. "Görüntü: ..." yazısı aynen kalır; içinde yer adı olmaz.
+- Video olayın Türkiye'de olduğunu ima etmez: Türk bayrağı, Türkiye haritası, Türkçe tabela gibi çizim ve "bizde", "İstanbul'da gibi" türü söz kullanılmaz.
+- Olay aramasında yurt dışına da bakılır, ama öncelik olabildiğince Türkiye'deki olaylardadır.
+
 ## Açılış (Atahan, 25 Aralık 2026: "sadece konu değil HOOK HOOK HOOK"; bütün videolar)
 Eski kanca kurallarıyla çelişirse bu bölüm kazanır. Elle haberler dahildir; Atahan açılışı kendisi verdiyse aynen onunki kullanılır.
 - **İlk 1 saniyede üç şey birden:** (1) büyük, hareketli, konuyu tek bakışta anlatan görsel (ilk kare durağan ya da boş olmaz), (2) sessiz izleyenin de okuyacağı dev kanca yazısı, (3) sesin doğrudan kanca ile başlaması.
