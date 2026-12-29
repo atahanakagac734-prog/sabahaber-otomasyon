@@ -261,6 +261,12 @@ Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesin
 
 **Olay haberinde önce gerçek görüntü (Atahan, 26 Aralık 2026; CLAUDE.md "Olay haberinde önce gerçek görüntü ara"):** olay haberinde 2B çizimden önce olayın doğrulanmış gerçek görüntüsünü ara. Bulursan `animasyon/kutuphane/ozel/kardan_adam_goruntu/` düzeniyle yap (`hazirla.py`, üstte görüntü, altta avatar) ve Opus görev metnine bunu yaz. 10 dakikada bulunamaz ya da indirilemezse çizimle devam et, günlüğe "görüntü yok: <neden>" yaz. Bu durumda aşağıdaki "kendi görüntülerini asla kullanma" satırları olay görüntüsü için geçerli değildir; şartlar CLAUDE.md'deki gibidir.
 
+**Görüntü bulma ve indirme (29 Aralık 2026'da denendi; yeni paket kurma):**
+1. Arama: WebSearch ("son anda kurtuldu kamerada", "o anlar kamerada", dünya için "caught on camera" ve tarih). Haberin tarihini sayfadan doğrula; arama eski olayları da getirir.
+2. Haber sayfasını ver: `python3 araclar/goruntu_indir.py <sayfa>` videoları listeler; `... <sayfa> /tmp/goruntu/kaynak.mp4 [--no N]` indirir ve kare tablosu yazar. Tabloyu Read ile aç (doğru olay, net, ölü/ağır yaralı yok). Video depoya konmaz.
+3. 29 Aralık'ta çalışan siteler: sabah.com.tr/video, tgrthaber.com, ABD yerel TV siteleri. iha.com.tr 403 verdi; www.aa.com.tr zaman aşımı verdi (aa.com.tr açıldı). Video adresi çıkmazsa aynı olayı başka sitede ara; 10 dakikada olmazsa başka olaya geç.
+4. Görüntüyü yayınlayan site doğrulama için tek başına yetmeyebilir; kaynak kuralları (3. bölüm) aynen geçer.
+
 ## 5. Arka plan görüntüsü (Pixabay video ya da telifsiz fotoğraf)
 - Haber kanallarının, TV'lerin, ajansların veya sitelerin kendi görüntülerini ve fotoğraflarını **asla** indirme veya kullanma. Görsel sadece aşağıdaki iki araçla alınır; Higgsfield gibi kredi harcayan üretim araçları **asla** kullanılmaz.
 - Her haber için konuyu genel olarak anlatan, İngilizce kısa bir arama yaz (ör. maç için "football stadium night", sel için "heavy rain street", kar için "snowfall city") ve önce video dene:
