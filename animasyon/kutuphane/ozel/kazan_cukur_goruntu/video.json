@@ -7,7 +7,7 @@
  "son_bosluk": 0.2,
  "seslendirme": [
   {"ad": "s1", "metin": "Arabanın altındaki / yol çöktü!"},
-  {"ad": "s2", "metin": "Rusya'nın Kazan kentinde / dev çukur açıldı."},
+  {"ad": "s2", "metin": "Caddede / dev çukur açıldı."},
   {"ad": "s3", "metin": "Önce burnu gitti, / sonra tamamı kayboldu."},
   {"ad": "s4", "metin": "Dipte ters döndü. / Peki ya sürücü?", "ara": 0.15},
   {"ad": "s5", "metin": "Çevredekiler çıkardı, / yaralanan yok.", "ara": 0.1},
@@ -18,7 +18,7 @@
   [0.95, "whoosh_2", 0.5],
   ["s1:2", "yikilma", 0.45],
   ["s2:0-0.2", "ruzgar", 0.35, 2.6],
-  ["s2:3", "kaya_dusmesi", 0.4, 1.6],
+  ["s2:1", "kaya_dusmesi", 0.4, 1.6],
   ["s3:0", "kaya_dusmesi", 0.55, 2.4],
   ["s3:4", "agac_devrilme", 0.6],
   ["s4:0-0.15", "whoosh_3", 0.4],
