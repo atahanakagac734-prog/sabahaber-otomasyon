@@ -1,0 +1,36 @@
+{
+ "muzik": "bilgi",
+ "tohum": "muzlu-biskuvi-avatar",
+ "kapak": "s1:4+0.2",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Yediğin bisküvi gerçekten muzlu mu?"},
+  {"ad": "s2", "metin": "{1|Bir} Ocak'tan itibaren, / {binde 1|binde bir} muz tozlu bisküviye / {'muzlu'|muzlu} yazılamayacak."},
+  {"ad": "s3", "metin": "Paketinde / {'muz|muz} {aromalı'|aromalı} yazacak."},
+  {"ad": "s4", "metin": "Margarin de / tereyağı gibi satılamayacak."},
+  {"ad": "s5", "metin": "Muzlu bisküvi seven arkadaşın / bunu biliyor mu?"},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  [0.05, "vurus", 0.6],
+  ["s1:3", "pop", 0.45],
+  ["s1:4", "ping", 0.45],
+  ["s2:0-0.2", "whoosh", 0.45],
+  ["s2:1", "kagit", 0.6],
+  ["s2:3-0.45", "flap", 0.55],
+  ["s2:3", "ping", 0.5],
+  ["s2:7-0.3", "flap", 0.5],
+  ["s2:8", "cizik", 0.65],
+  ["s2:8+0.18", "cizik", 0.65],
+  ["s3:0", "kagit", 0.6],
+  ["s3:1", "damga", 0.75],
+  ["s3:3", "zil", 0.4],
+  ["s4:0-0.35", "whoosh", 0.5],
+  ["s4:2", "tink", 0.45],
+  ["s4:4", "flap", 0.6],
+  ["s4:4+0.4", "pat", 0.6],
+  ["s5:0-0.35", "whoosh", 0.5],
+  ["s5:5", "pop", 0.5],
+  ["s6:0-0.3", "whoosh", 0.5]
+ ]
+}
