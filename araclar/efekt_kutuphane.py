@@ -40,10 +40,19 @@ def _dongu(x, n, sr):
     return y[:n].copy()
 
 
+# Atahan, 29 Aralık 2026: hazır (stok) efektler bırakıldı, kodla yazılanlar kullanılır. Tek istisna gerilim
+# anlarında Esenyurt'ta yıkılan bina videosundaki çökme/gürleme sesleri.
+ACIK = {"yikilma", "kaya_dusmesi"}
+# Kütüphanede adı olup kodda karşılığı olmayan sesler; None = o an sessiz kalır.
+KODLU_KARSILIK = {"whoosh_2": "whoosh", "whoosh_3": "whoosh", "whoosh_4": "whoosh", "okul_zili": "zil",
+                  "kapi_calma": "kapi", "gok_gurultusu": "gurleme", "tezahurat": "alkis", "sel": "dalga",
+                  "deniz": "dalga", "araba_kornasi": "korna", "adimlar": "adim", "araba_gecis": "motor"}
+
+
 def uret(ad, sr, sure=None, sira=0):
-    """(ses, vuruş örneği) ya da kütüphanede yoksa None. sira: aynı ses tekrar edince çeşitleri (whoosh, whoosh_2...) sırayla gelir."""
+    """(ses, vuruş örneği) ya da None (kodlu ses kullanılacak). sira: aynı ses tekrar edince çeşitleri (whoosh, whoosh_2...) sırayla gelir."""
     k = katalog()
-    if ad not in k:
+    if ad not in ACIK or ad not in k:
         return None
     cesit = [ad] + sorted(a for a in k if a.startswith(ad + "_") and a[len(ad) + 1:].isdigit())
     ad = cesit[sira % len(cesit)]

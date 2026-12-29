@@ -127,13 +127,12 @@ Atahan kodla üretilen müziğe "kötü müzik" dedi, hazır lisanslı müzikle 
 - Atıf zorunlu: araç çıktı klasörüne `muzik-atif.txt` yazar ve "AÇIKLAMAYA EKLE" der; o satır açıklamada `Kaynak:` satırının altına aynen eklenir. `metin_kontrol.py` yoksa `HATA` verir (video üretildikten sonra yeniden çalıştır).
 - Yeni parça sadece ticari kullanıma ve değişikliğe açık lisansla (CC0, CC BY) ve indirmeden önce Atahan'a sorularak eklenir: `araclar/muzik/ekle.py`. Popüler şarkı, dizi/film müziği kullanılmaz.
 
-## Gerçek ses efektleri (Atahan, 28 Aralık 2026: "ekle"; bütün videolar, bültenler ve elle haberler)
-Fatih videosunun gerçek su sesli örneğinden sonra. "Ses efektleri kodla sentezlenir" diyen eski kurallarla çelişirse bu bölüm kazanır.
-- Kütüphane `araclar/efekt/` (`katalog.json`, hepsi CC0, açıklamaya atıf gerekmez), liste: `python3 araclar/efekt_kutuphane.py`. `video.json`'da `"sesler"` içine adı yazılır; kütüphanede olmayan adlar eskisi gibi kodlu sesle çalar.
-- Her videoda haberin kendi sesi olur: görüntüde ya da çizimde ne oluyorsa onun sesi, olduğu anda (su, yağmur, araba, ağaç, tezahürat). Sadece `whoosh`, `pat`, `pop` ile yetinilmez; uyan gerçek ses yoksa kodlu ses kullanılır, uymayan ses zorla konmaz.
-- `an` türü ses en güçlü anında verilen saniyeye denk gelir. `yatak` türü (su, yağmur, kalabalık) 4. değerdeki süre kadar sürer. Hacim: tek vuruş 0,6-0,9, yatak 0,3-0,6; konuşmanın önüne geçmez.
-- Gerçek görüntünün üstüne o olayda duyulmuş gibi sanılacak insan sesi (çığlık, ağlama, bağırma, `saskinlik`, `kalabalik`) konmaz. Yaralanma ya da ölüm içeren haberde `carpma`, `yikilma` gibi sesler kullanılmaz.
-- Yeni ses sadece CC0 ya da kamu malı kayıtla eklenir: `araclar/efekt/ekle.py`. Freesound'dan otomatik indirme yapılmaz (site izin vermiyor); kaynak archive.org'daki USC arşivi (`Red_Library_*`, `SSE_Library_*`).
+## Ses efektleri: kodla yazılanlar (Atahan, 29 Aralık 2026; bütün videolar, bültenler ve elle haberler)
+Atahan: "bu stok sesleri bırak birtek gerilimlerde yıkılan binada kullandığın sesi kullan", "efektleri bırak", "kendin yazdığın efektleri kullanmaya devam et". 28 Aralık'taki "Gerçek ses efektleri" kuralının yerine geçer.
+- Hazır (stok) ses kayıtları kullanılmaz; efektler kodla sentezlenen seslerdir (`araclar/sahne_sesleri.py`). Araç bunu kendisi uygular (`efekt_kutuphane.ACIK`).
+- Tek istisna: gerilim anlarında (bir şeyin yıkılması, çökmesi gibi) Esenyurt'ta yıkılan bina videosundaki `yikilma` ve `kaya_dusmesi`. Başka amaçla (ör. kar yağışı) kullanılmaz.
+- Yaralanma ya da ölüm içeren haberde yıkılma sesi kullanılmaz; gerçek görüntünün üstüne o olayda duyulmuş sanılacak insan sesi konmaz.
+- Müzik kuralı değişmedi (lisanslı hazır müzik).
 
 ## Olay videosu seçme ölçütü (Atahan'ın geri bildirimi, 27 Aralık 2026; bütün videolar)
 Yayla köpeği videosundan sonra Atahan: "ben hayatımda bu kadar ilgi çekmeyen ve kötü bir video görmedim". O videoda çarpıcı bir an yoktu, görüntü bulanık ve karanlıktı. Gerçek görüntülü bir olay ancak üçü de sağlanıyorsa seçilir:
