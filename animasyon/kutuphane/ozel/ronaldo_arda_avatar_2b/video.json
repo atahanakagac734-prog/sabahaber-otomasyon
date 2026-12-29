@@ -1,0 +1,22 @@
+{
+ "muzik": "inspired",
+ "tohum": "ronaldo-ogle",
+ "kapak": "s1:4",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Ronaldo bir Türk'ün adını verdi!", "ara": 0.3},
+  {"ad": "s2", "metin": "Dedi ki: Ben ve / Messi'nin kuşağı / yakında futbolu bırakacak.", "ara": 0.3},
+  {"ad": "s3", "metin": "Sırada geleceğin / en büyük yıldızları var.", "ara": 0.3},
+  {"ad": "s4", "metin": "Listede Real Madrid'li / Arda Güler de var!", "ara": 1.1},
+  {"ad": "s5", "metin": "Arda'yı küçümseyen / arkadaşın şimdi / ne diyecek?", "ara": 0.35},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  ["s1:0-0.1", "tezahurat", 0.35, 2.2], ["s1:2", "pat", 0.6], ["s1:4", "pop", 0.5],
+  ["s2:0-0.3", "whoosh_2", 0.5], ["s2:0+0.35", "pat", 0.5], ["s2:2", "flap", 0.6], ["s2:4", "flap", 0.6], ["s2:8", "gurleme", 0.35, 0.8],
+  ["s3:0-0.35", "whoosh_3", 0.5], ["s3:0", "pop", 0.4], ["s3:4", "ping", 0.5],
+  ["s4:0", "whoosh_4", 0.4], ["s4:1", "damga", 0.5], ["s4:3-0.05", "pat", 0.8], ["s4:3", "tezahurat", 0.45, 2.6], ["s4:5", "alkis", 0.4, 2.0],
+  ["s5:0-0.4", "whoosh", 0.55], ["s5:1", "pop", 0.45], ["s5:2", "pop", 0.45], ["s5:4", "tik", 0.4],
+  ["s6:0-0.3", "whoosh_2", 0.5], ["s6:0+0.1", "sek", 0.5]
+ ]
+}
