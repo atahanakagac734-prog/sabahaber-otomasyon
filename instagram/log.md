@@ -176,3 +176,6 @@
 - 2026-12-29 15:01 | @sabahabertr | Reel | medya id 18105991118414446 | Raylara düşüp bayıldı, tren geliyordu!
 - 2026-12-29 15:02 | @sabahabertr | Story | medya id 18135550327854397 | Raylara düşüp bayıldı, tren geliyordu!
 - 2026-12-29 15:02 | TikTok SabaHaber | TikTok | publish id 6b33a15b0b119a85eac8850d (buffer) | Raylara düşüp bayıldı, tren geliyordu!
+- 2026-12-29 18:01 | @sabahabertr | Reel otomatik | medya id 17918965251285128 | Cüzdanını aç, ehliyetinin tarihine bak!
+- 2026-12-29 18:02 | @sabahabertr | Story otomatik | medya id 18103773275396805 | Cüzdanını aç, ehliyetinin tarihine bak!
+- 2026-12-29 18:02 | TikTok SabaHaber | TikTok otomatik | publish id 6b33cb852a68e87cc65f530a (buffer) | Cüzdanını aç, ehliyetinin tarihine bak!
