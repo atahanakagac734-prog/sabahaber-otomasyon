@@ -179,3 +179,6 @@
 - 2026-12-29 18:01 | @sabahabertr | Reel otomatik | medya id 17918965251285128 | Cüzdanını aç, ehliyetinin tarihine bak!
 - 2026-12-29 18:02 | @sabahabertr | Story otomatik | medya id 18103773275396805 | Cüzdanını aç, ehliyetinin tarihine bak!
 - 2026-12-29 18:02 | TikTok SabaHaber | TikTok otomatik | publish id 6b33cb852a68e87cc65f530a (buffer) | Cüzdanını aç, ehliyetinin tarihine bak!
+- 2026-12-29 21:31 | @sabahabertr | Reel otomatik | medya id 18343477099272429 | Yediğin bisküvi gerçekten muzlu mu?
+- 2026-12-29 21:32 | @sabahabertr | Story otomatik | medya id 17983523928171579 | Yediğin bisküvi gerçekten muzlu mu?
+- 2026-12-29 21:33 | TikTok SabaHaber | TikTok otomatik | publish id 6b33fcd32a68e87cc6765aec (buffer) | Yediğin bisküvi gerçekten muzlu mu?
