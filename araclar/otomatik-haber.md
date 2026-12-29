@@ -51,6 +51,13 @@ Aşağıdaki eski kanca kurallarıyla çelişirse bu bölüm kazanır.
 - Merak bırakır, cevabı videoda verir, yanıltmaz. 5 aday yaz; en durdurucu olanı seç.
 - Açıklamanın 1. satırı kanca, 2. satırı bülten adı ve tarihi.
 
+## Toplumun çoğunu ilgilendirmeli (Atahan, 28 Aralık 2026; CLAUDE.md aynı başlık)
+Seçimden önce her adaya sorulur; yukarıdaki maddelerle çelişirse bu kazanır.
+1. Rastgele insanların çoğu bunu görünce durur mu? Sadece bir programa, mesleğe, okula ya da küçük gruba dokunuyorsa elenir (gençlik ve işe yarar videoları dahil).
+2. Günün haberlerinde geçen güçlü aday yoksa: `python3 araclar/haber_topla.py --saat 72 --tek-kaynak 150` ile son 3 güne bak. "Bugün" deme; gelişme ve son tarih kontrol et; `instagram/log.md` ile günlüğün son 3 günündeki haberi tekrar etme.
+3. Bülten ancak 3 günde de aday yoksa atlanır.
+4. Günlüğe `Genel ilgi: <kimleri ilgilendiriyor>` yaz.
+
 ## Bilgi sırası (Atahan'ın kuralı, 23 Aralık 2026; CLAUDE.md "Bilgi sırası")
 Atahan: "Videolarda sıralamalara dikkat etmiyorsun. Sıralamalara çok daha dikkat etmeni istiyorum bundan sonra."
 - Yazmadan önce sorulur: "Bunu izleyen sıradan insan için bu haberde ne var?" Cevap kancada ve ilk bilgi slaytında verilir, sona bırakılmaz.

@@ -1,0 +1,20 @@
+{
+ "muzik": "enerji",
+ "tohum": "iskur-zam-avatar",
+ "kapak": "s1:3+0.4",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Üniversiteliye {İŞKUR|İşkur} zammı geldi!", "ara": 0.35},
+  {"ad": "s2", "metin": "{2027'de|İki bin yirmi yedide} günlük ödeme / {1375|bin üç yüz yetmiş beş} liradan / {1790|bin yedi yüz doksan} liraya çıkıyor.", "ara": 0.35},
+  {"ad": "s3", "metin": "Ayda {14|on dört} güne kadar katılan, / {25 bin 60|yirmi beş bin altmış} liraya kadar alabilecek.", "ara": 0.4},
+  {"ad": "s4", "metin": "Harçlık arayan arkadaşın / katılır mıydı?", "ara": 0.35},
+  {"ad": "s5", "metin": "Takip et."}
+ ],
+ "sesler": [
+  ["s1:0+0.1", "madeni_para", 0.6], ["s1:1", "kagit", 0.6], ["s1:2-0.1", "whoosh", 0.65], ["s1:3", "madeni_para", 0.8], ["s1:3+0.1", "pat", 0.55],
+  ["s2:0-0.35", "whoosh_2", 0.5], ["s2:3", "pat", 0.5], ["s2:5-0.15", "whoosh_3", 0.55], ["s2:5+0.12", "madeni_para", 0.8],
+  ["s3:0-0.35", "whoosh_4", 0.5], ["s3:1", "madeni_para", 0.4], ["s3:2", "madeni_para", 0.4], ["s3:4", "madeni_para", 0.45], ["s3:5-0.1", "kagit", 0.8], ["s3:5+0.35", "kasa", 0.6],
+  ["s4:0-0.35", "whoosh_2", 0.5], ["s4:1", "madeni_para", 0.75], ["s4:3", "pop", 0.45],
+  ["s5:0-0.3", "whoosh", 0.5], ["s5:0+0.2", "madeni_para", 0.6]
+ ]
+}
