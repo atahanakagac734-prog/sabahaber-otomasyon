@@ -1,0 +1,38 @@
+{
+ "muzik": "merak",
+ "tohum": "hakkari-kar-tatili",
+ "kapak": "s1:1+0.45",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Okullar tatil!", "ara": 0.45},
+  {"ad": "s2", "metin": "Yoğun kar var, / tipi bekleniyor."},
+  {"ad": "s3", "metin": "Anaokulundan liseye / bugün ders yok."},
+  {"ad": "s4", "metin": "Sence neresi? / Kar tatili bekleyen / arkadaşına da sor.", "ara": 0.6},
+  {"ad": "s5", "metin": "Hakkari merkez / ve Yüksekova.", "ara": 0.65},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  [0.0, "ruzgar", 0.3, 14],
+  ["s1:0-0.1", "okul_zili", 0.6],
+  ["s1:1", "kapi", 0.8],
+  ["s2:0-0.3", "whoosh", 0.6],
+  ["s2:2", "pat", 0.4],
+  ["s2:3-0.1", "ruzgar", 0.6, 1.6],
+  ["s3:0-0.3", "whoosh_2", 0.6],
+  ["s3:0", "pop", 0.4],
+  ["s3:0+0.3", "pop", 0.4],
+  ["s3:0+0.55", "pop", 0.4],
+  ["s3:1+0.1", "pop", 0.4],
+  ["s3:3", "kapi", 0.8],
+  ["s3:3+0.2", "kapi", 0.5],
+  ["s4:0-0.3", "whoosh_3", 0.6],
+  ["s4:1", "pop", 0.5],
+  ["s4:2+0.2", "bip", 0.35],
+  ["s4:4", "bip", 0.35],
+  ["s4:5+0.1", "pop", 0.4],
+  ["s5:0", "kaya_dusmesi", 0.35, 0.9],
+  ["s5:0+0.05", "vurus", 0.6],
+  ["s5:3", "vurus", 0.6],
+  ["s6:0-0.25", "whoosh_4", 0.6]
+ ]
+}
