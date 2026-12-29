@@ -137,6 +137,7 @@ Atahan: "bu stok sesleri bırak birtek gerilimlerde yıkılan binada kullandığ
 ## Şiddet, kaza ve yaralanma: bulanık sansür; ölüm varsa görüntü yok (Atahan, 29 Aralık 2026; bütün videolar)
 Atahan: "blur kullan sadece", "ama ölüm varsa gösterme". Şiddet ve yaralanmayla ilgili eski kurallarla çelişirse bu bölüm kazanır.
 - Ölüm olmayan şiddet, kaza ve yaralanma olayları haber olabilir ve gerçek görüntüsü kullanılır. Kare atılmaz; kan ve ağır yara seçilemeyecek kadar güçlü bulanıklaştırılır, baştaki 1 saniyelik kanca ve kapak dahil. Ses efekti ve diğer görüntü kuralları aynen geçer.
+- Yara, kan ve çocukların yüzü her videoda her zaman bulanıktır, kapak ve açılış kancası dahil (Atahan: "yara çocuk yüzü falan blur").
 - Birinin öldüğü olayın görüntüsü hiç gösterilmez, bulanık da olsa (ölüm anı ve ceset dahil). Rutin bülten böyle bir olay yerine başka haber seçer.
 - Bu olaylar yalnız şiddet, kaza ya da yaralanma içerdiği için `rapor.json`'da `hassas_konu` true sayılmaz.
 - Terör, savaş, siyaset, soruşturma/dava/gözaltı ve çocuk kuralları değişmedi.

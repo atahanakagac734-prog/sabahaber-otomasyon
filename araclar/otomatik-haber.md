@@ -128,7 +128,7 @@ Büyük bir maç o akşam oynanacaksa saat, stat ve yayın kanalıyla ilk sıral
 - Son dakika gelişmeleri, sonucu henüz belli olmayan olaylar, iddia ve söylentiler.
 - **Siyasi haberlerin hiçbiri** (Atahan'ın kuralı): cumhurbaşkanı, bakan, milletvekili, parti, Meclis, seçim, miting, diplomasi ve liderler zirvesi haberleri, Türkiye'den ya da dünyadan. Yabancı ülkeden olmak tek başına siyaset değildir: dış ekonomi, kültür, bilim ve spor haberleri serbesttir (22 Aralık 2026). Tarafsız ya da resmi açıklama olsa bile seçme. Resmi kurumların siyasetle ilgisi olmayan duyuruları (hava uyarısı, okul takvimi, ulaşım) olabilir.
 - Soruşturma, dava ve gözaltı haberleri, adı verilen kişilerin suçlandığı haberler.
-- Ölüm, terör, savaş ve çocuk içeren olaylar. Ölüm olmayan şiddet, kaza ve yaralanma seçilebilir: görüntüde kan ve ağır yara güçlü bulanıklaştırılır, baştaki 1 saniyelik kanca ve kapak dahil; ölüm varsa görüntü hiç gösterilmez, başka haber seçilir (CLAUDE.md "Şiddet, kaza ve yaralanma"; Atahan, 29 Aralık 2026). Bu haberlerde `hassas_konu` yalnız bu yüzden true yazılmaz.
+- Ölüm, terör, savaş ve çocuk içeren olaylar. Ölüm olmayan şiddet, kaza ve yaralanma seçilebilir: görüntüde kan ve ağır yara güçlü bulanıklaştırılır, baştaki 1 saniyelik kanca ve kapak dahil; çocukların yüzü de her zaman bulanıktır; ölüm varsa görüntü hiç gösterilmez, başka haber seçilir (CLAUDE.md "Şiddet, kaza ve yaralanma"; Atahan, 29 Aralık 2026). Bu haberlerde `hassas_konu` yalnız bu yüzden true yazılmaz.
 - Sağlık iddiaları, ilaç veya tedavi önerileri.
 - Kur, borsa veya kripto yorumu (resmi karar haberi olabilir, yorum olmaz). Bahis ve iddaa oranları.
 
