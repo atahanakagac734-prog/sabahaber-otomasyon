@@ -1,0 +1,14 @@
+{
+ "kanca": "Arabanın altındaki yol çöktü!",
+ "gonderme": "Arabasını gözü gibi koruyan babasına çocuğu gönderir, tepkisini görmek için.",
+ "gonderme_cumlesi": "Arabasına düşkün baban bunu görse ne derdi?",
+ "muzik": "merak",
+ "haberler": [
+  {
+   "baslik": "Yol çöktü, araba çukura gömüldü",
+   "kategori": "DÜNYA",
+   "detaylar": ["Rusya'nın Kazan kentinde yol çöktü, araba çukura gömüldü; çevredekiler sürücüyü çıkardı, yaralanan yok."],
+   "kaynak": "RIA Novosti, Gazeta.press, Moskova 24"
+  }
+ ]
+}
