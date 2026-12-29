@@ -164,3 +164,6 @@
 - 2026-12-28 21:31 | @sabahabertr | Reel otomatik | medya id 17952754377365822 | Üniversiteliye İŞKUR zammı geldi!
 - 2026-12-28 21:32 | @sabahabertr | Story otomatik | medya id 18508856407110296 | Üniversiteliye İŞKUR zammı geldi!
 - 2026-12-28 21:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b32ab48fc98c37142452cf2 (buffer) | Üniversiteliye İŞKUR zammı geldi!
+- 2026-12-29 07:40 | @sabahabertr | Reel | medya id 18115943963338844 | Okullar tatil! Sence neresi?
+- 2026-12-29 07:41 | @sabahabertr | Story | medya id 17886917574631158 | Okullar tatil! Sence neresi?
+- 2026-12-29 07:42 | TikTok SabaHaber | TikTok | publish id 6b333a1af01cea63a0d3b4fd (buffer) | Okullar tatil! Sence neresi?
