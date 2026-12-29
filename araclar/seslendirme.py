@@ -40,11 +40,6 @@ HIZ_TABAN = 1.15              # kanca her zaman en az bu kadar hızlı okunur (A
 YONERGE = ("Say in Turkish like an excited, high-energy news presenter. Start with a high, punchy, "
            "enthusiastic tone right from the first word, then keep a fast, lively, upbeat pace. "
            "No added words, read exactly this text: ")
-# Atahan, 29 Aralık 2026: "bundan sonra başlıkları heyecanlı söyle". Chirp 3 HD yönerge almadığı için
-# kanca (ilk parça) ve haber başlıkları Gemini Charon ile bu yönergeyle okunur.
-YONERGE_BASLIK = ("Say in Turkish with real excitement, like announcing thrilling breaking news to a friend: "
-                  "high pitch, loud, bright and energetic from the very first word. "
-                  "No added words, read exactly this text: ")
 SR = 44100
 ONBELLEK = os.path.join(os.environ.get("TMPDIR", "/tmp"), "sabahaber-tts-onbellek")
 
@@ -217,34 +212,19 @@ def _google_parcalari(parcalar, klasor, ses):
     return sonuc
 
 
-def _heyecanli_basliklar(sonuc, basliklar, ses):
-    """Başlık parçalarını Gemini'nin heyecanlı okumasıyla değiştirir; olmazsa Chirp okuması kalır."""
-    durum = {"model": 0}
-    for ad, metin in basliklar.items():
-        try:
-            yol = sonuc[ad][0]
-            sonuc[ad] = (yol, _wav_yap(_uret_tek(metin, ses, durum, YONERGE_BASLIK), yol))
-            print(f"Başlık heyecanlı okundu (Gemini): {ad}")
-        except Exception as e:   # noqa: BLE001 - başlık Chirp ile kalır
-            print(f"UYARI: başlık heyecanlı okunamadı ({ad}): {e}", file=sys.stderr)
-
-
 def parcalari_uret(parcalar, klasor, ses=None, yonergeler=None):
     """parcalar: {ad: metin}. Önce Google Chirp 3 HD, olmazsa Gemini; ikisi de olmazsa None (sessiz video).
     Dönüş: {ad: (wav_yolu, saniye)} ya da None."""
     ses = ses or os.environ.get("TTS_SES") or SES_ADI
     os.makedirs(klasor, exist_ok=True)
-    basliklar = [ad for i, ad in enumerate(parcalar) if i == 0 or ad.startswith("haber")]
-    yonergeler = {**(yonergeler or {}), **{ad: YONERGE_BASLIK for ad in basliklar}}
     sonuc = _google_parcalari(parcalar, klasor, ses)
     if sonuc:
-        _heyecanli_basliklar(sonuc, {ad: parcalar[ad] for ad in basliklar}, ses)
         return sonuc
     durum = {"model": 0}
     sonuc = {}
     try:
         for ad, metin in parcalar.items():
-            ham = _uret_tek(metin, ses, durum, yonergeler.get(ad))
+            ham = _uret_tek(metin, ses, durum, (yonergeler or {}).get(ad))
             yol = os.path.join(klasor, f"ses-{ad}.wav")
             sonuc[ad] = (yol, _wav_yap(ham, yol))
         print(f"Seslendirme: Gemini ({ses}), {len(sonuc)} parça.")
