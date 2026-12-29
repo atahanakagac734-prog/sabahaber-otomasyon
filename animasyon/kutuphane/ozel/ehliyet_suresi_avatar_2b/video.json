@@ -1,0 +1,22 @@
+{
+ "muzik": "merak",
+ "tohum": "ehliyet-suresi-avatar",
+ "kapak": "s1:4+0.25",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Cüzdanını aç, ehliyetinin tarihine bak!", "ara": 0.35},
+  {"ad": "s2", "metin": "Bu yıl süresi biten ehliyetini / {567 bin|beş yüz altmış yedi bin} kişi yenilemedi.", "ara": 0.4},
+  {"ad": "s3", "metin": "Süresi geçmişle / araç kullanırsan ceza var.", "ara": 0.4},
+  {"ad": "s4", "metin": "Randevu {e-Devlet'te|e devlette} / ya da {199'da.|yüz doksan dokuzda.}", "ara": 0.4},
+  {"ad": "s5", "metin": "Babanın ehliyeti ne zaman bitiyor, / biliyor musun?", "ara": 0.35},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  ["s1:0", "flap", 0.5], ["s1:1", "yukari", 0.4], ["s1:3-0.2", "whoosh", 0.5], ["s1:4", "ping", 0.45],
+  ["s2:0-0.3", "whoosh", 0.5], ["s2:3", "damga", 0.8], ["s2:4", "kagit", 0.6], ["s2:5", "tikirti", 0.45, 0.8], ["s2:7", "vurus", 0.6],
+  ["s3:0-0.35", "whoosh", 0.5], ["s3:0", "motor", 0.45, 1.1], ["s3:3", "pop", 0.4], ["s3:4", "damga", 0.85],
+  ["s4:0-0.35", "whoosh", 0.5], ["s4:1+0.15", "tik", 0.6], ["s4:1+0.35", "ping", 0.4], ["s4:4", "zil", 0.45],
+  ["s5:0-0.35", "whoosh", 0.5], ["s5:2", "pop", 0.45], ["s5:5", "pop", 0.4],
+  ["s6:0-0.35", "flap", 0.5], ["s6:0", "vurus", 0.5]
+ ]
+}
