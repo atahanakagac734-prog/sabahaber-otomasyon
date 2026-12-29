@@ -96,3 +96,7 @@ Geri almak için: `CLAUDE.md` "Avatarlı bülten" ve `araclar/otomatik-haber.md`
 ## 28 Aralık 2026: gerçek ses efektleri
 Atahan, Fatih videosunun gerçek su sesli örneğinden sonra: "ekle". `araclar/efekt/` (CC0 kayıtlar) ve `araclar/efekt_kutuphane.py` eklendi, `bulten_ritim.ses_yap` önce buraya bakar.
 Geri almak için: `araclar/efekt/katalog.json` dosyasını sil (bütün sesler kodlu hâline döner) ve `CLAUDE.md` "Gerçek ses efektleri" bölümünü çıkar.
+
+## 29 Aralık 2026: görüntülü ve şaşırtan olay önce (deneme, 30-31 Aralık)
+Atahan: "sen gerçekten ilgi çekecek haber bulamıyorsun", "yap", "denemelik 2 gün sonra devam edeyim mi diye sor". 31 Aralık 22:00'de coordinator sorar; cevap gelene kadar kural sürer.
+Geri almak için: `CLAUDE.md` ve `araclar/otomatik-haber.md` içindeki "Görüntülü ve şaşırtan olay önce" bölümlerini sil.

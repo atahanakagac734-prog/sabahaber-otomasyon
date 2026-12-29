@@ -249,6 +249,15 @@ Atahan, İŞKUR öğrenci programı zammı videosundan sonra: "genel toplum aç�
 - 3 günlük haberde "bugün" denmez; sonradan gelişme ya da geçmiş son tarih kontrol edilir; daha önce paylaşılan haber tekrar edilmez (`instagram/log.md` ve günlüğün son 3 günü).
 - Atahan'ın elle verdiği haberler kapsam dışıdır.
 
+## Görüntülü ve şaşırtan olay önce (Atahan, 29 Aralık 2026; rutin bülten; DENEME 30-31 Aralık)
+Atahan: "sen gerçekten ilgi çekecek haber bulamıyorsun". Coordinator'ın "önce görüntülü, şaşırtan olaylar aransın, resmi haber ancak herkesin gününü değiştiriyorsa girsin" önerisine "yap" dedi, ardından "denemelik, 2 gün sonra devam edeyim mi diye sor". Haber seçimiyle ilgili diğer bölümlerle ("Gündem önce", "İlgi eşiği", günlük işe yarar ve gençlik videosu) çelişirse bu bölüm kazanır.
+- **Önce olay:** her bültende ilk olarak gerçek görüntüsü olan, izleyene "bu nasıl olmuş?" dedirten olay aranır. Atahan'ın attıkları örnektir: Bursa'da yayanın refleksi, Şili'de yoldan fırlayan teker, Vietnam'da trenden kurtulan motosikletli. Türkiye'den bulunamazsa dünyadan.
+- **Resmi ve mevzuat haberi** (ehliyet yenileme, gıda etiketi gibi) ancak "Okullar tatil" gibi herkesin gününü değiştiriyorsa girer. İşe yarar ve gençlik videosu günlük zorunluluk değildir; ancak bu eşiği geçerse yapılır.
+- **Aynen geçerli:** günde 3 bülten, "Toplumun çoğunu ilgilendirmeli" (güçlü aday yoksa son 3 gün), "Olay videosu seçme ölçütü", foreshadowing, "Olay haberinde sonuç sonda", görüntü şartları, doğrulama, yasak konular (ölüm, ağır yaralı, şiddet) ve onay kuralları.
+- **Atahan'ın haberleriyle çakışma yok:** sırasındaki (`/mnt/project-files/sira/sira.json`; 30 Aralık 10:00'daki Kazan'da yol çukuru dahil) ya da paylaştığı olay (`instagram/log.md`, `elle-haber/kayit.md`) seçilmez.
+- **Görüntülü olay bulunamazsa** bülten atlanmaz: herkesin ilgisini çekecek en güçlü olay dışı haber yapılır (olay haberi Atahan'a sorulmadan çizimle yapılmaz). Günlüğe "görüntülü olay yok: <neden>" yazılır ve paylaşım bildiriminde Atahan'a da söylenir.
+- **Deneme:** 31 Aralık 22:00'de devam edilip edilmeyeceğini proje sohbetindeki coordinator sorar (ayrıca hatırlatma kurulmaz). Cevap gelene kadar kural sürer, kendiliğinden kapanmaz. Geri almak için: bu bölümü ve `araclar/otomatik-haber.md`'deki aynı başlığı sil.
+
 ## Açılış (Atahan, 25 Aralık 2026: "sadece konu değil HOOK HOOK HOOK"; bütün videolar)
 Eski kanca kurallarıyla çelişirse bu bölüm kazanır. Elle haberler dahildir; Atahan açılışı kendisi verdiyse aynen onunki kullanılır.
 - **İlk 1 saniyede üç şey birden:** (1) büyük, hareketli, konuyu tek bakışta anlatan görsel (ilk kare durağan ya da boş olmaz), (2) sessiz izleyenin de okuyacağı dev kanca yazısı, (3) sesin doğrudan kanca ile başlaması.
