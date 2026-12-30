@@ -1,0 +1,28 @@
+{
+ "muzik": "gerilim",
+ "tohum": "kadikoy-ters-yon",
+ "on_bosluk": 1.15,
+ "kapak": 0.7,
+ "kapak_ozel": true,
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Bu araba / ters yönde gidiyor!"},
+  {"ad": "s2", "metin": "Kadıköy'de skuterli / karşıya geçiyordu."},
+  {"ad": "s3", "metin": "Son anda indi, / skuter altta kaldı."},
+  {"ad": "s4", "metin": "Sokaktan çıkan motosikletli / yola savruldu."},
+  {"ad": "s5", "metin": "O yaralandı, / skuterli yara almadı."},
+  {"ad": "s6", "metin": "Sevgilin karşıya geçerken / iki yöne bakar mı? / Takip et."}
+ ],
+ "sesler": [
+  [0.0, "araba_gecis", 0.55],
+  [0.95, "whoosh", 0.45],
+  ["s1:0", "araba_gecis", 0.45],
+  ["s2:0-0.2", "whoosh", 0.3],
+  ["s3:2", "whoosh", 0.4],
+  ["s3:3", "vurus", 0.55],
+  ["s4:0-0.1", "whoosh", 0.3],
+  ["s4:3", "vurus", 0.6],
+  ["s5:0-0.2", "whoosh", 0.3],
+  ["s6:0-0.2", "whoosh", 0.3]
+ ]
+}
