@@ -110,21 +110,21 @@ Atahan: "bundan sonra videolu haber olursa video kullanabilirsin bu şekilde", "
 - Görüntü bulunamazsa ya da indirilemezse: elle haberde sormadan çizimle yapılıp paylaşılır ve bulunamadığı Atahan'a söylenir (29 Aralık 2026; "atma" ya da "önce göster" dediyse onunki geçerli). Bültende "Görüntülü ve şaşırtan olay önce" geçerlidir (olay haberi çizimle yapılmaz, başka habere geçilir); o deneme kaldırılırsa bülten çizimle yapılır ve gecikmez. Günlüğe "görüntü yok: <neden>" yazılır.
 - Doğrulama, yasak konu, onay ve hesap kuralları aynen geçer. Yeni program ya da paket kurulacaksa önce sorulur.
 
-## Müzik: habere uygun, lisanslı gerçek müzik (Atahan, 27 Aralık 2026; bütün videolar, bültenler ve elle haberler)
-Atahan kodla üretilen müziğe "kötü müzik" dedi, hazır lisanslı müzikle yapılan sürümü paylaştırdı: "bundan sonra videolara uygun müzikler seç". Müzikle ilgili eski kurallarla ("sakin müzik", kodla üretim, kısma oranları) çelişirse bu bölüm kazanır.
-- Kütüphane `araclar/muzik/` (`katalog.json`), liste: `python3 araclar/muzik_kutuphane.py`. Her videoda `"muzik"` alanına (2B/avatar: `video.json`; ritim: `haber.json`) haberin havası yazılır: `gerilim` (kurtarma, tehlikeli olay), `huzun` (üzücü, ciddi), `merak` (büyük rakam, şaşırtıcı), `bilgi` (işe yarar, günlük hayat), `neseli` (hafif, eğlenceli), `enerji` (spor, başarı). Belirli bir parça için klibin kısa adı yazılabilir. Eski adlar (`nabiz`, `pad`, `piyano`, `ritimli`) da çalışır. O havada klip yoksa araç kodlu müziğe düşer.
-- Aynı havada birden çok klip varsa son videodakinden farklısı seçilir.
-- Atıf zorunlu: araç çıktı klasörüne `muzik-atif.txt` yazar ve "AÇIKLAMAYA EKLE" der; o satır açıklamada `Kaynak:` satırının altına aynen eklenir. `metin_kontrol.py` yoksa `HATA` verir (video üretildikten sonra yeniden çalıştır).
-- Gerilim sessizliği YOK (Atahan, 18 Aralık 2026: "hiç becerememişsin, tamamen kaldır"): müzik cümle ya da rakamdan önce susturulmaz, kesintisiz çalar.
-- Seslendirme varken müzik kısılır ama sıfırlanmaz; ses öne çıkar (20 Aralık 2026).
-- Yeni parça sadece ticari kullanıma ve değişikliğe açık lisansla (CC0, CC BY) ve indirmeden önce Atahan'a sorularak eklenir: `araclar/muzik/ekle.py`. Popüler şarkı, dizi/film müziği kullanılmaz.
+## Müzik: kodla; sadece gerilimde E5 videosunun müziği (Atahan, 30 Aralık 2026; bütün videolar, bültenler ve elle haberler)
+Atahan: "hani müzikleri kendin yapacaktın gerilim dılında sadece gerilimde e5 videosundaki müziği kullan". 27 Aralık'taki "lisanslı hazır müzik" kuralının (ve proje talimatındaki "Videolarda müzik" maddesinin) yerine geçer.
+- Her videoda `"muzik"` alanına (2B/avatar: `video.json`; ritim: `haber.json`) haberin havası yazılır: `gerilim`, `huzun`, `merak`, `bilgi`, `neseli`, `enerji`.
+- `gerilim` (kurtarma, tehlikeli olay, yıkılma): E5 videosunun parçası, "I Can Feel it Coming" (Kevin MacLeod). Başka hazır parça kullanılmaz.
+- Diğer bütün havalar: müzik kodla üretilir (`araclar/muzik_uret.py`). Araç bunu kendisi uygular.
+- Atıf: hazır parça çalındıysa araç `muzik-atif.txt` yazar ve "AÇIKLAMAYA EKLE" der; o satır açıklamada `Kaynak:` satırının altına aynen eklenir (`metin_kontrol.py` yoksa `HATA` verir). Kodla üretilen müzikte atıf yoktur.
+- Gerilim sessizliği YOK (Atahan, 18 Aralık 2026): müzik kesintisiz çalar. Seslendirme varken kısılır ama sıfırlanmaz (20 Aralık 2026).
+- Popüler şarkı, dizi/film müziği kullanılmaz; yeni parça eklenmez.
 
 ## Ses efektleri: kodla yazılanlar (Atahan, 29 Aralık 2026; bütün videolar, bültenler ve elle haberler)
 Atahan: "bu stok sesleri bırak birtek gerilimlerde yıkılan binada kullandığın sesi kullan", "efektleri bırak", "kendin yazdığın efektleri kullanmaya devam et". 28 Aralık'taki "Gerçek ses efektleri" kuralının yerine geçer.
 - Hazır (stok) ses kayıtları kullanılmaz; efektler kodla sentezlenen seslerdir (`araclar/sahne_sesleri.py`). Araç bunu kendisi uygular (`efekt_kutuphane.ACIK`).
 - Tek istisna: gerilim anlarında (bir şeyin yıkılması, çökmesi gibi) Esenyurt'ta yıkılan bina videosundaki `yikilma` ve `kaya_dusmesi`. Başka amaçla (ör. kar yağışı) kullanılmaz.
 - Yaralanma ya da ölüm içeren haberde yıkılma sesi kullanılmaz; gerçek görüntünün üstüne o olayda duyulmuş sanılacak insan sesi konmaz.
-- Müzik kuralı değişmedi (lisanslı hazır müzik).
+- Müzik için "Müzik" bölümü geçerlidir.
 
 ## Şiddet, kaza ve yaralanma: bulanık sansür; ölüm varsa görüntü yok (Atahan, 29 Aralık 2026; bütün videolar)
 Atahan: "blur kullan sadece", "ama ölüm varsa gösterme". Şiddet ve yaralanmayla ilgili eski kurallarla çelişirse bu bölüm kazanır.
@@ -210,7 +210,7 @@ Rutin üç bülten 12:30, 18:00 ve 21:30'da (Türkiye saati) onay beklemeden pay
 ## Para görseli, müzik ve yazı süresi (Atahan'ın kuralları, 17-18 Aralık 2026)
 - **Para haberi ilk kareden belli olur** (maaş, asgari ücret, zam, vergi, kur, altın, servet, miras, büyük tutar, tasarruf): 2B videoda para ilk kareden çizimde görünür. Yedek biçimin ek alanları "Yedek biçim"de.
 - **Para efekti abartılmaz:** hafif kalır, ekranı doldurmaz; aynı para animasyonu arka arkaya tekrar etmez; bazen (her seferinde değil) Türk lirası banknot/jeton öne çıkar.
-- **Müzik:** "Müzik: habere uygun, lisanslı gerçek müzik" bölümü.
+- **Müzik:** "Müzik" bölümü.
 - **Yazı süresi:** her ekran yazısı kendi okuma süresinden %10-25 kısa gösterilir (okuma süresi = kelime / 3 kelime/sn; `OKUMA_ORAN_UST`). Bekleme ya da boş kare eklenmez, süre doldurmak için yazı bekletilmez. Slaytlar hızlı geçer, cümle erken gelir; kapanış en fazla ~1 sn (`SON_V`). Ekrandaki cümle kısa ama bilgilendiricidir (kim, ne kadar, ne zaman, izleyiciye etkisi; sadece kaynakta yazanlar). Video süresi: "Kısa ve herkesin izleyebileceği video".
 
 ## Günlük geri bildirim kuralları (Atahan'ın kuralları, 18 Aralık 2026)
