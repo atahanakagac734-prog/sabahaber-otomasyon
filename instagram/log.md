@@ -191,3 +191,6 @@
 - 2026-12-30 15:31 | @sabahabertr | Reel | medya id 17970216171252224 | Okullar tatil! Bir ülkede 564 okul kapandı.
 - 2026-12-30 15:32 | @sabahabertr | Story | medya id 18140721664821970 | Okullar tatil! Bir ülkede 564 okul kapandı.
 - 2026-12-30 15:32 | TikTok SabaHaber | TikTok | publish id 6b34f9da6fcef7f14cf42695 (buffer) | Okullar tatil! Bir ülkede 564 okul kapandı.
+- 2026-12-30 18:00 | @sabahabertr | Reel otomatik | medya id 18120917849607547 | Milli Piyango'da ikramiye milyarı buldu!
+- 2026-12-30 18:02 | @sabahabertr | Story otomatik | medya id 18023985884978751 | Milli Piyango'da ikramiye milyarı buldu!
+- 2026-12-30 18:03 | TikTok SabaHaber | TikTok otomatik | publish id 6b351d212d966fc1e3aa4cd4 (buffer) | Milli Piyango'da ikramiye milyarı buldu!
