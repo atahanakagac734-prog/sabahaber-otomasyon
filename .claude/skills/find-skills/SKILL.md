@@ -149,3 +149,13 @@ I can still help you with this task directly! Would you like me to proceed?
 If this is something you do often, you could create your own skill:
 npx skills init my-xyz-skill
 ```
+
+## Bu projede (Atahan'ın deposu; yukarıdakiyle çelişirse burası geçerlidir)
+
+- `CLAUDE.md` kuralları ve `.claude/skills/skill-tasarimci/SKILL.md`'deki "Kurmadan önce oku" adımı her skill için uygulanır.
+- `npx skills` anahtarları göremeyecek temiz bir ortamda çalıştırılır (bulut ortamında token'lar ortam değişkeninde durur):
+  ```bash
+  mkdir -p /tmp/npxrun/home && cd /tmp/npxrun && env -i PATH="$PATH" HOME=/tmp/npxrun/home HTTPS_PROXY="$HTTPS_PROXY" NODE_EXTRA_CA_CERTS=$HOME/.ccr/ca-bundle.crt DISABLE_TELEMETRY=1 npx --yes skills find <arama>
+  ```
+- Kurulacak skill önce okunur, sonra `.claude/skills/<ad>/` içine kopyalanır ve PR ile eklenir; `-g` kullanılmaz.
+- Zamanlanmış bülten görevlerinde ve paylaşım anında kullanılmaz.
