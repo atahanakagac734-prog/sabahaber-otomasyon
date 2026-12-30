@@ -22,10 +22,7 @@ Tek cümle: "Hangi işte, neyi yapamıyoruz ya da neyi her seferinde baştan anl
 
 - Hesaptaki katalog: `SearchSkills`, `SearchPlugins` araçları (yoksa `ToolSearch` ile yükle).
 - Web: önce Anthropic'in kendi skill deposu ve resmi dokümanlar, sonra diğerleri.
-- Açık skill dünyası (skills.sh): Vercel'in `find-skills` talimatı bu klasörde `find-skills.md` olarak durur, arama ve kalite kontrolü için onu oku. Çelişirse bu dosya ve `CLAUDE.md` geçerlidir:
-  - `npx skills ...` npm'den paket indirip çalıştırır. Atahan izin vermeden çalıştırılmaz; izin yoksa skills.sh sitesinden aranır.
-  - İzin varsa `DISABLE_TELEMETRY=1` ile çalıştır, `-y` ve `-g` kullanma.
-  - Yüklenme ve yıldız sayısı güvenlik kanıtı değildir; 4. adım her skill için aynen uygulanır.
+- Açık skill dünyası (skills.sh): `find-skills` skill'ini kullan; nasıl çalıştırılacağı onun "Bu projede" bölümünde. Yüklenme ve yıldız sayısı güvenlik kanıtı değildir; 4. adım aynen uygulanır.
 
 ## 4. Kurmadan önce oku
 
