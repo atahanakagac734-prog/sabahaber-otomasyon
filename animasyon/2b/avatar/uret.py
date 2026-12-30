@@ -80,9 +80,10 @@ def main():
         paket = os.path.join(kl, "sahne.js")
         with open(paket, "w", encoding="utf-8") as f:
             f.write("var KON=" + json.dumps(veri, ensure_ascii=False) + ";\n")
-            resim = {k: os.path.join(BU, f"studyo3d-{k}.jpg") for k in ("aksam", "gece")}
-            f.write("var STUDYO3D=" + json.dumps({k: "data:image/jpeg;base64," + base64.b64encode(open(y, "rb").read()).decode() for k, y in resim.items()}) + ";\n")
-            for y in (os.path.join(BU, "avatar.js"), os.path.join(BU, "studyo3d.js"), os.path.join(a.klasor, "sahne.js")):
+            resim = {"aksam": "studyo3d-aksam.jpg", "gece": "studyo3d-gece.jpg", "on_aksam": "studyo3d-on-aksam.png", "on_gece": "studyo3d-on-gece.png"}
+            f.write("var STUDYO3D=" + json.dumps({k: f"data:image/{'png' if y.endswith('png') else 'jpeg'};base64,"
+                                                  + base64.b64encode(open(os.path.join(BU, y), "rb").read()).decode() for k, y in resim.items()}) + ";\n")
+            for y in (os.path.join(BU, "avatar.js"), os.path.join(BU, "studyo3d.js"), os.path.join(BU, "spiker.js"), os.path.join(a.klasor, "sahne.js")):
                 f.write(open(y, encoding="utf-8").read() + "\n")
         piy = os.path.join(kl, "piyasa.txt")
         metin = None if a.piyasa_yok else "Fiyatlar tam üretimde gelir     •     " if a.kare else haber_video.piyasa_getir()

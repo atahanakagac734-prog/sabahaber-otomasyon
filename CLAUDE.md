@@ -97,7 +97,8 @@ Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kad
 
 ## Avatarın 3D stüdyosu (Atahan, 27 Aralık 2026: "bundan sonra böle"; avatarlı bütün videolar, elle haberler dahil)
 - Avatarlı videolarda spiker, 3D çizilmiş stüdyoda oturur: `animasyon/2b/avatar/uret.py` bunu kendiliğinden yapar (`studyo3d.js`, `studyo3d-aksam.jpg`, `studyo3d-gece.jpg`), ek ayar gerekmez.
-- Spikerin çizimi eski düz 2B halidir; üstüne sadece stüdyo ışığı, yumuşak gölge ve masadaki yansıma gelir. Yüze, saça, sakala, cekete ayrıntı ya da gerçekçi doku eklenmez, 3D insan yapılmaz (Atahan 3D adama "çok kötü", ayrıntılı yüze "çok yanlış hissettiriyor" dedi).
+- **Yeni spiker (Atahan, 31 Aralık 2026: "güzel", "Evet, isimlikle birlikte"):** bütün avatarlı videolarda `animasyon/2b/avatar/spiker.js` çizer; masada 3D SabaHaber bardağı ve "Mehmet Salih Gören" yazan altın isimlik durur. Araç kendisi uygular. İsimlik ve bardak Atahan istemeden değiştirilmez, isim başka yerde (ses, yazı, açıklama) kullanılmaz.
+- Spikerin çizimi düz 2B'dir; üstüne sadece stüdyo ışığı, yumuşak gölge ve masadaki yansıma gelir. Yüze, saça, sakala, cekete ayrıntı ya da gerçekçi doku eklenmez, 3D insan yapılmaz (Atahan 3D adama "çok kötü", ayrıntılı yüze "çok yanlış hissettiriyor" dedi).
 
 ## Videolu haberde gerçek görüntü: olay haberi videoyla (Atahan, 25-29 Aralık 2026; bütün videolar)
 Atahan: "bundan sonra videolu haber olursa video kullanabilirsin bu şekilde", "Bundan sonra olaya ya da yaşanan bir şeye dair haberlerde video bulabilirsem video kullan", "SAKIN BUNDAN SONRA BENİM SÖZÜNDEN ÇIKMA HER OLAY HABERİNİ VİDEO İLE YAP", "GEREKİRSE BULANIK SANSÜR KULLAN SADECEE". "Başkasının görüntüsü kullanılmaz", "stok fotoğraf/video yok" ve "çizim olur" gibi kurallarla çelişirse bu bölüm kazanır.
