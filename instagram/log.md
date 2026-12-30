@@ -182,3 +182,6 @@
 - 2026-12-29 21:31 | @sabahabertr | Reel otomatik | medya id 18343477099272429 | Yediğin bisküvi gerçekten muzlu mu?
 - 2026-12-29 21:32 | @sabahabertr | Story otomatik | medya id 17983523928171579 | Yediğin bisküvi gerçekten muzlu mu?
 - 2026-12-29 21:33 | TikTok SabaHaber | TikTok otomatik | publish id 6b33fcd32a68e87cc6765aec (buffer) | Yediğin bisküvi gerçekten muzlu mu?
+- 2026-12-30 10:02 | @sabahabertr | Reel | medya id 18001718444868175 | Arabanın altındaki yol çöktü!
+- 2026-12-30 10:02 | @sabahabertr | Story | medya id 17913611865603616 | Arabanın altındaki yol çöktü!
+- 2026-12-30 10:03 | TikTok SabaHaber | TikTok | publish id 6b34ac9ef825697b22a2b9d2 (buffer) | Arabanın altındaki yol çöktü!
