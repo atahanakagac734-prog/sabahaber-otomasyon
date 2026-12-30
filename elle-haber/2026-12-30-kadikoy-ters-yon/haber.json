@@ -1,0 +1,14 @@
+{
+ "kanca": "Bu araba ters yönde gidiyor!",
+ "gonderme": "Karşıya geçerken sadece tek yöne bakan sevgilisine gönderir, iki yöne de baksın diye.",
+ "gonderme_cumlesi": "Sevgilin karşıya geçerken iki yöne bakar mı?",
+ "muzik": "gerilim",
+ "haberler": [
+  {
+   "baslik": "Ters yöndeki araba skutere çarptı",
+   "kategori": "GÜNDEM",
+   "detaylar": ["Kadıköy'de ters yönde giden araba skutere ve motosiklete çarptı; motosikletli yaralandı, skuterli yara almadı."],
+   "kaynak": "AA, DHA, A Haber"
+  }
+ ]
+}
