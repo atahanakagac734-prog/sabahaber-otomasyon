@@ -194,3 +194,4 @@
 - 2026-12-30 18:00 | @sabahabertr | Reel otomatik | medya id 18120917849607547 | Milli Piyango'da ikramiye milyarı buldu!
 - 2026-12-30 18:02 | @sabahabertr | Story otomatik | medya id 18023985884978751 | Milli Piyango'da ikramiye milyarı buldu!
 - 2026-12-30 18:03 | TikTok SabaHaber | TikTok otomatik | publish id 6b351d212d966fc1e3aa4cd4 (buffer) | Milli Piyango'da ikramiye milyarı buldu!
+- 2026-12-30 22:47 | YouTube SabaHaber | YouTube Short | video id Dv9FBibRq04 | Okullar tatil! Bir ülkede 564 okul kapandı.
