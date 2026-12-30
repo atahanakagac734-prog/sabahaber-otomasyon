@@ -185,3 +185,6 @@
 - 2026-12-30 10:02 | @sabahabertr | Reel | medya id 18001718444868175 | Arabanın altındaki yol çöktü!
 - 2026-12-30 10:02 | @sabahabertr | Story | medya id 17913611865603616 | Arabanın altındaki yol çöktü!
 - 2026-12-30 10:03 | TikTok SabaHaber | TikTok | publish id 6b34ac9ef825697b22a2b9d2 (buffer) | Arabanın altındaki yol çöktü!
+- 2026-12-30 12:30 | @sabahabertr | Reel otomatik | medya id 18000529446055641 | 1 Ocak'ta bu trenler bedava!
+- 2026-12-30 12:31 | @sabahabertr | Story otomatik | medya id 17921364618560253 | 1 Ocak'ta bu trenler bedava!
+- 2026-12-30 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b34cf7c131484acae6dea50 (buffer) | 1 Ocak'ta bu trenler bedava!

@@ -1,0 +1,34 @@
+{
+ "muzik": "neseli",
+ "tohum": "ucretsiz-tren-avatar",
+ "kapak": "s1:4+0.25",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "{1|Bir} Ocak'ta bu trenler bedava!", "ara": 0.3},
+  {"ad": "s2", "metin": "İzmir'de İZBAN, / Ankara'da Başkentray, / İstanbul'da Marmaray.", "ara": 0.3},
+  {"ad": "s3", "metin": "İstanbul Havalimanı metrosu da, / Sirkeci-Kazlıçeşme hattı da ücretsiz.", "ara": 0.3},
+  {"ad": "s4", "metin": "Ama sadece bir gün, / cuma günü.", "ara": 0.35},
+  {"ad": "s5", "metin": "O gün hangi arkadaşınla / gezersin?", "ara": 0.3},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  [0.05, "whoosh", 0.55],
+  ["s1:3", "vurus", 0.5],
+  ["s1:4", "zil", 0.5],
+  ["s2:0-0.3", "whoosh", 0.5],
+  ["s2:1", "pop", 0.45],
+  ["s2:3", "pop", 0.45],
+  ["s2:5", "pop", 0.45],
+  ["s3:0-0.3", "whoosh", 0.5],
+  ["s3:2", "ping", 0.45],
+  ["s3:4", "ping", 0.45],
+  ["s3:7", "damga", 0.7],
+  ["s4:0-0.3", "flap", 0.5],
+  ["s4:2", "kagit", 0.6],
+  ["s4:4", "damga", 0.75],
+  ["s5:0-0.35", "whoosh", 0.5],
+  ["s5:2", "pop", 0.45],
+  ["s6:0-0.3", "whoosh", 0.45],
+  ["s6:0", "vurus", 0.5]
+ ]
+}
