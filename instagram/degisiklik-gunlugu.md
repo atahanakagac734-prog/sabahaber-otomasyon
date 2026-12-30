@@ -116,3 +116,7 @@ Geri almak için: bu değişikliğin PR'ını geri al.
 ## 29 Aralık 2026: kural temizliği
 Atahan: "sil ama yanlış yerleri silme sakın". Eski video biçimi anlatımı (yedek biçim olarak kısaldı), Opus 5.5 notu, 25 Aralık özel bölümü ve olmayan Windows dosyaları silindi; görüntü, ses, kanca, yazı süresi, animasyon tekrarları birleşti. Kod ve şablonlara dokunulmadı.
 Geri almak için: bu değişikliğin PR'ını geri al.
+
+## 31 Aralık 2026: yeni spiker, SabaHaber bardağı ve isimlik
+Atahan: "güzel", karar kartında "Evet, isimlikle birlikte". Avatarlı videolarda spiker `animasyon/2b/avatar/spiker.js` ile çizilir; masada 3D bardak ve "Mehmet Salih Gören" isimliği var.
+Geri almak için: bu değişikliğin PR'ını geri al (eski spiker ve eski bardak döner).

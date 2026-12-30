@@ -1,7 +1,7 @@
 // studyo3d.js - 2B spikeri 3D çizilmiş stüdyoya oturtur, stüdyonun ışığını ve gölgesini verir. avatar.js'ten sonra yüklenir; STUDYO3D={aksam,gece} stüdyo resimlerinin data adresleridir (uret.py ekler).
 // Çizim avatar.js'in kendisidir, ayrıntı eklenmez: yarı gerçekçi yüz iki kez denendi, Atahan ikisinde de istemedi (24 Aralık "uncanny", 27 Aralık 2026 "çok yanlış hissettiriyor").
 // Stüdyo tek kez 3D çizilir (animasyon/3d/avatar/cek.js, "bos"), burada hazır resim olarak kullanılır.
-const S3={im:{aksam:new Image(),gece:new Image()},arka:1743,on:1857,kay:40,h:935};for(const k in S3.im)S3.im[k].src=STUDYO3D[k];const S3G=()=>SAHNE.vakit=='gece';   // arka/on: masa üstünün kenarları, kay: spikerin aşağı kayması
+const S3={im:Object.fromEntries(Object.keys(STUDYO3D).map(k=>[k,new Image()])),arka:1743,on:1857,kay:40,h:935};for(const k in S3.im)S3.im[k].src=STUDYO3D[k];const S3G=()=>SAHNE.vakit=='gece';   // arka/on: masa üstünün kenarları, kay: spikerin aşağı kayması
 const tuval=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
 const KA=tuval(W,S3.h),KP=tuval(W,S3.h),KY=tuval(W,S3.h),KQ=tuval(W/2,Math.ceil(S3.h/2)),OZ=c;
 const katman=(k,f,sil=1)=>{const a=x;x=k.getContext('2d');x.save();if(sil)x.clearRect(0,0,k.width,k.height);f();x.restore();x=a};

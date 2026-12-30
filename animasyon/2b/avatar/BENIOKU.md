@@ -13,6 +13,8 @@
 - `video.json`'da cümleye `"ara": 0.55` yazılırsa sonrasında o kadar beklenir.
 - `video.json` kökünde `"on_bosluk": 1.4` yazılırsa ilk cümle o saniyede başlar (varsayılan 0.1). Gerçek görüntülü olay haberinde "foreshadowing" açılışı içindir: ~1 sn konuşmasız çarpıcı an, kısa geri sarma, sonra görüntü baştan. Örnek: `animasyon/kutuphane/ozel/besiktas_agac_goruntu/`.
 - Stüdyo (27 Aralık 2026'dan itibaren): `studyo3d.js` spikeri 3D çizilmiş stüdyoya oturtur, ışık, gölge ve yansıma verir; `uret.py` kendisi ekler. `SAHNE.vakit` 'gece' ise gece şehri, değilse akşam şehri gelir. Masa üstü y 1743-1857 arasıdır, spiker eskisinden 40 px aşağıdadır. Stüdyo resmini yeniden çizmek için: `animasyon/3d/avatar/cek.js` başındaki komut.
+- **Spiker (31 Aralık 2026'dan itibaren): `spiker.js`.** `avatar.js`'teki `sunucu`nun yerine geçer; jest, yüz, kıyafet, vakit ve telefon aynı biçimde yazılır, eski `sahne.js` dosyaları değişmeden çalışır. Gövde başla birlikte yaslanır, el masadan dışa kayıp yükselir (göğüsten ve omuzdan geçmez). El sallatmak için `SAHNE.salla:[[baş,son,1]]` (1 sağdaki, -1 soldaki el; o sırada el `anlat` duruşunda olmalı).
+- 3D bardak ve altın isimlik stüdyo resminin parçasıdır; `studyo3d-on-*.png` onları spikerin önüne koyar. Yazı değişecekse `animasyon/3d/avatar/spiker.js` içindeki metin düzeltilip `python3 animasyon/3d/avatar/esya.py` çalıştırılır.
 - `hizala.py` harflerin zamanını sesten bulur, ağız şeklini çıkarır; ek paket gerekmez. Gemini ses vermezse video üretilmez, çünkü sunucu sessiz kalamaz.
 
 ## Rutin bültende kullanım
@@ -30,5 +32,5 @@ var SAHNE={kategori:'EKONOMİ',kaynak:'AA',kes:[0,KON.sure],yazi:[],ciz:sahne,
    Jestler: `dinlen` (eller masada), `anlat`, `anlatSol`, `ikiEl`, `yukari` (üstteki çizimi gösterir), `yukariSol`, `bir`, `iki`, `uc` (sayar), `gogus`, `onay`. Yüzler: `sicak`, `anlat`, `ciddi`, `saskin`, `yukari`, `yukariSol`, `merak`, `gulus`.
    Her cümlede en çok bir jest, jestler arasında `dinlen`; aynı jest art arda gelmez. Üzücü haberde `gulus` ve `onay` yok.
 4. `--kare` ile her cümleden en az bir kareye bak, düzelt, sonra tam üret. `video.mp4`, `kapak.jpg`, `kontrol.jpg` bülten klasörüne yazılır; `kapak` anında sunucunun gözü açık, kanca okunur olsun.
-5. Avatarın kendi çizimi (`avatar.js`) ve stüdyosu (`studyo3d.js`) bültende değiştirilmez.
+5. Avatarın kendi çizimi (`spiker.js`, `avatar.js`) ve stüdyosu (`studyo3d.js`) bültende değiştirilmez.
 6. Araç `seslendirme üretilemedi` derse (Gemini limiti) ya da iki düzeltmeden sonra hâlâ hata verirse bülten normal 2B ile yapılır (`animasyon/2b/uret.py`), nedeni günlüğe yazılır.
