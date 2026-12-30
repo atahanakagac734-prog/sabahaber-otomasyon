@@ -15,6 +15,7 @@
 - Stüdyo (27 Aralık 2026'dan itibaren): `studyo3d.js` spikeri 3D çizilmiş stüdyoya oturtur, ışık, gölge ve yansıma verir; `uret.py` kendisi ekler. `SAHNE.vakit` 'gece' ise gece şehri, değilse akşam şehri gelir. Masa üstü y 1743-1857 arasıdır, spiker eskisinden 40 px aşağıdadır. Stüdyo resmini yeniden çizmek için: `animasyon/3d/avatar/cek.js` başındaki komut.
 - **Spiker (31 Aralık 2026'dan itibaren): `spiker.js`.** `avatar.js`'teki `sunucu`nun yerine geçer; jest, yüz, kıyafet, vakit ve telefon aynı biçimde yazılır, eski `sahne.js` dosyaları değişmeden çalışır. Gövde başla birlikte yaslanır, el masadan dışa kayıp yükselir (göğüsten ve omuzdan geçmez). El sallatmak için `SAHNE.salla:[[baş,son,1]]` (1 sağdaki, -1 soldaki el; o sırada el `anlat` duruşunda olmalı).
 - 3D bardak ve altın isimlik stüdyo resminin parçasıdır; `studyo3d-on-*.png` onları spikerin önüne koyar. Yazı değişecekse `animasyon/3d/avatar/spiker.js` içindeki metin düzeltilip `python3 animasyon/3d/avatar/esya.py` çalıştırılır.
+- Avatar üstte (31 Aralık 2026, deneme; sadece Atahan isterse): `SAHNE.duzen:'ust'`. Avatar y 0..975, çizim y 975..1920 arasındadır; önemli olan y 1100-1500 arasında kalır, konuşma yazısı sınırın hemen altındadır, piyasa şeridi çizilmez (`--piyasa-yok`). Örnek: `animasyon/kutuphane/ozel/ediz_satranc_avatar_2b/`.
 - `hizala.py` harflerin zamanını sesten bulur, ağız şeklini çıkarır; ek paket gerekmez. Gemini ses vermezse video üretilmez, çünkü sunucu sessiz kalamaz.
 
 ## Rutin bültende kullanım
