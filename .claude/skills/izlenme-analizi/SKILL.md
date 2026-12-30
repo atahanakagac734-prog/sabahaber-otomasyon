@@ -1,6 +1,6 @@
 ---
 name: izlenme-analizi
-description: "Hangi video neden tuttu", "izlenmiyor" ya da sıradaki videoda ne değişmeli sorusu geldiğinde kullan. Yalnız okur.
+description: Hangi video neden tuttu, izlenmiyor ya da sıradaki videoda ne değişmeli sorusu geldiğinde kullan. Yalnız okur.
 ---
 # İzlenme analizi
 
