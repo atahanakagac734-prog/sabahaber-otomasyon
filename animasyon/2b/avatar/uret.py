@@ -104,7 +104,7 @@ def main():
             ad, k, o = re.match(r"(\w+):(\d+)([+-][\d.]+)?$", q).groups()
             return max(0, zam[ad]["k"][int(k)]["b"] + float(o or 0))
         wav = os.path.join(kl, "ses.wav")
-        muzik = bulten_ritim.ses_yap(wav, sure, v.get("tohum", "avatar"), [(an(o[0]), *o[1:]) for o in v.get("sesler", [])], v.get("muzik"), (), kon)
+        muzik = bulten_ritim.ses_yap(wav, sure, v.get("tohum") or os.path.basename(os.path.abspath(a.klasor)), [(an(o[0]), *o[1:]) for o in v.get("sesler", [])], v.get("muzik"), (), kon)
         print("Müzik:", muzik)
         bulten_ritim.muzik_kutuphane.atif_yaz(muzik, a.cikti)
         hedef = os.path.join(kl, "video.mp4")

@@ -156,14 +156,14 @@ def zil(sure=1.4):
 
 def ses_yap(yol, sure, tohum, olaylar, stil=None, sessizlik=(), konusma=None):
     """Müzik + efektler; büyük vuruşlarda müzik kısa süre kısılır (ducking)."""
-    klip = muzik_kutuphane.sec(stil, tohum) if stil else None     # lisanslı gerçek müzik (araclar/muzik/)
+    klip = muzik_kutuphane.sec(stil, tohum) if stil else None     # sadece gerilimde hazır klip
     if klip:
         ad, k = klip
         st = muzik_kutuphane.oku(ad, int(sure * SR), SR)
         st = muzik_kutuphane.seviyele(st, [(b, seslendirme.oku(y)) for b, y, _ in (konusma or {}).values()], SR, muzik_uret.alcak_gecir)
         bilgi = {"stil": k["hava"], "parca": k["parca"], "atif": k["atif"]}
     else:
-        st, bilgi = muzik_uret.uret(sure, tohum, muzik_kutuphane.KODLU.get(stil, stil), sessizlik)
+        st, bilgi = muzik_uret.uret(sure, tohum, muzik_kutuphane.kodlu(stil), sessizlik)
     if st.ndim == 1:
         st = np.stack([st, st], axis=1)
     st = st.astype(np.float64) * (1.0 if klip else 0.68 if konusma else 0.75)   # seslendirme varsa müzik biraz kısık (Atahan, 20 Aralık 2026), ama sıfır değil

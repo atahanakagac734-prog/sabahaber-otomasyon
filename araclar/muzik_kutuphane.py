@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Habere uygun, lisanslı gerçek müzik (Atahan, 27 Aralık 2026: "bundan sonra videolara uygun müzikler seç").
-Klipler araclar/muzik/ içinde, havaları ve atıf satırları katalog.json'da. `muzik` alanına hava
-(gerilim, huzun, merak, bilgi, neseli, enerji) ya da klibin kısa adı yazılır. Klip yoksa None döner,
-araçlar eski kodlu müziğe düşer. Liste: python3 araclar/muzik_kutuphane.py"""
+"""Video müziği (Atahan, 30 Aralık 2026): hazır klip sadece gerilimde ve sadece E5 videosundaki parça
+(I Can Feel it Coming). Diğer bütün havalarda sec() None döner, araçlar müziği kodla üretir (muzik_uret.py).
+Liste: python3 araclar/muzik_kutuphane.py"""
 import json
 import os
 import subprocess
@@ -12,7 +11,8 @@ import numpy as np
 
 KLASOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "muzik")
 ESKI = {"nabiz": "merak", "pad": "huzun", "piyano": "bilgi", "ritimli": "neseli"}
-KODLU = {"gerilim": "nabiz", "merak": "nabiz", "huzun": "pad", "bilgi": "piyano", "neseli": "ritimli", "enerji": "ritimli"}   # klip yoksa
+KODLU = {"gerilim": "nabiz", "merak": "nabiz", "huzun": "pad", "bilgi": "piyano", "neseli": "ritimli", "enerji": "ritimli"}
+GERILIM = "can_feel_it_coming"   # E5 (Esenyurt, 28 Aralık) videosunun müziği
 KONUSURKEN_DB, ARADA_DB, SESSIZ_RMS = -10.0, -5.0, 0.10   # sese göre seviye, telefon hoparlörünün verdiği 300 Hz üstünde
 
 
@@ -24,16 +24,21 @@ def katalog():
         return {}
 
 
+def hava(istek):
+    k = katalog()
+    return k[istek]["hava"] if istek in k else ESKI.get(istek, istek)
+
+
 def sec(istek, tohum):
     k = katalog()
-    if istek in k:
-        return istek, k[istek]
-    hava = ESKI.get(istek, istek)
-    adlar = sorted(a for a, v in k.items() if v["hava"] == hava)
-    if not adlar:
+    if hava(istek) != "gerilim" or GERILIM not in k:
         return None
-    ad = adlar[zlib.crc32(str(tohum).encode()) % len(adlar)]
-    return ad, k[ad]
+    return GERILIM, k[GERILIM]
+
+
+def kodlu(istek):
+    """Kodla üretilecek müziğin stili."""
+    return KODLU.get(hava(istek), istek)
 
 
 def oku(ad, n, sr):
