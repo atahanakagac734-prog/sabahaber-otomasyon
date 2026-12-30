@@ -188,3 +188,6 @@
 - 2026-12-30 12:30 | @sabahabertr | Reel otomatik | medya id 18000529446055641 | 1 Ocak'ta bu trenler bedava!
 - 2026-12-30 12:31 | @sabahabertr | Story otomatik | medya id 17921364618560253 | 1 Ocak'ta bu trenler bedava!
 - 2026-12-30 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b34cf7c131484acae6dea50 (buffer) | 1 Ocak'ta bu trenler bedava!
+- 2026-12-30 15:31 | @sabahabertr | Reel | medya id 17970216171252224 | Okullar tatil! Bir ülkede 564 okul kapandı.
+- 2026-12-30 15:32 | @sabahabertr | Story | medya id 18140721664821970 | Okullar tatil! Bir ülkede 564 okul kapandı.
+- 2026-12-30 15:32 | TikTok SabaHaber | TikTok | publish id 6b34f9da6fcef7f14cf42695 (buffer) | Okullar tatil! Bir ülkede 564 okul kapandı.
