@@ -9,3 +9,4 @@ Işık: hafif kontrast, karartma yok. Hareket: kaynak hızında, navigasyon yava
 Ses: kaydın kendi sesi önde, altında kısık müzik (merak). uret.py bunu kendisi yapar. Görüntü sesle eşzamanlı.
 Bulanık: öndeki aracın plakası (şablon takibi). Kadraj, ekran kaydındaki Instagram düğmelerini ve başka kanalın yazısını dışarıda bırakır.
 Kaynak: yalnız Metropol Haber paylaşımı; güvenilir listede bu olaya dair haber bulunamadı. Kaynak video depoda yok.
+Atahan 'sinir krizi geçirdi diye yaz' dedi: başlık ve kapak buna göre (iddia Metropol Haber paylaşımından, açıklamada öyle yazıyor).
