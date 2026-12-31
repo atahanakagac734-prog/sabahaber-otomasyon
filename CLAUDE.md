@@ -101,6 +101,7 @@ Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kad
 - **24 Aralık 2026'dan itibaren anlatım gerektiren bütün rutin bültenler (12:30, 18:00, 21:30)** bölünmüş ekranla yapılır: üstte haberi anlatan 2B çizim, altta konuşan avatar. Araç `python3 animasyon/2b/avatar/uret.py <klasör>`, adımlar `animasyon/2b/avatar/BENIOKU.md` "Rutin bültende kullanım". Bunlarda `animasyon/2b/uret.py`'nin yerine geçer; model yine Opus 5.6.
 - Bu biçimde cümlelerin tamamı seslendirilir ("sadece kanca/başlık okunur" kuralı uygulanmaz) ve konuşulan cümle altyazı olarak görünür. Haber seçimi, doğrulama, metin kontrolü, piyasa şeridi, saatler, paylaşım ve onay kuralları aynen geçer.
 - Günlükte `[AVATAR]` etiketi (`[2B]` ile birlikte). Avatar aracı çalışmazsa bülten durmaz, normal 2B yapılır ve nedeni günlüğe yazılır.
+- **Ortadaki çizgi kalın (Atahan, 31 Aralık 2026: "ayrık videolarda ortadaki çizgiyi kalınlaştır"):** bölünmüş ekranlı bütün videolarda (elle haber dahil) turuncu orta çizgi 28 pikseldir (`avatar.js` `CZG`). Araç kendisi çizer, ek ayar gerekmez.
 - Eski 31 Aralık bitiş tarihi kalktı (Atahan, 31 Aralık 2026: "olay dışı anlatım gerektiren habetletde avatar kullanalım").
 
 ## Avatarın 3D stüdyosu (Atahan, 27 Aralık 2026: "bundan sonra böle"; avatarlı bütün videolar, elle haberler dahil)
