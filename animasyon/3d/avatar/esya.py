@@ -1,4 +1,4 @@
-"""Stüdyodaki 3D bardak ve altın isimliği yeniden çizer (animasyon/3d/avatar/spiker.js "masa ve fincan"). Sadece yazı ya da eşya değişince çalıştırılır, ~2 dakika.
+"""Stüdyodaki 3D bardağı yeniden çizer (animasyon/3d/avatar/spiker.js "masa ve fincan"). Sadece yazı ya da eşya değişince çalıştırılır, ~2 dakika.
 python3 animasyon/3d/avatar/esya.py  ->  animasyon/2b/avatar/studyo3d-{aksam,gece}.jpg ve spikerin önüne gelen studyo3d-on-{aksam,gece}.png"""
 import os, subprocess, tempfile
 import numpy as np
@@ -6,7 +6,7 @@ from PIL import Image
 
 BU = os.path.dirname(os.path.abspath(__file__))
 AV = os.path.join(BU, "..", "..", "2b", "avatar")
-KIRP = {"bardak": (0, .05, .30, .36), "isimlik": (.50, .03, .48, .22)}      # x, y (alttan), en, boy
+KIRP = {"bardak": (0, .05, .30, .36)}      # x, y (alttan), en, boy
 TH = round(935 / 2) * 2
 
 

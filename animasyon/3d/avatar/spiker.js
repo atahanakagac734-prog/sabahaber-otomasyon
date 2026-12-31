@@ -62,8 +62,6 @@ float map(vec3 p){float d=1e3;gM=0.;
  // masa ve fincan
  ek(d,kutu(p-vec3(0.,-3.32,.75),vec3(9.,.30,1.55),.07),8.);ek(d,kutu(p-vec3(0.,-4.6,.55),vec3(9.,1.1,1.5),.05),12.);
  vec3 f=(p-vec3(-2.40,-2.60,1.15))/1.4;float fb=length(f)-.62;if(fb>.3)ek(d,fb*1.4,9.);else{float r=length(f.xz);float g=smax(r-.245-.02*f.y,abs(f.y)-.30,.05);g=smax(g,-max(r-.212,-(f.y+.24)),.03);vec2 k=vec2(length((f.xy-vec2(.27,0.))*vec2(1.,.85))-.145,f.z);g=smin(g,length(k)-.036,.03);ek(d,g*1.4,9.);ek(d,max(r-.215,abs(f.y-.19)-.01)*1.4,13.);}
- // altın isimlik: ahşap taban ve arkaya yatık blok, üstünde altın levha
- vec3 n=p-NK;n.xz=mat2(.9962,-.0872,.0872,.9962)*n.xz;float nb=kutu(n-vec3(0.,.17,0.),vec3(.90,.24,.26),0.);if(nb>.25)ek(d,nb+.05,18.);else{ek(d,kutu(n-vec3(0.,.030,0.),vec3(.86,.030,.17),.014),18.);vec3 e=isY(n);ek(d,kutu(e,vec3(.82,.140,.036),.014),18.);ek(d,kutu(e-vec3(0.,0.,.040),vec3(.782,.108,.014),.008),17.);}
  if(uBos>.5)return d;   // yalnızca stüdyo
  // baş
  vec3 q=(uBas*vec4(p,1.)).xyz;float bb=length(q-vec3(0.,.12,0.))-1.62;
@@ -152,8 +150,6 @@ P.spiker=prg(`out vec2 uv;`+TAM,HARITA+CEVRE+ISIKLAR+`in vec2 uv;out vec4 o;unif
   else if(m==7.){al=vec3(.80,.77,.71);r=.62;kum=.35;sss=vec3(.05);al*=.97+.05*sin(p.y*190.)*.5;}
   else if(m==8.||m==12.){float w=gur(vec2(p.x*.05,p.z*.8+p.y*.7)),w2=gur(vec2(p.x*.16,p.z*4.+p.y*3.));al=mix(vec3(.070,.024,.014),vec3(.17,.065,.034),sat(.5+w*1.3+w2*.6));if(m==12.)al*=.35;r=.34;sp=.35;}
   else if(m==9.){vec3 f=(p-vec3(-2.40,-2.60,1.15))/1.4;al=vec3(.80,.77,.72);if(abs(f.y+.02)<.115&&length(f.xz)>.225&&f.x<.262){al=vec3(.75,.085,.030);vec2 k=vec2((atan(f.x,f.z)-.16)/1.86+.5,(f.y+.02)/.23+.5);if(k.x>0.&&k.x<1.&&f.z>0.)al=mix(al,vec3(.86,.83,.78),textureGrad(uYazi,vec2(k.x,.5+k.y*.5),vec2(.004,0.),vec2(0.,.004)).r);}r=.16;sss=vec3(.03);}
-  else if(m==17.||m==18.){vec3 n=p-NK;n.xz=mat2(.9962,-.0872,.0872,.9962)*n.xz;vec3 e=isY(n);if(m==18.){float w=gur(vec2(n.x*.12,e.y*1.6+e.z));al=mix(vec3(.045,.013,.007),vec3(.12,.040,.018),sat(.5+w*1.4));r=.22;}
-   else{vec2 k=vec2(e.x/1.564+.5,e.y/.216+.5);yz=textureGrad(uYazi,vec2(k.x,k.y*.5),vec2(.0012,0.),vec2(0.,.002)).r;float cz=max(abs(e.x)-.755,abs(e.y)-.083);yz=max(yz,smoothstep(.0045,.0015,abs(cz)));al=mix(vec3(.80,.46,.10),vec3(.05,.018,.004),yz);r=.30;N=normalize(N+vec3(0.,gur(vec2(e.x*.10,e.y*7.))*.10,0.));alt_=.62+1.25*exp(-pow((e.x+.42-e.y*.9)/.15,2.))+.45*exp(-pow((e.x+.10-e.y*.9)/.05,2.))+.7*exp(-pow((e.x-.52-e.y*.9)/.12,2.));}}
   else if(m==13.){al=vec3(.05,.018,.008);r=.08;}
   else if(m==10.){al=vec3(.88,.52,.08);r=.55;kum=.5;}
   else if(m==11.){al=vec3(.72,.68,.60);r=.25;}
@@ -177,7 +173,7 @@ P.spiker=prg(`out vec2 uv;`+TAM,HARITA+CEVRE+ISIKLAR+`in vec2 uv;out vec4 o;unif
   return c+em;}
  void main(){vec2 u=(gl_FragCoord.xy+uJit)/uKare;vec3 rd=normalize(uKB*vec3((u*2.-1.)*uTan,-1.)),ro=uCam;vec3 fon=texture(uFon,u).rgb;float ta=(ro.z-2.45)/-rd.z,tb=(ro.z+1.75)/-rd.z;float t=yur(ro,rd,ta,tb,110);vec3 c=fon;
   if(t>0.){vec3 p=ro+rd*t;c=golgele(p,rd,1.);map(p);
-   if(gM==8.){vec3 N=normalize(nor(p,.003)+vec3(gur(p.xz*.9)*.006,0.,gur(p.zx*1.1)*.01));vec3 R=reflect(rd,N);float F=fre(dot(N,-rd),.035);float tr=yur(p+N*.02,R,.02,4.,36);vec3 y=env(R,1.2)*.6;if(tr>0.&&tr<4.){vec3 pp=p+N*.02+R*tr;map(pp);float mm=gM;vec3 aa=mm==6.||mm==15.?vec3(.02,.17,.13):mm==17.?vec3(.8,.5,.15):mm==7.||mm==9.?vec3(.7,.66,.6):mm==16.||mm==1.?vec3(.62,.34,.22):vec3(.1);y=aa*(.45+.6*sat(dot(nor(pp,.004),L1)));}c+=y*F*1.0;}}
+   if(gM==8.){vec3 N=normalize(nor(p,.003)+vec3(gur(p.xz*.9)*.006,0.,gur(p.zx*1.1)*.01));vec3 R=reflect(rd,N);float F=fre(dot(N,-rd),.035);float tr=yur(p+N*.02,R,.02,4.,36);vec3 y=env(R,1.2)*.6;if(tr>0.&&tr<4.){vec3 pp=p+N*.02+R*tr;map(pp);float mm=gM;vec3 aa=mm==6.||mm==15.?vec3(.02,.17,.13):mm==7.||mm==9.?vec3(.7,.66,.6):mm==16.||mm==1.?vec3(.62,.34,.22):vec3(.1);y=aa*(.45+.6*sat(dot(nor(pp,.004),L1)));}c+=y*F*1.0;}}
   if(uMaske>.5){float mm=0.;if(t>0.){map(ro+rd*t);mm=gM;}c=vec3(mm==9.||mm==13.||mm>16.5?4.:0.);}
   o=vec4(min(c,vec3(12.))*uAg,1.);}`,'spiker');
 // akşam şehri (arka planda bulanıklaşır)
@@ -193,7 +189,7 @@ const SPIKER={w:0,h:0,kur(w,h,kare=[0,0,w,h]){const D=this.D={};this.w=w;this.h=
   {const c=sehir(),t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);D.uSehir={t}}
   {const k=document.createElement('canvas');k.width=2048;k.height=1024;const g=k.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,2048,1024);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
    const y=(m,cy,w,h)=>{g.save();g.font='900 200px Inter Display';const o=g.measureText(m),bh=o.actualBoundingBoxAscent+o.actualBoundingBoxDescent;g.translate(1024,cy);g.scale(w/o.width,h/bh);g.fillText(m,0,(o.actualBoundingBoxAscent-o.actualBoundingBoxDescent)/2);g.restore()};
-   y('SabaHaber',256,1840,250);y('MEHMET SALİH GÖREN',768,1720,270);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);D.uYazi={t}}
+   y('SabaHaber',256,1840,250);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);D.uYazi={t}}
   const c=this.kam={p:[0,-.45,12.6],h:[0,-1.10,0],f:25.2},f=c.f*Math.PI/180,K=M.ters(M.bak(c.p,c.h,[0,1,0]));this.o={uCam:c.p,uKB:[K[0],K[1],K[2],K[4],K[5],K[6],K[8],K[9],K[10]],uTan:[Math.tan(f/2)*kare[2]/kare[3],Math.tan(f/2)],uGur:D.uGur,uEnv:D.uEnv,uYazi:D.uYazi};
   const a=dok(w*2,h*2,gl.RGBA16F),b=dok(w,h,gl.RGBA16F);hedef(fbo([a]));this.kul(P.sfon,this.o,{uSehir:D.uSehir});this.parca(w*2,h*2);hedef(fbo([b]));kul(P.bula,{uR:a,uC:w/1080*2*11});tam();D.fon=b;
   D.top=dok(w,h,gl.RGBA16F);D.ftop=fbo([D.top]);D.bl=[];for(let i=1;i<=6;i++){const t=dok(Math.max(1,w>>i),Math.max(1,h>>i),gl.RGBA16F);D.bl.push({t,f:fbo([t])})}},
