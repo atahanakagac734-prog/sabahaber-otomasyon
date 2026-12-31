@@ -120,3 +120,6 @@ Geri almak için: bu değişikliğin PR'ını geri al.
 ## 31 Aralık 2026: yeni spiker, SabaHaber bardağı ve isimlik
 Atahan: "güzel", karar kartında "Evet, isimlikle birlikte". Avatarlı videolarda spiker `animasyon/2b/avatar/spiker.js` ile çizilir; masada 3D bardak ve "Mehmet Salih Gören" isimliği var.
 Geri almak için: bu değişikliğin PR'ını geri al (eski spiker ve eski bardak döner).
+
+## 31 Aralık 2026: masadaki isimlik kaldırıldı
+Atahan: "masada mehmet yazıyodu ya o iptal onu sil", "birdaha asla kullanma". İsimlik stüdyo resimlerinden, 3D çizim kodundan ve kurallardan çıkarıldı; bardak ve spiker aynı. Kalıcıdır, geri konmaz.

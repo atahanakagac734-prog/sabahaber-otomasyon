@@ -1,4 +1,4 @@
-// spiker.js - haber videolarının spikeri (31 Aralık 2026, Atahan: "güzel", "Evet, isimlikle birlikte"). studyo3d.js'ten sonra, haberin sahne.js'inden önce yüklenir; oradaki `sunucu`nun yerine geçer.
+// spiker.js - haber videolarının spikeri (31 Aralık 2026, Atahan: "güzel"). studyo3d.js'ten sonra, haberin sahne.js'inden önce yüklenir; oradaki `sunucu`nun yerine geçer.
 // SAHNE.sunucu listeleri (oyun, JEST, YUZ) avatar.js'teki gibi yazılır, burada yeni gövdeye çevrilir. SAHNE.kiyafet, vakit, telefon aynen çalışır. Yüz düz 2B kalır.
 // Hareket: hazırlık, yay çizen eylem, geriden gelen el ve parmak (skill animasyon-2b). El masadan dışa kayıp yükselir; göğüsten ve omuzdan geçmez.
 (()=>{
@@ -145,6 +145,6 @@ sunucu=function(t){if(!OLAY||ISO!==SAHNE.sunucu){OLAY=hazirla();ISO=SAHNE.sunucu
  x.save();x.beginPath();x.rect(0,S3.arka,W,S3.on-S3.arka);x.clip();x.save();x.globalAlpha=.24;x.filter='blur(5px)';x.translate(0,2*(S3.arka+16)-BOL);x.scale(1,-1);x.drawImage(KA,0,0);x.restore();
  x.filter='blur(13px)';x.fillStyle='rgba(12,4,4,.62)';x.beginPath();x.ellipse(N[0],S3.arka+22,268,20,0,0,7);x.fill();x.filter='none';x.restore();
  x.drawImage(KA,0,BOL);x.drawImage(KY,0,BOL);
- x.drawImage(S3G()?S3.im.on_gece:S3.im.on_aksam,0,BOL,W,S3.h);   // bardak ve isimlik spikerin önünde
+ x.drawImage(S3G()?S3.im.on_gece:S3.im.on_aksam,0,BOL,W,S3.h);   // bardak spikerin önünde
  yumusak(4,()=>{x.lineCap='round';for(let i=0;i<2;i++){x.beginPath();x.strokeStyle=`rgba(255,255,255,${.16+.08*Math.sin(t*2+i*2)})`;x.lineWidth=8;const a=90+i*28;x.moveTo(a,1642);x.bezierCurveTo(a-16+6*Math.sin(t*2+i),1614,a+16,1598,a+6*Math.sin(t*1.7+i),1566);x.stroke()}x.lineCap='butt'});toz(t,1)};
 })();
