@@ -1,0 +1,164 @@
+{
+ "muzik": "merak",
+ "tohum": "piyango-bir-yil-avatar",
+ "kapak": "s1:4+0.1",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {
+   "ad": "s1",
+   "metin": "Büyük ikramiyeyi kazandı, / parayı hiç almadı!",
+   "ara": 0.3
+  },
+  {
+   "ad": "s2",
+   "metin": "{2018'in|iki bin on sekizin} son gecesi çıkan / {70|yetmiş} milyon, / bir yıl bekledi.",
+   "ara": 0.3
+  },
+  {
+   "ad": "s3",
+   "metin": "Bu gece sana çıkarsa / bir yılın var, / bileti sakla.",
+   "ara": 0.3
+  },
+  {
+   "ad": "s4",
+   "metin": "O {70|yetmiş} milyon / devlete kaldı.",
+   "ara": 0.3
+  },
+  {
+   "ad": "s5",
+   "metin": "Kardeşin o bileti / bir yıl saklayabilir mi?",
+   "ara": 0.3
+  },
+  {
+   "ad": "s6",
+   "metin": "Takip et."
+  }
+ ],
+ "sesler": [
+  [
+   0.05,
+   "whoosh",
+   0.5
+  ],
+  [
+   "s1:2",
+   "kasa",
+   0.5
+  ],
+  [
+   "s1:5",
+   "flap",
+   0.55
+  ],
+  [
+   "s1:5+0.15",
+   "pop",
+   0.45
+  ],
+  [
+   "s2:0-0.35",
+   "whoosh",
+   0.45
+  ],
+  [
+   "s2:4",
+   "vurus",
+   0.55
+  ],
+  [
+   "s2:4+0.1",
+   "kasa",
+   0.45
+  ],
+  [
+   "s2:6",
+   "kagit",
+   0.6
+  ],
+  [
+   "s2:7",
+   "kagit",
+   0.6
+  ],
+  [
+   "s2:8",
+   "kagit",
+   0.6
+  ],
+  [
+   "s3:0-0.3",
+   "whoosh",
+   0.45
+  ],
+  [
+   "s3:4",
+   "damga",
+   0.6
+  ],
+  [
+   "s3:8",
+   "kagit",
+   0.5
+  ],
+  [
+   "s3:8+0.4",
+   "kapi",
+   0.5
+  ],
+  [
+   "s4:0-0.3",
+   "whoosh",
+   0.45
+  ],
+  [
+   "s4:1",
+   "pop",
+   0.45
+  ],
+  [
+   "s4:3",
+   "kagit",
+   0.6
+  ],
+  [
+   "s4:3+0.2",
+   "kagit",
+   0.55
+  ],
+  [
+   "s4:4+0.1",
+   "kasa",
+   0.5
+  ],
+  [
+   "s5:0-0.3",
+   "whoosh",
+   0.45
+  ],
+  [
+   "s5:2",
+   "kapi",
+   0.5
+  ],
+  [
+   "s5:2+0.3",
+   "flap",
+   0.45
+  ],
+  [
+   "s5:3",
+   "pop",
+   0.45
+  ],
+  [
+   "s6:0-0.3",
+   "whoosh",
+   0.45
+  ],
+  [
+   "s6:0",
+   "vurus",
+   0.5
+  ]
+ ]
+}

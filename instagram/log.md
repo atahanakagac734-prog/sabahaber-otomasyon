@@ -208,3 +208,6 @@
 - 2026-12-31 20:54 | @sabahabertr | Reel | medya id 18178888435460878 | Amerika, Küba'yı bombaladı!
 - 2026-12-31 20:55 | @sabahabertr | Story | medya id 18164455120446119 | Amerika, Küba'yı bombaladı!
 - 2026-12-31 20:55 | TikTok SabaHaber | TikTok | publish id 6b36971d5871fb99d5fe4c04 (buffer) | Amerika, Küba'yı bombaladı!
+- 2026-12-31 21:30 | @sabahabertr | Reel otomatik | medya id 18167545603504581 | Büyük ikramiyeyi kazandı, parayı hiç almadı!
+- 2026-12-31 21:31 | @sabahabertr | Story otomatik | medya id 18095497145256876 | Büyük ikramiyeyi kazandı, parayı hiç almadı!
+- 2026-12-31 21:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b369f8a1ce30ac4b79f0081 (buffer) | Büyük ikramiyeyi kazandı, parayı hiç almadı!
