@@ -205,3 +205,6 @@
 - 2026-12-31 18:00 | @sabahabertr | Reel otomatik | medya id 17877653988642397 | Cimbom mu, Fener mi daha çok harcayabilir?
 - 2026-12-31 18:01 | @sabahabertr | Story otomatik | medya id 17978007954011204 | Cimbom mu, Fener mi daha çok harcayabilir?
 - 2026-12-31 18:02 | TikTok SabaHaber | TikTok otomatik | publish id 6b366e5f6fcef7f14c97384d (buffer) | Cimbom mu, Fener mi daha çok harcayabilir?
+- 2026-12-31 20:54 | @sabahabertr | Reel | medya id 18178888435460878 | Amerika, Küba'yı bombaladı!
+- 2026-12-31 20:55 | @sabahabertr | Story | medya id 18164455120446119 | Amerika, Küba'yı bombaladı!
+- 2026-12-31 20:55 | TikTok SabaHaber | TikTok | publish id 6b36971d5871fb99d5fe4c04 (buffer) | Amerika, Küba'yı bombaladı!
