@@ -419,6 +419,13 @@ def yukle(args):
         medya_id = yayinla(uid, token, video_url, aciklama, args.akista_goster, kapak_url)
         print(f"Paylaşıldı. Medya kimliği: {medya_id}")
         log_yaz(hesap, medya_id, aciklama, "Reel otomatik" if args.otomatik else "Reel")
+        if args.video:
+            # Haftalık rapor bu videoda ne yapıldığını buradan hatırlar. Hata paylaşımı etkilemez.
+            try:
+                import video_defteri
+                video_defteri.ekle(medya_id, os.path.dirname(os.path.abspath(args.video)))
+            except Exception as e:
+                print(f"UYARI: video defterine yazılamadı: {e}")
         if args.story:
             # Aynı video, geçici bağlantı silinmeden Story olarak da paylaşılır. Hata Reel'i etkilemez.
             try:

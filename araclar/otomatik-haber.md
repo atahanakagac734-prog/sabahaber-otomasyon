@@ -348,5 +348,5 @@ Kesin yasaklar: `.env.local` dosyasını okuma, `instagram/otomatik.txt` dosyas�
 
 ## 8. Kaydet (bulut)
 Her çalışmanın sonunda, paylaşım olsun olmasın, sadece günlük dosyalarını depoya kaydet:
-`git add instagram/log.md instagram/otomatik-gunluk.md animasyon/kutuphane && git commit -m "<tarih> <TUR> bülteni: <sonuç>" && git push origin main`
+`git add instagram/log.md instagram/otomatik-gunluk.md instagram/rapor/video-defteri.jsonl animasyon/kutuphane && git commit -m "<tarih> <TUR> bülteni: <sonuç>" && git push origin main`
 Videoları ve diğer dosyaları depoya ekleme; yeni eklenen kütüphane sahneleri (`animasyon/kutuphane/`) kaydedilir ki bir dahaki bültende de kullanılsın. Push reddedilirse `git pull --rebase origin main` yapıp bir kez daha dene.
