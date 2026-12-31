@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sade olay videosu: tam ekran gerçek görüntü, dikey SabaHaber etiketi, yer etiketi, kısa başlık, sonda soru. Sunucu, seslendirme ve ses efekti yok; yalnız müzik.
+"""Sade olay videosu: tam ekran gerçek görüntü, dikey SabaHaber etiketi, yer etiketi, kısa başlık, sonda soru. Sunucu, seslendirme ve ses efekti yok; görüntünün kendi sesi, altında kısık müzik.
 python3 uret.py <kaynak.mp4> <ayar.json> <çıktı klasörü> [--kare 0,1.5,9]   (--kare: video yerine sadece o saniyelerin kareleri, hızlı kontrol)
 Başka olay: ayar.json kopyalanır, içindeki sayılar ve yazılar değiştirilir (alanlar yonetim.md'de). Kaynak video depoya konmaz."""
 import argparse
@@ -235,6 +235,32 @@ class Goruntu:
         return k.filter(ImageFilter.UnsharpMask(3.2, s.a.get("keskin", 85), 2))
 
 
+def olay_sesi(kaynak, a, sure, cikti):
+    """Görüntünün kendi sesi (Atahan, 31 Aralık 2026), çekimlerin zamanına oturtulur: yavaşlayan bölümde ses de yavaşlar.
+    Karenin durduğu bölümde o kareye gelen ses çalar. Kaynakta ses yoksa ya da ayarda "ses": false ise False döner."""
+    def sor(akis, alan):
+        return subprocess.run(["ffprobe", "-v", "error", "-select_streams", akis, "-show_entries", "stream=" + alan, "-of", "csv=p=0", kaynak],
+                              capture_output=True, text=True, check=True).stdout.strip()
+    if not a.get("ses", True) or not sor("a:0", "index"):
+        return False
+    pay, payda = sor("v:0", "r_frame_rate").split(",")[0].split("/")
+    kfps = float(pay) / float(payda)
+    par = []
+    for c in a["cekim"]:
+        for (t0, n0), (t1, n1) in zip(c["zaman"], c["zaman"][1:]):
+            d = t1 - t0
+            b0, b1 = (n0 / kfps, n1 / kfps) if n1 > n0 else (max(0, n0 / kfps - d), n0 / kfps)
+            hiz, f = (b1 - b0) / d, []
+            while hiz < .5:                      # atempo tek adımda en az 0.5
+                f.append("atempo=0.5")
+                hiz /= .5
+            f.append(f"atempo={hiz:.5f}")
+            par.append(f"[0:a]atrim={b0:.4f}:{b1:.4f},asetpts=PTS-STARTPTS,{','.join(f)},apad,atrim=0:{d:.4f},adelay={int(t0 * 1000)}:all=1[p{len(par)}]")
+    son = "".join(f"[p{i}]" for i in range(len(par))) + f"amix=inputs={len(par)}:normalize=0,loudnorm=I=-14:TP=-1.5,apad,atrim=0:{sure:.3f}[s]"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", kaynak, "-filter_complex", ";".join(par + [son]), "-map", "[s]", "-ar", "48000", "-ac", "2", cikti], check=True)
+    return True
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("kaynak")
@@ -273,6 +299,12 @@ def main():
         ses = os.path.join(g, "ses.wav")
         b = bulten_ritim.ses_yap(ses, sure, a["tohum"], [], a["muzik"])   # ses efekti yok (Atahan, 31 Aralık 2026)
         muzik_kutuphane.atif_yaz(b, q.cikti)
+        olay = os.path.join(g, "olay.wav")
+        if olay_sesi(q.kaynak, a, sure, olay):   # olayın sesi önde, müzik altta kısık
+            kar = os.path.join(g, "karisik.wav")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", olay, "-i", ses, "-filter_complex",
+                            "[1:a]loudnorm=I=-30:TP=-3,aresample=48000[m];[0:a][m]amix=inputs=2:duration=first:normalize=0", "-ar", "48000", kar], check=True)
+            ses = kar
         f = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                               "-i", ses, "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-pix_fmt", "yuv420p",
                               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-af", "loudnorm=I=-14:TP=-1.5",
