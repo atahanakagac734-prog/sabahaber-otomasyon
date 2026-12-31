@@ -195,3 +195,6 @@
 - 2026-12-30 18:02 | @sabahabertr | Story otomatik | medya id 18023985884978751 | Milli Piyango'da ikramiye milyarı buldu!
 - 2026-12-30 18:03 | TikTok SabaHaber | TikTok otomatik | publish id 6b351d212d966fc1e3aa4cd4 (buffer) | Milli Piyango'da ikramiye milyarı buldu!
 - 2026-12-30 22:47 | YouTube SabaHaber | YouTube Short | video id Dv9FBibRq04 | Okullar tatil! Bir ülkede 564 okul kapandı.
+- 2026-12-31 10:06 | @sabahabertr | Reel | medya id 17921591187487803 | Bu araba ters yönde gidiyor!
+- 2026-12-31 10:06 | @sabahabertr | Story | medya id 17878862190602256 | Bu araba ters yönde gidiyor!
+- 2026-12-31 10:07 | TikTok SabaHaber | TikTok | publish id 6b35ff225871fb99d5b92195 (buffer) | Bu araba ters yönde gidiyor!
