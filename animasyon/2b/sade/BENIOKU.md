@@ -7,6 +7,7 @@ Video klasörüne `ayar.json`, `yonetim.md`, `haber.json`, `aciklama.txt` (bült
 Bütün konumlar kaynak pikseli, kare numaraları kaynak videonun kare numarasıdır.
 - `yer`, `yer_zaman`, `goruntu`: yer etiketi, göründüğü aralık (sn), görüntü sahibi. Yurt dışı olayında yer videoda söylenmez: `yer_zaman` [99, 99] yapılır ve kapakta `"yer_yok": true` yazılır.
 - `yazi`: etiketler; `satir` listesi, `boy`, `zaman` [açılış, kapanış]. İlk yazının (başlık) açılışı `-9`: 0. karede tam görünür. İlk `cekim` kadrajı konu tek bakışta seçilecek kadar yakın olur; `--kare 0` ile bak.
+- İsteğe bağlı: `yazi` ve `kapak` içinde `alt` (yazının alt kenarı, varsayılan 1400; konu altta kalıyorsa yazıyı üste al, ör. 560), kökte `keskin` (varsayılan 85). Yumuşak güvenlik kamerasında kadraj geniş tutulur (yakınlaştırma bulanıklığı büyütür) ve `keskin` 30-40 yapılır.
 - `kapak`: yazı, `kare` numarası, `kadraj` [sol, üst, genişlik].
 - `kaynak_kare`: kullanılan aralık. `bolge` [sol, üst, en, boy]: başka kanalın yazısı dışarıda kalacak bölüm.
 - `cekim`: her çekimde `zaman` [[video sn, kare no]...] (hız buradan: aralık uzarsa ağır çekim) ve `kadraj` [[kare no, sol, üst, genişlik]...]. Yükseklik genişlikten hesaplanır (x 16/9).

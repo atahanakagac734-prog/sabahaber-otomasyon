@@ -209,11 +209,11 @@ class Etiketler:
         if kapak:
             if not a["kapak"].get("yer_yok"):
                 kare.paste(s.yer, (60, 250), s.yer)
-            s.baslik(kare, s.kapak, 1400, -9, None, 0)
+            s.baslik(kare, s.kapak, a["kapak"].get("alt", 1400), -9, None, 0)
             return
         ac(kare, s.yer, 60, 250, eo((t - a["yer_zaman"][0]) / .35) * eo((a["yer_zaman"][1] - t) / .22))
         for y, imler in s.yazi:
-            s.baslik(kare, imler, 1400, y["zaman"][0], y["zaman"][1], t)
+            s.baslik(kare, imler, y.get("alt", 1400), y["zaman"][0], y["zaman"][1], t)
 
 
 class Goruntu:
@@ -232,7 +232,7 @@ class Goruntu:
         im, (bx, by) = s.son[1], s.a["bolge"][:2]
         x, y = max(0, min(x - bx, im.width - w)), max(0, min(y - by, im.height - w * H / W))
         k = im.resize((W, H), Image.BICUBIC, box=(x, y, x + w, y + w * H / W))
-        return k.filter(ImageFilter.UnsharpMask(3.2, 85, 2))
+        return k.filter(ImageFilter.UnsharpMask(3.2, s.a.get("keskin", 85), 2))
 
 
 def main():
