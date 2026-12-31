@@ -198,3 +198,6 @@
 - 2026-12-31 10:06 | @sabahabertr | Reel | medya id 17921591187487803 | Bu araba ters yönde gidiyor!
 - 2026-12-31 10:06 | @sabahabertr | Story | medya id 17878862190602256 | Bu araba ters yönde gidiyor!
 - 2026-12-31 10:07 | TikTok SabaHaber | TikTok | publish id 6b35ff225871fb99d5b92195 (buffer) | Bu araba ters yönde gidiyor!
+- 2026-12-31 12:30 | @sabahabertr | Reel otomatik | medya id 17917236477656578 | Benzine ocakta vergi zammı yok!
+- 2026-12-31 12:31 | @sabahabertr | Story otomatik | medya id 17989141265898206 | Benzine ocakta vergi zammı yok!
+- 2026-12-31 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b362100bb0f54f22dc828c4 (buffer) | Benzine ocakta vergi zammı yok!
