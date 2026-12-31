@@ -5,7 +5,7 @@ Atahan'ın kuralları (CLAUDE.md) her zaman üstündür. Kurallar: `araclar/haft
 
 ## Etkin dersler (en fazla 5)
 
-Henüz yok. 31 Aralık incelemesindeki öneriler Atahan'ın cevabını bekliyor; ilk otomatik dersler 3 Ocak 2027 raporuyla yazılır.
+1. **Başlık ilk karede** (Atahan seçti, 31.12.2026): görüntülü olayda başlık 0. karede görünür, açılış kadrajı yakındır. Ölçüm: 3 Ocak'tan sonraki raporlarda görüntülü olayların kaçı tuttu. Dayanak zayıf: 30.12 ve 31.12'de başlığı sonradan gelen 2 video tutmadı.
 
 ## Atahan'a sorulacaklar
 
@@ -14,3 +14,4 @@ Yok.
 ## Değişiklik geçmişi
 
 - 31.12.2026: dosya oluşturuldu.
+- 31.12.2026: "Başlık ilk karede" eklendi (Atahan'ın seçimi). Öğle bülteni saatini değiştirme denemesi seçilmedi.
