@@ -13,3 +13,6 @@ Kaynak video iki parçadan birleştirildi, kare numaraları ona göredir (0-182 
 `ffmpeg -i v.mp4 -filter_complex "[0:v]split[a][b];[a]trim=start_frame=108:end_frame=291,setpts=PTS-STARTPTS[x];[b]trim=start=103.9:end=108,setpts=PTS-STARTPTS[y];[x][y]concat=n=2:v=1" -an -r 25 -c:v libx264 -crf 6 k.mp4`
 Dikkat: SABAH TV ve İHA logoları kadraj dışında ("yasak" denetler).
 Kaynak: İHA (haberler.com, gzt.com). Görüntü: İHA. Kaynak video depoda yok.
+
+## 2. sürüm (Atahan: görüntü kötü, kanca kötü, müzik E5 gerilimi olsun)
+Geçerli olan budur, yukarıdaki kanca, süre ve müzik satırlarının yerine geçer. Başlık "KÖPEK MOTORUN PEŞİNE TAKILDI!" üstte (`alt`), kadraj 360-440 yerine 600 piksel geniş, `keskin` 35, müzik gerilim, 14 sn.
