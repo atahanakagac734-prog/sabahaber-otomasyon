@@ -1,0 +1,16 @@
+{
+ "muzik": "gerilim",
+ "tohum": "abd-kuba",
+ "on_bosluk": 1.05,
+ "kapak": 0.0,
+ "kapak_ozel": true,
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Amerika, / Küba'yı bombaladı!"},
+  {"ad": "s2", "metin": "Pazartesi sabaha karşı / savaş uçakları / askeri hedefleri vurdu."},
+  {"ad": "s3", "metin": "Peki neden? / Amerika'ya göre Küba / saldırı dronu hazırlıyordu."},
+  {"ad": "s4", "metin": "Küba buna yalan dedi, / Amerika'yla ilişkilerini kesti."},
+  {"ad": "s5", "metin": "Haberleri kaçıran arkadaşın / bunu duydu mu? / Takip et."}
+ ],
+ "sesler": []
+}

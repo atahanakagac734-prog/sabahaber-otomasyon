@@ -1,0 +1,14 @@
+{
+ "kanca": "Amerika, Küba'yı bombaladı!",
+ "gonderme": "Dünyayı takip eden biri haberi kaçıran arkadaşına 'Amerika Küba'yı vurmuş' diye gönderir",
+ "gonderme_cumlesi": "Haberleri kaçıran arkadaşın bunu duydu mu?",
+ "muzik": "gerilim",
+ "haberler": [
+  {
+   "baslik": "ABD savaş uçakları Küba'yı vurdu",
+   "kategori": "DÜNYA",
+   "detaylar": ["ABD, Küba'nın saldırı dronu hazırladığını öne sürdü; Küba bunu yalanladı ve ABD ile diplomatik ilişkilerini kesti."],
+   "kaynak": "Al Jazeera, PBS NewsHour"
+  }
+ ]
+}
