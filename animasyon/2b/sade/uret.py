@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sade olay videosu: tam ekran gerçek görüntü, dikey SabaHaber etiketi, yer etiketi, kısa başlık, sonda soru. Sunucu ve seslendirme yok.
+"""Sade olay videosu: tam ekran gerçek görüntü, dikey SabaHaber etiketi, yer etiketi, kısa başlık, sonda soru. Sunucu, seslendirme ve ses efekti yok; yalnız müzik.
 python3 uret.py <kaynak.mp4> <ayar.json> <çıktı klasörü> [--kare 0,1.5,9]   (--kare: video yerine sadece o saniyelerin kareleri, hızlı kontrol)
 Başka olay: ayar.json kopyalanır, içindeki sayılar ve yazılar değiştirilir (alanlar yonetim.md'de). Kaynak video depoya konmaz."""
 import argparse
@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 BU = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(BU, "..", "..", "..", "..", "araclar"))
+sys.path.insert(0, os.path.join(BU, "..", "..", "..", "araclar"))
 import bulten_ritim  # noqa: E402
 import muzik_kutuphane  # noqa: E402
 
@@ -271,7 +271,7 @@ def main():
                 ciz(min(len(kareler) - 1, int(float(t) * FPS))).save(os.path.join(q.cikti, f"kare_{float(t):05.2f}.jpg"), quality=93)
             return
         ses = os.path.join(g, "ses.wav")
-        b = bulten_ritim.ses_yap(ses, sure, a["tohum"], a["sesler"], a["muzik"])
+        b = bulten_ritim.ses_yap(ses, sure, a["tohum"], [], a["muzik"])   # ses efekti yok (Atahan, 31 Aralık 2026)
         muzik_kutuphane.atif_yaz(b, q.cikti)
         f = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                               "-i", ses, "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-pix_fmt", "yuv420p",

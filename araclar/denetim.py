@@ -11,7 +11,7 @@ Anahtar instagram/ajan-ekibi.txt: ilk satır ACIK değilse kontrol yapılmaz.
 import argparse, hashlib, json, os, sys, time
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOSYALAR = ("haber.json", "aciklama.txt", "rapor.json", "video.json", "video.mp4")
+DOSYALAR = ("haber.json", "aciklama.txt", "rapor.json", "video.json", "ayar.json", "video.mp4")
 ZORUNLU = ("haber.json", "aciklama.txt", "rapor.json", "video.mp4")
 
 
