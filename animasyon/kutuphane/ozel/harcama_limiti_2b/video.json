@@ -1,0 +1,146 @@
+{
+ "muzik": "enerji",
+ "tohum": "harcama-limiti-avatar",
+ "kapak": "s1:6+0.3",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {
+   "ad": "s1",
+   "metin": "Cimbom mu, Fener mi / daha çok harcayabilir?",
+   "ara": 0.3
+  },
+  {
+   "ad": "s2",
+   "metin": "Federasyon harcama sınırlarını yeniledi, / Beşiktaş'ınki {7|yedi} milyar lirayı aştı.",
+   "ara": 0.3
+  },
+  {
+   "ad": "s3",
+   "metin": "Ama iki takım / {11|on bir} milyar lirayı bile geçti.",
+   "ara": 0.25
+  },
+  {
+   "ad": "s4",
+   "metin": "Zirvede Galatasaray var, / Fenerbahçe yaklaşık {285|iki yüz seksen beş} milyon geride.",
+   "ara": 0.25
+  },
+  {
+   "ad": "s5",
+   "metin": "Rakip takımı tutan arkadaşın / buna ne der?",
+   "ara": 0.3
+  },
+  {
+   "ad": "s6",
+   "metin": "Takip et."
+  }
+ ],
+ "sesler": [
+  [
+   0.05,
+   "whoosh",
+   0.5
+  ],
+  [
+   "s1:0",
+   "pop",
+   0.45
+  ],
+  [
+   "s1:2",
+   "pop",
+   0.45
+  ],
+  [
+   "s1:6",
+   "vurus",
+   0.5
+  ],
+  [
+   "s2:0-0.3",
+   "whoosh",
+   0.45
+  ],
+  [
+   "s2:3",
+   "damga",
+   0.65
+  ],
+  [
+   "s2:4",
+   "tikirti",
+   0.4,
+   0.7
+  ],
+  [
+   "s2:5",
+   "kasa",
+   0.5
+  ],
+  [
+   "s3:0",
+   "whoosh",
+   0.45
+  ],
+  [
+   "s3:1",
+   "tikirti",
+   0.45,
+   0.8
+  ],
+  [
+   "s3:3",
+   "vurus",
+   0.55
+  ],
+  [
+   "s3:4",
+   "ping",
+   0.45
+  ],
+  [
+   "s4:0-0.35",
+   "whoosh",
+   0.5
+  ],
+  [
+   "s4:1",
+   "vurus",
+   0.55
+  ],
+  [
+   "s4:1+0.1",
+   "alkis",
+   0.45
+  ],
+  [
+   "s4:5",
+   "kasa",
+   0.5
+  ],
+  [
+   "s5:0-0.35",
+   "whoosh",
+   0.45
+  ],
+  [
+   "s5:3",
+   "pop",
+   0.45
+  ],
+  [
+   "s5:5",
+   "pop",
+   0.45
+  ],
+  [
+   "s6:0-0.3",
+   "whoosh",
+   0.45
+  ],
+  [
+   "s6:0",
+   "vurus",
+   0.5
+  ]
+ ]
+}

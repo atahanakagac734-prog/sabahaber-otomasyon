@@ -202,3 +202,6 @@
 - 2026-12-31 12:31 | @sabahabertr | Story otomatik | medya id 17989141265898206 | Benzine ocakta vergi zammı yok!
 - 2026-12-31 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b362100bb0f54f22dc828c4 (buffer) | Benzine ocakta vergi zammı yok!
 - 2026-12-31 12:42 | YouTube SabaHaber | YouTube Short | video id RPyppZT1PWo | KAAN'ın füzesi yok mu? Bu kez 3D.
+- 2026-12-31 18:00 | @sabahabertr | Reel otomatik | medya id 17877653988642397 | Cimbom mu, Fener mi daha çok harcayabilir?
+- 2026-12-31 18:01 | @sabahabertr | Story otomatik | medya id 17978007954011204 | Cimbom mu, Fener mi daha çok harcayabilir?
+- 2026-12-31 18:02 | TikTok SabaHaber | TikTok otomatik | publish id 6b366e5f6fcef7f14c97384d (buffer) | Cimbom mu, Fener mi daha çok harcayabilir?
