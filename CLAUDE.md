@@ -15,6 +15,7 @@ Atahan (TRT Haber Reel'ini örnek gösterip): "olay haberlerini bu formatta atma
 - **Gerçek görüntülü olay haberi:** tam ekran görüntü, sağda dikey SabaHaber etiketi, yer etiketi (yurt dışı olayında yok), ilk saniyelerde kısa başlık, sonda yorum sorusu, "Görüntü: ..." yazısı. Avatar, seslendirme, altyazı, "Takip et" ve piyasa şeridi yok. Araç `animasyon/2b/sade/uret.py`, adımlar `animasyon/2b/sade/BENIOKU.md`; model yine Opus.
 - **Ses:** yalnız müzik ("Müzik" bölümü). Kodla yazılan efektler dahil hiçbir ses efekti yok; görüntünün kendi sesi alınmaz.
 - **Anlatım gerektiren diğer haberler** (zam, tatil, başvuru, ceza gibi) avatarlı yapılır, 1 Ocak 2027'den sonra da. Görüntüsü bulunamayan olayda eski kurallar geçer (elle haberde avatarlı çizim).
+- **Başlık ilk karede (Atahan, 31 Aralık 2026, karar kartında "Başlık ilk karede"):** başlık 0. karede tam görünür (ilk yazının `zaman` başlangıcı `-9`) ve açılış kadrajı konu tek bakışta seçilecek kadar yakındır. Açılışta yine konuşma yok, başlık sonucu söylemez.
 - Yorum sorusu ve `gonderme_cumlesi` söylenmez, ekrana yazılır. Başlık sonucu söylemez. Foreshadowing, "Olay haberinde sonuç sonda", bulanıklaştırma, ölümde görüntü yok, görüntü seçme ölçütü, doğrulama, süre ve paylaşım kuralları aynen geçer.
 
 ## Hook taktiği: foreshadowing (Atahan, 28 Aralık 2026: "bu taktiği kaydet kullan", "foreshadowing olarak kaydet, bu bir hook"; gerçek görüntülü olay haberleri, bültenler ve elle haberler)
