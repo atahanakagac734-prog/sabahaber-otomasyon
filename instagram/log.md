@@ -201,3 +201,4 @@
 - 2026-12-31 12:30 | @sabahabertr | Reel otomatik | medya id 17917236477656578 | Benzine ocakta vergi zammı yok!
 - 2026-12-31 12:31 | @sabahabertr | Story otomatik | medya id 17989141265898206 | Benzine ocakta vergi zammı yok!
 - 2026-12-31 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b362100bb0f54f22dc828c4 (buffer) | Benzine ocakta vergi zammı yok!
+- 2026-12-31 12:42 | YouTube SabaHaber | YouTube Short | video id RPyppZT1PWo | KAAN'ın füzesi yok mu? Bu kez 3D.
