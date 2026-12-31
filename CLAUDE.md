@@ -10,6 +10,13 @@ Atahan: "EN ÖNEMLİ ŞEY HOOK VE ONU VİDEO BOYUNCA AÇIK TUTABİLMEK". Bir vid
 - Cevap videoda mutlaka verilir; yanıltma yok.
 - İşe yarayan bilgi haberinde bilginin kendisi başta verilir ("Bilgi sırası"), ama merak yine açık tutulur: nasıl, ne kadar, kimleri kapsıyor, son tarih ne gibi sorular sırayla cevaplanır.
 
+## Sade olay videosu (Atahan, 31 Aralık 2026; bütün videolar, bültenler ve elle haberler; o değiştirene kadar)
+Atahan (TRT Haber Reel'ini örnek gösterip): "olay haberlerini bu formatta atmayı deneyelimmi çok anlatılacak birşey yok zaten sadece video ve sabahaber", "olay dışı anlatım gerektiren habetletde avatar kullanalım", denemeyi görünce: "tamam şimdilik böle deneyelim ben değiştirene kadar ama ses efektlerini kaldır müzik değil bu whoosh falan". Aşağıdaki avatar, seslendirme, altyazı ve ses efekti kurallarıyla çelişirse bu bölüm kazanır.
+- **Gerçek görüntülü olay haberi:** tam ekran görüntü, sağda dikey SabaHaber etiketi, yer etiketi (yurt dışı olayında yok), ilk saniyelerde kısa başlık, sonda yorum sorusu, "Görüntü: ..." yazısı. Avatar, seslendirme, altyazı, "Takip et" ve piyasa şeridi yok. Araç `animasyon/2b/sade/uret.py`, adımlar `animasyon/2b/sade/BENIOKU.md`; model yine Opus.
+- **Ses:** yalnız müzik ("Müzik" bölümü). Kodla yazılan efektler dahil hiçbir ses efekti yok; görüntünün kendi sesi alınmaz.
+- **Anlatım gerektiren diğer haberler** (zam, tatil, başvuru, ceza gibi) avatarlı yapılır, 1 Ocak 2027'den sonra da. Görüntüsü bulunamayan olayda eski kurallar geçer (elle haberde avatarlı çizim).
+- Yorum sorusu ve `gonderme_cumlesi` söylenmez, ekrana yazılır. Başlık sonucu söylemez. Foreshadowing, "Olay haberinde sonuç sonda", bulanıklaştırma, ölümde görüntü yok, görüntü seçme ölçütü, doğrulama, süre ve paylaşım kuralları aynen geçer.
+
 ## Hook taktiği: foreshadowing (Atahan, 28 Aralık 2026: "bu taktiği kaydet kullan", "foreshadowing olarak kaydet, bu bir hook"; gerçek görüntülü olay haberleri, bültenler ve elle haberler)
 - Video, olayın en çarpıcı anının yaklaşık 1 saniyesiyle açılır (ör. arabanın adama çarptığı an). Bu 1 saniyede hiçbir şey söylenmez.
 - Sonra görüntü **baştan** oynar ve anlatım başlar. İzleyici ne olacağını görmüştür, nasıl olduğunu anlamak için izler.
@@ -88,12 +95,12 @@ Atahan: "daha kısa olsun ki herkes ama herkes, Türkçe bilen herkes sonuna kad
 - Ses: Charon kancayı ve başlıkları okur, alt cümleler okunmaz (Atahan'ın 20 Aralık notu ve beğendiği 2B video böyle). Gemini cevap vermezse yedek ses yok, video müzik ve efektle çıkar.
 - 2B araç hata verir ve düzeltilemezse bülten durmaz: o sefer `bulten_ritim.py` ile eski biçimde yapılır, nedeni günlüğe yazılır.
 
-## Avatarlı bülten (Atahan'ın isteği; 31 Aralık 2026'ya kadar, o gün dahil)
+## Avatarlı bülten (Atahan'ın isteği; 24 Aralık 2026'dan itibaren, süresiz; görüntülü olayda "Sade olay videosu")
 - Atahan, 24 Aralık 2026: "Bugünkü videoları da böyle avatarlı yap ama avatara özen göster. Gerçekten güzel olsun. Bakalım nasıl olacak." Aynı akşam, bir hafta daha sürsün mü sorusuna: "Avatar'a devam edelim".
-- **24-31 Aralık 2026 arasındaki bütün rutin bültenler (12:30, 18:00, 21:30)** bölünmüş ekranla yapılır: üstte haberi anlatan 2B çizim, altta konuşan avatar. Araç `python3 animasyon/2b/avatar/uret.py <klasör>`, adımlar `animasyon/2b/avatar/BENIOKU.md` "Rutin bültende kullanım". Bu tarihlerde `animasyon/2b/uret.py`'nin yerine geçer; model yine Opus 5.6.
+- **24 Aralık 2026'dan itibaren anlatım gerektiren bütün rutin bültenler (12:30, 18:00, 21:30)** bölünmüş ekranla yapılır: üstte haberi anlatan 2B çizim, altta konuşan avatar. Araç `python3 animasyon/2b/avatar/uret.py <klasör>`, adımlar `animasyon/2b/avatar/BENIOKU.md` "Rutin bültende kullanım". Bunlarda `animasyon/2b/uret.py`'nin yerine geçer; model yine Opus 5.6.
 - Bu biçimde cümlelerin tamamı seslendirilir ("sadece kanca/başlık okunur" kuralı uygulanmaz) ve konuşulan cümle altyazı olarak görünür. Haber seçimi, doğrulama, metin kontrolü, piyasa şeridi, saatler, paylaşım ve onay kuralları aynen geçer.
 - Günlükte `[AVATAR]` etiketi (`[2B]` ile birlikte). Avatar aracı çalışmazsa bülten durmaz, normal 2B yapılır ve nedeni günlüğe yazılır.
-- 1 Ocak 2027'den itibaren bu bölüm uygulanmaz, bültenler normal 2B'ye döner; Atahan devam isterse tarih güncellenir.
+- Eski 31 Aralık bitiş tarihi kalktı (Atahan, 31 Aralık 2026: "olay dışı anlatım gerektiren habetletde avatar kullanalım").
 
 ## Avatarın 3D stüdyosu (Atahan, 27 Aralık 2026: "bundan sonra böle"; avatarlı bütün videolar, elle haberler dahil)
 - Avatarlı videolarda spiker, 3D çizilmiş stüdyoda oturur: `animasyon/2b/avatar/uret.py` bunu kendiliğinden yapar (`studyo3d.js`, `studyo3d-aksam.jpg`, `studyo3d-gece.jpg`), ek ayar gerekmez.

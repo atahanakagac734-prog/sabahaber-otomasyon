@@ -179,6 +179,12 @@ def gonderme_kontrol(veri, klasor):
         soylenen = " ".join(c.get("metin", "") for c in v.get("seslendirme", []) if isinstance(c, dict))
         if soylenen and _sade(cumle) not in _sade(soylenen):
             hatalar.append('"gonderme_cumlesi" video.json seslendirmesinde geçmiyor.')
+    ayar = os.path.join(klasor, "ayar.json")        # sade olay videosu: cümle söylenmez, ekrana yazılır
+    if cumle and os.path.isfile(ayar):
+        with open(ayar, encoding="utf-8") as f:
+            ekranda = " ".join(s for y in json.load(f).get("yazi", []) for s in y.get("satir", []))
+        if _sade(cumle) not in _sade(ekranda):
+            hatalar.append('"gonderme_cumlesi" ayar.json ekran yazısında geçmiyor.')
     return hatalar
 
 
