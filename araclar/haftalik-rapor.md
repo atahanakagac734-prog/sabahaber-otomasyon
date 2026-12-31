@@ -25,8 +25,23 @@ Rapor dosyasını oku ve en sondaki `{{YORUM}}` yerine 3-5 maddelik Türkçe bir
 
 ig-viral (nişte iyi giden Reel'leri bulma) bu görevde **çalıştırılmaz**: Instagram'ı tarayıcıyla gezmeyi gerektiriyor, CLAUDE.md'deki "Hesap güvenliği" kuralı bunu otomatik işte yasaklıyor. Atahan isterse ayda bir laptopta sohbette elle kullanılır; yorumda gerekirse bunu bir cümleyle hatırlat.
 
+## 2b. İşe yarayanlar ve ne yaptığımız (Atahan, 31 Aralık 2026)
+Atahan: "haftalık rapor sadece izlenme vermesin faydalı olanların listesini çıkarsın o bideoda ne yaptığımızı hatırlasın ona göre de rapor çıkarsın otomatik ıygulamaya soksun".
+
+1. `python3 araclar/video_defteri.py geri-doldur` (defterde olmayan eski videoları kancadan eşleştirir).
+2. `python3 araclar/video_defteri.py rapor --ek instagram/rapor/haftalik-<tarih>.md` (tutan videolar ve her birinde ne yapıldığı: açılış, biçim, müzik, süre, sondaki söz).
+3. En iyi 3 ve en zayıf 3 yeni videonun karelerini büyük boyda aç (defterdeki `anlatim` ve Instagram `media_url`, 0, 0.5, 1.5, 3 ve 6. saniye; dosyaları `/tmp`ye indir) ve yorumda görüntüde ne farklı olduğunu yaz.
+
+## Dersler: kendiliğinden uygulanır
+Raporun sonunda `instagram/rapor/dersler.md` güncellenir. Video yapan oturumlar bu dosyayı okuyup uygular.
+- Ders, bir sonraki videoda yapılacak tek ve somut bir şeydir (haber türü, açılış, ilk kare, süre, sondaki soru, elle haber yuvası dışındaki seçimler), kanıtıyla: "8 videonun 7'si, karşı grupta 40 videonun 9'u (tarih)".
+- Ders için en az 5'e 5 karşılaştırma gerekir; azsa ders değil, "denenecek" notu olur. Aynı anda en fazla 5 ders. Sonraki raporlarda tutmayan ders silinir.
+- **CLAUDE.md üstündür.** Bir ders Atahan'ın kuralıyla, onay, doğruluk, yasak konu ya da hesap güvenliği kuralıyla çelişiyorsa, paylaşım saatini ya da sayısını, biçimi (sade olay videosu, avatar), müziği ya da bir aracı değiştiriyorsa uygulanmaz: "Atahan'a sorulacaklar"a yazılır ve özet mesajında sorulur.
+- Rapor `CLAUDE.md`yi, araçları ve zamanlanmış görevleri değiştirmez.
+- Her değişiklik "Değişiklik geçmişi"ne tarihiyle yazılır ve özet mesajında Atahan'a söylenir (eklenen, silinen, neden). Atahan "geri al" derse ders silinir ve yeniden eklenmez (geçmişe "Atahan istemedi" yazılır).
+
 ## 3. Kaydet ve bildir
-- Sadece rapor dosyasını kaydet:
+- Sadece `instagram/rapor/` altını (rapor, `dersler.md`, `video-defteri.jsonl`) kaydet:
   `git add instagram/rapor/ && git commit -m "<tarih> haftalık performans raporu" && git push origin main`
   Push reddedilirse `git pull --rebase origin main` yapıp bir kez daha dene.
-- Sonra kısa bir Türkçe özet gönder (talimatı başlatan mesajdaki oturuma `send_message` ile; yoksa son mesajın olarak yaz): kaç Reel incelendi, en iyi ve en zayıf Reel, DAHA ÇOK / DAHA AZ satırı, varsa eksik veri uyarısı.
+- Sonra kısa bir Türkçe özet gönder (talimatı başlatan mesajdaki oturuma `send_message` ile; yoksa son mesajın olarak yaz): kaç Reel incelendi, en iyi ve en zayıf Reel, DAHA ÇOK / DAHA AZ satırı, işe yarayan videolar ve ortak yanları, bu hafta değişen dersler, sorulacaklar, varsa eksik veri uyarısı.

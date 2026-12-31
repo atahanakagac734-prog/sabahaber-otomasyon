@@ -360,6 +360,7 @@ YouTube Shorts neredeyse hiç izlenmediği için (53 video, ortanca 2 izlenme) A
 - Çizimler sadece kodla ya da CC0/ücretsiz lisanslı kaynaklardan (Open Peeps, Humaaans, Kenney, Openclipart, LottieFiles ücretsiz). Marka logosu çizilmez.
 
 ## Haftalık performans raporu (rutin bültenden ve elle haberden ayrı)
+- **Dersler (Atahan, 31 Aralık 2026: "o bideoda ne yaptığımızı hatırlasın ona göre de rapor çıkarsın otomatik ıygulamaya soksun"):** her bülten ve elle haber, haber seçmeden ve video yazmadan önce `instagram/rapor/dersler.md` "Etkin dersler"i okur ve uygular (ajan ekibinde Haberci ve Yazar da). Bu dosyadaki hiçbir şey bu CLAUDE.md'deki bir kurala üstün değildir. Her videoda ne yapıldığı `instagram/rapor/video-defteri.jsonl`'ye yazılır (`ig_yukle.py` paylaşınca kendisi ekler); rapor bunu `araclar/video_defteri.py` ile okur.
 - ig-audit skill'inin Türkçe uyarlaması: `araclar/haftalik_rapor.py` (sadece okur, hiçbir şey paylaşmaz) ve talimatı `araclar/haftalik-rapor.md`. Buluttaki haftalık zamanlanmış görev her pazar çalıştırır.
 - Atahan'ın kuralı (14 Aralık 2026): hesapta 15 Reel olana kadar rapor üretilmez; araç `BEKLE` yazar, görev sessizce çıkar.
 - Raporlar `instagram/rapor/haftalik-<tarih>.md` dosyasına yazılır. ig-viral bu görevde çalışmaz (tarayıcıyla Instagram gezmek gerekir); Atahan isterse laptopta elle kullanılır.
@@ -384,7 +385,7 @@ Atahan bir ajan ekibi istedi ("2. aşama": biri fikir bulur, biri senaryoyu yaza
 - Fotoğrafın `ATIF:` satırı açıklamada `Kaynak:` satırının altına eklenir.
 - Paylaşmadan önce metin kontrolü: `python3 araclar/metin_kontrol.py <klasör>/aciklama.txt --haber <klasör>/haber.json --duzelt` (`post.json` kullanıldıysa `--post`). `HATA` varsa metni düzelt ve tekrar çalıştır; geçmeden paylaşma.
 - Story: Reel paylaşıldıktan hemen sonra aynı video Story olarak da paylaşılır (`--story`); Reel yerine istisnai olarak tek fotoğraf atılırsa Story için `story.jpg` kullanılır (resmi API, `media_type=STORIES`; elle iş akışında `ig_yukle.py story --hesap sabahabertr --gorsel <klasör>/story.jpg` EVET ister). Bülten Story'siyle karıştırılmaz.
-- Her çalışmadan sonra sadece `instagram/log.md` ve `instagram/otomatik-gunluk.md` depoya kaydedilir.
+- Her çalışmadan sonra sadece `instagram/log.md`, `instagram/otomatik-gunluk.md` ve `instagram/rapor/video-defteri.jsonl` depoya kaydedilir.
 
 ## Atahan'ın notları (20 Aralık 2026, F1 füzesi denemesinden sonra; kalıcı)
 - **Önce göster, sonra paylaş:** yeni bir deneme (yeni müzik, yeni seslendirme biçimi, yeni format) ilk kez yapılıyorsa video önce Atahan'a gönderilir, onayından sonra paylaşılır. Elle haberde "onay beklemeden paylaş" kuralı denemeleri kapsamaz; Atahan sohbette açıkça "onay beklemeden" demediyse sor.
