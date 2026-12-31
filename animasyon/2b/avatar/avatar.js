@@ -1,6 +1,7 @@
 // avatar.js - bölünmüş ekran: üstte SAHNE.ciz(t), altta konuşan sunucu. ortak.js'ten sonra, haberin sahne.js'inden önce yüklenir.
 // KON: {cumle:[{ad,b,s,k:[{m,b,s,p}]}], agiz:[[açıklık,genişlik,diş,dil,enerji]...], sure}. Kullanım: BENIOKU.md
 const BOL=985;                                             // iki yarının sınırı
+const CZG=28;                                              // orta çizginin kalınlığı (Atahan, 31 Aralık 2026: "kalınlaştır"; önce 10)
 const cum=a=>KON.cumle.find(q=>q.ad==a),kb=(a,i)=>cum(a).k[i].b,ks=(a,i)=>cum(a).k[i].s;   // kelimenin başı ve sonu (sn)
 const rr=(a,b,w,h,r,f,s,lw)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(f){x.fillStyle=f;x.fill()}if(s){x.strokeStyle=s;x.lineWidth=lw;x.stroke()}};
 const met=(m,a,b,p,f,w=900,h='center')=>{x.font=F(w,p);x.fillStyle=f;x.textAlign=h;x.textBaseline='middle';x.fillText(m,a,b);x.textAlign='left';x.textBaseline='alphabetic'};
@@ -152,11 +153,11 @@ const USB=975,USK=900;      // sınırın y'si; avatarın yukarı kayması
 function ustDuzen(t){x.save();x.beginPath();x.rect(0,USB,W,H-USB);x.clip();SAHNE.ciz(t);x.restore();x.globalAlpha=1;
  x.save();x.beginPath();x.rect(0,0,W,USB);x.clip();x.translate(0,-USK);sunucu(t);x.restore();x.globalAlpha=1;
  const b=BOL-USK;x.save();x.translate(0,2*b);x.scale(1,-1);x.drawImage(c,0,b,W,b,0,b,W,b);x.restore();      // tavan boşluğu: odanın üst kenarı aynalanır
- di(0,USB-5,W,10,MER);if(SAHNE.ust)SAHNE.ust(t);altyazi(t,USB+58);
+ di(0,USB-CZG/2,W,CZG,MER);if(SAHNE.ust)SAHNE.ust(t);altyazi(t,USB+74);
  rr(60,252,258,58,8,LAC);di(60,252,9,58,MER);met('SabaHaber',194,282,38,KREM);x.font=F(800,28);const w=x.measureText(SAHNE.kategori||'HABER').width+36;rr(1020-w,252,w,58,8,LAC);met(SAHNE.kategori||'HABER',1020-w/2,282,28,HAR,800);
  x.save();x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=8;x.font=F(700,24);x.fillStyle=KREM;x.fillText('Kaynak:',62,344);x.fillText(SAHNE.kaynak,62,373,256);x.fillText('Temsili çizim',62,402);x.restore()}
 window.render=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W,H);if(SAHNE.duzen=='ust')ustDuzen(t);else{x.save();x.beginPath();x.rect(0,0,W,BOL);x.clip();SAHNE.ciz(t);x.restore();x.globalAlpha=1;
- x.save();x.beginPath();x.rect(0,BOL,W,H-BOL);x.clip();sunucu(t);x.restore();x.globalAlpha=1;di(0,BOL-5,W,10,MER);piyasaA(t);if(SAHNE.ust)SAHNE.ust(t);altyazi(t);ustbilgi()}
+ x.save();x.beginPath();x.rect(0,BOL,W,H-BOL);x.clip();sunucu(t);x.restore();x.globalAlpha=1;di(0,BOL-CZG/2,W,CZG,MER);piyasaA(t);if(SAHNE.ust)SAHNE.ust(t);altyazi(t);ustbilgi()}
  const g=Math.floor(t*10);x.globalCompositeOperation='overlay';x.fillStyle=x.createPattern(gren,'repeat');x.save();const ox=rnd(g)*256,oy=rnd(g+9)*256;x.translate(-ox,-oy);x.fillRect(0,0,W+256,H+256);x.restore();x.globalCompositeOperation='source-over';
  return c.toDataURL('image/jpeg',.95).split(',')[1]};
 window.denetle=()=>[];
