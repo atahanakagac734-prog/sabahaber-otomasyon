@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Sade olay videosu: tam ekran gerçek görüntü, dikey SabaHaber etiketi, yer etiketi, kısa başlık, sonda soru. Sunucu, seslendirme ve ses efekti yok; yalnız müzik.
+"""Sade olay videosu: tam ekran gerçek görüntü, dikey SabaHaber etiketi, yer etiketi, kısa başlık, sonda soru. Sunucu, seslendirme ve ses efekti yok.
+Ses: görüntünün kendi sesi (varsa) önde, müzik altında; görüntüde ses yoksa yalnız müzik.
 python3 uret.py <kaynak.mp4> <ayar.json> <çıktı klasörü> [--kare 0,1.5,9]   (--kare: video yerine sadece o saniyelerin kareleri, hızlı kontrol)
 Başka olay: ayar.json kopyalanır, içindeki sayılar ve yazılar değiştirilir (alanlar yonetim.md'de). Kaynak video depoya konmaz."""
 import argparse
@@ -235,6 +236,60 @@ class Goruntu:
         return k.filter(ImageFilter.UnsharpMask(3.2, s.a.get("keskin", 85), 2))
 
 
+SR = 48000
+
+
+def ses_oku(yol, on=(), filtre=None):
+    """Sesi 48 kHz stereo diziye okur; ses yoksa boş dizi."""
+    k = ["ffmpeg", "-v", "error", *on, "-i", yol, "-map", "0:a:0?", "-vn"] + (["-af", filtre] if filtre else [])
+    p = subprocess.run(k + ["-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    return np.frombuffer(p.stdout, np.float32).reshape(-1, 2).astype(np.float64)
+
+
+def ortam_sesi(kaynak, a, n_ornek):
+    """Görüntünün kendi sesi, `cekim` zaman anahtarlarıyla görüntüye eşlenir (ağır çekimde ses de uzar, tekrarda yeniden duyulur). Ses yoksa None."""
+    fps = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", kaynak],
+                         capture_output=True, text=True, check=True).stdout.strip().strip(",")
+    pay, payda = map(int, fps.split("/"))
+    fps = pay / payda
+    iz = np.zeros((n_ornek, 2))
+    for c in a["cekim"]:
+        for (t0, n0), (t1, n1) in zip(c["zaman"], c["zaman"][1:]):
+            bas, son = int(round(t0 * SR)), min(n_ornek, int(round(t1 * SR)))
+            oran = (n1 - n0) / fps / (t1 - t0)      # 1: normal hız, 0.25: dört kat ağır
+            if son <= bas or oran <= .02:            # donan kare sessiz kalır
+                continue
+            f, o = [], oran
+            while o < .5:                            # atempo perdeyi korur, tek adımda en az 0.5
+                f.append("atempo=0.5")
+                o /= .5
+            f.append(f"atempo={min(o, 100):.6f}")
+            s = ses_oku(kaynak, ["-ss", f"{n0 / fps:.4f}", "-t", f"{(n1 - n0) / fps:.4f}"], ",".join(f))[:son - bas]
+            g = min(len(s) // 2, int(.015 * SR))     # parça eklerinde tık olmasın
+            if g:
+                r = np.linspace(0, 1, g)[:, None]
+                s[:g] *= r
+                s[-g:] *= r[::-1]
+            iz[bas:bas + len(s)] += s
+    return iz if np.sqrt(np.mean(iz ** 2)) > 10 ** (-60 / 20) else None
+
+
+def ses_karistir(yol, kaynak, a):
+    """Müzik dosyasının üstüne görüntü sesini koyar. Döner: görüntü sesi kullanıldı mı."""
+    if not a.get("ortam_sesi", True):
+        return False
+    muzik = ses_oku(yol)
+    iz = ortam_sesi(kaynak, a, len(muzik))
+    if iz is None:
+        return False
+    rms = lambda q: np.sqrt(np.mean(q ** 2)) or 1e-9  # noqa: E731
+    iz *= min(10 ** (-16 / 20) / rms(iz), 8)         # kısık kayıt yükseltilir, ama dip gürültüsü patlamasın (en çok +18 dB)
+    k = muzik * min(1, rms(iz) * 10 ** (-12 / 20) / rms(muzik)) + iz    # müzik görüntü sesinin 12 dB altında
+    k /= max(1.0, np.abs(k).max() / .95)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", "-", yol], input=k.astype(np.float32).tobytes(), check=True)
+    return True
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("kaynak")
@@ -273,6 +328,7 @@ def main():
         ses = os.path.join(g, "ses.wav")
         b = bulten_ritim.ses_yap(ses, sure, a["tohum"], [], a["muzik"])   # ses efekti yok (Atahan, 31 Aralık 2026)
         muzik_kutuphane.atif_yaz(b, q.cikti)
+        print("Görüntü sesi:", "VAR (müzik altında)" if ses_karistir(ses, q.kaynak, a) else "YOK, yalnız müzik")
         f = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                               "-i", ses, "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-pix_fmt", "yuv420p",
                               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-af", "loudnorm=I=-14:TP=-1.5",

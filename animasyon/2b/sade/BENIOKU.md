@@ -1,5 +1,5 @@
 # Sade olay videosu
-Gerçek görüntülü olay haberinin biçimi (CLAUDE.md "Sade olay videosu"): tam ekran görüntü, dikey SabaHaber etiketi, yer etiketi, kısa başlık, sonda soru, müzik. Sunucu, seslendirme ve ses efekti yok. Örnek ayar: `animasyon/kutuphane/ozel/bursa_sade_goruntu/`.
+Gerçek görüntülü olay haberinin biçimi (CLAUDE.md "Sade olay videosu"): tam ekran görüntü, dikey SabaHaber etiketi, yer etiketi, kısa başlık, sonda soru, görüntünün kendi sesi ve altında müzik (görüntüde ses yoksa yalnız müzik). Sunucu, seslendirme ve ses efekti yok. Örnek ayar: `animasyon/kutuphane/ozel/bursa_sade_goruntu/`.
 
 Video klasörüne `ayar.json`, `yonetim.md`, `haber.json`, `aciklama.txt` (bültende `rapor.json` da) yazılır. `haber.json` `kanca` ve `gonderme_cumlesi` ekrandaki başlık ve sondaki soruyla aynıdır. Araç `video.mp4`, `kapak.jpg`, `muzik-atif.txt` yazar; `kontrol.jpg` yazmaz, kareler `--kare` ile ya da ffmpeg `tile` ile büyük boyda bakılır.
 
@@ -15,3 +15,4 @@ Bütün konumlar kaynak pikseli, kare numaraları kaynak videonun kare numarası
 - `sabit_logo`: basılı kırmızı ajans logosunun kutusu; ara karelerde dağılmasın diye ayrılıp aynen geri konur. Yoksa boş liste.
 - `bulanik`: her iz [kare no, x, y, yarı en, yarı boy]; `bicim: kutu` plaka için. Her kare büyük boyda kontrol edilir.
 - `muzik`: haberin havası. Ses efekti eklenmez.
+- Görüntü sesi kendiliğinden alınır ve `cekim` zamanlarına eşlenir; kaynak videoyu sesiyle indir. Kayıtta kanalın spiker sesi ya da eklediği müzik varsa `"ortam_sesi": false` yaz. Araç "Görüntü sesi: VAR/YOK" yazar.
