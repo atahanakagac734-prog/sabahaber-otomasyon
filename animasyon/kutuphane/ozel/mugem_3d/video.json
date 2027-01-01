@@ -1,0 +1,16 @@
+{
+ "muzik": "enerji",
+ "tohum": "mugem-3d",
+ "son_bosluk": 1.0,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Pist bitti, / uçak nasıl kalkacak?", "ara": 0.25},
+  {"ad": "s2", "metin": "Burası, yapımı süren / milli uçak gemimiz.", "ara": 0.25},
+  {"ad": "s3", "metin": "Boyu iki buçuk / futbol sahasından uzun,", "ara": 0.15},
+  {"ad": "s4", "metin": "elli iki hava aracı / taşıyacak.", "ara": 0.25},
+  {"ad": "s5", "metin": "Ama uçağı itecek / bir sistemi yok.", "ara": 0.25},
+  {"ad": "s6", "metin": "Çözüm burnunda: / bu rampa uçağı / yukarı fırlatacak.", "ara": 0.3},
+  {"ad": "s7", "metin": "Arkadaşın buradan kalkmaya / cesaret eder mi?", "ara": 0.15},
+  {"ad": "s8", "metin": "Takip et."}
+ ],
+ "sesler": []
+}
