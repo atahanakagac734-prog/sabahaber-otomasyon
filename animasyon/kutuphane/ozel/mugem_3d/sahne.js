@@ -27,7 +27,7 @@ var SAHNE={duzluk:[-702,-36,416,15,60],camlar:[],durum(t){const s=temel(t);
    return s}
   // B: tek başına, dalgaların hemen üstünde
   if(t<Z.c){const k=(t-Z.b)/(Z.c-Z.b),z=-2600+150*(t-Z.b),K=M.zin(M.T(0,13+.4*Math.sin(t*3),z),M.RX(-.05),M.RZ(-.16+.10*k));s.gemi=false;s.ucak=K;s.hizli=true;s.iz=[7,.42,1.4,.4];s.alev=1.4;s.isik.uSun=yon(58,19);s.golge={o:[0,6,z],r:26,u:120,k:2};
-   kam(s,[kar_(10,8,k),kar_(9.5,11,k),z+kar_(22,19,k)],[-.5,13.2,z-1],50,-.06,t,.05);s.duman=[0,0,0,5];s.dumanM=M.T(0,1.2,z-22);s.dumanS=[1.5,3.2,.34,3.2];s.dumanR=[.10,.10,t,0];return s}
+   kam(s,[kar_(10,8,k),kar_(9.5,11,k),z+kar_(22,19,k)],[-.5,13.2,z-1],50,-.06,t,.05);s.duman=[0,0,0,5];s.dumanM=M.T(0,1.2,z-22);s.dumanS=[1.5,3.2,.34,3.2];s.dumanR=[.10,.028,t,0];return s}
   // C: sis yarılır, dev gemi üstümüze gelir; uçak yanında minicik
   if(t<Z.d){const k=(t-Z.c)/(Z.d-Z.c),a=eo(k);s.sis=[.016*(1-a)**2.2+.0006,30,70,.9];const zj=-60+190*k;s.ucak=M.zin(M.T(50,44-3*k,zj),M.RX(-.03),M.RZ(.16));s.iz=[7,.42,1.6,.4];s.alev=1.4;s.isik.uSun=yon(66,18);s.golge={o:[0,10,40],r:175,u:260,k:6};
    kam(s,[kar_(31,24,k),kar_(5.5,7,k),kar_(300,232,eio(k*.5+.25)*1.0)],[1,kar_(33,29,k),90],54,.03,t,.05);return s}
