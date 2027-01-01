@@ -16,6 +16,9 @@ Efektler yalnız kodla üretilir (`araclar/sahne_sesleri.py`); hazır ses kaydı
 | `art_yakici` | hızlanma, art yakıcı |
 | `fuze` | füze ateşleme |
 | `patlama` | patlama (ölüm ya da yaralanma haberinde yok) |
+| `teker_ciglik` | tekerleğin yere vurması |
+| `halat` | çelik halatın gerilmesi |
+| `deniz` | açık deniz, köpüren su |
 
 Diğer adlar dosyanın başındaki listede.
 

@@ -474,6 +474,41 @@ def patlama(rng, sure=2.4):
     return np.tanh((vurus + alt + govde * .8) * 1.8) * _uclar(n, .003, .4) * .6
 
 
+# ---------- uçak gemisi sesleri (1 Ocak 2027) ----------
+def teker_ciglik(rng, sure=0.45):
+    """Tekerleğin güverteye vurması: kısa lastik cıyaklaması."""
+    n = int(sure * SR)
+    t = _t(n)
+    f = 1250 - 420 * t / sure + 60 * _sekil(_gur(rng, n), [(0, 1), (40, 1), (60, 0)])
+    faz = 2 * np.pi * np.cumsum(f) / SR
+    ton = np.sin(faz) * .5 + np.sin(faz * 2.03) * .3 + np.sin(faz * 3.01) * .15
+    surt = _sekil(_gur(rng, n), [(0, 0), (700, .4), (1800, 1), (5000, .4), (9000, 0)])
+    return (ton * (.6 + .4 * surt) + surt * .7) * np.exp(-t * 6) * _uclar(n, .006, .1) * .4
+
+
+def halat(rng, sure=1.2):
+    """Çelik halatın gerilmesi: metal çınlama yükselir, sonda gıcırdayıp durur."""
+    n = int(sure * SR)
+    t = _t(n)
+    u = t / sure
+    f = 85 + 190 * (1 - (1 - u) ** 2.2)
+    faz = 2 * np.pi * np.cumsum(f) / SR
+    tel = sum(np.sin(faz * k * (1 + .0009 * k * k)) / k ** .9 for k in range(1, 9))
+    surt = _sekil(_gur(rng, n), [(0, 0), (900, .3), (2600, 1), (6000, .4), (10000, 0)])
+    cin = sum(np.sin(2 * np.pi * h * t) * np.exp(-t * d) for h, d in ((1370, 9), (2210, 12), (3480, 16)))
+    return (np.tanh(tel * .8) * .45 * (.5 + .5 * u) + surt * .45 * (1 - u) + cin * .25) * _uclar(n, .004, .3) * .5
+
+
+def deniz(rng, sure=4.0):
+    """Açık deniz: pruvada köpüren su ve alçak uğultu."""
+    n = int(sure * SR)
+    t = _t(n)
+    kopuk = _sekil(_gur(rng, n), [(0, 0), (250, .5), (900, 1), (3500, .45), (9000, 0)])
+    ugul = _sekil(_gur(rng, n), [(0, 0), (40, 1), (160, .6), (420, 0)])
+    salin = .6 + .4 * np.sin(2 * np.pi * .42 * t + rng.random() * 6) ** 2
+    return (kopuk * salin * .6 + ugul * .6) * _uclar(n, .2, .3) * .4
+
+
 # ad -> (fonksiyon, süreli_mi)
 SESLER = {
     "tink": (tink, False), "kagit": (kagit, False), "motor": (motor, True), "jet": (jet, True),
@@ -488,6 +523,7 @@ SESLER = {
     "kalem": (kalem, False), "duduk": (duduk, False),
     "jet_motoru": (jet_motoru, True), "ucak_gecisi": (ucak_gecisi, True), "art_yakici": (art_yakici, True),
     "fuze": (fuze, True), "patlama": (patlama, True),
+    "teker_ciglik": (teker_ciglik, True), "halat": (halat, True), "deniz": (deniz, True),
 }
 
 
