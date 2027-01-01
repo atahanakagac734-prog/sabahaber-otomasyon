@@ -1,0 +1,22 @@
+{
+ "muzik": "merak",
+ "tohum": "kira-memur-pazartesi-avatar",
+ "kapak": "s1:5+0.2",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Kira da maaş da / aynı dakikayı bekliyor!", "ara": 0.3},
+  {"ad": "s2", "metin": "Pazartesi saat {10'da|onda} / enflasyon açıklanacak.", "ara": 0.3},
+  {"ad": "s3", "metin": "Ocakta yenilenen kiranın / zam sınırı belli olacak.", "ara": 0.35},
+  {"ad": "s4", "metin": "Memur ve memur emeklisi / yüzde {5'in|beşin} üstüne / enflasyon farkı alacak.", "ara": 0.35},
+  {"ad": "s5", "metin": "Sence kiracı arkadaşına / yüzde kaç zam gelir?", "ara": 0.3},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  [0.05, "whoosh", 0.5], ["s1:0+0.1", "tiktak", 0.5, 2.0], ["s1:2", "kagit", 0.5],
+  ["s2:0-0.3", "whoosh", 0.45], ["s2:0", "kagit", 0.6], ["s2:2", "zil", 0.45],
+  ["s3:0-0.3", "whoosh", 0.45], ["s3:2", "kapi", 0.45], ["s3:3", "yukari", 0.4], ["s3:4", "damga", 0.6],
+  ["s4:0-0.3", "whoosh", 0.45], ["s4:5", "kasa", 0.5], ["s4:7", "kagit", 0.55], ["s4:9", "pop", 0.45],
+  ["s5:0-0.3", "whoosh", 0.45], ["s5:4", "pop", 0.45],
+  ["s6:0-0.3", "whoosh", 0.45]
+ ]
+}
