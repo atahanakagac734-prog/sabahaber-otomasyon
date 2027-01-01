@@ -1,0 +1,157 @@
+{
+ "muzik": "merak",
+ "tohum": "kizilelma-3d",
+ "son_bosluk": 0.25,
+ "seslendirme": [
+  {
+   "ad": "s1",
+   "metin": "İçinde pilot yok, / kim uçuruyor?",
+   "ara": 0.35
+  },
+  {
+   "ad": "s2",
+   "metin": "Kokpiti, koltuğu bile yok.",
+   "ara": 0.45
+  },
+  {
+   "ad": "s3",
+   "metin": "Üstelik iki tanesi, / yan yana kendi kendine uçtu.",
+   "ara": 0.4
+  },
+  {
+   "ad": "s4",
+   "metin": "Ama aslında bir pilotu var.",
+   "ara": 0.4
+  },
+  {
+   "ad": "s5",
+   "metin": "O pilot yerde, / ekran başında oturuyor.",
+   "ara": 0.45
+  },
+  {
+   "ad": "s6",
+   "metin": "Pilot olmak isteyen arkadaşın / bunu uçurabilir mi?",
+   "ara": 0.4
+  },
+  {
+   "ad": "s7",
+   "metin": "Takip et."
+  }
+ ],
+ "sesler": [
+  [
+   "s1:0-0.1",
+   "jet",
+   0.8,
+   2.2
+  ],
+  [
+   "s1:3",
+   "vurus",
+   0.5
+  ],
+  [
+   "s2:0-0.25",
+   "whoosh",
+   0.5
+  ],
+  [
+   "s2:0+0.1",
+   "servo",
+   0.35
+  ],
+  [
+   "s2:3+0.04",
+   "pat",
+   0.8
+  ],
+  [
+   "s2:3+0.04",
+   "vurus",
+   0.7
+  ],
+  [
+   "s2:3+0.08",
+   "tink",
+   0.6
+  ],
+  [
+   "s2:3+0.2",
+   "tink",
+   0.4
+  ],
+  [
+   "s3:0-0.2",
+   "jet",
+   0.55,
+   2.4
+  ],
+  [
+   "s3:5",
+   "ping",
+   0.5
+  ],
+  [
+   "s4:0-0.2",
+   "whoosh",
+   0.5
+  ],
+  [
+   "s4:1",
+   "ping",
+   0.5
+  ],
+  [
+   "s4:3",
+   "damga",
+   0.5
+  ],
+  [
+   "s5:0-0.2",
+   "kapi",
+   0.35
+  ],
+  [
+   "s5:0+0.2",
+   "bip",
+   0.4
+  ],
+  [
+   "s5:2",
+   "vurus",
+   0.55
+  ],
+  [
+   "s5:4",
+   "bip",
+   0.35
+  ],
+  [
+   "s5:5+0.25",
+   "whoosh",
+   0.5
+  ],
+  [
+   "s6:0-0.2",
+   "jet",
+   0.6,
+   2.4
+  ],
+  [
+   "s6:5",
+   "vurus",
+   0.45
+  ],
+  [
+   "s7:0-0.3",
+   "jet",
+   0.7,
+   1.2
+  ],
+  [
+   "s7:0-0.2",
+   "whoosh",
+   0.5
+  ]
+ ]
+}
