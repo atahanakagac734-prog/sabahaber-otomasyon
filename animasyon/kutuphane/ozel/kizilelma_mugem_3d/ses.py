@@ -4,8 +4,10 @@ import uret as U
 s,hz=U.s,U.hz
 v=json.load(open(sys.argv[1]));kl=sys.argv[2];os.makedirs(kl,exist_ok=True)
 par=[(p['ad'],U.coz(p['metin'])) for p in v['seslendirme']];ara={p['ad']:p.get('ara',.24) for p in v['seslendirme']}
-r=s.parcalari_uret({a:s.okunus(' '.join(w for _,o,_ in t for w in o)) for a,t in par},kl+'/ses',None,{a:U.YONERGE for a,_ in par[1:]})
+RJ=kl+'/r.json'   # ses bir kez üretilir; yalnız boşluk değişince yeniden okutulmaz (metin değişirse klasörü sil)
+r=json.load(open(RJ)) if os.path.exists(RJ) else s.parcalari_uret({a:s.okunus(' '.join(w for _,o,_ in t for w in o)) for a,t in par},kl+'/ses',None,{a:U.YONERGE for a,_ in par[1:]})
 assert r
+json.dump(r,open(RJ,'w'))
 t=.1;kon={};cum=[]
 for ad,tok in par:
     y=r[ad][0];d=s.hizlandir(y,s.HIZ_TABAN if ad=='s1' else s.HIZ_GOVDE)
