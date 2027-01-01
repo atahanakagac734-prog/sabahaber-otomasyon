@@ -25,44 +25,21 @@ class Ag{constructor(){this.v=[]}
  dizi(){return new Float32Array(this.v)}}
 const YUVA={x:1.0,z0:-2.7,z1:2.0,y:-1.15,ust:-.3};       // gövde altındaki kapaklı yuva
 const cl01=x=>Math.min(1,Math.max(0,x));
-// kapak kanadı: menteşesi x=0'da, +x yönüne w kadar uzanır (testere uçlar shader'da kesilir)
-function kapak(){const A=new Ag(),b=YUVA,w=b.x-.006,zc=(b.z0+b.z1)/2,L=(b.z1-b.z0)/2+.14;A.kutu([w/2,.016,zc],[w/2,.016,L],MZ.kapak);
- for(let i=0;i<7;i++)A.kutu([w/2,.05,b.z0+.45+i*.63],[w/2-.08,.02,.025],MZ.yuva,1);A.kutu([w*.35,.05,zc],[.02,.025,L-.25],MZ.yuva,1);A.kutu([w*.8,.05,zc],[.02,.025,L-.25],MZ.yuva,1);
- for(let i=0;i<4;i++)A.boru([.03,.05,b.z0+.7+i*1.1],[w*.55,.07,b.z0+.85+i*1.1],.02,.02,MZ.celik,6,1);return A.dizi()}
-// ---------- füze (temsili): gövde + kanatçıklar. R yarıçap, boy 3.7
-const FR=.105,FP=[[1.85,.004],[1.78,.03],[1.62,.062],[1.4,.09],[1.15,FR],[-1.75,FR],[-1.85,.085]];
-function kanatcik(A,g,z,b,ck,ct,m,mer){const c=Math.cos(g),s=Math.sin(g),q=(r,zz,h)=>[c*r-s*h,s*r+c*h,zz],h=.008;const k=[[FR*.9,z+ck/2],[FR+b,z-ck/2+ct],[FR+b,z-ck/2],[FR*.9,z-ck/2]];
- const a=k.map(([r,zz])=>q(r,zz,h)),d=k.map(([r,zz])=>q(r,zz,-h));A.dort(a[0],a[1],a[2],a[3],m,0,mer);A.dort(d[3],d[2],d[1],d[0],m,0,mer);for(let i=0;i<4;i++){const j=(i+1)%4;A.dort(a[i],d[i],d[j],a[j],m,0,mer)}}
-const fmat=z=>z>1.12?MZ.baslik:(z>.72&&z<.86)||(z<-1.05&&z>-1.2)?MZ.kirmizi:MZ.fuze;
-function fuze(){const A=new Ag(),pr=[...FP.slice(0,5),[1.12,FR],[.86,FR],[.72,FR],[-1.05,FR],[-1.2,FR],...FP.slice(5)];
- for(let j=0;j<pr.length-1;j++)A.donel([pr[j],pr[j+1]],fmat((pr[j][0]+pr[j+1][0])/2),24);A.donel([[-1.85,.085],[-1.84,0]],MZ.koyu,16);
- for(let i=0;i<4;i++){const g=Math.PI/4+i*Math.PI/2;kanatcik(A,g,.15,.2,.52,.06,MZ.koyu);kanatcik(A,g,-1.6,.2,.34,.14,MZ.koyu)}return A.dizi()}
-function pilon(){const A=new Ag(),k=(z,y)=>[z,y];const P=[k(.75,.34),k(-.7,.34),k(-.55,.02),k(.45,.02)],h=.045;const a=P.map(([z,y])=>[h,y,z]),b=P.map(([z,y])=>[-h,y,z]);A.dort(a[0],a[1],a[2],a[3],MZ.boya);A.dort(b[3],b[2],b[1],b[0],MZ.boya);for(let i=0;i<4;i++){const j=(i+1)%4;A.dort(a[i],b[i],b[j],a[j],MZ.boya)}A.kutu([0,0,0],[.04,.03,.9],MZ.celik);return A.dizi()}
-// "procedural destruction": füze gövdesi Voronoi hücreleriyle gerçek kapalı parçalara bölünür
-function fuzeParca(tohum,n=44){say.k(tohum);const A=new Ag(),yan=14,yuz=[];const halka=FP.map(([z,r])=>[...Array(yan)].map((_,i)=>{const g=i/yan*2*Math.PI;return[Math.cos(g)*r,Math.sin(g)*r,z]}));
- for(let j=0;j<halka.length-1;j++)for(let i=0;i<yan;i++){const k=(i+1)%yan;yuz.push({p:[halka[j][i],halka[j][k],halka[j+1][k],halka[j+1][i]],ic:0})}yuz.push({p:[...halka[0]],ic:0},{p:[...halka.at(-1)],ic:0});
- const T=[...Array(n)].map(()=>{const g=say.r()*6.28,r=Math.sqrt(say.r())*FR;return[Math.cos(g)*r,Math.sin(g)*r,-1.8+3.6*say.r()]});
- const kes=(F,o,nn)=>{const cik=[],kap=[];for(const f of F){const q=[],P=f.p;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],da=v3.d(v3.s(a,o),nn),db=v3.d(v3.s(b,o),nn);if(da<=0)q.push(a);if(da*db<0){const m=v3.m(a,b,da/(da-db));q.push(m);kap.push(m)}}if(q.length>2)cik.push({p:q,ic:f.ic})}
+// "procedural destruction": kapalı dışbükey yüzey Voronoi hücreleriyle gerçek parçalara bölünür
+function parcala(A,yuz,T,m,mi){const kes=(F,o,nn)=>{const cik=[],kap=[];for(const f of F){const q=[],P=f.p;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],da=v3.d(v3.s(a,o),nn),db=v3.d(v3.s(b,o),nn);if(da<=0)q.push(a);if(da*db<0){const r=v3.m(a,b,da/(da-db));q.push(r);kap.push(r)}}if(q.length>2)cik.push({p:q,ic:f.ic})}
   if(kap.length>2){const c=v3.k(kap.reduce(v3.a),1/kap.length),y=Math.abs(nn[1])<.9?[0,1,0]:[1,0,0],s=v3.n(v3.x(nn,y)),t=v3.x(nn,s);kap.sort((a,b)=>Math.atan2(v3.d(v3.s(a,c),t),v3.d(v3.s(a,c),s))-Math.atan2(v3.d(v3.s(b,c),t),v3.d(v3.s(b,c),s)));cik.push({p:kap,ic:1})}return cik};
- T.forEach((c,i)=>{let F=yuz;T.forEach((d,j)=>{if(i!=j&&F.length)F=kes(F,v3.m(c,d,.5),v3.n(v3.s(d,c)))});if(!F.length)return;const N=F.flatMap(f=>f.p),m=v3.k(N.reduce(v3.a),1/N.length);for(const f of F)for(let k=1;k<f.p.length-1;k++){const z=(f.p[0][2]+f.p[k][2])/2;A.uc(f.p[0],f.p[k],f.p[k+1],f.ic?MZ.koyu:fmat(z),f.ic,m)}});
- for(let i=0;i<4;i++){const g=Math.PI/4+i*Math.PI/2;for(const[z,ck,ct]of[[.15,.52,.06],[-1.6,.34,.14]])kanatcik(A,g,z,.2,ck,ct,MZ.koyu,[Math.cos(g)*.2,Math.sin(g)*.2,z])}return A.dizi()}
-// ---------- radar istasyonu: kule (sabit) ve çanak (döner)
-function kule(){const A=new Ag();A.kutu([0,1.2,0],[3.2,3.2,2.6],MZ.beton);A.kutu([0,4.5,0],[3.5,.16,2.9],MZ.beton);A.kutu([4.6,.6,-.6],[1.5,2.2,1.7],MZ.beton);A.kutu([4.6,2.9,-.6],[1.7,.12,1.9],MZ.beton);
- for(let i=0;i<3;i++){A.kutu([-1.9+i*1.9,2.7,2.61],[.55,.42,.03],MZ.isik,3);A.kutu([-1.9+i*1.9,2.2,2.66],[.68,.05,.1],MZ.celik)}A.kutu([4.6,.9,1.12],[.5,1,.04],MZ.koyu);
- for(const x of[-3.3,3.3])for(let i=0;i<=5;i++)A.boru([x,4.6,-2.7+i*1.08],[x,5.6,-2.7+i*1.08],.03,.03,MZ.celik,6);for(const z of[-2.7,2.7])for(let i=0;i<=6;i++)A.boru([-3.3+i*1.1,4.6,z],[-3.3+i*1.1,5.6,z],.03,.03,MZ.celik,6);
- for(const y of[5.1,5.6]){for(const x of[-3.3,3.3])A.boru([x,y,-2.7],[x,y,2.7],.03,.03,MZ.celik,6);for(const z of[-2.7,2.7])A.boru([-3.3,y,z],[3.3,y,z],.03,.03,MZ.celik,6)}
- // kafes kule
- const w=y=>1.5-.075*(y-4.6);for(let k=0;k<4;k++){const y0=4.6+k*1.5,y1=y0+1.5,q=(y,i)=>[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>[a*w(y),y,b*w(y)])[i%4];for(let i=0;i<4;i++){A.boru(q(y0,i),q(y1,i),.09,.09,MZ.celik,8);A.boru(q(y0,i),q(y1,i+1),.045,.045,MZ.celik,6);A.boru(q(y1,i),q(y0,i+1),.045,.045,MZ.celik,6);A.boru(q(y1,i),q(y1,i+1),.06,.06,MZ.celik,6)}}
- A.kutu([0,10.75,0],[1.35,.15,1.35],MZ.celik);A.yuzey((u,v)=>{const g=u*6.2832,r=.85-.2*v;return[Math.cos(g)*r,10.9+v*.9,Math.sin(g)*r]},24,1,MZ.celik);
- A.boru([-2.6,4.6,-2],[-2.6,12.5,-2],.05,.025,MZ.kirmizi,8);A.kutu([-2.6,12.55,-2],[.1,.12,.1],MZ.isik,4);for(let i=0;i<3;i++)A.boru([-3.3,8+i*1.3,-2],[-1.9,8+i*1.3,-2],.02,.02,MZ.celik,6);return A.dizi()}
-function canak(){const A=new Ag(),R=4.3,D=1.25,y=r=>D*(r/R)**2;                    // çanak +Z'ye bakar, mafsal orijinde
- const f=(r,g,o)=>[Math.cos(g)*r,Math.sin(g)*r*.86,.9+y(r)+o];A.yuzey((u,v)=>f(R*(.02+.98*v),u*6.2832,0),56,12,MZ.fuze);A.yuzey((u,v)=>f(R*(.02+.98*v),u*6.2832,-.07),56,12,MZ.celik);A.yuzey((u,v)=>f(R,u*6.2832,-.07+.07*v),56,1,MZ.kirmizi);
- for(let i=0;i<16;i++){const g=i/16*6.2832;for(let k=0;k<4;k++)A.boru(f(R*(.1+k*.225),g,-.14),f(R*(.325+k*.225),g,-.12),.05,.04,MZ.celik,6)}for(const r of[.4,.7,.95])for(let i=0;i<28;i++)A.boru(f(R*r,i/28*6.2832,-.14),f(R*r,(i+1)/28*6.2832,-.14),.045,.045,MZ.celik,6);
- for(let i=0;i<3;i++)A.boru(f(R*.93,i/3*6.2832+.5,0),[0,0,4.1],.045,.045,MZ.celik,6);A.donel([[3.75,.12],[4.0,.3],[4.35,.3],[4.45,.1]],MZ.kirmizi,16);
- A.boru([0,0,-.6],[0,0,1],.55,.5,MZ.celik,16);A.kutu([0,-.1,-1.1],[.8,.6,.6],MZ.beton);for(const s of[-1,1]){A.boru([s*.75,-1.1,0],[s*.75,.1,0],.14,.14,MZ.celik,10);A.boru([s*.7,-.9,-.5],f(R*.55,s>0?-.6:3.74,-.15),.07,.05,MZ.celik,6)}A.kutu([0,-1.1,0],[1,.12,.8],MZ.celik);return A.dizi()}
+ T.forEach((c,i)=>{let F=yuz;T.forEach((d,j)=>{if(i!=j&&F.length)F=kes(F,v3.m(c,d,.5),v3.n(v3.s(d,c)))});if(!F.length)return;const N=F.flatMap(f=>f.p),o=v3.k(N.reduce(v3.a),1/N.length);for(const f of F)for(let k=1;k<f.p.length-1;k++)A.uc(f.p[0],f.p[k],f.p[k+1],f.ic?mi:m,f.ic,o)})}
+// köşe başına çevresel gölge (AO): model 44 yönden derinlik haritasına çizilir, açıkta kalan oran aC.x'e yazılır
+function aoPisir(v,R=8.2,n=320,yon=44){const nk=v.length/11,top=new Float32Array(nk),gor=new Float32Array(nk),z=new Float32Array(n*n),q=new Float32Array(nk*3);
+ for(let d=0;d<yon;d++){const y=1-2*(d+.5)/yon,r=Math.sqrt(1-y*y),g=d*2.39996,D=[Math.cos(g)*r,y,Math.sin(g)*r],s=v3.n(v3.x(D,Math.abs(y)<.9?[0,1,0]:[1,0,0])),t=v3.x(s,D);z.fill(-1e9);
+  for(let i=0;i<nk;i++){const o=i*11,p=[v[o],v[o+1],v[o+2]];q[i*3]=(v3.d(p,s)/R*.5+.5)*n;q[i*3+1]=(v3.d(p,t)/R*.5+.5)*n;q[i*3+2]=v3.d(p,D)}
+  for(let i=0;i<nk;i+=3){const a=i*3,x0=q[a],y0=q[a+1],x1=q[a+3],y1=q[a+4],x2=q[a+6],y2=q[a+7],ar=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(Math.abs(ar)<1e-6)continue;const X0=Math.max(0,Math.ceil(Math.min(x0,x1,x2)-.5)),X1=Math.min(n-1,Math.floor(Math.max(x0,x1,x2)-.5)),Y0=Math.max(0,Math.ceil(Math.min(y0,y1,y2)-.5)),Y1=Math.min(n-1,Math.floor(Math.max(y0,y1,y2)-.5));
+   for(let Y=Y0;Y<=Y1;Y++)for(let X=X0;X<=X1;X++){const px=X+.5,py=Y+.5,w1=((px-x0)*(y2-y0)-(x2-x0)*(py-y0))/ar,w2=((x1-x0)*(py-y0)-(px-x0)*(y1-y0))/ar;if(w1<0||w2<0||w1+w2>1)continue;const h=q[a+2]*(1-w1-w2)+q[a+5]*w1+q[a+8]*w2;if(h>z[Y*n+X])z[Y*n+X]=h}}
+  for(let i=0;i<nk;i++){const o=i*11,w=v[o+3]*D[0]+v[o+4]*D[1]+v[o+5]*D[2];if(w<=.05)continue;const e=.05,p=[v[o]+v[o+3]*e,v[o+1]+v[o+4]*e,v[o+2]+v[o+5]*e],X=Math.min(n-1,Math.max(0,(v3.d(p,s)/R*.5+.5)*n|0)),Y=Math.min(n-1,Math.max(0,(v3.d(p,t)/R*.5+.5)*n|0));top[i]+=w;if(z[Y*n+X]<v3.d(p,D)+.06)gor[i]+=w}}
+ for(let i=0;i<nk;i++)v[i*11+8]=top[i]?gor[i]/top[i]:1;return v}
 // ---------- çam: uzak (az üçgen) ve yakın (dallı). Birim boy 1; ic = dal ucuna doğru 0..1
 function cam_(yakin){say.k(11);const A=new Ag();const kat=yakin?15:5,yan=yakin?13:6;A.boru([0,0,0],[0,.9,0],.018,.004,MZ.koyu,yakin?7:4);
  for(let k=0;k<kat;k++){const t=k/kat,y=.1+.86*t,r=(.235*(1-t)**.85+.012)*(yakin?1:1.05),h=yakin?.115*(1-t*.5):.27*(1-t*.55),d=say.r()*6;for(let i=0;i<yan;i++){const g=d+i/yan*6.2832,w=6.2832/yan*(yakin?.78:.56),rr=r*(.72+.5*say.r()),dus=h*(.55+.35*say.r()),
    a=[0,y+h*.55,0],b=[Math.cos(g-w)*rr*.72,y-dus*.45,Math.sin(g-w)*rr*.72],c=[Math.cos(g)*rr,y-dus,Math.sin(g)*rr],e=[Math.cos(g+w)*rr*.72,y-dus*.45,Math.sin(g+w)*rr*.72];
    const n=q=>v3.n([q[0]*3+Math.cos(g)*.3,.55+.1,q[2]*3+Math.sin(g)*.3]);for(const[p,ic]of[[a,0],[b,.75],[c,1],[a,0],[c,1],[e,.75]])A.kose(p,n(p),20,ic)}}return A.dizi()}
-if(typeof module!='undefined')module.exports={kapak,fuze,fuzeParca,kule,canak,cam_,pilon};
+

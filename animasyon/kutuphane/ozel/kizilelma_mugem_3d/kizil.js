@@ -29,7 +29,22 @@ function kizil(q=1,teker=false){const A=new Ag(),n=v=>Math.max(4,Math.round(v*q)
  kanat(v=>{const x=1.1+1.55*v;return{l:[x,.16+.14*v,2.75-1.5*v],f:[x,.16+.14*v,1.05-.35*v],n:[-.09,1,0],k:1-.6*v}},10,12,.055);           // ön kanatçık
  const ct=33*Math.PI/180,sb=2.15;kanat(v=>({l:[1.05+Math.sin(ct)*sb*v,.1+Math.cos(ct)*sb*v,-4.35-1.55*v],f:[1.05+Math.sin(ct)*sb*v,.1+Math.cos(ct)*sb*v,-6.5-.62*v],n:[Math.cos(ct),-Math.sin(ct),0],k:1-.5*v}),12,14,.08);
  // burun altı kamera, hava verisi çubuğu, antenler
- if(q>.6){A.yuzey((u,v)=>{const g=u*Math.PI,w=v*Math.PI;return[Math.cos(g)*.2*Math.sin(w),-.44-Math.sin(g)*.2*Math.sin(w),4.75+Math.cos(w)*.36]},16,14,MZ.cam);A.boru([0,-.1,7.3],[0,-.1,7.85],.014,.006,MZ.celik,8);
+ if(q>.6){// burun altı hedefleme camı: düz yüzeyli (facetli) gövdeye gömük, çerçeveli
+  {const z0=5.55,z1=4.35,h=(y,w,a,b)=>[[w*.35,y,a],[w,y,a-(a-b)*.32],[w,y,b+(a-b)*.22],[w*.45,y,b],[-w*.45,y,b],[-w,y,b+(a-b)*.22],[-w,y,a-(a-b)*.32],[-w*.35,y,a]],o=h(-.36,.27,z0-.1,z1+.1),i=h(-.53,.25,z0-.16,z1+.14),p=h(-.62,.13,z0-.36,z1+.34);for(let k=0;k<8;k++){const j=(k+1)%8;A.dort(o[k],o[j],i[j],i[k],MZ.boya);A.dort(i[k],i[j],p[j],p[k],MZ.cam)}for(let k=1;k<7;k++)A.uc(p[0],p[k],p[k+1],MZ.cam);
+   for(let k=0;k<8;k++){const j=(k+1)%8;A.boru(i[k],i[j],.012,.012,MZ.celik,6);A.boru(i[k],p[k],.009,.009,MZ.celik,6);A.boru(p[k],p[j],.009,.009,MZ.celik,6)}}
+  // kanat altı kumanda kaportaları, statik püsküller, sırt havalandırması, kuyruk ışığı
+  for(const s of[-1,1]){for(const x of[2.2,3.2,4.2])A.yuzey((u,v)=>{const g=u*6.2832,w=v*Math.PI;return[s*x+Math.cos(g)*.055*Math.sin(w),.0-Math.sin(g)*.075*Math.sin(w),-4.75+(x-2.2)*.1+Math.cos(w)*.55]},10,14,B);for(let i=0;i<5;i++){const x=3.3+i*.38,z=-5.35+(x-1.3)*.203;A.boru([s*x,.05,z],[s*x,.05,z-.16],.006,.003,MZ.koyu,4)}
+   for(let i=0;i<5;i++)A.kutu([s*.42,yt(-3.1-i*.16)*.93-.005,-3.1-i*.16],[.2,.012,.03],MZ.koyu);A.kutu([s*5.0,.055,-3.9],[.02,.02,.14],MZ.isik,s>0?4:5)}
+A.boru([0,-.1,7.3],[0,-.1,7.85],.014,.006,MZ.celik,8);
   A.boru([0,.86,.9],[0,1.08,.72],.03,.012,B,6);A.boru([.16,.4,5.35],[.18,.52,5.3],.02,.012,MZ.celik,6);A.boru([-.16,.4,5.35],[-.18,.52,5.3],.02,.012,MZ.celik,6)}
  if(teker)for(const[x,z]of[[0,4.2],[1.1,-2.4],[-1.1,-2.4]]){A.boru([x*.8,-.4,z],[x,-1.5,z],.07,.05,MZ.fuze,6);A.boru([x-.1,-1.55,z],[x+.1,-1.55,z],.3,.3,MZ.koyu,12)}
  return A.dizi()}
+
+// hayalet kokpit: cam kapak + koltuk + kumanda kolu. "Yok" derken Voronoi parçalarına ayrılır. Yerel merkez: kokpitin olması gereken yer
+const KOKPIT=[0,.42,3.55];
+function kokpit(){const A=new Ag(),a=.50,b=.66,c=1.45,nu=12,nv=12,P=(i,j)=>{const g=i/nu*Math.PI,w=j/nv*Math.PI;return[Math.cos(g)*a*Math.sin(w),Math.sin(g)*b*Math.sin(w),Math.cos(w)*c]},yuz=[];
+ for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const q=[P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)].filter((p,k,L)=>!L.slice(0,k).some(r=>Math.hypot(...v3.s(r,p))<1e-6));if(q.length>2)yuz.push({p:q,ic:0})}
+ yuz.push({p:[...Array(nv+1)].map((_,j)=>P(0,j)).concat([...Array(nv-1)].map((_,j)=>P(nu,nv-1-j))),ic:0});
+ say.k(4);const T=[...Array(64)].map(()=>{const g=say.r()*Math.PI,w=Math.acos(1-2*say.r()),k=.75+.2*say.r();return[Math.cos(g)*a*Math.sin(w)*k,Math.sin(g)*b*Math.sin(w)*k,Math.cos(w)*c*k]});parcala(A,yuz,T,11,11);
+ const k=(o,h,R=p=>p)=>{const n=A.v.length;A.kutu(o,h,11,0,R);for(let i=n;i<A.v.length;i+=11){A.v[i+8]=o[0];A.v[i+9]=o[1];A.v[i+10]=o[2]}};const e=p=>[p[0],p[1],p[2]-(p[1])*.3];
+ k([0,-.02,-.25],[.24,.06,.26]);k([0,.2,-.5],[.23,.2,.05],e);k([0,.46,-.5],[.14,.07,.05],e);for(const s of[-1,1])k([s*.26,.06,-.2],[.03,.05,.26]);k([0,.08,.22],[.02,.12,.02]);k([0,.14,.62],[.3,.12,.05]);return A.dizi()}

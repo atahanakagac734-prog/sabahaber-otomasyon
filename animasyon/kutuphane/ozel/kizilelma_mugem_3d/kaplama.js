@@ -3,14 +3,14 @@ function yukDoku(c){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);g
 const yeniC=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}return[c,x]};
 function bayrak(k,w){const h=w/1.5;k.fillStyle='rgb(205,18,28)';k.fillRect(-w/2,-h/2,w,h);const G=h,a=-w/2+G*.5;k.fillStyle='#fff';k.beginPath();k.arc(a,0,G*.25,0,7);k.fill();k.fillStyle='rgb(205,18,28)';k.beginPath();k.arc(a+G*.0625,0,G*.2,0,7);k.fill();yildiz(k,a+G*.35,0,G*.125,Math.PI,'#fff')}
 function yildiz(k,x,y,R,yon,f){k.fillStyle=f;k.beginPath();for(let i=0;i<10;i++){const g=yon+i*Math.PI/5,r=i%2?R*.382:R;k.lineTo(x+Math.cos(g)*r,y+Math.sin(g)*r)}k.fill()}
-function kaplama(){const S=150,W2=14*S,H2=21*S,YH=Math.round(5.5*S),px=(x,z)=>[(x+7)*S,(10.5-z)*S],yp=(z,y)=>[(10.5-z)*S,(4-y)*S];
+function kaplama(){const S=Q.boya||230,W2=14*S,H2=21*S,YH=Math.round(5.5*S),px=(x,z)=>[(x+7)*S,(10.5-z)*S],yp=(z,y)=>[(10.5-z)*S,(4-y)*S];
  const yol_=(k,n,p)=>{k.beginPath();n.forEach(([a,b],i)=>{const q=p(a,b);i?k.lineTo(...q):k.moveTo(...q)})};
- const cz=(k,n,w=2,p=px)=>{k.strokeStyle='rgb(60,200,0)';k.lineWidth=w;yol_(k,n,p);k.stroke()},percin=(k,n,p=px)=>{for(let i=0;i<n.length-1;i++){const[a,b]=[n[i],n[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=.05;q<l;q+=.09){const[u,v]=p(a[0]+(b[0]-a[0])*q/l+.04,a[1]+(b[1]-a[1])*q/l);k.fillStyle='rgba(110,200,0,.5)';k.fillRect(u-1,v-1,2,2)}}};
+ const cz=(k,n,w=2,p=px)=>{k.strokeStyle='rgb(60,200,0)';k.lineWidth=w*S/150;yol_(k,n,p);k.stroke()},percin=(k,n,p=px)=>{for(let i=0;i<n.length-1;i++){const[a,b]=[n[i],n[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=.05;q<l;q+=.09){const[u,v]=p(a[0]+(b[0]-a[0])*q/l+.04,a[1]+(b[1]-a[1])*q/l);k.fillStyle='rgba(110,200,0,.5)';k.fillRect(u-1.5,v-1.5,3,3)}}};
  const test=(x0,x1,z,n,d=.16)=>[...Array(n*2+1)].map((_,i)=>[x0+(x1-x0)*i/n/2,z+(i%2?d:0)]);
  const[KU,ku]=yeniC(W2,H2),[KA,ka]=yeniC(W2,H2),[LU,lu]=yeniC(W2,H2,'rgb(255,215,0)'),[LA,la]=yeniC(W2,H2,'rgb(255,215,0)'),[KY,ky]=yeniC(H2,YH*2),[LY,ly]=yeniC(H2,YH,'rgb(255,215,0)');
  say.k(5);for(const[k,w,h]of[[lu,W2,H2],[la,W2,H2],[ly,H2,YH]])for(let i=0;i<80;i++){k.fillStyle=`rgba(255,${150+say.r()*105|0},0,.5)`;k.fillRect(say.r()*w,say.r()*h,(.4+say.r()*1.3)*S,(.4+say.r()*1.3)*S)}
  // iki tonlu kamuflaj: açık gri, kırık kenarlı alanlar
- const lek=(k,p,L)=>{k.fillStyle='rgba(112,121,126,.70)';for(const n of L){yol_(k,n,p);k.closePath();k.fill()}};
+ const lek=(k,p,L)=>{k.fillStyle='rgba(104,117,128,.62)';for(const n of L){yol_(k,n,p);k.closePath();k.fill()}};
  const LU1=[[[-.3,4.9],[.5,5.2],[.9,3.9],[.5,2.6],[-.2,2.9]],[[-1.2,1.2],[.4,1.7],[1.1,.3],[.5,-1.6],[-.7,-1.1]],[[2.0,-.3],[3.0,-1.3],[3.5,-3.2],[2.6,-4.4],[1.6,-2.9]],[[-3.9,-2.3],[-2.4,-1.3],[-1.6,-2.6],[-2.2,-4.9],[-3.6,-4.2]],[[-.9,-3.3],[.8,-2.9],[.9,-5],[-.5,-5.8]]];
  lek(ku,px,LU1);lek(ka,px,[[[-1.1,2.2],[.6,2.6],[1,.4],[-.5,-.2]],[[1.6,-1],[3.8,-3],[3.2,-4.7],[1.5,-4]],[[-3.4,-2],[-1.6,-.7],[-1.2,-3.6],[-3,-4.4]]]);
  for(const k of[lu,la]){for(const z of[6.1,4.4])cz(k,test(-.9,.9,z,4),2.6);for(const s of[-1,1]){const L=(n,w,p)=>{const m=n.map(([a,b])=>[a*s,b]);cz(k,m,w);if(p)percin(k,m)};const LE=x=>.95-(x-1.3)*1.23,TE=x=>-5.35+(x-1.3)*.203;
