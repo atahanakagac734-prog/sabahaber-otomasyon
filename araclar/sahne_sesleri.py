@@ -45,6 +45,11 @@ Ses adları:
   flap       döner rakam panosu (tabela) tıkırtısı
   kalem      kalemle yazma / imza
   duduk      hakem düdüğü (kısa, titreşimli)
+  jet_motoru  sürekli jet motoru (gürleme + hava + fan)           [süreli]
+  ucak_gecisi uçak yanından geçer, en yakın an ortada (Doppler)   [süreli]
+  art_yakici  art yakıcının ateşlenmesi                           [süreli]
+  fuze        füze ateşleme ve uzaklaşma                          [süreli]
+  patlama     büyük patlama (ölüm ya da yaralanma haberinde kullanılmaz) [süreli]
 """
 import math
 
@@ -398,6 +403,77 @@ def duduk(rng, sure=0.6):
     return s * zarf * 0.22
 
 
+# ---------- uçak sesleri (Atahan, 1 Ocak 2027: "videoda uçak sesi yok ses efektlerini kullan") ----------
+def _sekil(x, noktalar):
+    """Spektrumu (Hz, kazanç) noktalarına göre biçimler (FFT)."""
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    hz, k = zip(*noktalar)
+    y = np.fft.irfft(np.fft.rfft(x) * np.interp(f, hz, k), len(x))
+    return y / (np.abs(y).max() or 1)
+
+
+def _jet_govde(rng, n):
+    gurleme_ = _sekil(_gur(rng, n), [(0, 0), (35, 1), (180, .8), (600, .12), (1500, 0)])
+    hava = _sekil(_gur(rng, n), [(0, 0), (200, .1), (600, 1), (2500, .5), (7000, .1), (12000, 0)])
+    cit = _sekil(_gur(rng, n) * (rng.random(n) > .992), [(0, 0), (800, 1), (5000, .6), (9000, 0)])
+    salin = 1 + .18 * _sekil(_gur(rng, n), [(0, 1), (9, 1), (14, 0)])
+    return (gurleme_ * .8 + hava * .45 + cit * .18) * salin
+
+
+def _fan(f, n):
+    faz = 2 * np.pi * np.cumsum(np.broadcast_to(f, n)) / SR
+    return np.sin(faz) * .6 + np.sin(faz * 1.51) * .25 + np.sin(faz * 2.02) * .15
+
+
+def _uclar(n, giris, cikis):
+    t = _t(n)
+    return np.clip(t / giris, 0, 1) * np.clip((t[-1] - t) / cikis, 0, 1)
+
+
+def jet_motoru(rng, sure=4.0):
+    n = int(sure * SR)
+    return (_jet_govde(rng, n) + _fan(2300, n) * .05) * _uclar(n, .25, .35) * .42
+
+
+def ucak_gecisi(rng, sure=2.4):
+    """Yanından geçiş; en yakın an sürenin ortası (Doppler: ton düşer)."""
+    n = int(sure * SR)
+    d = _t(n) - sure / 2
+    yakin = 1 / np.sqrt(1 + (d / (sure * .11)) ** 2)
+    kayma = 1 - .28 * d / np.sqrt(d ** 2 + (sure * .09) ** 2)
+    g = _jet_govde(rng, n)
+    uzak = _sekil(g, [(0, 0), (40, 1), (300, .7), (900, .05), (2000, 0)])
+    s = g * yakin ** 2 + uzak * (1 - yakin) * .5
+    return (s * (.35 + .65 * yakin) + _fan(1900 * kayma, n) * .1 * yakin ** 2) * _uclar(n, .15, .3) * .6
+
+
+def art_yakici(rng, sure=3.0):
+    n = int(sure * SR)
+    t = _t(n)
+    vurus = np.sin(2 * np.pi * np.cumsum(70 * np.exp(-t * 2.5) + 35) / SR) * np.exp(-t * 4)
+    s = np.tanh(_jet_govde(rng, n) * (1.2 + 1.3 * np.clip(t / .35, 0, 1)))
+    return (s * np.clip(t / .18, 0, 1) + vurus * .8) * _uclar(n, .01, .4) * .45
+
+
+def fuze(rng, sure=2.0):
+    """Füze ateşleme: kısa patlayıcı başlangıç, uzaklaşan tıslama."""
+    n = int(sure * SR)
+    t = _t(n)
+    tislama = _sekil(_gur(rng, n), [(0, 0), (500, .3), (1800, 1), (6000, .6), (11000, 0)])
+    zarf = np.clip(t / .04, 0, 1) * np.exp(-t * 1.6)
+    dip = _sekil(_gur(rng, n), [(0, 0), (40, 1), (250, .5), (700, 0)])
+    return (tislama * zarf + dip * np.exp(-t * 2.2) * .8 + _fan(900 - 250 * t / sure, n) * .08 * zarf) * _uclar(n, .005, .25) * .55
+
+
+def patlama(rng, sure=2.4):
+    n = int(sure * SR)
+    t = _t(n)
+    vurus = _sekil(_gur(rng, n), [(0, 0), (30, 1), (900, .6), (4000, .1), (8000, 0)]) * np.exp(-t * 9)
+    alt = np.sin(2 * np.pi * np.cumsum(25 + 40 * np.exp(-t * 3)) / SR) * np.exp(-t * 2.4)
+    govde = _sekil(_gur(rng, n), [(0, 0), (25, 1), (150, .6), (500, 0)]) * np.exp(-t * 1.9)
+    return np.tanh((vurus + alt + govde * .8) * 1.8) * _uclar(n, .003, .4) * .6
+
+
 # ad -> (fonksiyon, süreli_mi)
 SESLER = {
     "tink": (tink, False), "kagit": (kagit, False), "motor": (motor, True), "jet": (jet, True),
@@ -410,6 +486,8 @@ SESLER = {
     "citirti": (citirti, True), "dalga": (dalga, True), "vizilti": (vizilti, True), "sonme": (sonme, False),
     "fisek": (fisek, False), "servo": (servo, False), "gumbur": (gumbur, True), "flap": (flap, False),
     "kalem": (kalem, False), "duduk": (duduk, False),
+    "jet_motoru": (jet_motoru, True), "ucak_gecisi": (ucak_gecisi, True), "art_yakici": (art_yakici, True),
+    "fuze": (fuze, True), "patlama": (patlama, True),
 }
 
 
