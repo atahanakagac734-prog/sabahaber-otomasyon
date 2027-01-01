@@ -1,0 +1,104 @@
+{
+ "muzik": "bilgi",
+ "tohum": "mtv-zam-avatar",
+ "kapak": "s1:4+0.1",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {
+   "ad": "s1",
+   "metin": "Araban varsa, / bugün vergin arttı!",
+   "ara": 0.25
+  },
+  {
+   "ad": "s2",
+   "metin": "Zam yüzde {28'e|yirmi sekize} yakın.",
+   "ara": 0.25
+  },
+  {
+   "ad": "s3",
+   "metin": "Mesela geçen yıl / {5.750|beş bin yedi yüz elli} lira olan vergi, / bu yıl {7.350|yedi bin üç yüz elli} lira.",
+   "ara": 0.25
+  },
+  {
+   "ad": "s4",
+   "metin": "Araban için / kaç lira ödeyeceksin?",
+   "ara": 0.25
+  },
+  {
+   "ad": "s5",
+   "metin": "Bunu arabası olan / arkadaşına gönder.",
+   "ara": 0.25
+  },
+  {
+   "ad": "s6",
+   "metin": "Takip et."
+  }
+ ],
+ "sesler": [
+  [
+   0.05,
+   "whoosh",
+   0.5
+  ],
+  [
+   "s1:3",
+   "kasa",
+   0.5
+  ],
+  [
+   "s2:0-0.3",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s2:2",
+   "vurus",
+   0.5
+  ],
+  [
+   "s3:0-0.3",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s3:3",
+   "pop",
+   0.5
+  ],
+  [
+   "s3:9",
+   "kagit",
+   0.55
+  ],
+  [
+   "s3:9+0.25",
+   "kasa",
+   0.5
+  ],
+  [
+   "s4:0-0.3",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s4:0",
+   "pop",
+   0.5
+  ],
+  [
+   "s5:0-0.3",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s5:3",
+   "pop",
+   0.45
+  ],
+  [
+   "s6:0",
+   "vurus",
+   0.5
+  ]
+ ]
+}
