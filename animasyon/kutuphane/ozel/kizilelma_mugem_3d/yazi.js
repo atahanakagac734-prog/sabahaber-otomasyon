@@ -11,7 +11,7 @@ function hedefIm(t){const s=SAHNE.durum(t);if(!s.hedef)return;const c=s.kam,V=M.
 function yaziCiz(t){X.setTransform(1,0,0,1,0,0);X.drawImage(cv,0,0);X.scale(W/1080,H/1920);
  kut(60,256,960,84,18,LACI);X.fillStyle=KIR;X.fillRect(60,272,9,52);X.textBaseline='middle';X.textAlign='left';X.font=Fo(900,44);X.fillStyle=KREM;X.fillText('SabaHaber',90,300);X.font=Fo(600,25);X.textAlign='right';X.fillStyle='rgba(251,241,220,.86)';X.fillText('Kaynak: NTV, TRT Haber  ·  Temsili 3D',996,300);X.textAlign='left';
  const e=(a,s=.24)=>geri((t-a)/s,.6),so=(z,d=.15)=>1-cl((t-z+d)/d);
- if(t<Z.b-.02){const c=so(Z.b-.02,.12);dev('BU HEDEFİ VURANIN',430,112,1,KREM,c);dev('İÇİNDE KİMSE YOK!',556,124,1,SARI,c)}
+ if(t<Z.b-.02){const c=so(Z.b-.02,.12);dev('BU UÇAĞI VURDU',430,122,1,KREM,c);dev('AMA PİLOTU YOK!',556,128,e(kb('s1',3,-.05)),SARI,c)}
  if(t>=Z.kir-.02&&t<Z.c)dev('KOKPİT YOK',470,160,e(Z.kir-.02),KREM,so(Z.c,.1));
  if(t>=Z.c+.1&&t<Z.d)hedefIm(t);
  if(t>=Z.kilit&&t<Z.d)dev('KİLİTLENDİ',470,160,e(Z.kilit),KREM,so(Z.d,.08));

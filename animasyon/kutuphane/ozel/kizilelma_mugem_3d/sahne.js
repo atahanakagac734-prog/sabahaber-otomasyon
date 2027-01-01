@@ -1,6 +1,6 @@
-// sahne.js - "Bu hedefi vuranın içinde kimse yok!" 3D. Zamanlar seslendirmeye bağlı: kb('s3',2) = s3 cümlesinin 3. kelimesinin başı
+// sahne.js - "Bu uçağı vurdu, ama içinde pilot yok!" 3D. Zamanlar seslendirmeye bağlı: kb('s3',2) = s3 cümlesinin 3. kelimesinin başı
 const kb=(ad,i,o=0)=>KON.cumle.find(c=>c.ad==ad).k[i].b+o,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),eio=v=>{v=cl(v);return v*v*v*(v*(v*6-15)+10)},eo=v=>1-(1-cl(v))**3,geri=(v,m=1)=>{v=cl(v);const a=1.7*m;return 1+(a+1)*(v-1)**3+a*(v-1)**2},kar_=(a,b,k)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*k):a+(b-a)*k;
-const Z={b:kb('s2',0,-.16),holo:kb('s2',0,.08),kir:kb('s2',3,.04),c:kb('s3',0,-.14),c2:kb('s3',5,-.12),kilit:kb('s4',0,.32),d:kb('s4',1,-.14),ates:kb('s4',2,-.06),e:kb('s4',2,.45),vur:kb('s5',2),f:kb('s6',0,-.12),g:kb('s7',0,-.12),h:kb('s8',0,-.13),fir:kb('s9',0,-.34)};
+const Z={carp:.50,b:kb('s2',0,-.16),holo:kb('s2',0,.08),kir:kb('s2',3,.04),c:kb('s3',0,-.14),c2:kb('s3',5,-.12),kilit:kb('s4',0,.32),d:kb('s4',1,-.14),ates:kb('s4',2,-.06),e:kb('s4',2,.45),vur:kb('s5',2),f:kb('s6',0,-.12),g:kb('s7',0,-.12),h:kb('s8',0,-.13),fir:kb('s9',0,-.34)};
 const yon=(az,el)=>{az*=Math.PI/180;el*=Math.PI/180;return[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)]};
 const yol=K=>{const n=K[0][1].length,f=[...Array(n)].map((_,i)=>yum(K.map(([t,v])=>[t,v[i]])));return t=>f.map(g=>g(t))};
 const AY=Q.ayar||{},PSI=.06,HIZ=150;
@@ -22,9 +22,12 @@ function canli(t){const[s,Y]=ucusKare(t),k=cl((t-Z.g)/3);s.fuzeli=false;s.ucak=M
 const HEDEF=[-1,7,50],hsal=t=>[.25*Math.sin(t*2.1),.18*Math.sin(t*2.9+1),0];
 var SAHNE={duzluk:[-702,-36,416,15,60],camlar:[],canli,
  durum(t){const[s,Y]=ucusKare(t);
-  // A: patlamanın içinden kameraya doğru çıkar
-  if(t<Z.b){const k=t/Z.b;s.fuzeli=false;s.ucak=M.zin(Y,M.T(kar_(-.8,.6,eo(k)),.3*Math.sin(t*2),kar_(-3,3.4,eo(k*.95))),M.RY(.05),M.RX(-.06),M.RZ(-.62+.50*eio(k*1.1)));patlat(s,Y,[-2.5,1.5,-15],t+.22,13,15);s.beyaz=0;s.hizli=t<.5;
-   s.isik.uSun=yon(62,24);kam(s,Y,kar_([8.5,-1.2,23],[7.2,2.6,23.5],eio(k)),[.2,1.7,-.5],46,kar_(-.16,-.04,k),t,.07*Math.exp(-t*2)+.02);s.iz=[8,.42,1.4,.3];return s}
+  // A: füze hedefe arkadan çarpar, KIZILELMA alevin içinden kameraya çıkar (tek çekim, kamera önde geriye bakar)
+  if(t<Z.b){const V=Z.carp,l=V-t,a=t-V,k=cl(a/(Z.b-V)),h=[-.4,2.2,1];s.fuzeli=false;s.golge={o:M.nok(Y,h),r:14};s.isik.uSun=yon(62,24);s.iz=[8,.42,1.4,.3];
+   if(l>0){const u=cl(l/V);s.hedef=M.zin(Y,M.T(...v3.a(h,[0,0,-1.2*u])),M.RZ(-.30+.25*u),M.RX(.03),M.S(1.9));const q=u*1.05+.16,fp=[h[0]-8*q,h[1]-4.5*q,h[2]-6*q];s.fuze=M.zin(Y,M.T(...fp),M.RY(.927),M.RX(-.423),M.RZ(t*3),M.S(1.35));s.fuzeAlev=2;s.izF=[4.5,.2,2.4,0,0]}
+   else patlat(s,Y,h,a,8.5,16);
+   const g=eo((a-.10)/(Z.b-V-.1));s.ucak=a>.04?M.zin(Y,M.T(kar_(-5,.5,g),kar_(3.2,.1,g)+.15*Math.sin(t*2),kar_(-34,3.0,g)),M.RY(.05),M.RX(-.06),M.RZ(-.75+.66*eio(k*1.1))):null;
+   s.hizli=true;kam(s,Y,kar_([8.0,1.0,19],[7.2,2.6,23.5],eio(k)),kar_([-.6,1.2,0],[.2,1.7,-.5],eio(k*1.5)),kar_(44,46,k),kar_(-.14,-.04,k),t,.02+(a>0?.28*Math.exp(-a*5):0));return s}
   if(t<Z.c){s.ucak=M.zin(Y,M.RX(-.05),M.RZ(.10+.02*Math.sin(t*1.5)));s.hizli=t>Z.kir&&t<Z.kir+.35;kam(s,Y,aP(t),[0,.8,3.85],40,-.06,t,.02);
    if(t>Z.holo){const a=eo((t-Z.holo)/.3);s.holo=a*(.85+.12*Math.sin(t*30))*(t-Z.holo<.3?(Math.sin(t*95)>-.3?1:.25):1);if(t>Z.kir){s.kir=t-Z.kir+.001;s.holo=Math.max(0,1.3*(1-s.kir/.85));s.duman=[0,.9,3.4-5*s.kir,1.0+1.8*(1-Math.exp(-s.kir*4))];s.dumanR=[.3,.35*Math.exp(-s.kir*3.4)*cl(s.kir*12),s.kir*6,0];s.dumanC=[.05,.12,.2]}}return s}
   // C: uçağın arkasından, ileride hedef

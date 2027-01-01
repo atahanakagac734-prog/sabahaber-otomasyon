@@ -1,6 +1,6 @@
 # KIZILELMA: içinde pilot yok, kim uçuruyor? (3D, 1 Ocak 2027)
 Atahan konuyu kareden seçti ("şimdi kızıl elma sonra gemi"); "arkaplana çok uğraşıp uçağın renderini kısma sakın". Motor `kaan_fuze_3d`'den geldi.
-Sıra (Atahan'ın onayladığı akış, 1 Ocak 11:36-11:37): hedef patlar, uçak ateşin içinden çıkar > kokpit yok > hedef görünür > kilit > füze > vurdu > kim uçuruyor > pilot yerde > arkadaşın uçurabilir mi > yanımıza gelir, art yakıcıyla fırlar
+Sıra (Atahan'ın onayladığı akış, 1 Ocak 11:36-11:37): açılış (Atahan "hook olmamış" deyince yenilendi): füze hedefe çarpar, KIZILELMA alevin içinden çıkar > kokpit yok > hedef görünür > kilit > füze > vurdu > kim uçuruyor > pilot yerde > arkadaşın uçurabilir mi > yanımıza gelir, art yakıcıyla fırlar
 - Gönderme: uçağa meraklı biri, pilot olmak isteyen arkadaşına. Kaynak: TRT Haber foto galeri 75188 ve İHA (kalkış/inişte 2 pilot, görevde 1 pilot, yer kontrol istasyonu), Baykar 27.12.2025 (otonom kol uçuşu), NTV 22.12.2026 (5 uçak).
 - Hareket: patlamadan kameraya çıkış; füze düşer, motoru yanar, kamera peşine takılır; sonda ateşlemeden önce hafif geri çekilme, sonra fırlama (kamera gözüyle izler).
 - Yeni parçalar: `hedef.js` (hedef, füze, enkaz; temsili), `sahne.js` `patlat()`, `motor.js` `uIz*` (iki motor ateşi + füze dumanı), `uAtes` (patlama alevi), `uPat` (parlama ışığı). Atış kaynağı: NTV 30.11.2025.
