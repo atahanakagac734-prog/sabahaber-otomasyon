@@ -39,7 +39,7 @@ var SAHNE={duzluk:[-702,-36,416,15,60],camlar:[],canli,
   if(t<Z.f){const h=v3.a(HEDEF,hsal(Math.min(t,Z.vur))),l=Z.vur-t,u=cl(l/(Z.vur-Z.e)),fz=h[2]-2.5-62*(.35*u+.65*u*u);s.ucak=null;s.golge={o:M.nok(Y,h),r:12};s.isik.uSun=yon(118,24);
    const kz=Math.min(fz-7.6,h[2]-19)-2.5*cl(-l,0,1),fp=[h[0]+1.1*u,h[1]-1.6*u*u,fz];s.hizli=true;
    if(l>0){s.hedef=M.zin(Y,M.T(...h),M.RZ(.35*(1-u)),M.S(1.9));s.fuze=M.zin(Y,M.T(...fp),M.RZ(t*3),M.S(1));s.fuzeAlev=2;s.izF=[3.4,.14,2.0+.3*Math.sin(t*80),0,0]}else patlat(s,Y,h,-l,7.5,9);
-   kam(s,Y,[fp[0]+.25+1.0*(1-u),fp[1]+1.0+.4*(1-u),kz],[h[0]+.3*u,h[1]+.25*(1-u),h[2]],46,.10*u,t,l>0?.03:.02+.30*Math.exp(l*5));return s}
+   kam(s,Y,[fp[0]+.25+1.0*(1-u),fp[1]+1.0+.4*(1-u),kz],[h[0]+.3*u,h[1]+.25*(1-u)-.095*(h[2]-kz),h[2]],46,.10*u,t,l>0?.03:.02+.30*Math.exp(l*5));return s}
   // F: boş burun, çok yakın
   if(t<Z.g){const k=(t-Z.f)/(Z.g-Z.f);s.fuzeli=false;s.ucak=M.zin(Y,M.RX(-.05),M.RZ(.16-.06*k));s.isik.uSun=yon(66,26);kam(s,Y,kar_([4.9,3.3,11.6],[3.7,2.7,9.9],eo(k)),[.1,.62,3.9],40,-.05,t,.015);return s}
   if(t<Z.h){const l=t-Z.g,k=l/(Z.h-Z.g),s={t,oda:true,gun:0,agacsiz:true,kar:[],hizli:false};s.ucak=null;s.isik={uSun:[0,1,0],uSunC:[0,0,0],uZen:[0,0,0],uHor:[0,0,0],uGlow:[0,0,0],uGnd:[0,0,0],uYildiz:0};s.poz=1.15;s.golge={o:[0,1,0],r:3};s.sis=[0,0,1,0];s.bulut=[0,1,0,0];s.iz=[0,0,0,0];
