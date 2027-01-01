@@ -226,3 +226,6 @@
 - 2027-01-01 19:29 | @sabahabertr | Reel | medya id 18001255035119992 | Bu at arabaya bağlı, duramıyor!
 - 2027-01-01 19:31 | @sabahabertr | Story | medya id 18133982908847675 | Bu at arabaya bağlı, duramıyor!
 - 2027-01-01 19:31 | TikTok SabaHaber | TikTok | publish id 6b37d4ddbb0f54f22d85460c (buffer) | Bu at arabaya bağlı, duramıyor!
+- 2027-01-01 21:03 | @sabahabertr | Reel | medya id 17975374008218946 | Bu uçak denizin ortasında nasıl duracak?
+- 2027-01-01 21:03 | @sabahabertr | Story | medya id 18175089268486029 | Bu uçak denizin ortasında nasıl duracak?
+- 2027-01-01 21:04 | TikTok SabaHaber | TikTok | publish id 6b37ea867dc5efb2735c2979 (buffer) | Bu uçak denizin ortasında nasıl duracak?
