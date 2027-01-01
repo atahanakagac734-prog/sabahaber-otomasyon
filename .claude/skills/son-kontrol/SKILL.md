@@ -11,6 +11,6 @@ description: Video üretildikten sonra, paylaşmadan ya da Atahan'a göndermeden
 - Yara, kan, çocuk yüzü her karede bulanık mı? Ölüm görüntüsü var mı?
 - Yurt dışı olayında ekranda yer adı var mı? Görüntülü videoda "Görüntü:" yazısı var mı?
 - Sonuç erken görünüyor mu? Sonda yorum sorusu ve gönderme cümlesi var mı?
-- Kare tablosu saniyede bir kare alır; kısa süren hata kaçabilir, şüpheli yeri büyük boyda aç.
+- Kare tablosu saniyede bir kare alır; kısa süren hata kaçabilir. Göndermeden önce `video-izle` ile yarım saniyelik karelere de bak.
 
 Metin ve doğruluk kontrolü bunun yerine geçmez: `araclar/metin_kontrol.py` ve `araclar/denetim.py` aynen çalışır. `SORUN` varsa düzelt, sonra gönder.
