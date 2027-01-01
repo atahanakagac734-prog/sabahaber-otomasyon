@@ -18,7 +18,7 @@ Bu talimat buluttaki zamanlanmış görevden çalışır (depo: sabahaber-otomas
 3. **Denetçi** (`model: "sonnet"`), 1. tur: görev metnine yalnız klasör yolu ve `rapor.json`'daki kaynak adresleri yazılır. Haberci ve yazarın notları, gerekçeleri, "doğrulanan" alanları verilmez. `DUZELT` ise yazar düzeltir, aynı denetçi bir kez daha bakar. Bilgi hatası kalırsa ya da `RET` ise o haber paylaşılmaz; zaman varsa sıradaki adaya geçilir, yoksa bülten atlanır. Yalnız kanca eleştirisi kaldıysa bülten durmaz.
 4. **Yazar** videoyu üretir. **Denetçi** 2. turda video karelerine ve son metne bakar.
 5. İkisi de geçtiyse: `python3 araclar/denetim.py imzala videolar/otomatik/<klasör> --denetci ajan --yakalanan "<ne düzeltildi ya da yok>"`. İmzasız ya da imzadan sonra değişmiş video `ig_yukle.py --otomatik` ve `buffer_yukle.py --otomatik` tarafından paylaşılmaz.
-6. **Ajan hata verir ya da gecikirse** (haberci 10 dk, yazar metin 10 dk ve video 20 dk, denetçi tur başına 8 dk; ya da saat aralığının bitmesine 20 dk kaldıysa): o işi ana oturum eski yolla yapar, bülten durmaz. **Doğrulama atlanmaz:** denetçi çalışmazsa ana oturum `araclar/ajanlar/denetci.md`'deki iki turu kendisi uygular (kaynakları yeniden açar) ve `--denetci ana-oturum` ile imzalar. Doğrulayamıyorsa paylaşmaz.
+6. **Ajan hata verir ya da gecikirse** (haberci 10 dk, bugün `[OLAY]` yoksa 25 dk, yazar metin 10 dk ve video 20 dk, denetçi tur başına 8 dk; ya da saat aralığının bitmesine 20 dk kaldıysa): o işi ana oturum eski yolla yapar, bülten durmaz. **Doğrulama atlanmaz:** denetçi çalışmazsa ana oturum `araclar/ajanlar/denetci.md`'deki iki turu kendisi uygular (kaynakları yeniden açar) ve `--denetci ana-oturum` ile imzalar. Doğrulayamıyorsa paylaşmaz.
 7. Günlük satırına `[EKIP]` ve `Denetçi: <yakaladığı şey ya da "hata yok">; ajan sorunu: <varsa>` ekle. Proje sohbetine giden rapora denetçinin yakaladığını bir cümleyle yaz.
 
 ## 2-0. TEKLİ HABER MODU (Atahan'ın kararı, 17 Aralık 2026; geçici, Atahan değiştirene kadar)
@@ -68,8 +68,16 @@ Seçimden önce her adaya sorulur; yukarıdaki maddelerle çelişirse bu kazanı
 3. Karar eldeki en iyi haberin gücüne bağlıdır (Atahan, 29 Aralık 2026): yeterince ilgi çekiciyse paylaş, zayıfsa bülteni atla, günlüğe ve rapora yaz ki Atahan'a söylensin.
 4. Günlüğe `Genel ilgi: <kimleri ilgilendiriyor>` yaz.
 
-## Görüntülü ve şaşırtan olay önce (Atahan, 29 Aralık 2026; DENEME 30-31 Aralık; CLAUDE.md aynı başlık)
-Seçimde ilk bu uygulanır; yukarıdaki maddelerle çelişirse bu kazanır. 2-0'daki günde en az 1 işe yarar video kuralı deneme sırasında da sürer. Atahan cevap verene kadar 31 Aralık'tan sonra da geçerlidir.
+## Görüntülü ve şaşırtan olay önce (Atahan, 29 Aralık 2026; 1 Ocak 2027'den beri kalıcı; CLAUDE.md aynı başlık)
+Seçimde ilk bu uygulanır; yukarıdaki maddelerle çelişirse bu kazanır. 2-0'daki günde en az 1 işe yarar video kuralı sürer.
+
+**Her gün en az 1 olay (Atahan, 1 Ocak 2027: "bültenlerde hiç olay haberi göremiyorum", "her gün en az 1").** Seçime başlamadan günün `instagram/otomatik-gunluk.md` satırlarında `[OLAY]` var mı bak. Yoksa olay araması bu bültenin ilk işidir ve en az 25 dakika sürebilir (saat aralığı izin verdiği sürece):
+- `python3 araclar/olay_tara.py` (TRT yurt ve son dakika, NTV yurt gibi `haber_topla.py`'nin görmediği akışlar; [V] = sayfada video). Bu liste yetmez, ayrıca: AA ve TRT Haber video haberleri (tek kaynak yeter, ilk buraya bak), WebSearch ("saniye saniye", "son anda", "kameralara yansıdı", yurt dışı için "caught on camera", "rescue video").
+- Son 72 saat; görüntüsü yeni yayılan olay 5 güne kadar eski olabilir ("bugün" denmez).
+- Site açılmazsa ya da sayfada video çıkmazsa ("VIDEO YOK") aynı olayı başka sitede ara; turkhaber.com, sabah.com.tr/video, tgrthaber.com video veriyor.
+- Yalnız DHA ya da yalnız İHA'nın haberi tek kökendir: A listesinde ya da ikinci bağımsız kökende de var mı bak; yoksa sıradaki adaya geç.
+- Olayın anı görünmeyen görüntü (her şey olup bittikten sonra çekilmiş) ölçütü geçmez.
+- Bütün adaylar elenirse günlüğe aday aday nedenini yaz ("görüntülü olay yok: ...").
 1. Önce görüntülü olay ara: `haber_topla.py` listesi ve arama ile "bu nasıl olmuş?" dedirten, gerçek görüntüsü olan olaylar (örnek: Bursa'da yayanın refleksi, Şili'de fırlayan teker, Vietnam'da trenden kurtulan motosikletli). Önce Türkiye, sonra dünya. Güçlü aday yoksa son 3 gün.
 2. Her aday "Olay videosu seçme ölçütü"nü ve doğrulama kurallarını geçmeli; görüntüyü Atahan'a sormadan çizimle değiştirme, geçmeyen adayda başka olaya geç.
 3. Atahan'ın sırasındaki (`/mnt/project-files/sira/sira.json`, erişilebiliyorsa; 30 Aralık 10:00: Kazan'da yol çukuru) ya da paylaştığı olayı (`instagram/log.md`, `elle-haber/kayit.md`) seçme.
@@ -277,7 +285,7 @@ Tek kaynak yeterli listesindeki bir siteden alınan haberde `kaynaklar` listesin
 **Görüntü bulma ve indirme (29 Aralık 2026'da denendi; yeni paket kurma):**
 1. Arama: WebSearch ("son anda kurtuldu kamerada", "o anlar kamerada", dünya için "caught on camera" ve tarih). Haberin tarihini sayfadan doğrula; arama eski olayları da getirir.
 2. Haber sayfasını ver: `python3 araclar/goruntu_indir.py <sayfa>` videoları listeler; `... <sayfa> /tmp/goruntu/kaynak.mp4 [--no N]` indirir ve kare tablosu yazar. Tabloyu Read ile aç (doğru olay, net, ölüm yok; kan ve ağır yara bulanıklaştırılacak). Video depoya konmaz.
-3. 29 Aralık'ta çalışan siteler: sabah.com.tr/video, tgrthaber.com, ABD yerel TV siteleri. iha.com.tr 403 verdi; www.aa.com.tr zaman aşımı verdi (aa.com.tr açıldı). Video adresi çıkmazsa aynı olayı başka sitede ara; 10 dakikada olmazsa başka olaya geç.
+3. 29 Aralık'ta çalışan siteler: sabah.com.tr/video, tgrthaber.com, ABD yerel TV siteleri. iha.com.tr 403 verdi; www.aa.com.tr zaman aşımı verdi (aa.com.tr açıldı). Video adresi çıkmazsa aynı olayı başka sitede ara; olmazsa başka olaya geç (o gün henüz `[OLAY]` yoksa aramayı 10 dakikada kesme).
 4. Görüntüyü yayınlayan site doğrulama için tek başına yetmeyebilir; kaynak kuralları (3. bölüm) aynen geçer.
 
 ## 5. Arka plan görüntüsü (Pixabay video ya da telifsiz fotoğraf)

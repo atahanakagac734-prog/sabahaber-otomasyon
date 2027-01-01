@@ -123,3 +123,6 @@ Geri almak için: bu değişikliğin PR'ını geri al (eski spiker ve eski barda
 
 ## 31 Aralık 2026: masadaki isimlik kaldırıldı
 Atahan: "masada mehmet yazıyodu ya o iptal onu sil", "birdaha asla kullanma". İsimlik stüdyo resimlerinden, 3D çizim kodundan ve kurallardan çıkarıldı; bardak ve spiker aynı. Kalıcıdır, geri konmaz.
+
+## 1 Ocak 2027: her gün en az 1 görüntülü olay haberi (kalıcı)
+Atahan: "bültenlerde hiç olay haberi göremiyorum", "her gün en az 1". 30 Aralık-1 Ocak günlüklerinde adaylar şu yüzden elenmiş: yalnız DHA (ikinci köken yok), ölümlü olaylar, karanlık/bulanık görüntü, güvenilir listede olmayan kaynak, arama kısa kesilmiş. Arama uzatıldı, `araclar/olay_tara.py` eklendi. Geri almak için bu PR'ı geri al.
