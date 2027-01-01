@@ -37,7 +37,9 @@ function kizil(q=1,teker=false){const A=new Ag(),n=v=>Math.max(4,Math.round(v*q)
    for(let i=0;i<5;i++)A.kutu([s*.42,yt(-3.1-i*.16)*.93-.005,-3.1-i*.16],[.2,.012,.03],MZ.koyu);A.kutu([s*5.0,.055,-3.9],[.02,.02,.14],MZ.isik,s>0?4:5)}
 A.boru([0,-.1,7.3],[0,-.1,7.85],.014,.006,MZ.celik,8);
   A.boru([0,.86,.9],[0,1.08,.72],.03,.012,B,6);A.boru([.16,.4,5.35],[.18,.52,5.3],.02,.012,MZ.celik,6);A.boru([-.16,.4,5.35],[-.18,.52,5.3],.02,.012,MZ.celik,6)}
- if(teker)for(const[x,z]of[[0,4.2],[1.1,-2.4],[-1.1,-2.4]]){A.boru([x*.8,-.4,z],[x,-1.5,z],.07,.05,MZ.fuze,6);A.boru([x-.1,-1.55,z],[x+.1,-1.55,z],.3,.3,MZ.koyu,12)}
+ if(teker)for(const[x,z]of[[0,4.2],[1.15,-2.4],[-1.15,-2.4]]){const g=n(18),w=x?.13:.09,r=x?.33:.26,y=-1.86+r,y0=x?-.45:-.5;A.boru([x*.82,y0,z],[x*.95,y+.5,z],.085,.085,MZ.fuze,n(10));A.boru([x*.95,y+.55,z],[x,y,z],.055,.055,MZ.celik,n(8));
+  const lst=x?[0]:[-.14,.14];for(const d of lst){A.boru([x+d-w,y,z],[x+d+w,y,z],r,r,MZ.koyu,g);for(const s of[-1,1]){A.yuzey((u,v)=>{const a=u*6.2832;return[x+d+s*(w+.03*Math.sin(v*3.14)),y+Math.cos(a)*r*(1-v*.42),z+Math.sin(a)*r*(1-v*.42)]},g,3,MZ.koyu);A.yuzey((u,v)=>{const a=u*6.2832;return[x+d+s*(w+.015),y+Math.cos(a)*r*.56*(1-v),z+Math.sin(a)*r*.56*(1-v)]},g,2,MZ.fuze)}}
+  if(q>.6){A.boru([x*.9,y0-.1,z+.75],[x*.97,y+.45,z],.035,.035,MZ.fuze,8);const s=Math.sign(x)||1;A.dort([x*.82+s*.16,y0+.08,z+.7],[x*.82+s*.16,y0+.08,z-.7],[x*.9+s*.3,y0-.62,z-.55],[x*.9+s*.3,y0-.62,z+.55],MZ.fuze)}}
  return A.dizi()}
 
 // hayalet kokpit: cam kapak + koltuk + kumanda kolu. "Yok" derken Voronoi parçalarına ayrılır. Yerel merkez: kokpitin olması gereken yer
