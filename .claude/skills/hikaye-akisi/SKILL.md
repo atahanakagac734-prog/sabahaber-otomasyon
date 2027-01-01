@@ -13,6 +13,7 @@ Sıra: **hikaye-akisi** (ne oluyor, hangi sırayla) > `kanca-metin` (cümleler) 
 4. **Zincir testi.** İki durağın arasına "bu yüzden" ya da "ama" koy. Sadece "bir de" oluyorsa o durak kopuktur: bağla ya da at.
 5. **Ana soru testi.** Her durak ana soruyu büyütüyor ya da cevaba yaklaştırıyor mu? Hayırsa at.
 6. **Somut ayrıntı.** Her durakta gözle görülen tek bir şey olsun (füze ayrılıyor, koltuk parçalanıyor). Soyut cümleyi sahneye çevir.
+   Büyük ölçü varsa bilinen bir şeyle karşılaştırılır ve bu çizimle gösterilir (`CLAUDE.md` "Ölçüler karşılaştırmayla gösterilir").
 7. **Sessiz test.** Sesi yok say: ekrandakilere bakan hikayeyi anlıyor mu?
 8. **Döngü.** Son görüntü ilk görüntüye bağlansın, video başa sarınca kesik durmasın. Kapanış yine en fazla 1 sn.
 

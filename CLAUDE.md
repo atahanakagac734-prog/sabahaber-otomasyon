@@ -297,6 +297,13 @@ Atahan (Uludağ telesiyej videosundan sonra): "kişiler kaldı dedin, tamam, ond
 - Ayırma sorusu: izleyici bunu cebi ya da planı için mi izliyor (bilgi başta), yoksa "sonunda ne oldu?" diye mi (sonuç sonda)?
 - "Bilgi sırası" ve "İlgi eşiği/Açılış" bölümleriyle olay haberinde çelişirse bu bölüm kazanır. Yanıltma yok: sonuç videoda mutlaka verilir.
 
+## Ölçüler karşılaştırmayla gösterilir (Atahan, 1 Ocak 2027; bütün videolar)
+Atahan: "birimlerde yapabildiğin kadar karşılaştırma yap bunu kural et mesela 2,5 futbol sahası iyiydi ama sadece söyleme görselleştir".
+- Metre, ton, hız, alan, tutar gibi her büyük ölçü, yapılabildiğince herkesin bildiği bir şeyle karşılaştırılır (futbol sahası, otobüs, havalimanı pisti).
+- Karşılaştırma yalnız söylenmez, ekranda **gösterilir**: karşılaştırılan şey gerçek oranıyla çizilip yan yana, üst üste ya da uç uca konur.
+- İki sayı da kaynaktan gelir, hesap doğru olur, yuvarlama abartmaz (285 m / 105 m = 2,7: "iki buçuk sahadan uzun"). Hesabı biz yaptıysak açıklamaya yazılır.
+- Sahne başına en fazla bir karşılaştırma; süre ve sade ekran kuralları aynen geçer. Gerçek görüntülü olay videosuna ("Sade olay videosu") çizim eklenmez.
+
 ## Konu görseli ve verilen sıra (Atahan'ın kuralı, 24 Aralık 2026; bütün videolar)
 Atahan (okullar videosundan sonra): "Bundan sonra videolarda ilk başta ve bütün video boyunca, ilk başta özellikle göze çarpacak şekilde videonun konusuyla alakalı imge olan görsel imge kullan."
 - İlk karede konuyu tek bakışta anlatan, büyük ve göze çarpan bir konu görseli olur (ör. koronavirüs haberinde dev virüs ve maskeli, kapısı kilitli okul). Küre, tabela, sunucu ya da yazı tek başına yetmez. Kapakta da aynı görsel görünür.
