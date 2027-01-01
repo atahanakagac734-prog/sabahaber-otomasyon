@@ -223,3 +223,6 @@
 - 2027-01-01 18:00 | @sabahabertr | Reel otomatik | medya id 18121763825611036 | Kira da maaş da aynı dakikayı bekliyor!
 - 2027-01-01 18:02 | @sabahabertr | Story otomatik | medya id 18399920596231174 | Kira da maaş da aynı dakikayı bekliyor!
 - 2027-01-01 18:02 | TikTok SabaHaber | TikTok otomatik | publish id 6b37c00c85d68a419c404c5e (buffer) | Kira da maaş da aynı dakikayı bekliyor!
+- 2027-01-01 19:29 | @sabahabertr | Reel | medya id 18001255035119992 | Bu at arabaya bağlı, duramıyor!
+- 2027-01-01 19:31 | @sabahabertr | Story | medya id 18133982908847675 | Bu at arabaya bağlı, duramıyor!
+- 2027-01-01 19:31 | TikTok SabaHaber | TikTok | publish id 6b37d4ddbb0f54f22d85460c (buffer) | Bu at arabaya bağlı, duramıyor!
