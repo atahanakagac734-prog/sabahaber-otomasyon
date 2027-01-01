@@ -1,5 +1,5 @@
 // motor.js - küçük 3D film motoru (WebGL2, dış paket yok). Sahneyi sahne.js'teki SAHNE.durum(t) tarif eder.
-const Q=window.AYAR||{};const W=Q.w||1080,H=Q.h||1920,ORNEK=Q.ornek||4,FPS=30,ALAN=6144,HN=2048;
+const Q=window.AYAR||{};const W=Q.w||1080,H=Q.h||1920,ORNEK=Q.ornek||4,IC=Q.ic||.7,IW=Math.round(W*IC),IH=Math.round(H*IC),FPS=30,ALAN=6144,HN=2048;
 const cv=document.createElement('canvas');cv.width=W;cv.height=H;const gl=cv.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true,alpha:false});
 const ANI=gl.getExtension('EXT_texture_filter_anisotropic');gl.getExtension('EXT_color_buffer_float');gl.getExtension('OES_texture_float_linear');
 // ---------- matris
@@ -76,10 +76,10 @@ GOK+ISIK+`in vec3 wp;out vec4 o;uniform sampler2D uN,uAg;uniform float uKs;
  vec3 r=pbr(n,V,al,ro,0.,sh,n0.a*(1.-.45*orman));r+=kar*uSunC*sh*al*.045*pow(sat(dot(-V,uSun)),3.);                                       // karda ışık geçişi
  r+=kar*sh*uSunC*step(.9965,h1(floor(wp.xz*14.)+floor(V.xz*60.)))*yy*.7;r+=vec3(.05,.9,.42)*dalga(wp)*(.35*al+.05);o=vec4(r,1.);}`,'arazi');
 // deniz: tam ekran ışın-düzlem kesişimi; gürültüden dalga, gerçek Fresnel, gemi köpüğü ve gemi yansıması
-P.deniz=prg(`out vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p*2.-1.;gl_Position=vec4(uv,0.,1.);}`,GOK+ISIK+`in vec2 uv;out vec4 o;uniform mat4 uKB,uVP;uniform vec2 uTan;uniform float uKs,uZ,uGemi;
+P.deniz=prg(`out vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p*2.-1.;gl_Position=vec4(uv,0.,1.);}`,GOK+ISIK+`in vec2 uv;out vec4 o;uniform mat4 uKB,uVP;uniform vec2 uTan;uniform float uKs,uZ,uGemi;uniform highp sampler2D uZk;
  float hw(float z){float a=z<-110.?mix(14.,18.5,sat((z+140.)/30.)):z<40.?19.2:z<80.?mix(19.,13.5,(z-40.)/40.):z<110.?mix(13.5,6.,(z-80.)/30.):mix(6.,.0,(z-110.)/16.);return (z<-141.||z>126.)?-1e3:a;}
  vec2 eg(vec2 p,float f,float k,vec2 v){vec2 u=p*f+v*uZ;float e=1.6/512.;vec2 dx=dFdx(u),dy=dFdy(u);float a=textureGrad(uGur,u,dx,dy).r;return vec2(textureGrad(uGur,u+vec2(e,0.),dx,dy).r-a,textureGrad(uGur,u+vec2(0.,e),dx,dy).r-a)*k;}
- void main(){vec3 d=normalize(mat3(uKB)*vec3(uv*uTan,-1.));if(d.y>-.0004)discard;float t=-uCam.y/d.y;vec3 p=uCam+d*t;if(t>8800.)discard;if(t<900.){for(int i=0;i<4;i++){vec2 a=p.xz;float hh=(textureLod(uGur,a*vec2(1.,.62)/300.+vec2(.004,.002)*uZ,0.).r-.5)*3.+(textureLod(uGur,(mat2(.8,-.6,.6,.8)*a)/95.+vec2(-.006,.008)*uZ,0.).g-.5)*1.5+(textureLod(uGur,(mat2(.36,.93,-.93,.36)*a)/33.+vec2(.012,.009)*uZ,0.).b-.5)*.5;hh*=exp(-t/300.)*sat(uCam.y/4.);t=max((hh-uCam.y)/d.y,.1);p=uCam+d*t;}}vec4 c=uVP*vec4(p,1.);gl_FragDepth=c.z/c.w*.5+.5;
+ void main(){vec3 d=normalize(mat3(uKB)*vec3(uv*uTan,-1.));if(d.y>-.0004)discard;float t=-uCam.y/d.y;vec3 p=uCam+d*t;if(t>8800.)discard;{vec4 e=uVP*vec4(uCam+d*t*.8,1.);if(texelFetch(uZk,ivec2(gl_FragCoord.xy),0).r<e.z/e.w*.5+.5)discard;}if(t<900.){for(int i=0;i<4;i++){vec2 a=p.xz;float hh=(textureLod(uGur,a*vec2(1.,.62)/300.+vec2(.004,.002)*uZ,0.).r-.5)*3.+(textureLod(uGur,(mat2(.8,-.6,.6,.8)*a)/95.+vec2(-.006,.008)*uZ,0.).g-.5)*1.5+(textureLod(uGur,(mat2(.36,.93,-.93,.36)*a)/33.+vec2(.012,.009)*uZ,0.).b-.5)*.5;hh*=exp(-t/300.)*sat(uCam.y/4.);t=max((hh-uCam.y)/d.y,.1);p=uCam+d*t;}}vec4 c=uVP*vec4(p,1.);gl_FragDepth=c.z/c.w*.5+.5;
  mat2 R1=mat2(.8,-.6,.6,.8),R2=mat2(.36,.93,-.93,.36);vec2 q=p.xz;
  vec2 g=eg(q*vec2(1.,.62),1./520.,1.9,vec2(.004,.002))+R1*eg(R1*q*vec2(1.,.7),1./170.,1.7,vec2(-.006,.008))+R2*eg(R2*q,1./61.,1.15,vec2(.012,.009))+eg(q.yx,1./19.,.7,vec2(-.03,.02));
  float uz=exp(-t/2600.);vec3 N=normalize(vec3(-g.x,.62,-g.y)),V=-d;float nv=max(dot(N,V),.02);float F=.02+.98*pow(1.-nv,5.);F=mix(F,F*.62,sat(t/2500.));
