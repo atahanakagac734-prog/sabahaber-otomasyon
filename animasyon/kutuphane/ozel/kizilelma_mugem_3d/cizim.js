@@ -26,7 +26,7 @@ window.kur=async(hb64)=>{const by=Uint8Array.from(atob(hb64),q=>q.charCodeAt(0))
  D.izg=[128,64,32,16].map(n=>{const v=[],ix=[];for(let y=0;y<=n;y++)for(let x=0;x<=n;x++)v.push(x,y,0);const e=[];for(let i=0;i<n;i++)e.push([i,0]);for(let i=0;i<n;i++)e.push([n,i]);for(let i=n;i>0;i--)e.push([i,n]);for(let i=n;i>0;i--)e.push([0,i]);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=y*(n+1)+x;ix.push(k,k+1,k+n+2,k,k+n+2,k+n+1)}const b=v.length/3;e.forEach(([x,y])=>v.push(x,y,1));e.forEach(([x,y],i)=>{const j=(i+1)%e.length,[x2,y2]=e[j],a=y*(n+1)+x,c=y2*(n+1)+x2;ix.push(a,c,b+j,a,b+j,b+i)});
   const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);return{a,n:ix.length}});
  // modeller
- D.b0=gl.createBuffer();D.b1=gl.createBuffer();D.m={kaan:agKur(aoPisir(kizil(1.6))),kokpit:agKur(kokpit()),oda:agKur(oda()),camy:agKur(cam_(true),D.b0),camu:agKur(cam_(false),D.b1)};if(Q.gemi)Object.assign(D.m,{kucuk:agKur(kizil(.4,true)),gemi:agKur(gemi())});D.bos=gl.createVertexArray();
+ D.b0=gl.createBuffer();D.b1=gl.createBuffer();D.m={kaan:agKur(aoPisir(kizil(1.6))),kokpit:agKur(kokpit()),hedef:agKur(aoPisir(hedefUcak(),3.2)),fuze:agKur(fuze()),pilon:agKur(pilon()),enkaz:agKur(enkaz()),oda:agKur(oda()),camy:agKur(cam_(true),D.b0),camu:agKur(cam_(false),D.b1)};if(Q.gemi)Object.assign(D.m,{kucuk:agKur(kizil(.4,true)),gemi:agKur(gemi())});D.bos=gl.createVertexArray();
  D.kap={...kaplama(),uGv:guverteDoku()};
  // hedefler
  D.hdr=dok(W,H,gl.RGBA16F);D.z=dok(W,H,gl.DEPTH_COMPONENT24,{f:gl.NEAREST});D.fhdr=fbo([D.hdr],D.z);D.top=dok(W,H,gl.RGBA16F);D.ftop=fbo([D.top]);D.ftopz=fbo([D.top],D.z);const hb=Q.hacim||2.5;D.ha=dok(W/hb|0,H/hb|0,gl.RGBA16F);D.hz=dok(W/hb|0,H/hb|0,gl.R32F,{f:gl.NEAREST});D.fha=fbo([D.ha,D.hz]);
@@ -34,9 +34,12 @@ window.kur=async(hb64)=>{const by=Uint8Array.from(atob(hb64),q=>q.charCodeAt(0))
  D.bl=[];for(let i=1;i<=6;i++){const t=dok(W>>i,H>>i,gl.RGBA16F);D.bl.push({t,f:fbo([t])})}
  return{agac:D.agac,ucgen:Object.values(D.m).flat().reduce((a,b)=>a+b.n/3,0)|0}};
 let sonG='';
+// s.iz: uçağın motor ateşi [boy, yarıçap, güç, mavi]; s.izF: füzenin ateşi [boy, yarıçap, güç, duman boyu, duman gücü]
+function izler(s){const a=s.iz||[0,0,0,0],f=s.izF||[0,0,0,0,0],I=M.S(1);return{uIzM:[...(s.ucak?M.ters(s.ucak):I),...(s.fuze?M.ters(s.fuze):I)],uIz:[a[0]||1,a[1]||.3,.1,-7.2,f[0]||1,f[1]||.1,0,-1.85],uIzE:[s.ucak?a[2]:0,0,0,a[3],s.fuze?f[2]:0,f[3],s.fuze?f[4]:0,.15]}}
 function nesneler(s,golge,ort){const p=golge?P.ngolge:P.nesne;gl.useProgram(p.p);_tex=0;ver(p,ort);const c=(m,Mt,e={})=>{ver(p,{uM:Mt,uM_:Mt,uKir:0,uTohum:0,uKizil:0,uHolo:0,uYerTavan:0,uAcik:0,uAoV:0,uOda:0,...e});gl.bindVertexArray(m.a);gl.drawArrays(gl.TRIANGLES,0,m.n)};
  if(s.oda){c(D.m.oda,M.S(1),{uOda:1});return}
- for(const K of[s.ucak,s.ucak2])if(K)c(D.m.kaan,K,{uMi:M.ters(K),uAoV:1});
+ for(const K of[s.ucak,s.ucak2])if(K){c(D.m.kaan,K,{uMi:M.ters(K),uAoV:1,uAlev:s.alev||0});c(D.m.pilon,K);for(const y of[1,-1])if(y<0||s.fuzeli)c(D.m.fuze,M.mul(K,M.T(...ASKI(y))),{uAlev:0})}
+ if(s.hedef)c(D.m.hedef,s.hedef,{uMi:M.ters(s.hedef),uAoV:1,uAlev:.5});if(s.fuze)c(D.m.fuze,s.fuze,{uAlev:s.fuzeAlev||0});if(s.enkaz)c(D.m.enkaz,s.enkaz.m,{uKir:s.enkaz.yas,uTohum:5});
  if(s.gemi){c(D.m.gemi,M.S(1));for(const[x,z,g]of PARK)c(D.m.kucuk,M.zin(M.T(x,guv(z)+1.86,z),M.RY(g*Math.PI/180)))}}
 function cizAlt(s,ks,jx,jy,agirlik){const c=s.kam,VV=M.bak(c.p,c.h,c.u||[0,1,0]),f=c.f*Math.PI/180,Pr=M.per(f,W/H,s.oda?.15:1,s.oda?60:9000);Pr[8]+=jx*2/W;Pr[9]+=jy*2/H;const yakin=c.yakin||1;const Pn=yakin==1?Pr:Pr;const VP=M.mul(Pn,VV),KB=M.ters(VV),tan=[Math.tan(f/2)*W/H,Math.tan(f/2)];
  const og=s.golge,og_=og.u||60,Lv=M.bak(v3.a(og.o,v3.k(s.isik.uSun,og_)),og.o,[0,1,.01]),LVP=M.mul(M.ort(og.r,5,og_*2+10),Lv);const ort={...s.isik,uCam:c.p,uVP:VP,uLVP:LVP,uKs:ks,uGur:D.uGur,uEnv:D.uEnv,uTavan:D.uTavan,uSh:D.sh,uEkr:D.ekr||D.uGur,uGO:og.k||1,uGemi:s.gemi?1:0,uZ:s.t,uDalga:s.dalga||[0,1,0,0],uDalgaP:s.dalgaP||[0,0,0]};
@@ -44,7 +47,7 @@ function cizAlt(s,ks,jx,jy,agirlik){const c=s.kam,VV=M.bak(c.p,c.h,c.u||[0,1,0])
  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);hedef(D.fsh);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);nesneler(s,true,{uVP:LVP});if(D.ny&&!s.deniz&&!s.oda){kul(P.agolge,{uVP:LVP,uZ:s.t});gl.bindVertexArray(D.m.camy.a);gl.drawArraysInstanced(gl.TRIANGLES,0,D.m.camy.n,Math.min(D.ny,s.agacGolge||0))}gl.disable(gl.POLYGON_OFFSET_FILL);
  // opak
  hedef(D.fhdr);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- nesneler(s,false,{...ort,...D.kap,uAlev:s.alev||0,uIc:s.ic||[0,0,0,0],uIcC:[1,.70,.36],uKapakIsik:s.ikaz||0,uGun:s.gun});
+ nesneler(s,false,{...ort,...D.kap,uAlev:s.alev||0,uIc:s.ic||[0,0,0,0],uIcC:[1,.70,.36],uKapakIsik:s.ikaz||0,uPat:s.pat||[0,0,0,0],uGun:s.gun});
  if(s.oda){gl.bindVertexArray(D.bos)}else if(s.deniz){gl.bindVertexArray(D.bos);kul(P.deniz,ort,{uKB:KB,uTan:tan});tam()}
  else{for(const[m,n]of[[D.m.camy,D.ny],[D.m.camu,D.nu]])if(n){kul(P.agac,ort);gl.bindVertexArray(m.a);gl.drawArraysInstanced(gl.TRIANGLES,0,m.n,n)}
  kul(P.arazi,ort,{uH:D.uH,uN:D.uN,uAg:D.uAg});for(const k of D.gor){ver(P.arazi,{uKar:[k[0],k[1],1<<k[2],0],uEtek:4*(1<<k[2])+2});const g=D.izg[k[2]];gl.bindVertexArray(g.a);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_INT,0)}}
@@ -52,12 +55,12 @@ function cizAlt(s,ks,jx,jy,agirlik){const c=s.kam,VV=M.bak(c.p,c.h,c.u||[0,1,0])
  gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
  gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(D.bos);
  // hacimler
- hedef(D.fha);kul(P.hacim,ort,{uD:D.z,uG3:D.uG3,uKB:KB,uMi:s.ucak?M.ters(s.ucak):M.S(1),uKB2:s.ucak||M.S(1),uTan:tan,uSis:s.sis,uBulut:s.bulut||[0,1,0,0],uDuman:s.duman||[0,0,0,1],uDumanR:s.dumanR||[0,0,0,0],uDumanC:s.dumanC||[0,0,0],uHuz:s.huz||[0,0,0,0],uHuzP:s.huzP||[0,0,0],uHuzY:s.huzY||[0,0,1],uHuzC:s.huzC||[0,0,0],uIz:s.iz||[0,0,0,0]});tam();
+ const dm=s.dumanM||s.ucak||M.S(1);hedef(D.fha);kul(P.hacim,ort,{uD:D.z,uG3:D.uG3,uKB:KB,uTan:tan,uSis:s.sis,uBulut:s.bulut||[0,1,0,0],uDuman:s.duman||[0,0,0,1],uDumanR:s.dumanR||[0,0,0,0],uDumanC:s.dumanC||[0,0,0],uHuz:s.huz||[0,0,0,0],uHuzP:s.huzP||[0,0,0],uHuzY:s.huzY||[0,0,1],uHuzC:s.huzC||[0,0,0],...izler(s),uDM:dm,uDMi:M.ters(dm),uDumanS:s.dumanS||[1,1.2,.5,2.1],uAtes:s.ates||[0,0,0]});tam();
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);hedef(D.ftop);kul(P.birles,{uR:D.hdr,uD:D.z,uHa:D.ha,uHz:D.hz,uAg_:agirlik});tam();
  // parçacıklar
  gl.enable(gl.DEPTH_TEST);hedef(D.ftopz);for(const k of s.kar||[]){kul(P.kar,{uV:VV,uPr:Pr,uCam:c.p,uRuz:k.ruz,uKamHiz:s.kamHiz||[0,0,0],uZ:s.t,uKutu:k.kutu,uSag:1,uSure:1/60,uRenk:v3.k(k.renk,agirlik)});gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,k.n)}
  if(s.holo>0){gl.useProgram(P.nesne.p);_tex=0;ver(P.nesne,ort);const mt=M.zin(s.ucak,M.T(...KOKPIT));ver(P.nesne,{uM:mt,uM_:mt,uKir:s.kir||0,uKir_:s.kir||0,uTohum:2,uHolo:s.holo,uAgr:agirlik,uHoloC:[.22,.66,1.]});gl.bindVertexArray(D.m.kokpit.a);gl.drawArrays(gl.TRIANGLES,0,D.m.kokpit.n)}
- if(s.kir>0){gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE);gl.blendColor(0,0,0,agirlik);kul(P.kiv,{uV:VV,uPr:Pr,uM:M.zin(s.ucak,M.T(...KOKPIT)),uKir:s.kir,uTohum:3});gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,300)}
+ const kv=s.enkaz?{m:s.enkaz.m,y:s.enkaz.yas,b:s.enkaz.buy||5,r:[1,.50,.16]}:s.kir>0?{m:M.zin(s.ucak,M.T(...KOKPIT)),y:s.kir,b:1,r:[.45,.8,1]}:null;if(kv){gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE);gl.blendColor(0,0,0,agirlik);kul(P.kiv,{uV:VV,uPr:Pr,uM:kv.m,uKir:kv.y,uTohum:3,uBuy:kv.b,uRenk:kv.r});gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,300)}
  gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.depthMask(true)}
 let ORN=ORNEK;const ekC=document.createElement('canvas');ekC.width=1536;ekC.height=1280;const ekX=ekC.getContext('2d');
 function kareCiz(t){const o=SAHNE.durum(t);if(o.oda){const e=ORN;ORN=1;kareIc(t,SAHNE.canli);ORN=e;ekranCiz(ekX,cv,t);if(D.ekr)gl.deleteTexture(D.ekr.t);D.ekr=yukDoku(ekC)}return kareIc(t,SAHNE.durum)}
