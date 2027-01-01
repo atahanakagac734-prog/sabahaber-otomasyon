@@ -216,3 +216,7 @@
 - 2027-01-01 00:20 | TikTok SabaHaber | TikTok | publish id 6b36c7081ce30ac4b7b14a26 (buffer) | 19 km, 1 saat 21 dakika: sinir krizi geçirdi!
 - 2027-01-01 12:30 | @sabahabertr | Reel otomatik | medya id 18614088775069334 | Araban varsa, bugün vergin arttı!
 - 2027-01-01 12:32 | TikTok SabaHaber | TikTok otomatik | publish id 6b3772907dc5efb27323d8cb (buffer) | Araban varsa, bugün vergin arttı!
+- 2027-01-01 16:15 | @sabahabertr | Reel | medya id 17957348847048874 | Bu uçağı vurdu, ama içinde pilot yok!
+- 2027-01-01 16:16 | @sabahabertr | Story | medya id 18143584075652745 | Bu uçağı vurdu, ama içinde pilot yok!
+- 2027-01-01 16:16 | YouTube SabaHaber | YouTube Short | video id SrJP4j5JRVg | Bu uçağı vurdu, ama içinde pilot yok!
+- 2027-01-01 16:16 | TikTok SabaHaber | TikTok | publish id 6b37a723392b2fb2d3b25b5b (buffer) | Bu uçağı vurdu, ama içinde pilot yok!
