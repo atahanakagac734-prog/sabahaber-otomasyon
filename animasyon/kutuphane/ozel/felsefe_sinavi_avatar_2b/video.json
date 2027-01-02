@@ -1,0 +1,420 @@
+{
+ "muzik": "bilgi",
+ "tohum": "felsefe-sinavi-bir-dakika",
+ "kapak": 0.0,
+ "son_bosluk": 0.3,
+ "seslendirme": [
+  {
+   "ad": "s1",
+   "metin": "{1|Bir} dakikada felsefe sınavı / için bilmen gereken / her şey!",
+   "ara": 0.28
+  },
+  {
+   "ad": "s2",
+   "metin": "Bir, felsefe: / bilgelik sevgisi demek. / Merak eder, sorgular.",
+   "ara": 0.22
+  },
+  {
+   "ad": "s3",
+   "metin": "Çin'den Akdeniz'e, / geniş bir alanda gelişti.",
+   "ara": 0.28
+  },
+  {
+   "ad": "s4",
+   "metin": "İki, dil ve düşünme: / kimine göre aynı şey, / kimine göre dil araç, / kimine göre / birbirini etkiler.",
+   "ara": 0.28
+  },
+  {
+   "ad": "s5",
+   "metin": "Üç, mantık: / önerme ya doğrudur / ya yanlış. / Öncüller ve sonuç / argümanı kurar.",
+   "ara": 0.24
+  },
+  {
+   "ad": "s6",
+   "metin": "Genelden özele tümdengelim, / özelden genele tümevarım, / benzetme ise analoji.",
+   "ara": 0.24
+  },
+  {
+   "ad": "s7",
+   "metin": "Herkes yapıyorsa doğrudur / demek safsatadır.",
+   "ara": 0.28
+  },
+  {
+   "ad": "s8",
+   "metin": "Dört, varlık var mı? / Nihilizm yok, / realizm var der.",
+   "ara": 0.24
+  },
+  {
+   "ad": "s9",
+   "metin": "Peki varlık ne? / İdealizm idea, / materyalizm madde, / düalizm ikisi birden, / oluş felsefesi / sürekli değişim der.",
+   "ara": 0.28
+  },
+  {
+   "ad": "s10",
+   "metin": "Beş, bilgi mümkün mü? / Septisizm hayır, / dogmatizm evet der.",
+   "ara": 0.24
+  },
+  {
+   "ad": "s11",
+   "metin": "Kaynağı ne? / Rasyonalizm akıl, / empirizm deney, / Kant ikisi birden, / entüisyonizm sezgi der.",
+   "ara": 0.24
+  },
+  {
+   "ad": "s14",
+   "metin": "Gerçeğe uyan bilgi / doğrudur.",
+   "ara": 0.28
+  },
+  {
+   "ad": "s12",
+   "metin": "Sence varlık var mı? / Sıra arkadaşına da sor.",
+   "ara": 0.24
+  },
+  {
+   "ad": "s13",
+   "metin": "Takip et."
+  }
+ ],
+ "sesler": [
+  [
+   "s2:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s3:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s4:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s5:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s6:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s7:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s8:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s9:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s10:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s11:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s14:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s12:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   "s13:0-0.3",
+   "whoosh",
+   0.36
+  ],
+  [
+   0.02,
+   "pop",
+   0.4
+  ],
+  [
+   0.85,
+   "pop",
+   0.35
+  ],
+  [
+   1.7,
+   "pop",
+   0.35
+  ],
+  [
+   "s1:7-0.2",
+   "pop",
+   0.4
+  ],
+  [
+   "s1:7",
+   "pop",
+   0.4
+  ],
+  [
+   "s1:8",
+   "pop",
+   0.4
+  ],
+  [
+   "s2:2",
+   "pop",
+   0.4
+  ],
+  [
+   "s2:3",
+   "pop",
+   0.45
+  ],
+  [
+   "s2:3+0.3",
+   "ping",
+   0.3
+  ],
+  [
+   "s2:5",
+   "pop",
+   0.4
+  ],
+  [
+   "s2:6",
+   "pop",
+   0.4
+  ],
+  [
+   "s2:7",
+   "pop",
+   0.4
+  ],
+  [
+   "s3:0",
+   "vurus",
+   0.25
+  ],
+  [
+   "s3:1",
+   "vurus",
+   0.25
+  ],
+  [
+   "s3:2",
+   "pop",
+   0.35
+  ],
+  [
+   "s3:3",
+   "pop",
+   0.35
+  ],
+  [
+   "s3:4",
+   "pop",
+   0.35
+  ],
+  [
+   "s4:6",
+   "pop",
+   0.45
+  ],
+  [
+   "s4:10",
+   "pop",
+   0.45
+  ],
+  [
+   "s4:14",
+   "pop",
+   0.45
+  ],
+  [
+   "s5:2",
+   "pop",
+   0.4
+  ],
+  [
+   "s5:4",
+   "damga",
+   0.42
+  ],
+  [
+   "s5:6",
+   "damga",
+   0.42
+  ],
+  [
+   "s5:7",
+   "flap",
+   0.4
+  ],
+  [
+   "s5:7+0.25",
+   "pop",
+   0.4
+  ],
+  [
+   "s5:9",
+   "vurus",
+   0.4
+  ],
+  [
+   "s5:10",
+   "zil",
+   0.3
+  ],
+  [
+   "s6:2",
+   "pop",
+   0.45
+  ],
+  [
+   "s6:5",
+   "pop",
+   0.45
+  ],
+  [
+   "s6:6",
+   "flap",
+   0.4
+  ],
+  [
+   "s6:8",
+   "pop",
+   0.45
+  ],
+  [
+   "s7:0",
+   "pop",
+   0.4
+  ],
+  [
+   "s7:1",
+   "adim",
+   0.35
+  ],
+  [
+   "s7:2",
+   "adim",
+   0.35
+  ],
+  [
+   "s7:3",
+   "adim",
+   0.35
+  ],
+  [
+   "s7:4",
+   "damga",
+   0.6
+  ],
+  [
+   "s8:2",
+   "pop",
+   0.4
+  ],
+  [
+   "s8:5",
+   "asagi",
+   0.3
+  ],
+  [
+   "s8:7",
+   "zil",
+   0.3
+  ],
+  [
+   "s9:4",
+   "pop",
+   0.4
+  ],
+  [
+   "s9:6",
+   "pop",
+   0.4
+  ],
+  [
+   "s9:8",
+   "pop",
+   0.4
+  ],
+  [
+   "s9:12",
+   "dalga",
+   0.25,
+   1.0
+  ],
+  [
+   "s10:2",
+   "pop",
+   0.4
+  ],
+  [
+   "s10:5",
+   "kapi",
+   0.35
+  ],
+  [
+   "s10:7",
+   "zil",
+   0.3
+  ],
+  [
+   "s11:3",
+   "ping",
+   0.3
+  ],
+  [
+   "s11:5",
+   "ping",
+   0.3
+  ],
+  [
+   "s11:7",
+   "ping",
+   0.3
+  ],
+  [
+   "s11:10",
+   "ping",
+   0.3
+  ],
+  [
+   "s14:3",
+   "damga",
+   0.42
+  ],
+  [
+   "s12:2",
+   "pop",
+   0.4
+  ],
+  [
+   "s12:3",
+   "pop",
+   0.4
+  ],
+  [
+   "s12:4",
+   "flap",
+   0.45
+  ],
+  [
+   "s13:0",
+   "vurus",
+   0.4
+  ]
+ ]
+}
