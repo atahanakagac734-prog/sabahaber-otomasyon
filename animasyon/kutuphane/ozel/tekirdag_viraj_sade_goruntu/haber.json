@@ -1,0 +1,16 @@
+{
+ "kanca": "Aynı virajda ikisi birden savruldu",
+ "gonderme": "Arabayla yola çıkacak birine, yakını 'virajda dikkat et, bak iki araç birden nasıl gitti' diye gönderir.",
+ "gonderme_cumlesi": "Direksiyonda en sakin arkadaşın kim?",
+ "muzik": "gerilim",
+ "haberler": [
+  {
+   "baslik": "Aynı virajda ikisi birden savruldu",
+   "kategori": "TÜRKİYE",
+   "detaylar": [
+    "İkisi de tarlaya devrildi"
+   ],
+   "kaynak": "Habertürk (AA), CNN Türk (DHA)"
+  }
+ ]
+}
