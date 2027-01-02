@@ -238,3 +238,6 @@
 - 2027-01-02 16:30 | @sabahabertr | Reel | medya id 18423110152091532 | 1 dakikada felsefe sınavı için bilmen gereken her şey!
 - 2027-01-02 16:31 | @sabahabertr | Story | medya id 17907411489610963 | 1 dakikada felsefe sınavı için bilmen gereken her şey!
 - 2027-01-02 16:32 | TikTok SabaHaber | TikTok | publish id 6b38fc515491fab350bbf597 (buffer) | 1 dakikada felsefe sınavı için bilmen gereken her şey!
+- 2027-01-02 18:01 | @sabahabertr | Reel otomatik | medya id 18108101030192411 | Aynı virajda ikisi birden savruldu
+- 2027-01-02 18:02 | @sabahabertr | Story otomatik | medya id 17973361527218697 | Aynı virajda ikisi birden savruldu
+- 2027-01-02 18:03 | TikTok SabaHaber | TikTok otomatik | publish id 6b3911ae392b2fb2d3563ffe (buffer) | Aynı virajda ikisi birden savruldu
