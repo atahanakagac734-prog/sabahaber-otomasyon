@@ -1,4 +1,5 @@
 # Yönetmen notu: 1 dakikada felsefe sınavı (elle istek, 2 Ocak 2027) [ISE YARAR] [GENC]
+Paylaşıldı: 2 Ocak 2027 16:30.
 Kim, kime, neden gönderir: Felsefe yazılısı olan 10. sınıf öğrencisi, son tekrar için sıra arkadaşına.
 Sıra: 1 dakika sözü > felsefe > dil ve düşünme > mantık > varlık > bilgi > "Sence varlık var mı?" > takip. (Atahan'ın verdiği kazanım sırası: FEL.10.1.1, 10.2.1, 10.2.2, 10.3.1, 10.4.1)
 Süre: Atahan fizik videosunun aynısını istedi ("1 dakikada"), 15-18 sn sınırı uygulanmadı.
