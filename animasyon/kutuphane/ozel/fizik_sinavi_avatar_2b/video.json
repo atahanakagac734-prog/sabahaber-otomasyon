@@ -1,0 +1,332 @@
+{
+ "muzik": "bilgi",
+ "tohum": "fizik-sinavi-bir-dakika",
+ "kapak": 0.0,
+ "son_bosluk": 0.3,
+ "seslendirme": [
+  {
+   "ad": "s1",
+   "metin": "{1|Bir} dakikada fizik sınavı / için bilmen gereken / her şey!",
+   "ara": 0.34
+  },
+  {
+   "ad": "s2",
+   "metin": "Bir, ivme: / hızın ne kadar çabuk / değiştiğini gösterir.",
+   "ara": 0.29
+  },
+  {
+   "ad": "s3",
+   "metin": "Hız değişimini / zamana böl. / Beş saniyede sıfırdan / yirmiye çıkan arabanın / ivmesi dört.",
+   "ara": 0.34
+  },
+  {
+   "ad": "s4",
+   "metin": "İleri giderken yavaşlarsa / ivme eksi olur.",
+   "ara": 0.39
+  },
+  {
+   "ad": "s5",
+   "metin": "İki, grafikler: / sabit ivmede konum eğri, / hız eğik çizgi, / ivme yatay çizgi olur.",
+   "ara": 0.34
+  },
+  {
+   "ad": "s6",
+   "metin": "Hız grafiğinin / eğimi ivmeyi, / altındaki alan / yer değiştirmeyi verir. / Yani bu araba / elli metre gitti.",
+   "ara": 0.39
+  },
+  {
+   "ad": "s7",
+   "metin": "Grafik yoksa / bu üç formülü kullan. / Zaman verilmemişse / üçüncüyü seç.",
+   "ara": 0.39
+  },
+  {
+   "ad": "s8",
+   "metin": "Üç, iş: / kuvvet çarpı / yer değiştirme. / Kuvvet harekete dikse / iş sıfır.",
+   "ara": 0.62
+  },
+  {
+   "ad": "s9",
+   "metin": "Grafikte yine alana bak: / on {Newton,|nivton,} beş metre, / elli {Joule.|jul.}",
+   "ara": 0.39
+  },
+  {
+   "ad": "s10",
+   "metin": "Dört, güç: / işi zamana böl. / Aynı işi yarı sürede yapanın / gücü iki kat olur.",
+   "ara": 0.39
+  },
+  {
+   "ad": "s11",
+   "metin": "Beş, enerji: / mekanik, kimyasal, nükleer, / ısı, ışık, ses, elektrik. / Enerji yok olmaz, / biçim değiştirir.",
+   "ara": 0.39
+  },
+  {
+   "ad": "s12",
+   "metin": "Sınavı olan arkadaşına gönder. / Sence en zoru hangisi?",
+   "ara": 0.34
+  },
+  {
+   "ad": "s13",
+   "metin": "Takip et."
+  }
+ ],
+ "sesler": [
+  [
+   0.02,
+   "motor",
+   0.35,
+   1.6
+  ],
+  [
+   "s1:7-0.25",
+   "pop",
+   0.4
+  ],
+  [
+   "s1:7",
+   "pop",
+   0.4
+  ],
+  [
+   "s1:8",
+   "pop",
+   0.4
+  ],
+  [
+   "s5:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s6:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s7:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s8:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s9:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s10:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s11:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s12:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s13:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s2:0-0.32",
+   "whoosh",
+   0.4
+  ],
+  [
+   "s2:2",
+   "motor",
+   0.3,
+   1.8
+  ],
+  [
+   "s3:0",
+   "pop",
+   0.45
+  ],
+  [
+   "s3:4",
+   "motor",
+   0.3,
+   1.5
+  ],
+  [
+   "s3:9",
+   "vurus",
+   0.45
+  ],
+  [
+   "s4:2",
+   "teker_ciglik",
+   0.25
+  ],
+  [
+   "s4:3",
+   "damga",
+   0.45
+  ],
+  [
+   "s5:4",
+   "kalem",
+   0.45
+  ],
+  [
+   "s5:6",
+   "kalem",
+   0.45
+  ],
+  [
+   "s5:9",
+   "kalem",
+   0.45
+  ],
+  [
+   "s6:2",
+   "ping",
+   0.35
+  ],
+  [
+   "s6:5",
+   "kalem",
+   0.5
+  ],
+  [
+   "s6:12",
+   "vurus",
+   0.45
+  ],
+  [
+   "s7:0+0.15",
+   "pop",
+   0.4
+  ],
+  [
+   "s7:1",
+   "pop",
+   0.4
+  ],
+  [
+   "s7:2+0.1",
+   "pop",
+   0.4
+  ],
+  [
+   "s7:8",
+   "zil",
+   0.35
+  ],
+  [
+   "s8:2",
+   "pop",
+   0.4
+  ],
+  [
+   "s8:9",
+   "damga",
+   0.5
+  ],
+  [
+   "s9:2",
+   "kalem",
+   0.5
+  ],
+  [
+   "s9:4",
+   "pop",
+   0.35
+  ],
+  [
+   "s9:6",
+   "pop",
+   0.35
+  ],
+  [
+   "s9:8",
+   "vurus",
+   0.45
+  ],
+  [
+   "s10:5",
+   "pop",
+   0.4
+  ],
+  [
+   "s10:7",
+   "pop",
+   0.4
+  ],
+  [
+   "s10:11",
+   "zil",
+   0.35
+  ],
+  [
+   "s11:2",
+   "pop",
+   0.4
+  ],
+  [
+   "s11:3",
+   "pop",
+   0.4
+  ],
+  [
+   "s11:4",
+   "pop",
+   0.4
+  ],
+  [
+   "s11:5",
+   "pop",
+   0.4
+  ],
+  [
+   "s11:6",
+   "pop",
+   0.4
+  ],
+  [
+   "s11:7",
+   "pop",
+   0.4
+  ],
+  [
+   "s11:8",
+   "pop",
+   0.4
+  ],
+  [
+   "s11:9",
+   "flap",
+   0.4
+  ],
+  [
+   "s11:12",
+   "vurus",
+   0.4
+  ],
+  [
+   "s12:3",
+   "flap",
+   0.5
+  ],
+  [
+   "s12:4",
+   "pop",
+   0.4
+  ],
+  [
+   "s13:0",
+   "vurus",
+   0.45
+  ]
+ ]
+}

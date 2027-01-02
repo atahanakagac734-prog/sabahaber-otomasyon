@@ -18,6 +18,13 @@ Atahan (TRT Haber Reel'ini örnek gösterip): "olay haberlerini bu formatta atma
 - **Başlık ilk karede (Atahan, 31 Aralık 2026, karar kartında "Başlık ilk karede"):** başlık 0. karede tam görünür (ilk yazının `zaman` başlangıcı `-9`) ve açılış kadrajı konu tek bakışta seçilecek kadar yakındır. Açılışta yine konuşma yok, başlık sonucu söylemez.
 - Yorum sorusu ve `gonderme_cumlesi` söylenmez, ekrana yazılır. Başlık sonucu söylemez. Foreshadowing, "Olay haberinde sonuç sonda", bulanıklaştırma, ölümde görüntü yok, görüntü seçme ölçütü, doğrulama, süre ve paylaşım kuralları aynen geçer.
 
+## Sağ üstte geri sayan saat (Atahan, 2 Ocak 2027; DENEME, o bitirene kadar; bütün videolar, bültenler ve elle haberler)
+Atahan (1 dakikada fizik sınavı videosunu görünce): "zamanlayıcı olayı diğer videolarda da sağ üstte olsun, bu şekilde insanlar sonunu görmek istiyor, bi süre deneyelim".
+- Her videoda sağ üstte, videonun bitmesine kalan saniyeyi gösteren yuvarlak sayaç olur. Avatarlı, 2B ve sade olay araçları bunu kendisi çizer, ek ayar gerekmez; bülten bu dosyaları değiştirmez.
+- Sayacı kendisi çizmeyen video (3D, "Yedek biçim") üretildikten sonra `python3 araclar/sayac.py <video.mp4> <çıktı.mp4>` ile eklenir; yazının üstüne gelirse `--x` ve `--y` ile sağ üstte boş bir yere kaydırılır.
+- Sahnede sağ üst köşeye ikinci bir sayaç ya da önemli yazı konmaz. Sayaç sade ekranın 6 parçasına sayılmaz.
+- Haftalık rapor 2 Ocak 2027 13:37'den sonraki (sayaçlı) videoların izlenme ve izlenme süresini öncekilerle karşılaştırır. Kapatmak (sadece Atahan isterse): `animasyon/2b/ortak.js` `GERI_SAY=false` ve `araclar/sayac.py` `ACIK = False`.
+
 ## Hook taktiği: foreshadowing (Atahan, 28 Aralık 2026: "bu taktiği kaydet kullan", "foreshadowing olarak kaydet, bu bir hook"; gerçek görüntülü olay haberleri, bültenler ve elle haberler)
 - Video, olayın en çarpıcı anının yaklaşık 1 saniyesiyle açılır (ör. arabanın adama çarptığı an). Bu 1 saniyede hiçbir şey söylenmez.
 - Sonra görüntü **baştan** oynar ve anlatım başlar. İzleyici ne olacağını görmüştür, nasıl olduğunu anlamak için izler.

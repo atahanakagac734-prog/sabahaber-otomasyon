@@ -155,9 +155,9 @@ function ustDuzen(t){x.save();x.beginPath();x.rect(0,USB,W,H-USB);x.clip();SAHNE
  const b=BOL-USK;x.save();x.translate(0,2*b);x.scale(1,-1);x.drawImage(c,0,b,W,b,0,b,W,b);x.restore();      // tavan boşluğu: odanın üst kenarı aynalanır
  di(0,USB-CZG/2,W,CZG,MER);if(SAHNE.ust)SAHNE.ust(t);altyazi(t,USB+74);
  rr(60,252,258,58,8,LAC);di(60,252,9,58,MER);met('SabaHaber',194,282,38,KREM);x.font=F(800,28);const w=x.measureText(SAHNE.kategori||'HABER').width+36;rr(1020-w,252,w,58,8,LAC);met(SAHNE.kategori||'HABER',1020-w/2,282,28,HAR,800);
- x.save();x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=8;x.font=F(700,24);x.fillStyle=KREM;x.fillText('Kaynak:',62,344);x.fillText(SAHNE.kaynak,62,373,256);x.fillText('Temsili çizim',62,402);x.restore()}
+ x.save();x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=8;x.font=F(700,24);x.fillStyle=KREM;x.fillText('Kaynak:',62,344);x.fillText(SAHNE.kaynak,62,373,256);x.fillText('Temsili çizim',62,402);x.restore();geriSay(t,968,368,48)}
 window.render=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W,H);if(SAHNE.duzen=='ust')ustDuzen(t);else{x.save();x.beginPath();x.rect(0,0,W,BOL);x.clip();SAHNE.ciz(t);x.restore();x.globalAlpha=1;
- x.save();x.beginPath();x.rect(0,BOL,W,H-BOL);x.clip();sunucu(t);x.restore();x.globalAlpha=1;di(0,BOL-CZG/2,W,CZG,MER);piyasaA(t);if(SAHNE.ust)SAHNE.ust(t);altyazi(t);ustbilgi()}
+ x.save();x.beginPath();x.rect(0,BOL,W,H-BOL);x.clip();sunucu(t);x.restore();x.globalAlpha=1;di(0,BOL-CZG/2,W,CZG,MER);piyasaA(t);if(SAHNE.ust)SAHNE.ust(t);altyazi(t);ustbilgi();geriSay(t,960,319,56)}
  const g=Math.floor(t*10);x.globalCompositeOperation='overlay';x.fillStyle=x.createPattern(gren,'repeat');x.save();const ox=rnd(g)*256,oy=rnd(g+9)*256;x.translate(-ox,-oy);x.fillRect(0,0,W+256,H+256);x.restore();x.globalCompositeOperation='source-over';
  return c.toDataURL('image/jpeg',.95).split(',')[1]};
 window.denetle=()=>[];

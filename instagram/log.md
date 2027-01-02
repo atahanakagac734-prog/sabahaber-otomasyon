@@ -232,3 +232,6 @@
 - 2027-01-02 12:30 | @sabahabertr | Reel otomatik | medya id 18355493665248067 | Ramazan sofran için toptancıdan zam yok sözü!
 - 2027-01-02 12:31 | @sabahabertr | Story otomatik | medya id 18117956123189969 | Ramazan sofran için toptancıdan zam yok sözü!
 - 2027-01-02 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b38c3ff5491fab350a23272 (buffer) | Ramazan sofran için toptancıdan zam yok sözü!
+- 2027-01-02 13:36 | @sabahabertr | Reel | medya id 18618615625068525 | 1 dakikada fizik sınavı için bilmen gereken her şey!
+- 2027-01-02 13:38 | @sabahabertr | Story | medya id 18115654712223722 | 1 dakikada fizik sınavı için bilmen gereken her şey!
+- 2027-01-02 13:38 | TikTok SabaHaber | TikTok | publish id 6b38d3b25871fb99d5eefce0 (buffer) | 1 dakikada fizik sınavı için bilmen gereken her şey!

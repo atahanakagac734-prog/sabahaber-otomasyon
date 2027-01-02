@@ -16,6 +16,7 @@ BU = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(BU, "..", "..", "..", "araclar"))
 import bulten_ritim  # noqa: E402
 import muzik_kutuphane  # noqa: E402
+import sayac  # noqa: E402
 
 W, H, FPS, SS = 1080, 1920, 30, 2
 LAC, MER, KREM, BEYAZ = (18, 48, 74), (240, 82, 43), (251, 241, 220), (255, 255, 255)   # SabaHaber renkleri (avatarlı olay videolarıyla aynı)
@@ -286,6 +287,8 @@ def main():
                 if 0 <= t - k < .16:
                     im = Image.blend(im, Image.new("RGB", im.size, "white"), .6 * (1 - (t - k) / .16) ** 2)
             et.ciz(im, t)
+            if a.get("sayac", True):
+                sayac.ciz(im, t, sure)
             return im
 
         kp = a["kapak"]

@@ -1,0 +1,16 @@
+1 dakikada fizik sınavı için bilmen gereken her şey!
+
+10. sınıf fizik yazılısına son tekrar:
+1. İvme: a = Δv / Δt. İleri giderken yavaşlayan aracın ivmesi eksidir.
+2. Grafikler: hız-zaman grafiğinde eğim ivmeyi, alan yer değiştirmeyi verir. Sabit ivmede v = v₀ + a·t, Δx = v₀·t + ½·a·t², v² = v₀² + 2·a·Δx.
+3. İş: W = F·Δx (kuvvet hareketle aynı yöndeyse). Kuvvet harekete dikse iş sıfırdır. Birimi joule.
+4. Güç: P = W / t. Birimi watt.
+5. Enerji biçimleri: mekanik, kimyasal, nükleer, ısı, ışık, ses, elektrik.
+
+Kapsam: FİZ.10.1.2, 10.1.3, 10.2.1, 10.2.2, 10.2.3. Okulunun sınav konuları farklı olabilir, öğretmeninin listesine bak.
+
+Sınavı olan arkadaşına gönder. Sence en zoru hangisi? Numarasını yaz.
+
+Kaynak: MEB fizik dersi öğretim programı
+
+#fizik #10sınıf #yazılı #sınav #ders

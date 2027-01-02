@@ -16,6 +16,7 @@
 - **Spiker (31 Aralık 2026'dan itibaren): `spiker.js`.** `avatar.js`'teki `sunucu`nun yerine geçer; jest, yüz, kıyafet, vakit ve telefon aynı biçimde yazılır, eski `sahne.js` dosyaları değişmeden çalışır. Gövde başla birlikte yaslanır, el masadan dışa kayıp yükselir (göğüsten ve omuzdan geçmez). El sallatmak için `SAHNE.salla:[[baş,son,1]]` (1 sağdaki, -1 soldaki el; o sırada el `anlat` duruşunda olmalı).
 - 3D bardak stüdyo resminin parçasıdır; `studyo3d-on-*.png` onu spikerin önüne koyar. Yazı değişecekse `animasyon/3d/avatar/spiker.js` içindeki metin düzeltilip `python3 animasyon/3d/avatar/esya.py` çalıştırılır. Masaya isimlik konmaz (CLAUDE.md).
 - Avatar üstte (31 Aralık 2026, deneme; sadece Atahan isterse): `SAHNE.duzen:'ust'`. Avatar y 0..975, çizim y 975..1920 arasındadır; önemli olan y 1100-1500 arasında kalır, konuşma yazısı sınırın hemen altındadır, piyasa şeridi çizilmez (`--piyasa-yok`). Örnek: `animasyon/kutuphane/ozel/ediz_satranc_avatar_2b/`.
+- Sağ üstteki geri sayan saati araç kendisi çizer (CLAUDE.md, 2 Ocak 2027 denemesi): `geriSay()`, `animasyon/2b/ortak.js`. Sahne kendi sayacını çiziyorsa `SAHNE.sayac=false`. 1 dakikalık ders örneği: `animasyon/kutuphane/ozel/fizik_sinavi_avatar_2b/`.
 - `hizala.py` harflerin zamanını sesten bulur, ağız şeklini çıkarır; ek paket gerekmez. Gemini ses vermezse video üretilmez, çünkü sunucu sessiz kalamaz.
 
 ## Rutin bültende kullanım
