@@ -235,3 +235,6 @@
 - 2027-01-02 13:36 | @sabahabertr | Reel | medya id 18618615625068525 | 1 dakikada fizik sınavı için bilmen gereken her şey!
 - 2027-01-02 13:38 | @sabahabertr | Story | medya id 18115654712223722 | 1 dakikada fizik sınavı için bilmen gereken her şey!
 - 2027-01-02 13:38 | TikTok SabaHaber | TikTok | publish id 6b38d3b25871fb99d5eefce0 (buffer) | 1 dakikada fizik sınavı için bilmen gereken her şey!
+- 2027-01-02 16:30 | @sabahabertr | Reel | medya id 18423110152091532 | 1 dakikada felsefe sınavı için bilmen gereken her şey!
+- 2027-01-02 16:31 | @sabahabertr | Story | medya id 17907411489610963 | 1 dakikada felsefe sınavı için bilmen gereken her şey!
+- 2027-01-02 16:32 | TikTok SabaHaber | TikTok | publish id 6b38fc515491fab350bbf597 (buffer) | 1 dakikada felsefe sınavı için bilmen gereken her şey!
