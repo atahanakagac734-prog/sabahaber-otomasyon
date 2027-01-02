@@ -229,3 +229,6 @@
 - 2027-01-01 21:03 | @sabahabertr | Reel | medya id 17975374008218946 | Bu uçak denizin ortasında nasıl duracak?
 - 2027-01-01 21:03 | @sabahabertr | Story | medya id 18175089268486029 | Bu uçak denizin ortasında nasıl duracak?
 - 2027-01-01 21:04 | TikTok SabaHaber | TikTok | publish id 6b37ea867dc5efb2735c2979 (buffer) | Bu uçak denizin ortasında nasıl duracak?
+- 2027-01-02 12:30 | @sabahabertr | Reel otomatik | medya id 18355493665248067 | Ramazan sofran için toptancıdan zam yok sözü!
+- 2027-01-02 12:31 | @sabahabertr | Story otomatik | medya id 18117956123189969 | Ramazan sofran için toptancıdan zam yok sözü!
+- 2027-01-02 12:31 | TikTok SabaHaber | TikTok otomatik | publish id 6b38c3ff5491fab350a23272 (buffer) | Ramazan sofran için toptancıdan zam yok sözü!

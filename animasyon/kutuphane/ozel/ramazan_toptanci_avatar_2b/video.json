@@ -1,0 +1,22 @@
+{
+ "muzik": "neseli",
+ "tohum": "ramazan-toptanci-avatar",
+ "kapak": "s1:5+0.2",
+ "son_bosluk": 0.2,
+ "seslendirme": [
+  {"ad": "s1", "metin": "Ramazan sofran için / toptancıdan zam yok sözü!", "ara": 0.25},
+  {"ad": "s2", "metin": "İstanbul'da gıda toptancıları / yağ, pirinç, mercimek / fiyatını sabitledi.", "ara": 0.25},
+  {"ad": "s3", "metin": "Söz ramazan sonuna kadar, / ama iki üründe uyarı var!", "ara": 0.3},
+  {"ad": "s4", "metin": "İhracat artarsa / patates ve soğan / pahalanabilir.", "ara": 0.3},
+  {"ad": "s5", "metin": "Sizde ramazan alışverişini / kim yapıyor? / Ona gönder.", "ara": 0.25},
+  {"ad": "s6", "metin": "Takip et."}
+ ],
+ "sesler": [
+  [0.05, "whoosh", 0.5], ["s1:4", "pop", 0.45],
+  ["s2:0-0.3", "whoosh", 0.45], ["s2:3", "pop", 0.45], ["s2:4", "pop", 0.45], ["s2:5", "pop", 0.45], ["s2:7", "damga", 0.6],
+  ["s3:0-0.3", "whoosh", 0.45], ["s3:1", "kagit", 0.5], ["s3:5", "zil", 0.45],
+  ["s4:0-0.3", "whoosh", 0.45], ["s4:5", "yukari", 0.4],
+  ["s5:0-0.3", "whoosh", 0.45], ["s5:5", "pop", 0.45],
+  ["s6:0-0.3", "whoosh", 0.45]
+ ]
+}
