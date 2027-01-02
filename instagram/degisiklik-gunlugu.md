@@ -126,3 +126,7 @@ Atahan: "masada mehmet yazıyodu ya o iptal onu sil", "birdaha asla kullanma". �
 
 ## 1 Ocak 2027: her gün en az 1 görüntülü olay haberi (kalıcı)
 Atahan: "bültenlerde hiç olay haberi göremiyorum", "her gün en az 1". 30 Aralık-1 Ocak günlüklerinde adaylar şu yüzden elenmiş: yalnız DHA (ikinci köken yok), ölümlü olaylar, karanlık/bulanık görüntü, güvenilir listede olmayan kaynak, arama kısa kesilmiş. Arama uzatıldı, `araclar/olay_tara.py` eklendi. Geri almak için bu PR'ı geri al.
+
+## 2 Ocak 2027: sağ üstte geri sayan saat (deneme)
+Atahan: "zamanlayıcı olayı diğer videolarda da sağ üstte olsun, bi süre deneyelim". Avatarlı, 2B ve sade olay araçları kalan saniyeyi gösterir; diğer videolara `araclar/sayac.py` ekler.
+Geri almak için: `animasyon/2b/ortak.js` `GERI_SAY=false`, `araclar/sayac.py` `ACIK = False`, CLAUDE.md'deki "Sağ üstte geri sayan saat" bölümünü sil.
